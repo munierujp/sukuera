@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import site from '../generated/site.html?raw'
-import { mountGuide } from '../generated/shared.mjs'
 import '../generated/comparison.css'
 
 const route = useRoute()
+const skipTarget = computed(() => {
+  if (route.path === '/help/') return '#help'
+  return route.path === '/' ? '#grid' : '#ratios'
+})
 const color = useColorMode()
 useHead(() => ({
   meta: [{ name: 'theme-color', content: color.value === 'dark' ? '#151515' : '#f8f8f8' }],
 }))
-onMounted(mountGuide)
 </script>
 
 <template>
@@ -17,7 +19,7 @@ onMounted(mountGuide)
     <div class="comparison-page">
       <a
         class="skip-link"
-        :href="route.path === '/' ? '#grid' : '#ratios'"
+        :href="skipTarget"
       >{{ route.path === '/' ? 'スクリーン一覧へスキップ' : '本文へスキップ' }}</a>
       <header>
         <h1>
@@ -30,20 +32,19 @@ onMounted(mountGuide)
           スクエラ
         </h1>
         <div class="header-actions">
-          <button
+          <NuxtLink
             id="help-button"
-            type="button"
+            class="help-link"
+            to="/help/"
             aria-label="ヘルプ"
             title="ヘルプ"
-            aria-haspopup="dialog"
-            aria-controls="guide"
           >
             <UIcon
               name="i-lucide-circle-question-mark"
               mode="svg"
               class="size-5"
             />
-          </button>
+          </NuxtLink>
           <ThemeMenu />
         </div>
       </header>
@@ -60,7 +61,7 @@ onMounted(mountGuide)
       </nav>
       <!-- 比較図を見て戻ったときに検索条件・表示形式・表示済みの行を維持する。 -->
       <NuxtPage :keepalive="{ include: 'ScreenList' }" />
-      <!-- 共通のヘルプとフッターはビルド時に生成したHTMLだけを使用する。 -->
+      <!-- 共通のフッターはビルド時に生成したHTMLだけを使用する。 -->
       <!-- eslint-disable vue/no-v-html -->
       <div
         v-once

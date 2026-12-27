@@ -2,6 +2,9 @@
 import { mountComparison } from '../../generated/comparison.mjs'
 
 defineOptions({ name: 'ScreenList' })
+definePageMeta({
+  scrollToTop: (to, from) => from.path !== '/help/' || Boolean(to.hash),
+})
 
 // 初回は生成済みのHTMLをそのまま使い、一覧全体をJSでも転送しない。
 const initial = import.meta.client && useNuxtApp().isHydrating
@@ -13,7 +16,21 @@ let list: ReturnType<typeof mountComparison> | undefined
 onMounted(() => {
   list = mountComparison()
 })
-onActivated(() => list?.resume())
+// KeepAliveから復帰すると、表のスクロール位置はブラウザでは復元されない。
+let position: { page: number, top: number, left: number } | undefined
+onBeforeRouteLeave((to) => {
+  const grid = document.getElementById('grid')
+  position = to.path === '/help/' && grid
+    ? { page: window.scrollY, top: grid.scrollTop, left: grid.scrollLeft }
+    : undefined
+})
+const router = useRouter()
+onActivated(() => {
+  list?.resume()
+  if (router.currentRoute.value.hash) return
+  if (position) document.getElementById('grid')?.scrollTo(position.left, position.top)
+  window.scrollTo(0, position?.page ?? 0)
+})
 onBeforeUnmount(() => list?.dispose())
 </script>
 

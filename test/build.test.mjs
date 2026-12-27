@@ -123,7 +123,7 @@ test('単体 HTML と CSV を劇場データと照合する', t => {
   }
   assert.ok(notices.includes('Simple Icons v13'))
   assert.ok(!preview.includes('/comparison/LICENSE.txt'))
-  assert.ok(preview.includes('<p>' + description + '</p>'))
+  assert.ok(preview.includes('id="help-top"'))
   assert.match(preview, /<title>スクエラ<\/title>/)
   assert.match(preview, /<meta property="og:title" content="スクエラ">/)
   assert.match(preview, /<meta name="twitter:title" content="スクエラ">/)

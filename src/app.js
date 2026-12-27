@@ -501,22 +501,18 @@ function enableBackdropClose (dialog) {
   })
 }
 
-/** ヘルプから情報提供・訂正フォームを選べるようにする。 */
-function mountReports () {
-  const box = el('report-box')
-  enableBackdropClose(box)
-  el('report-close').addEventListener('click', () => box.close())
-  el('guide-report').addEventListener('click', () => {
-    box.showModal()
-    box.scrollTop = 0
-  })
-}
-
-/** 各ページで共通のヘルプを開く。 */
+/** 単体版ではページを移動せずにヘルプを開く。 */
 function mountGuide () {
   const guide = el('guide')
   enableBackdropClose(guide)
-  mountReports()
+  guide.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]')
+    if (!link) return
+    event.preventDefault()
+    const heading = guide.querySelector(link.hash)
+    heading.focus({ preventScroll: true })
+    heading.scrollIntoView({ block: 'start' })
+  })
   el('help-button').addEventListener('click', () => {
     guide.showModal()
     guide.scrollTop = 0
@@ -897,7 +893,7 @@ const reportEntries = {
  * @returns {string} Googleフォームの回答用URL
  */
 function reportUrl (kind, values) {
-  const url = new URL($('report-' + kind).href)
+  const url = new URL($('proof-reports').dataset[kind])
   url.search = 'usp=pp_url'
   const entries = Object.entries(reportEntries[kind])
   for (const [key, id] of entries) {
@@ -1308,7 +1304,8 @@ const requestStatuses = new Set(['未確認', '共通', '休止情報', 'デジ�
 function isIncomplete (index, value) {
   return index >= 6 && index <= audioIndex && requestStatuses.has(value)
 }
-const sourceIcon = document.querySelector('.source-legend svg')
+const icons = $('list-icons').content
+const sourceIcon = icons.querySelector('.source-icon')
 /**
  * 出典や図形はその行を初めて表示するときに組み立てる。
  * @param {object} r - スクリーンの行
@@ -1345,7 +1342,7 @@ function prepareRow (r) {
   a.href = el.dataset.cinefav; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'review-link'
   a.title = 'シネファボで' + cells[venueIndex] + '（' + cells[3] + '）の座席口コミページを開く（別タブ）'
   a.setAttribute('aria-label', a.title)
-  const icon = document.querySelector('.review-legend .review-mark').cloneNode(true)
+  const icon = icons.querySelector('.review-mark').cloneNode(true)
   icon.alt = 'シネファボ'
   a.append(icon)
   el.cells[3].querySelector('.room-links').append(a)

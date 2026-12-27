@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import nodePath from 'node:path'
 import { sharedNotices } from './scripts/licenses.mjs'
-import { description } from './src/metadata.mjs'
 import { encodeCsv } from './src/data.mjs'
+import { helpIntroduction } from './src/metadata.mjs'
 import { loadTheaters, csvColumns, comparisonEffects, headers } from './src/theaters.mjs'
 import { escapeHtml, formats, standalonePage, renderRow, seatIcon } from './src/render.mjs'
 
@@ -24,7 +24,9 @@ const json = name => JSON.parse(read('data/' + name))
 export function comparisonTemplate () {
   const front = read('src/front.html')
   const sides = read('src/sides.html')
-  return renderTemplate(read('src/template.html'), {
+  return renderTemplate(read('src/template.html').replace('HELP_BODY', () => read('src/help.html')), {
+    SOURCE_ICON: '<svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 1a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 3.5a1.16 1.16 0 1 0 0 2.32 1.16 1.16 0 1 0 0-2.32ZM8 8.5v1.55h1.05v3.63H8v1.55h4v-1.55h-1.05V8.5Z"/></svg>',
+    REVIEW_ICON: '<img class="review-mark" src="data:image/png;base64,CINEFAVICON" width="19" height="19" alt="シネファボを開く">',
     FRONT_FIGURES: front,
     SIDE_FIGURES: sides,
     PREVIEW_FRONT: front.replaceAll('id="', 'id="preview-'),
@@ -53,7 +55,9 @@ export function comparisonData () {
   })
 
   const values = {
-    SITE_DESCRIPTION: escapeHtml(description),
+    REPORT_INFORMATION_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfp_zPQS3mape5NCdTwFqzhL86SXEn2PjX44R8wSpbNOzTpHg/viewform',
+    REPORT_CORRECTION_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform',
+    HELP_INTRODUCTION: helpIntroduction.map(text => `<p>${escapeHtml(text)}</p>`).join('\n'),
     CODE_LICENSE: sharedNotices,
     SEAT_OFFICIAL_ICON: seatIcon,
     CINEFAVICON: asset('cinefav.png').toString('base64'),
@@ -90,7 +94,7 @@ export function build (output = nodePath.join(root, 'build')) {
   const { values, rows, screens, dates } = comparisonData()
   const template = comparisonTemplate()
     .replace('BRAND_ICON', () => readFileSync(nodePath.join(root, 'public/favicon.svg')).toString('base64'))
-    .replace('SITE_CSS', () => read('src/style.css'))
+    .replace('SITE_CSS', () => read('src/style.css') + read('src/help.css'))
     .replace('THEME_JS', () => read('src/theme.js'))
     .replace('APP_JS', () => read('src/app.js'))
   for (const key of Object.keys(values)) assert.ok(template.includes(key), `テンプレートに ${key} がありません`)

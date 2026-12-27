@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-ターミナルに表示された URL を開きます。一覧は `/`、見え方シミュレーターは `/simulator/` です。タブで行き来すると、一覧の絞り込み条件を維持できます。単体 HTML では同じページで比較できます。
+ターミナルに表示された URL を開きます。一覧は `/`、見え方シミュレーターは `/simulator/`、ヘルプは `/help/` です。ヘッダーの「？」からヘルプを開けます。シミュレーターやヘルプから一覧に戻ると、絞り込み条件が維持されます。単体 HTML では同じページで比較できます。
 
 開発サーバーの起動時に [scripts/prepare.mjs](../scripts/prepare.mjs) が劇場データ、比較画面の HTML、CSS、JavaScript と画像を準備します。`src/`、`data/` や `assets/` を変更したときは開発サーバーを再起動してください。`generated/` と `public/comparison/` は自動生成されます。
 
@@ -115,9 +115,10 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 ## 画面と公開設定
 
 - [app/](../app) にページと Vue コンポーネント、[nuxt.config.ts](../nuxt.config.ts) に静的生成と画面の共通設定があります。
+- ヘルプは[本文と図](../src/help.html)・[スタイル](../src/help.css)を共有し、公開サイトでは独立ページ、単体 HTML ではダイアログに表示します。
 - 比較機能は単体 HTML と [テンプレート](../src/template.html)、[スタイル](../src/style.css)、[操作処理](../src/app.js) を共有します。公開サイトの初期表示はリストが24件、カードが8件です。末尾に近づくと24件ずつ追加します。絞り込みは初めから全件が対象です。
 - [public/](../public) にファビコンと共有用画像があります。[画像の再生成手順](ogp.md)を参照してください。正規 URL と共有画像の URL は [src/metadata.mjs](../src/metadata.mjs) の `PUBLIC_BASE` を参照します。
-- `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧と見え方シミュレーターの正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
+- `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧・見え方シミュレーター・ヘルプの正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
 
 ## 比較図の画像
 

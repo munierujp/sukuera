@@ -15,6 +15,7 @@ writeFileSync(new URL('LICENSE.txt', assets), sharedNotices + '\n')
 
 const template = comparisonTemplate()
   .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg')
+  .replaceAll('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png')
 const pageSize = 24
 
 // 画像は静的ファイルで配信し、一覧のHTMLやクライアントJSに重複して埋め込まない。
@@ -38,12 +39,12 @@ function section (start, end) {
 
 const footer = section('<footer class="site-footer"', '</html>')
 const ratios = section('<details id="ratios">', '<div id="views"')
-const definitions = section('<svg width="0" height="0" class="svg-definitions"', '<dialog id="fit-dialog"')
+const definitions = section('<svg width="0" height="0" class="svg-definitions"', '<template id="list-icons"')
 write('ratios.html', definitions + ratios.slice(ratios.indexOf('</summary>') + '</summary>'.length, ratios.lastIndexOf('</details>')))
 const guide = section('<dialog id="guide"', '<dialog id="glossary"')
+write('help.html', renderTemplate(section('<div class="help-layout">', '</dialog>'), values))
 const license = '<!-- ライセンス /comparison/LICENSE.txt -->\n'
-write('site.html', license + renderTemplate(guide + footer, values)
-  .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png'))
+write('site.html', license + renderTemplate(footer, values))
 
 const content = section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
 const html = renderTemplate(content
@@ -54,12 +55,12 @@ const html = renderTemplate(content
 // template内の行は全件検索に使い、選択された行だけ実際の表に移す。
 write('comparison.html', html +
   `<template id="deferred-rows"><table><tbody>${rows.slice(pageSize).join('\n')}</tbody></table></template>`)
-write('comparison.css', source('style.css').replace('data:image/x-icon;base64,EIGA_FAVICON', '/comparison/eiga.ico'))
+write('comparison.css', (source('style.css') + source('help.css')).replace('data:image/x-icon;base64,EIGA_FAVICON', '/comparison/eiga.ico'))
 // 単体版の初期化処理を境に、比較図と一覧を別々のページから呼び出す。
 const app = source('app.js')
 const [helpers, list] = app.split('\nmountRatios()\nmountGuide()\n', 2)
 assert.ok(helpers && list)
-write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, mountGuide, drawRatios, ratioPercent, unusedArea }\n')
+write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, drawRatios, ratioPercent, unusedArea }\n')
 write('comparison.mjs', `import { addRatioOptions, enableBackdropClose, drawRatios, ratioPercent, unusedArea } from './shared.mjs'
 export function mountComparison () {
 ${list}

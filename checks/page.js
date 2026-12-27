@@ -178,6 +178,11 @@ const checkFormatHelp = (layout) => {
   }
 }
 
+const checkFooterIcons = color => {
+  const paths = document.querySelectorAll('.site-footer nav a svg path')
+  check(paths.length === 2 && Array.from(paths).every(path => globalThis.getComputedStyle(path).fill === color), 'XとGitHubのアイコンの色')
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   try {
     const layout = value => get(`#layout-switch [data-layout="${value}"]`).click()
@@ -188,9 +193,11 @@ document.addEventListener('DOMContentLoaded', () => {
     get('#theme-toggle').click()
     check(!get('#theme-menu').hidden, 'テーマメニューを開く')
     get('#theme-menu button[value="dark"]').click()
+    checkFooterIcons('rgb(255, 255, 255)')
     check(document.documentElement.dataset.theme === 'dark' && get('#theme-menu').hidden, 'ダークテーマ')
     get('#theme-toggle').click()
     get('#theme-menu button[value="light"]').click()
+    checkFooterIcons('rgb(0, 0, 0)')
     check(document.documentElement.dataset.theme === 'light' && get('#theme-menu').hidden, 'ライトテーマ')
     const fit = get('#fitResult')
     const fill = get('#fillResult')

@@ -164,4 +164,6 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 第三者の著作物、商標等に関する権利は、それぞれの権利者に帰属します。公開サイトでは `comparison/LICENSE.txt` に表記を収録し、HTML コメントに参照先を記載しています。単体 HTML では HTML コメントに該当するライセンスの本文を収録しています。
 
+映画.comとシネファボのファビコン、XとGitHubのロゴは、リンク先を示すために使用しています。スクエラの MIT ライセンスはこれらのアイコンの利用を許諾するものではありません。素材を再利用するときは [映画.comの利用規約](https://eiga.com/info/kiyaku/)、[シネファボの利用規約](https://cinefav.com/terms)、[Xのブランドガイド](https://about.x.com/en/who-we-are/brand-toolkit)、[GitHubのロゴガイド](https://brand.github.com/foundations/logo) を確認してください。
+
 公開用ビルドでは Vite がクライアントに含まれるパッケージのバージョンと許諾文を収集します。アイコンは別途 [scripts/licenses.mjs](scripts/licenses.mjs) で補っています。Lucide の更新時は [収録した原文](https://github.com/lucide-icons/lucide/blob/d12716834ef2abe45c351e72f023ab69b6738fe2/LICENSE) と更新先を比較し、変更があれば [licenses/Lucide.txt](licenses/Lucide.txt) と参照先を更新してください。素材を追加したときは単体 HTML にも含まれるか確認し、該当する表記を追加して `npm run test:e2e` を実行します。

@@ -287,6 +287,8 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 
 .site-footer nav{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
 .site-footer nav a{display:grid;place-items:center;color:inherit;width:44px;height:44px;border-radius:50%}
+.site-footer svg{fill:#000}
+:where(:root[data-theme="dark"]) .site-footer svg{fill:#fff}
 .site-footer nav a:is(:hover,:focus-visible){background:color-mix(in srgb,currentcolor 10%,transparent)}
 .site-footer nav a:focus-visible{outline:2px solid currentcolor}
 #seat-access a{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:34px;font-weight:650}

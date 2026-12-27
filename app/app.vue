@@ -54,7 +54,7 @@ onMounted(mountGuide)
         <NuxtLink to="/">
           スクリーン一覧
         </NuxtLink>
-        <NuxtLink to="/simulator">
+        <NuxtLink to="/simulator/">
           見え方シミュレーター
         </NuxtLink>
       </nav>

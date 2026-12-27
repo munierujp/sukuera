@@ -3,9 +3,9 @@ import { PUBLIC_BASE, siteName } from '../../src/metadata.mjs'
 import { mountRatios } from '../../generated/shared.mjs'
 import ratios from '../../generated/ratios.html?raw'
 
-const title = 'アスペクト比を図で比較｜' + siteName
+const title = '見え方シミュレーター｜' + siteName
 const description = '作品と映画館のスクリーンの比率を選んで、黒帯の位置や映像がカットされる範囲を図で比較できます。ScreenX・ULTRA 4DXの見え方も確認できます。'
-const url = new URL('aspect-ratio/', PUBLIC_BASE).href
+const url = new URL('simulator/', PUBLIC_BASE).href
 useHead({
   title,
   link: [{ rel: 'canonical', href: url }],
@@ -18,18 +18,13 @@ useHead({
     { name: 'twitter:title', content: title },
   ],
 })
-const selectedFilm = useState<string>('selected-film')
-const applyFilm = useState<string>('apply-film')
+const filmRatio = useState('film-ratio', () => '1.85')
 const screenRatio = useState('screen-ratio', () => '2.39')
 
 onMounted(() => {
-  const { film, screen } = mountRatios(selectedFilm.value || '1.85', screenRatio.value)
-  screen.addEventListener('change', () => {
-    screenRatio.value = screen.value
-  })
-  document.getElementById('compare-list')!.addEventListener('click', () => {
-    applyFilm.value = film.value
-    return navigateTo('/')
+  mountRatios(filmRatio.value, screenRatio.value, (film, screen) => {
+    filmRatio.value = film
+    screenRatio.value = screen
   })
 })
 </script>
@@ -41,7 +36,7 @@ onMounted(() => {
     v-once
     id="ratios"
     tabindex="-1"
-    aria-label="アスペクト比を図で比較"
+    aria-label="見え方シミュレーター"
     v-html="ratios"
   />
 </template>

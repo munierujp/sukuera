@@ -183,6 +183,16 @@ const checkFooterIcons = color => {
   check(paths.length === 2 && Array.from(paths).every(path => globalThis.getComputedStyle(path).fill === color), 'XとGitHubのアイコンの色')
 }
 
+/** 作品と正面スクリーンの比率を入れ替え、元に戻せることを確認する。 */
+function checkRatioSwap () {
+  const screen = get('#screenRatio')
+  const swap = get('#swap-ratios')
+  swap.click()
+  check(screen.value === '1.85' && get('#filmRatio').value === '2.39', '作品とスクリーンの比率を入れ替える')
+  swap.click()
+  check(screen.value === '2.39' && get('#filmRatio').value === '1.85', '再度入れ替えて元に戻す')
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   try {
     const layout = value => get(`#layout-switch [data-layout="${value}"]`).click()
@@ -204,13 +214,15 @@ document.addEventListener('DOMContentLoaded', () => {
     check(fit.textContent.includes('左右') && fit.textContent.includes('22.6%'), '左右の余白率')
     check(fill.textContent.includes('上下') && fill.textContent.includes('22.6%'), '上下のカット率')
     const screen = get('#screenRatio')
+    checkRatioSwap()
     screen.value = get('#filmRatio').value
     screen.dispatchEvent(new Event('change'))
-    check([fit, fill].every(el => el.textContent.includes('余白・カットなし')), '同じ比率での比較')
+    check(get('#swap-ratios').disabled, '同じ比率では入れ替えを無効にする')
+    check([fit, fill].every(el => el.textContent.includes('黒帯・カットなし')), '同じ比率での比較')
     const compare = get('#compareFilm')
     compare.value = '2.39'
     compare.dispatchEvent(new Event('change'))
-    check(get('#filmRatio').value === '2.39', '一覧から比率比較へ反映')
+    check(get('#filmRatio').value === '1.85', '一覧の操作で比較図の作品比率は変わらない')
     compare.value = '2.08'
     compare.dispatchEvent(new Event('change'))
     const statsFor = ratio => Array.from(document.querySelectorAll('tbody .ratio-line')).find(line => line.textContent === ratio).closest('tr').querySelector(':scope .fit-col .compat-item')
@@ -219,9 +231,11 @@ document.addEventListener('DOMContentLoaded', () => {
     check(get('#fit-dialog[open] b').textContent === '31.3%', '黒帯率を小数第1位に丸める')
     get('#fit-dialog button').click()
     check(stats.querySelector('.compat-value').textContent === '68.7%', '丸めた黒帯率と相性の合計は100%')
-    get('#filmRatio').value = '1.85'
+    get('#filmRatio').value = '2.39'
     get('#filmRatio').dispatchEvent(new Event('change'))
-    check(compare.value === '1.85', '比率比較から一覧へ反映')
+    check(compare.value === '2.08', '比較図の操作で一覧の作品比率は変わらない')
+    compare.value = '1.85'
+    compare.dispatchEvent(new Event('change'))
     layout('table')
     check(statsFor('シネスコ').querySelector('.compat-value').textContent === '77.4%', 'ビスタ作品とシネスコの相性')
     check(get('tbody .exact .compat-value').textContent === '100%', '比率が一致する場合の相性')

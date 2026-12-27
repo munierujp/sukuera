@@ -229,7 +229,14 @@ tbody td:nth-child(n+11):nth-last-child(n+4){text-align:center}
 .field-date time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .field-date small{font-size:12px;flex-basis:100%;color:inherit;opacity:.8}
 #proof-reports{display:flex;flex-wrap:wrap;gap:6px}
-.proof-report::after{content:"↗"}
+
+.proof-report::after,#report-options a::after{
+ content:"";
+ width:1em;
+ height:1em;
+ background:currentcolor;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M14 3h7v7M21 3 10 14'/%3E%3C/svg%3E") center/contain no-repeat;
+}
 #proof-box .proof-notice{display:block;font-size:12px;font-weight:400;letter-spacing:normal;margin:0 0 10px;opacity:.9}
 .proof-report{display:inline-flex;border-radius:7px;text-decoration:none;gap:5px;align-items:center;padding:6px 8px;min-height:34px;font-size:13px;font-weight:650;color:var(--control-ink);border:1px solid var(--control-border);background:var(--subtle-bg)}
 .proof-report:where(:hover,:focus-visible){outline:1px solid currentcolor}
@@ -320,7 +327,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #report-box p{font-size:13px;margin:8px 0}
 #report-options{display:grid;gap:9px;margin-top:14px}
 #report-options a{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;padding:12px 14px;border-radius:9px;border:1px solid var(--control-border);color:inherit;text-decoration:none;font-size:15px}
-#report-options a::after{content:"↗";grid-area:1/2/3/3;font-size:18px}
+#report-options a::after{grid-area:1/2/3/3;font-size:18px}
 :where(#report-options) b{color:inherit;font-weight:700}
 #report-options span{font-size:13px;color:var(--secondary-ink)}
 #report-options a:where(:hover,:focus-visible){background:var(--hover-bg)}

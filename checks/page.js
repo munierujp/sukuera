@@ -95,6 +95,40 @@ const checkCounts = () => {
   check(coverage.querySelector('time[datetime]').textContent.includes('最終確認日'), '内訳に最終確認日を表示')
 }
 
+const searchOptions = value => {
+  const find = get('#find')
+  find.value = value
+  find.dispatchEvent(new Event('input'))
+}
+
+const selectTheater = name => {
+  get('thead th:first-child .column-filter').click()
+  searchOptions(name)
+  get('#only').click()
+  get('#panel-close').click()
+}
+
+const checkSearchSelection = (total, first) => {
+  check(get('#only').hidden, '未入力では検索結果のみ選択を隠す')
+  searchOptions('該当なし')
+  check(get('#only').disabled && total.textContent === first, '候補がない場合は置き換え不可')
+  searchOptions('神奈川')
+  check(!get('#only').hidden && !get('#only').disabled && total.textContent === first, '検索だけでは一覧を変更しない')
+  get('#all').click()
+  check(total.textContent !== first && !get('#panel').hidden, '検索結果を追加してもパネルを維持')
+  check(get('#panel-count').textContent === total.textContent, 'パネルに該当件数を表示')
+  get('#clear').click()
+  check(total.textContent === first, '検索結果のクリアで非表示の選択を維持')
+  get('#only').click()
+  const replaced = total.textContent
+  searchOptions('')
+  check(!get('#list input[value="東京都"]').checked && get('#list input[value="神奈川県"]').checked, '検索結果のみ選択で以前の選択を置き換える')
+  check(replaced !== first && replaced === get('#panel-count').textContent, '置き換え後の件数を即時反映')
+  document.body.click()
+  check(get('#panel').hidden && total.textContent === replaced, '外側を押しても条件を維持')
+  return replaced
+}
+
 const checkLiveFilters = layout => {
   const total = get('#count')
   const initial = total.textContent
@@ -111,16 +145,7 @@ const checkLiveFilters = layout => {
     const first = total.textContent
     check(get('#empty').hidden && first !== initial, '個別選択を即時反映')
     check(document.activeElement === tokyo && get('#list').scrollTop === top, '候補のフォーカスと位置を維持')
-    const find = get('#find')
-    find.value = '神奈川'
-    find.dispatchEvent(new Event('input'))
-    get('#all').click()
-    check(total.textContent !== first && !get('#panel').hidden, '検索結果を追加してもパネルを維持')
-    check(get('#panel-count').textContent === total.textContent, 'パネルに該当件数を表示')
-    get('#clear').click()
-    check(total.textContent === first, '検索結果のクリアで非表示の選択を維持')
-    document.body.click()
-    check(get('#panel').hidden && total.textContent === first, '外側を押しても条件を維持')
+    const replaced = checkSearchSelection(total, first)
     const format = get(display === 'cards' ? '#field-filters .filter:nth-child(4)' : 'thead th:nth-child(5) .column-filter')
     format.click()
     get('#clear').click()
@@ -129,20 +154,20 @@ const checkLiveFilters = layout => {
     check(trigger.classList.contains(active) && format.classList.contains(active), '両方の項目を絞り込み中として表示')
     format.click()
     get('#remove-filter').click()
-    check(total.textContent === first && !format.classList.contains(active) && trigger.classList.contains(active), '上映方式だけ解除して都道府県を維持')
+    check(total.textContent === replaced && !format.classList.contains(active) && trigger.classList.contains(active), '上映方式だけ解除して都道府県を維持')
     trigger.click()
     get('#remove-filter').click()
     check(total.textContent === initial, '絞り込み解除で全件表示')
   }
 }
 
-const checkFormatHelp = (layout, query) => {
+const checkFormatHelp = (layout) => {
   for (const display of ['cards', 'table']) {
     layout(display)
-    const top = query.getBoundingClientRect().top
+    const top = get('#reset').getBoundingClientRect().top
     for (const mode of ['sx', 'fx', 'imax', 'dolby']) {
       get(`button[data-view="${mode}"]`).click()
-      check(query.getBoundingClientRect().top === top, display + 'で検索欄の位置を維持 ' + mode)
+      check(get('#reset').getBoundingClientRect().top === top, display + 'でリセットの位置を維持 ' + mode)
     }
     const hint = get(display === 'cards' ? '#cards .card-top .hint-key' : 'thead th:nth-child(5) .hint-key')
     check(hint.getClientRects().length, '上映方式の説明ボタンを表示')
@@ -156,10 +181,10 @@ const checkFormatHelp = (layout, query) => {
 document.addEventListener('DOMContentLoaded', () => {
   try {
     const layout = value => get(`#layout-switch [data-layout="${value}"]`).click()
-    const query = get('#q')
+    check(!get('#q'), '全体検索を表示しない')
     checkCounts()
     checkLiveFilters(layout)
-    checkFormatHelp(layout, query)
+    checkFormatHelp(layout)
     get('#theme-toggle').click()
     check(!get('#theme-menu').hidden, 'テーマメニューを開く')
     get('#theme-menu button[value="dark"]').click()
@@ -233,8 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
     check(hasColumn('映像方式'), 'IMAXの映像方式')
     get('button[data-view="sx"]').click()
     check(hasColumn('側面スクリーン方式') && hasColumn('側面スクリーン角度') && !columns.includes('側面スクリーン形状'), '側面の比較項目は方式と角度のみ')
-    query.value = 'USシネマつくば'
-    query.dispatchEvent(new Event('input', { bubbles: true }))
+    selectTheater('USシネマつくば')
     const rows = document.querySelectorAll('tbody tr:not([hidden])')
     check(rows.length === 1 && rows[0].textContent.includes('ADMIX'), 'ScreenXでの劇場検索')
     check(get('#count').textContent === '1館・1スクリーン', '劇場検索後の件数')
@@ -257,11 +281,10 @@ document.addEventListener('DOMContentLoaded', () => {
     check(get('#guide').open && get('#guide').textContent.includes('最終確認日'), 'ヘルプの本文')
     check(get('#guide').scrollWidth === get('#guide').clientWidth, 'ヘルプの横幅')
     get('#guide form button').click()
-    check(!get('#guide').open && query.value === 'USシネマつくば', '検索条件の維持')
+    check(!get('#guide').open && get('#cards .card-theater').textContent === 'USシネマつくば', '検索条件の維持')
     layout('table')
     get('button[data-view="fx"]').click()
-    query.value = 'パルナ稲敷'
-    query.dispatchEvent(new Event('input', { bubbles: true }))
+    selectTheater('パルナ稲敷')
     const palna = get('tbody tr:not([hidden])')
     const guide = palna.querySelector('.screen-link')
     check(guide.href === 'https://uscinemas.jp/category/palnalnashiki/', '施設案内のリンク先は対象館のトップ')

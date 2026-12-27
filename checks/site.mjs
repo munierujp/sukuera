@@ -5,6 +5,7 @@ import test from 'node:test'
 import { once } from 'node:events'
 import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
+import { checkResults } from './results.mjs'
 import { PUBLIC_BASE, shareImage, description as siteDescription } from '../src/metadata.mjs'
 
 test('公開用ライセンスにクライアントの各バージョンと許諾文、アイコンの表記が揃う', () => {
@@ -132,6 +133,21 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
   })
 
   for (const width of [390, 1440]) {
+    await t.test(width + 'pxで全件の追加表示・再検索・相性順をリストとカードで照合する', async context => {
+      const session = await browser.createBrowserContext()
+      context.after(() => session.close())
+      const page = await session.newPage()
+      page.setDefaultTimeout(6000)
+      await page.setViewport({ width, height: 820 })
+      await page.goto(origin, { waitUntil: 'networkidle2' })
+      const initial = await page.evaluate(() => ({
+        cards: document.querySelectorAll('#cards article').length,
+        rows: document.querySelectorAll('#grid tbody tr').length,
+      }))
+      assert.deepEqual(initial, width === 390 ? { cards: 8, rows: 0 } : { cards: 0, rows: 24 })
+      await checkResults(page)
+    })
+
     await t.test(width + 'px', async context => {
       const page = await browser.newPage()
       context.after(() => page.close())

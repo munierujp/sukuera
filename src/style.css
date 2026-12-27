@@ -687,7 +687,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 
 #screen-order{font-size:13px;min-height:36px;padding:6px 8px;cursor:pointer}
 #grid .fit-col{text-align:right;white-space:nowrap}
-#screen-order[hidden],#grid table .fit-label{display:none}
+#grid table .fit-label{display:none}
 .fit-heading{display:inline-block;text-align:center;width:78px}
 #grid .compat-item .fit-open{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;width:78px;min-height:34px;padding:5px 7px;border:1px solid currentcolor;color:var(--fit-text);background:var(--fit-bg);font-size:12px;font-weight:600;white-space:nowrap}
 #grid .fit-open:hover{box-shadow:0 0 0 1px currentcolor}
@@ -697,15 +697,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid #cards .fit-label{margin-right:auto;font-size:12px;font-weight:600}
 #grid #cards .compat-item>.fit-label{color:var(--secondary-ink)}
 #grid #cards .unknown{display:none}
-#grid th .sort-column{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit;background:transparent;border:0;border-radius:5px;font:inherit;white-space:nowrap;min-height:36px;min-width:32px;padding:4px 5px;vertical-align:middle}
-#grid th .sort-column::after{content:"";display:block;width:12px;height:16px;flex:none;background:currentcolor;opacity:.84;clip-path:polygon(50% 4%,96% 42%,4% 42%,50% 4%,50% 96%,4% 58%,96% 58%,50% 96%)}
-#grid th[aria-sort="descending"] .sort-column::after{clip-path:polygon(0 28%,100% 28%,50% 76%);opacity:1}
-#grid th[aria-sort="ascending"] .sort-column::after{clip-path:polygon(0 72%,100% 72%,50% 24%);opacity:1}
-#grid th[aria-sort] .sort-column{background:#ffffff29}
-#grid th .sort-column:is(:hover,:focus-visible){background:#ffffff36}
-
-#grid:not(.show-film) th.fit-col .sort-column{display:none}
+#grid:not(.show-film) .fit-score-heading{display:none}
 
 @media(any-pointer:coarse){#grid .compat-item .fit-open{min-height:40px}}
-
-@media(pointer:coarse){#grid th .sort-column{min-height:44px;min-width:44px}}

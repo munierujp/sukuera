@@ -1164,7 +1164,6 @@ function syncRows (start = 0) {
  */
 function applyLayout (isInitial = false) {
   const layout = savedLayout || (compactScreen.matches ? 'cards' : 'table')
-  order.hidden = layout === 'table' && !compactScreen.matches
   if (!isInitial && viewGrid.dataset.layout === layout) return
   closePanel(false); viewGrid.dataset.layout = layout
   $('quick-filters').hidden = layout !== 'cards'
@@ -1184,7 +1183,7 @@ for (const b of document.querySelectorAll('#layout-switch button')) {
     applyLayout()
   })
 }
-compactScreen.addEventListener('change', () => { if (viewGrid.isConnected)applyLayout() }, { signal: lifetime.signal })
+compactScreen.addEventListener('change', () => { if (!savedLayout && viewGrid.isConnected)applyLayout() }, { signal: lifetime.signal })
 const state = new Map(); const buttons = new Map(); const options = new Map()
 let current; let panelSelection; let panelOptions
 /**
@@ -1340,47 +1339,21 @@ const compareFilm = $('compareFilm'); const order = $('screen-order')
 const fitHead = document.createElement('th')
 fitHead.className = 'fit-col'
 fitHead.scope = 'col'
+fitHead.innerHTML = '<span class="fit-score-heading">相性</span><span class="fit-heading">見え方</span>'
+headerCells[6].after(fitHead)
 const sortColumns = [
-  [headerCells[5], '座席数', 'many', 'few'],
-  [headerCells[6], '正面スクリーン比率', 'wide', 'tall'],
-  [fitHead, '相性', 'best'],
+  [headerCells[5], 'many', 'few'],
+  [headerCells[6], 'wide', 'tall'],
+  [fitHead, 'best'],
 ]
-/** 並べ替え対象と方向を見出しに反映し、次の操作を読み上げ可能にする。 */
+/** 選択した並び順を読み上げ用の列見出しに反映する。 */
 function updateSortHeaders () {
-  for (const [th, label, desc, asc] of sortColumns) {
-    const control = th.querySelector('.sort-column')
-    const isDown = order.value === desc
-    const isUp = order.value === asc
+  for (const [th, desc, asc] of sortColumns) {
     th.removeAttribute('aria-sort')
-    if (isDown || isUp)th.setAttribute('aria-sort', isDown ? 'descending' : 'ascending')
-    const first = isUp ? 'default' : desc
-    const next = isDown ? (asc ?? 'default') : first
-    control.value = next
-    control.title = order.querySelector('[value="' + next + '"]').textContent
-    control.setAttribute('aria-label', label + '、' + control.title)
+    if (order.value === desc || order.value === asc) {
+      th.setAttribute('aria-sort', order.value === desc ? 'descending' : 'ascending')
+    }
   }
-}
-/** 絞り込みボタンのある比率列には独立した並べ替えボタンを置く。 */
-function setupSorting () {
-  headerCells[6].after(fitHead)
-  for (const [th, label] of sortColumns) {
-    const filter = th.querySelector('.column-filter')
-    const control = button(filter ? '' : label, () => {
-      order.value = control.value
-      applyOrder()
-    })
-    control.className = 'sort-column'
-    if (filter)filter.after(control)
-    else if (th === fitHead) {
-      const heading = document.createElement('span')
-      heading.className = 'fit-heading'
-      heading.textContent = '見え方'
-      th.append(control, heading)
-    } else th.firstChild.replaceWith(control)
-  }
-  order.value = 'default'
-  order.querySelector('[value="best"]').hidden = true
-  updateSortHeaders()
 }
 const fitDialog = $('fit-dialog')
 const fitFilm = $('fit-film')
@@ -1747,6 +1720,6 @@ panel.addEventListener('focusout', e => {
 })
 document.addEventListener('click', e => { if (!panel.contains(e.target) && !e.target.closest('.filter'))closePanel(false) }, { signal: lifetime.signal })
 window.addEventListener('resize', position, { signal: lifetime.signal })
-setupSorting()
+order.value = 'default'
 prepareCompatibility(0)
 applyLayout(true); setView('base')

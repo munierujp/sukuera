@@ -100,20 +100,19 @@ export async function checkResults (page) {
     await checkWithoutFilm(page, layout)
   }
 
-  const seats = 'th:nth-child(6) .sort-column'
+  const sort = value => page.select('#screen-order', value)
   for (const direction of [-1, 1]) {
-    await page.click(seats)
+    await sort(direction === -1 ? 'many' : 'few')
     const expected = entries.toSorted((a, b) => direction * (a.row.座席数 - b.row.座席数)).map(entry => screen(entry))
     assert.deepEqual(await readResults(page, 'table', screens.length), expected)
   }
-  await page.click(seats)
+  await sort('default')
   assert.deepEqual(await readResults(page, 'table', screens.length), screens)
-  const ratio = 'th:nth-child(7) .sort-column'
-  await page.click(ratio)
+  await sort('wide')
   assert.equal(await page.$eval('tbody .ratio-line', el => el.textContent), '2.59:1')
-  await page.click(ratio)
+  await sort('tall')
   assert.equal(await page.$eval('tbody .ratio-line', el => el.textContent), '1.43:1')
-  await page.click(ratio)
+  await sort('default')
   const original = entries.filter(({ row }) => row.都道府県 === '東京都').map(entry => screen(entry))
   const total = original.length
   const resultCount = new Set(original.map(([name]) => name)).size + '館・' + total + 'スクリーン'
@@ -137,7 +136,7 @@ export async function checkResults (page) {
   await page.click('#panel-close')
   await page.select('#compareFilm', '2.39')
   assert.deepEqual(await readResults(page, 'cards', total), original)
-  await page.select('#screen-order', 'best')
+  await sort('best')
   const sorted = await readResults(page, 'cards', total)
   await checkPreview(page, '#cards .fit-open')
   assert.notDeepEqual(sorted, original)
@@ -148,12 +147,11 @@ export async function checkResults (page) {
   assert.equal(await count(), resultCount)
   await checkPreview(page, 'tbody .fit-open')
   assert.ok(await page.$('th.fit-col[aria-sort="descending"]'))
-  const isMobile = page.viewport().width <= 700
-  assert.equal(await page.$eval('#screen-order', select => select.hidden), !isMobile)
-  if (isMobile) assert.deepEqual(await switchPosition(), cardsPosition)
-  await page.click('th.fit-col button')
+  assert.ok(await page.$eval('#screen-order', select => select.checkVisibility()))
+  assert.deepEqual(await switchPosition(), cardsPosition)
+  await sort('default')
   assert.deepEqual(await readResults(page, 'table', total), original)
-  await page.click('th.fit-col button')
+  await sort('best')
 
   await page.click('thead th:nth-child(3) .column-filter')
   await page.click('#clear')
@@ -163,7 +161,7 @@ export async function checkResults (page) {
   assert.deepEqual(await readResults(page, 'cards', 0), [])
   await selectOnly(page, prefecture, '東京都')
   assert.deepEqual(await readResults(page, 'cards', total), sorted)
-  await page.select('#screen-order', 'default')
+  await sort('default')
   await page.select('#compareFilm', '')
   await page.click(prefecture)
   await page.click('#remove-filter')

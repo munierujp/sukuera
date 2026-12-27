@@ -1164,9 +1164,9 @@ function syncRows (start = 0) {
  */
 function applyLayout (isInitial = false) {
   const layout = savedLayout || (compactScreen.matches ? 'cards' : 'table')
+  order.hidden = layout === 'table' && !compactScreen.matches
   if (!isInitial && viewGrid.dataset.layout === layout) return
   closePanel(false); viewGrid.dataset.layout = layout
-  order.hidden = layout === 'table'
   $('quick-filters').hidden = layout !== 'cards'
   viewGrid.tabIndex = layout === 'table' ? 0 : -1
   for (const b of document.querySelectorAll('#layout-switch button')) {
@@ -1184,7 +1184,7 @@ for (const b of document.querySelectorAll('#layout-switch button')) {
     applyLayout()
   })
 }
-compactScreen.addEventListener('change', () => { if (!savedLayout && viewGrid.isConnected)applyLayout() }, { signal: lifetime.signal })
+compactScreen.addEventListener('change', () => { if (viewGrid.isConnected)applyLayout() }, { signal: lifetime.signal })
 const state = new Map(); const buttons = new Map(); const options = new Map()
 let current; let panelSelection; let panelOptions
 /**

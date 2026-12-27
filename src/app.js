@@ -1180,7 +1180,7 @@ for (const b of document.querySelectorAll('#layout-switch button')) {
 }
 compactScreen.addEventListener('change', () => { if (!savedLayout && viewGrid.isConnected)applyLayout() }, { signal: lifetime.signal })
 const state = new Map(); const buttons = new Map(); const options = new Map()
-let current; let draft; let panelOptions; let initialDraft
+let current; let panelSelection; let panelOptions
 /**
  * フィルターを操作するボタンを作る。
  * @param {string} [text] - 表示テキスト
@@ -1477,10 +1477,10 @@ function ratioNote (v) {
  */
 function pickFilm (shape) {
   filmShape = shape
-  draft = new Set(panelOptions.filter(v => isFilmMatch(v, shape)))
+  panelSelection = new Set(panelOptions.filter(v => isFilmMatch(v, shape)))
   find.value = ''
-  $('ratio-help').textContent = (shape < 2 ? 'ビスタ作品（1.85:1）' : 'シネスコ作品（2.39:1）') + 'の上映を想定。' + (panelOptions.some(v => v.includes(':')) ? '中間の比率は作品全体を映したときに余白が少ないほうに含めます。' : '') + '選択を調整して「適用」を押してください。'
-  render(); $('list').scrollTop = 0; position()
+  $('ratio-help').textContent = (shape < 2 ? 'ビスタ作品（1.85:1）' : 'シネスコ作品（2.39:1）') + 'の上映を想定。' + (panelOptions.some(v => v.includes(':')) ? '中間の比率は作品全体を映したときに余白が少ないほうに含めます。' : '') + '選択はすぐに反映されます。'
+  render(); reflectSelection(); $('list').scrollTop = 0; position()
 }
 for (const b of $('film-choices').querySelectorAll('button'))b.addEventListener('click', () => pickFilm(Number(b.dataset.shape)))
 /**
@@ -1489,7 +1489,7 @@ for (const b of $('film-choices').querySelectorAll('button'))b.addEventListener(
  */
 function visible () { return panelOptions.filter(x => norm(x).includes(norm(find.value))) }
 /** 選択数と候補の総数を表示する。 */
-function summary () { $('selected').textContent = draft.size + ' / ' + panelOptions.length + ' 選択' }
+function summary () { $('selected').textContent = panelSelection.size + ' / ' + panelOptions.length + ' 選択' }
 /** フィルター候補ごとに該当件数を数え、チェックボックスを描画する。 */
 function render () {
   const list = $('list'); list.replaceChildren(); const counts = new Map()
@@ -1504,7 +1504,14 @@ function render () {
   }
   for (const v of visible()) {
     const l = document.createElement('label'); const box = document.createElement('input'); const num = document.createElement('span')
-    box.type = 'checkbox'; box.checked = draft.has(v); box.addEventListener('change', () => { if (box.checked) { draft.add(v) } else { draft.delete(v) } summary() })
+    box.type = 'checkbox'
+    box.value = v
+    box.checked = panelSelection.has(v)
+    box.addEventListener('change', () => {
+      if (box.checked) panelSelection.add(v)
+      else panelSelection.delete(v)
+      reflectSelection()
+    })
     num.textContent = (counts.get(v)?.size || 0) + 'スクリーン'; l.append(box, statusLabel(current, v), num)
     if (current === 6 && ratioNote(v)) { const desc = document.createElement('small'); desc.textContent = ratioNote(v); l.append(desc) }
     list.append(l)
@@ -1541,7 +1548,7 @@ function addFilters (i, name) {
   }
 }
 /**
- * フィルターを閉じ、一時的な選択状態を破棄する。
+ * フィルターを閉じ、必要に応じて操作元にフォーカスを戻す。
  * @param {boolean} [shouldRestore] - 操作元にフォーカスを戻すか
  */
 function closePanel (shouldRestore = true) {
@@ -1585,11 +1592,11 @@ function position () {
 function openPanel (i, name, trigger = buttons.get(i)) {
   const isSame = panelTrigger === trigger; closePanel(false); hideTip(); if (isSame) return
   current = i; panelTrigger = trigger; trigger.setAttribute('aria-expanded', 'true'); panelOptions = filterOptions(i)
-  draft = new Set(panelOptions.filter(v => !state.has(i) || state.get(i).has(v)))
-  initialDraft = new Set(draft)
+  panelSelection = new Set(panelOptions.filter(v => !state.has(i) || state.get(i).has(v)))
   filmShape = undefined
   panel.classList.toggle('ratio-menu', i === 6)
   $('film-choices').hidden = i !== 6
+  $('panel-count').textContent = $('count').textContent
   $('remove-filter').hidden = !state.has(i)
   $('ratio-help').textContent = '作品の比率に合わせて一括選択できます。' + (panelOptions.includes('2.10:1') ? '中間の比率は余白が少ないほうに含めます。未確認は手動で追加できます。' : 'ビスタは1.85:1、シネスコは2.39:1が目安です。')
   $('title').textContent = name; find.value = ''; panel.hidden = false; render(); panel.scrollTop = 0; $('list').scrollTop = 0; position();
@@ -1622,17 +1629,35 @@ window.addEventListener('scroll', () => {
 }, { passive: true, signal: lifetime.signal })
 window.visualViewport?.addEventListener('resize', position, { signal: lifetime.signal })
 window.visualViewport?.addEventListener('scroll', position, { signal: lifetime.signal })
-$('all').addEventListener('click', () => { visible().forEach(v => draft.add(v)); render() })
-$('clear').addEventListener('click', () => { visible().forEach(v => draft.delete(v)); render() })
-$('apply').addEventListener('click', () => {
-  const isChanged = draft.size !== initialDraft.size || [...draft].some(v => !initialDraft.has(v))
-  if (isChanged) {
-    if (draft.size === panelOptions.length)state.delete(current)
-    else state.set(current, draft)
+/**
+ * パネルを開いたまま一覧を更新する。全選択は条件なし、空集合は該当なし。
+ */
+function reflectSelection () {
+  if (panelSelection.size === panelOptions.length) state.delete(current)
+  else state.set(current, new Set(panelSelection))
+  update()
+  summary()
+  $('panel-count').textContent = $('count').textContent
+  $('remove-filter').hidden = !state.has(current)
+}
+/**
+ * 検索で非表示の候補とスクロール位置を保ち、一度だけ一覧を更新する。
+ * @param {boolean} isChecked - 表示中の候補を選択するか
+ */
+function selectVisible (isChecked) {
+  const boxes = $('list').querySelectorAll('input')
+  if (boxes.length === 0) return
+  for (const box of boxes) {
+    box.checked = isChecked
+    if (isChecked) panelSelection.add(box.value)
+    else panelSelection.delete(box.value)
   }
-  closePanel(); update()
-})
-$('cancel').addEventListener('click', () => closePanel()); $('reset').addEventListener('click', () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility() })
+  reflectSelection()
+}
+$('all').addEventListener('click', () => selectVisible(true))
+$('clear').addEventListener('click', () => selectVisible(false))
+$('panel-close').addEventListener('click', () => closePanel())
+$('reset').addEventListener('click', () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility() })
 /**
  * 上映方式に合わせて表示する列とフィルターを切り替える。
  * @param {string} mode - 表示する上映方式の区分
@@ -1662,7 +1687,7 @@ document.addEventListener('keydown', e => {
 panel.addEventListener('keydown', e => {
   if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return
   const first = $('film-choices').hidden ? find : $('film-choices').querySelector('button')
-  const last = $('apply')
+  const last = $('panel-close')
   if (e.shiftKey ? (e.target !== first && e.target !== panel) : e.target !== last) return
   e.preventDefault()
   const next = e.shiftKey ? last : first

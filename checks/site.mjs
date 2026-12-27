@@ -85,12 +85,12 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await key('Enter', '#find')
     await key('Tab', '#all')
     await key('Shift+Tab', '#find')
-    await key('Shift+Tab', '#apply')
+    await key('Shift+Tab', '#panel-close')
     await key('Tab', '#find')
     await key('Escape', trigger)
     assert.ok(await page.$('#panel[hidden]'))
     await key('Enter', '#find')
-    await key('Shift+Tab', '#apply')
+    await key('Shift+Tab', '#panel-close')
     await key('Enter', trigger)
 
     const proof = '#grid tbody .proof.needs-info'

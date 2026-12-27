@@ -298,12 +298,21 @@ function cutPath (fw, cw, ch, x, y) {
  */
 function setupCrop (f, s, signal) {
   const film = el('crop-film')
-  const slider = el('crop-position')
+  const stage = film.parentElement
   const isHorizontal = f > s
   const axis = isHorizontal ? '左右' : '上下'
   el('crop-controls').hidden = f === s
   delete film.dataset.axis
-  if (f === s) return
+  if (f === s) {
+    stage.setAttribute('aria-hidden', 'true')
+    for (const name of ['tabindex', 'role', 'aria-label', 'aria-orientation', 'aria-valuenow', 'aria-valuetext']) stage.removeAttribute(name)
+    return
+  }
+  stage.removeAttribute('aria-hidden')
+  stage.tabIndex = 0
+  stage.setAttribute('role', 'slider')
+  stage.setAttribute('aria-label', '映像の切り出し位置')
+  stage.setAttribute('aria-orientation', isHorizontal ? 'horizontal' : 'vertical')
   film.dataset.axis = isHorizontal ? 'x' : 'y'
   el('crop-help').textContent = `白枠内の映像を${axis}にドラッグ`
   const fw = 100 * f
@@ -319,7 +328,7 @@ function setupCrop (f, s, signal) {
   let position = 0
   const move = value => {
     position = Math.max(-1, Math.min(1, value))
-    slider.value = String(Math.round(position * 100))
+    stage.setAttribute('aria-valuenow', Math.round(50 + (isHorizontal ? position : -position) * 50))
     const x = (fw - cw) * position
     const y = (100 - ch) * position
     still.style.translate = `${50 * x / fw}% ${y / 2}%`
@@ -331,11 +340,17 @@ function setupCrop (f, s, signal) {
     // 表示値の和が常に合計と一致するよう、後半は差し引いて求める。
     const first = Math.round(total * (1 - position) / 2)
     const text = `${axis[0]} ${first / 10}%・${axis[1]} ${(total - first) / 10}%`
-    slider.setAttribute('aria-valuetext', text)
+    stage.setAttribute('aria-valuetext', text)
     el('fillResult').querySelector('small').textContent = text
     el('sxFillText').querySelector('small').textContent = text
   }
-  slider.addEventListener('input', () => move(slider.valueAsNumber / 100), { signal })
+  const keys = isHorizontal ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']
+  stage.addEventListener('keydown', event => {
+    const step = keys.indexOf(event.key)
+    if (step === -1) return
+    event.preventDefault()
+    move(position + (step === 0 ? -0.02 : 0.02))
+  }, { signal })
   el('center-crop').addEventListener('click', () => move(0), { signal })
   const coordinate = event => isHorizontal ? event.clientX : event.clientY
   let start = 0

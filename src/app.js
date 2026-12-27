@@ -278,6 +278,110 @@ function mountImagePicker (film, update) {
 }
 
 /**
+ * 映像の座標系で白枠の外側を斜線にする。
+ * @param {number} fw - 映像の半幅
+ * @param {number} cw - 枠の半幅
+ * @param {number} ch - 枠の半高
+ * @param {number} x - 映像の横移動量
+ * @param {number} y - 映像の縦移動量
+ * @returns {string} 外周と白枠のパス
+ */
+function cutPath (fw, cw, ch, x, y) {
+  return `M${-fw} 0H${fw}V200H${-fw}Z M${-cw - x} ${100 - ch - y}H${cw - x}V${100 + ch - y}H${-cw - x}Z`
+}
+
+/**
+ * 白枠を固定し、正面図と側面付きの図で同じ位置を切り出す。
+ * @param {number} f - 作品の比率
+ * @param {number} s - 正面スクリーンの比率
+ * @param {globalThis.AbortSignal} signal - 図の再描画時に操作を解除するシグナル
+ */
+function setupCrop (f, s, signal) {
+  const film = el('crop-film')
+  const stages = [film.parentElement, el('sxFill')]
+  const isHorizontal = f > s
+  const axis = isHorizontal ? '左右' : '上下'
+  for (const prefix of ['', 'sx-']) {
+    el(prefix + 'crop-controls').hidden = f === s
+    el(prefix + 'crop-help').textContent = `白枠内の映像を${axis}にドラッグして、切り出し位置を調整できます。`
+  }
+  if (f === s) return
+  const fw = 100 * f
+  const zoom = Math.max(1, s / f)
+  const cw = Math.min(fw, 100 * s)
+  const ch = 100 / zoom
+  const difference = unusedArea(s, f)
+  const total = Math.round(difference * 1000)
+  const front = el('sxFill').querySelector(':scope .front svg')
+  const still = film.querySelector('.still')
+  const masks = document.querySelectorAll('#crop-film .cutMask, #sxFill .cutMask')
+  const wings = el('sxFill').querySelectorAll(':scope .wing use')
+  const resets = [el('center-crop'), el('sx-center-crop')]
+  let position = 0
+  const move = value => {
+    position = Math.max(-1, Math.min(1, value))
+    for (const reset of resets) reset.disabled = Math.abs(position) < 1e-12
+    const x = (fw - cw) * position
+    const y = (100 - ch) * position
+    still.style.translate = `${50 * x / fw}% ${y / 2}%`
+    for (const mask of masks) mask.setAttribute('d', cutPath(fw, cw, ch, x, y))
+    front.setAttribute('x', (x - fw) * zoom)
+    const top = 100 + (y - 100) * zoom
+    front.setAttribute('y', top)
+    for (const wing of wings) wing.setAttribute('transform', `translate(0 ${top}) scale(${zoom})`)
+    // 表示値の和が常に合計と一致するよう、後半は差し引いて求める。
+    const first = Math.round(total * (1 - position) / 2)
+    const text = `${axis[0]} ${first / 10}%・${axis[1]} ${(total - first) / 10}%`
+    for (const stage of stages) {
+      stage.setAttribute('aria-valuenow', Math.round(50 + (isHorizontal ? position : -position) * 50))
+      stage.setAttribute('aria-valuetext', text)
+    }
+    el('fillResult').querySelector('small').textContent = text
+    el('sxFillText').querySelector('small').textContent = text
+  }
+  const bindCrop = stage => {
+    const isSideView = stage === el('sxFill')
+    const target = isSideView ? stage : film
+    const frame = isSideView ? stage.querySelector('.front') : el('crop-screen')
+    stage.removeAttribute('aria-hidden')
+    stage.tabIndex = 0
+    stage.setAttribute('role', 'slider')
+    stage.setAttribute('aria-label', isSideView ? 'ScreenX・ULTRA 4DXの映像の切り出し位置' : '映像の切り出し位置')
+    stage.setAttribute('aria-orientation', isHorizontal ? 'horizontal' : 'vertical')
+    target.dataset.axis = isHorizontal ? 'x' : 'y'
+    signal.addEventListener('abort', () => {
+      delete target.dataset.axis
+      stage.setAttribute('aria-hidden', 'true')
+      for (const name of ['tabindex', 'role', 'aria-label', 'aria-orientation', 'aria-valuenow', 'aria-valuetext']) stage.removeAttribute(name)
+    })
+    const keys = isHorizontal ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']
+    stage.addEventListener('keydown', event => {
+      const step = keys.indexOf(event.key)
+      if (step === -1) return
+      event.preventDefault()
+      move(position + (step === 0 ? -0.02 : 0.02))
+    }, { signal })
+    const coordinate = event => isHorizontal ? event.clientX : event.clientY
+    let start = 0
+    let limit = 0
+    target.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return
+      const rect = frame.getBoundingClientRect()
+      // 白枠の寸法から、各図の縮尺に応じた片側のはみ出し量を求める。
+      limit = (isHorizontal ? rect.width : rect.height) * difference / (1 - difference) / 2
+      start = coordinate(event) - position * limit
+      target.setPointerCapture(event.pointerId)
+    }, { signal })
+    target.addEventListener('pointermove', event => {
+      if (target.hasPointerCapture(event.pointerId)) move((coordinate(event) - start) / limit)
+    }, { signal })
+  }
+  for (const reset of resets) reset.addEventListener('click', () => move(0), { signal })
+  for (const stage of stages) bindCrop(stage)
+  move(0)
+}
+
+/**
  * 正面と側面の比較図を初期化する。
  * @param {string} [initialFilm] - 作品の比率
  * @param {string} [initialScreen] - スクリーンの比率
@@ -289,6 +393,7 @@ function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange) {
   addRatioOptions(film)
   addRatioOptions(screen)
   film.value = initialFilm; screen.value = initialScreen
+  let cropEvents
   /** 作品と正面スクリーンの選択に合わせて比較図を描き直す。 */
   function draw () {
     const f = Number(film.value); const s = Number(screen.value)
@@ -299,6 +404,9 @@ function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange) {
     original.setAttribute('viewBox', `${-halfWidth} 0 ${2 * halfWidth} 200`)
     original.querySelector('use').setAttribute('href', '#' + source)
     drawRatios(f, s, '', true, source)
+    cropEvents?.abort()
+    cropEvents = new AbortController()
+    setupCrop(f, s, cropEvents.signal)
   }
   const updateRatios = () => {
     draw()
@@ -344,7 +452,7 @@ function drawRatios (f, s, prefix = '', shouldShowSides = true, source = 'sxLand
   box('crop-film', w * Math.max(1, f / s), h * Math.max(1, s / f))
   box('crop-screen', Math.min(1, s / f), Math.min(1, f / s))
   const fw = 100 * f; const cw = Math.min(fw, 100 * s); const ch = Math.min(100, 100 * f / s)
-  const mask = `<path class="cutMask" fill="url(#cutStripes)" fill-rule="evenodd" d="M${-fw} 0H${fw}V200H${-fw}Z M${-cw} ${100 - ch}H${cw}V${100 + ch}H${-cw}Z"/>`
+  const mask = `<path class="cutMask" fill="url(#cutStripes)" fill-rule="evenodd" d="${cutPath(fw, cw, ch, 0, 0)}"/>`
   const frame = marked => `<use href="#${source}"/>${marked && f !== s ? mask : ''}`
   const still = marked => `<svg class="still" viewBox="${-fw} 0 ${2 * fw} 200">${frame(marked)}</svg>`
   target('originalFilm').innerHTML = target('fitFilm').innerHTML = still(false)

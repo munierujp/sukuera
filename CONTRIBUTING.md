@@ -25,7 +25,7 @@ npm ci
 npm run check
 ```
 
-4. 画面を変更した場合は `npm run preview` で静的サイトを開き、単体 HTML にも影響する場合は `build/screenx.html` も開いて、スマホ幅と PC 幅でライト・ダーク両テーマを確認します。性能に関わる変更では [Lighthouse の計測方法](README.md#lighthouse-で計測する) も参照してください。
+4. 画面を変更した場合は `npm run preview` で静的サイトを開き、単体 HTML にも影響する場合は `build/screenx.html` も開いて、スマホ幅と PC 幅でライト・ダーク両テーマを確認します。性能に関わる変更では [Lighthouse の計測方法](docs/development.md#lighthouse-で計測する) も参照してください。
 
 ## PR を提出する
 

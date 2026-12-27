@@ -9,7 +9,11 @@ export const sharedNotices = [
   'スクエラ',
   read('LICENSE'),
   '第三者の画像・商標等の権利は、それぞれの権利者に帰属します。',
-  '外部サービスのアイコン：映画.com、シネファボ、X、GitHub',
+  'スクエラの MIT ライセンスは、以下の外部サービスのアイコンの利用を許諾するものではありません。',
+  '映画.com（上映予定）：https://eiga.com/info/kiyaku/',
+  'シネファボ（座席の口コミ）：https://cinefav.com/terms',
+  'X（プロフィール）：https://about.x.com/en/who-we-are/brand-toolkit',
+  'GitHub（リポジトリ）：https://brand.github.com/foundations/logo',
   'X・GitHub の SVG：Simple Icons v13（CC0 1.0）\nhttps://github.com/simple-icons/simple-icons/tree/13.21.0',
 ].join('\n\n')
 

@@ -5,6 +5,7 @@ import test from 'node:test'
 import { once } from 'node:events'
 import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
+import { sharedNotices } from '../scripts/licenses.mjs'
 import { checkResults, selectOnly } from './results.mjs'
 import { PUBLIC_BASE, shareImage, description as siteDescription } from '../src/metadata.mjs'
 
@@ -15,6 +16,7 @@ test('公開用ライセンスにクライアントの各バージョンと許�
     assert.ok(!html.includes('href="/comparison/LICENSE.txt"'), page)
   }
   const text = readFileSync('.output/public/comparison/LICENSE.txt', 'utf8')
+  assert.ok(text.includes(sharedNotices))
   for (const name of ['nuxt', '@nuxt/ui', '@vue/runtime-dom', 'tailwindcss']) {
     const dir = 'node_modules/' + name + '/'
     const { version } = JSON.parse(readFileSync(dir + 'package.json', 'utf8'))
@@ -222,6 +224,9 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + shareImage)
       const checkTheme = async color => {
         await page.waitForSelector(`meta[name="theme-color"][content="${color}"]`)
+        const fill = color === '#151515' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)'
+        const colors = await page.$$eval('.site-footer nav a svg path', paths => paths.map(path => globalThis.getComputedStyle(path).fill))
+        assert.deepEqual(colors, [fill, fill])
       }
       await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
       await page.click('#theme-toggle')

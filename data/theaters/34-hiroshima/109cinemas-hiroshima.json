@@ -18,8 +18,7 @@
       "label": "座席",
       "url": "https://funtadelei4dx.exblog.jp/30631956/"
     },
-    "広島体験取材": "https://tabetainjya.com/archives/nisiku2/4dx109/",
-    "4DX導入発表・座席の機能": "https://prtimes.jp/main/html/rd/p/000000255.000001956.html"
+    "4DX導入発表・演出一覧": "https://prtimes.jp/main/html/rd/p/000000255.000001956.html"
   },
   "screens": [
     {
@@ -101,7 +100,7 @@
       },
       "facility": "https://109cinemas.net/hiroshima/establishment.html",
       "seatMap": "https://109cinemas.net/hiroshima/seat/theater-2.gif",
-      "references": ["公式", "共通演出案内", "音響", "座席 2", "広島体験取材"],
+      "references": ["公式", "共通演出案内", "音響", "座席 2"],
       "seats": {
         "value": 84,
         "sources": ["公式"],
@@ -125,99 +124,115 @@
       "effects": {
         "雨": {
           "value": "あり",
-          "sources": ["広島体験取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "嵐": {
           "value": "あり",
-          "sources": ["広島体験取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "風": {
           "value": "あり",
-          "sources": ["広島体験取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "煙": {
           "value": "あり",
-          "sources": ["広島体験取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "雪": {
           "value": "あり",
-          "sources": ["広島体験取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "ミスト": {
           "value": "あり",
-          "sources": ["広島体験取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "熱風": {
           "value": "なし",
           "sources": ["座席 2"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "座席の調査記事では、熱風を使えるタイプの座席ですが、この館では熱風に対応していないと報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "フラッシュ": {
           "value": "あり",
-          "sources": ["広島体験取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "香り": {
           "value": "あり",
-          "sources": ["広島体験取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "泡": {
           "value": "あり",
-          "sources": ["広島体験取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "顔への噴射": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "座面": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "振動": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "耳・首元": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "足元": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "背中": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         }
       },
       "audio": {

@@ -52,98 +52,105 @@
         "雨": {
           "value": "なし",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "description": "公式の店舗別スペック表で、この店舗の該当欄は空欄です。",
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "嵐": {
           "value": "なし",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "description": "公式の店舗別スペック表で、この店舗の該当欄は空欄です。",
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "風": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "煙": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "雪": {
           "value": "なし",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "description": "公式の店舗別スペック表で、この店舗の該当欄は空欄です。",
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "熱風": {
           "value": "なし",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "description": "公式の店舗別スペック表で、この店舗の該当欄は空欄です。",
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "香り": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "泡": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "顔への噴射": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
           "value": "あり",
           "sources": ["座席タイプの比較・実地記録"],
-          "checkedAt": "2026-12-25",
-          "method": "座席タイプの比較・実地記録"
+          "description": "座席の調査記事で作動が報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "館別の調査記録"
         },
         "耳・首元": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["公式効果表", "4DXの機能一覧"],
+          "description": "店舗別のスペック表では足元への刺激の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "あり",
           "sources": ["座席タイプの比較・実地記録"],
-          "checkedAt": "2026-12-25",
-          "method": "座席タイプの比較・実地記録"
+          "description": "座席の調査記事で作動が報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "館別の調査記録"
         }
       },
       "audio": {

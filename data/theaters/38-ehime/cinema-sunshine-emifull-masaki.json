@@ -15,8 +15,6 @@
     "全国一覧": "https://cinema.ne.jp/article/detail/45576",
     "現地取材": "https://s-imanani.com/blog/?p=56696",
     "エミフルの鑑賞記（2015年）": "https://nobuneko.com/blog/archives/2015/08/emifull_masaki_movie_4dx_mission_impossible_rogue_nation.html",
-    "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
-    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
   },
   "screens": [
@@ -99,7 +97,7 @@
       },
       "facility": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
       "schedule": "https://www.cinemasunshine.co.jp/theater/masaki/#schedule",
-      "references": ["館別設備・音響・公式寸法", "共通演出案内", "スクリーン番号", "全国一覧", "現地取材", "エミフルの鑑賞記（2015年）", "更新情報"],
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "スクリーン番号", "全国一覧", "現地取材", "エミフルの鑑賞記（2015年）"],
       "seats": {
         "value": 128,
         "sources": ["館別設備・音響・公式寸法"],
@@ -122,101 +120,105 @@
         "雨": {
           "value": "あり",
           "sources": ["現地取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "エミフルMASAKIの現地取材に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "嵐": {
           "value": "あり",
           "sources": ["現地取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "エミフルMASAKIの現地取材に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "風": {
           "value": "あり",
           "sources": ["エミフルの鑑賞記（2015年）"],
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "2015年の鑑賞記に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "煙": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "雪": {
           "value": "あり",
           "sources": ["現地取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "エミフルMASAKIの現地取材に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "description": "公式の施設案内に記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "熱風": {
-          "value": "なし",
-          "sources": ["全国一覧", "更新情報"],
-          "description": "全国一覧に熱風対応の印がなく、更新版の対応館一覧にも掲載されていません。劇場が非対応と明記した資料は確認できていません。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "value": "未確認",
+          "sources": ["館別設備・音響・公式寸法", "全国一覧"],
+          "description": "熱風の導入や非対応を明記した館別の公式資料は確認できませんでした。",
+          "researchedAt": "2026-12-27",
+          "method": "公開資料を調査"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "香り": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "description": "公式の施設案内に記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "泡": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "顔への噴射": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
-          "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["現地取材"],
+          "description": "エミフルMASAKIの現地取材に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "耳・首元": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["館別設備・音響・公式寸法", "4DXの機能一覧"],
+          "description": "施設案内では足元を刺激する装置の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         }
       },
       "audio": {

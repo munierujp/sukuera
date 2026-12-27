@@ -9,10 +9,8 @@
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/heiwajima/floor-guide/",
     "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
-    "座席": "https://funtadelei4dx.exblog.jp/30631956/",
     "環境効果": "https://funtadelei4dx.exblog.jp/30077187/",
     "導入記事": "https://cinema.eiga.com/news/20140321/10/",
-    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
     "座席タイプの比較・実地記録": "https://funtadelei4dx.exblog.jp/30631956/"
   },
@@ -33,7 +31,7 @@
       "facility": "https://www.cinemasunshine.co.jp/theater/heiwajima/floor-guide/",
       "schedule": "https://www.cinemasunshine.co.jp/theater/heiwajima/#schedule",
       "cinefav": "https://cinefav.com/review/270/1823",
-      "references": ["館別設備・音響・公式寸法", "共通演出案内", "スクリーン番号", "座席", "環境効果", "導入記事"],
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "スクリーン番号", "環境効果", "導入記事"],
       "seats": {
         "value": 128,
         "sources": ["館別設備・音響・公式寸法"],
@@ -56,101 +54,106 @@
         "雨": {
           "value": "あり",
           "sources": ["導入記事"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "導入時の取材記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "導入記事"
         },
         "嵐": {
           "value": "なし",
-          "sources": ["環境効果"],
-          "description": "設備調査で非対応と報告されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["導入記事", "環境効果"],
+          "description": "導入記事には9種類の演出が列挙され、後年の設備調査でも非対応と報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "風": {
           "value": "あり",
           "sources": ["導入記事"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "導入時の取材記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "導入記事"
         },
         "煙": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "雪": {
           "value": "なし",
-          "sources": ["環境効果"],
-          "description": "設備調査で非対応と報告されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["導入記事", "環境効果"],
+          "description": "導入記事には9種類の演出が列挙され、後年の設備調査でも非対応と報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "熱風": {
           "value": "なし",
-          "sources": ["座席", "環境効果"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["導入記事", "座席タイプの比較・実地記録"],
+          "description": "導入時の9種類の演出に熱風は含まれず、座席の調査記事でも熱風非対応のタイプとされています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "香り": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "泡": {
           "value": "あり",
-          "sources": ["館別設備・音響・公式寸法", "導入記事"],
-          "description": "公式施設案内と導入記事にバブルの記載があります。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["館別設備・音響・公式寸法"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "顔への噴射": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "耳・首元": {
           "value": "あり",
           "sources": ["座席タイプの比較・実地記録"],
-          "checkedAt": "2026-12-25",
-          "method": "座席タイプの比較・実地記録"
+          "description": "座席の調査記事に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "館別の調査記録"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["館別設備・音響・公式寸法", "4DXの機能一覧"],
+          "description": "施設案内では足元を刺激する装置の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "あり",
           "sources": ["座席タイプの比較・実地記録"],
-          "checkedAt": "2026-12-25",
-          "method": "座席タイプの比較・実地記録"
+          "description": "座席の調査記事に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "館別の調査記録"
         }
       },
       "audio": {

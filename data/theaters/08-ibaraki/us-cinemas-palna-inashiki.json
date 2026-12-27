@@ -9,8 +9,9 @@
     "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/palnalnashiki/",
     "公式効果表": "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-4/",
     "館別座席": "https://www.livewalker.com/web/detail/30761",
-    "熱風の終了報告": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
-    "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "熱風の導入発表（2017年）": "https://prtimes.jp/main/html/rd/p/000000005.000023468.html",
+    "環境効果の設備調査": "https://funtadelei4dx.exblog.jp/30077187/"
   },
   "screens": [
     {
@@ -28,7 +29,7 @@
       },
       "facility": "https://uscinemas.jp/category/palnalnashiki/",
       "schedule": "https://uscinemas.jp/category/palnalnashiki/#Schedules",
-      "references": ["劇場トップから「劇場案内」を選択", "公式効果表", "館別座席", "熱風の終了報告"],
+      "references": ["劇場トップから「劇場案内」を選択", "公式効果表", "館別座席"],
       "seats": {
         "value": 84,
         "sources": ["劇場トップから「劇場案内」を選択"],
@@ -52,98 +53,99 @@
         "雨": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "嵐": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "風": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "煙": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "雪": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "熱風": {
           "value": "なし",
-          "sources": ["熱風の終了報告", "公式効果表"],
-          "description": "終了の報告があります。劇場の公式効果表には熱風の項目がありません。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["熱風の導入発表（2017年）", "環境効果の設備調査"],
+          "description": "2017年に導入され、その後に終了したとの報告があります。劇場による終了告知は確認できませんでした。",
+          "researchedAt": "2026-12-27",
+          "method": "導入発表と終了報告の照合"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "香り": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "泡": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "顔への噴射": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "座面": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "振動": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "耳・首元": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["公式効果表", "4DXの機能一覧"],
+          "description": "劇場の効果表からは足元を刺激する装置の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         }
       },

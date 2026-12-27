@@ -5,8 +5,8 @@ import { host } from './data.mjs'
 import { formats } from './render.mjs'
 
 export const effects = '雨 嵐 風 煙 雪 ミスト 熱風 フラッシュ 香り 泡 顔への噴射 座面 振動 耳・首元 足元 背中'.split(' ')
-// 共通演出は館別の記録とCSVに残し、比較画面ではヘルプで説明する。
-const commonEffects = new Set(['風', '顔への噴射', '座面', '振動'])
+// 比較列を設けない演出は、各演出の出典ダイアログにまとめて表示する。
+const commonEffects = new Map([['風', '風'], ['顔への噴射', '顔への風'], ['座面', '座面への刺激'], ['振動', '振動']])
 export const comparisonEffects = effects.filter(name => !commonEffects.has(name))
 const mxExcluded = new Set(['雨', '嵐', '雪', '熱風', '泡'])
 const side = new Set(['sideType', 'sideShape', 'sideAngle'])
@@ -163,9 +163,9 @@ function addEvidence (entry) {
     meta.shape = { value: fact.value, description: fact.description, citations: fact.sources.map(id => register(id)), stamp }
     return
   }
-  if (index === -1) {
-    // 比較表に出さない演出も出典を検証する。
-    for (const id of fact.sources)register(id)
+  if (commonEffects.has(key)) {
+    meta.extra ??= []
+    meta.extra.push({ label: commonEffects.get(key), value: fact.value, description: fact.description, citations: fact.sources.map(id => register(id)), stamp })
     return
   }
   meta.citations[index] = fact.sources.map(id => register(id))

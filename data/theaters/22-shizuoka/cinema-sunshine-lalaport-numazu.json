@@ -10,18 +10,16 @@
     "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "鑑賞記": "https://trga.psumega.net/archives/2555",
     "演出": "https://funtadelei4dx.exblog.jp/30077187/",
-    "熱風比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://trga.psumega.net/archives/2555",
     "側面の角度・現地の記録": "https://higacythm.com/impression/cinema/4dx-screen-experience-at-numazu/",
-    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
-    "沼津の鑑賞記・耳元と背中": "https://trga.psumega.net/archives/2555",
     "座席タイプの比較・実地記録": "https://funtadelei4dx.exblog.jp/30631956/",
     "施設案内・座席数・音響": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/",
     "映像方式": "https://www.cinemasunshine.co.jp/pages/imax-about/",
     "国内導入一覧・映像方式": "https://ja.wikipedia.org/wiki/IMAX",
-    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8"
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "池袋・沼津の4DXScreenの公式紹介（2022年）": "https://prtimes.jp/main/html/rd/p/000000034.000006849.html"
   },
   "screens": [
     {
@@ -40,7 +38,7 @@
       "facility": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/",
       "schedule": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/#schedule",
       "cinefav": "https://cinefav.com/review/320/2017",
-      "references": ["館別設備・音響・公式寸法", "共通演出案内", "鑑賞記", "演出", "熱風比較", "全国比較"],
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "鑑賞記", "演出", "全国比較"],
       "seats": {
         "value": 120,
         "sources": ["館別設備・音響・公式寸法"],
@@ -82,101 +80,105 @@
       "effects": {
         "雨": {
           "value": "あり",
-          "sources": ["鑑賞記", "演出"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["鑑賞記"],
+          "description": "2026年2月の鑑賞記で雨の作動が報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "嵐": {
           "value": "あり",
           "sources": ["演出"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "館別の設備調査では、座席前方の装置が嵐に対応すると報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "館別の調査記録"
         },
         "風": {
           "value": "あり",
-          "sources": ["鑑賞記", "演出"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["池袋・沼津の4DXScreenの公式紹介（2022年）"],
+          "checkedAt": "2026-12-27",
+          "method": "運営会社の4DXScreen紹介"
         },
         "煙": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "雪": {
-          "value": "あり",
-          "sources": ["鑑賞記", "演出"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "value": "共通",
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "熱風": {
           "value": "なし",
-          "sources": ["鑑賞記", "演出", "熱風比較"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["鑑賞記"],
+          "description": "2026年2月の現地記録では、座席に噴出口や背中を突く装置がないと報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "香り": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "泡": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "顔への噴射": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "耳・首元": {
           "value": "なし",
-          "sources": ["沼津の鑑賞記・耳元と背中"],
-          "description": "2026年2月の鑑賞記によると、背もたれに吹き出し口がなく、耳元の噴気はありません。",
-          "checkedAt": "2026-12-25",
-          "method": "沼津の鑑賞記・耳元と背中"
+          "sources": ["鑑賞記"],
+          "description": "2026年2月の現地記録では、座席に噴出口や背中を突く装置がないと報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "足元": {
           "value": "なし",
           "sources": ["座席タイプの比較・実地記録"],
-          "checkedAt": "2026-12-25",
-          "method": "座席タイプの比較・実地記録"
+          "description": "座席の調査記事では、足元の装置がないタイプとされています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "背中": {
           "value": "なし",
-          "sources": ["沼津の鑑賞記・耳元と背中"],
-          "description": "2026年2月の鑑賞記では、背中への打撃がなかったと報告されています。",
-          "checkedAt": "2026-12-25",
-          "method": "沼津の鑑賞記・耳元と背中"
+          "sources": ["鑑賞記"],
+          "description": "2026年2月の現地記録では、座席に噴出口や背中を突く装置がないと報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         }
       },
       "audio": {

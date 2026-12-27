@@ -4,6 +4,18 @@ const check = (condition, message) => {
 }
 
 const effectNames = dialog => Array.from(document.querySelectorAll(dialog + ' .effect-names:not([hidden]) dd'), el => el.textContent).join('・')
+const checkEffectSources = button => {
+  button.click()
+  check(get('#proofLinks a') && get('#proof-date time'), '演出の出典と日付')
+  const extra = get('#proof-extra')
+  check(!extra.hidden && !extra.open, '比較列のない演出の出典は初期状態で折りたたむ')
+  extra.querySelector('summary').click()
+  const entries = Array.from(extra.querySelectorAll('section'))
+  check(entries.map(el => el.querySelector('h3').textContent.split('\u{3000}', 1)[0]).join(' ') === '風 顔への風 座面への刺激 振動', '共通演出の4項目')
+  check(entries.every(el => el.querySelector('a') && el.querySelector('time')), '共通演出ごとの出典と日付')
+  get('#proof-close').click()
+}
+
 const checkEffectNames = columns => {
   const row = get('tbody tr:not([hidden])')
   for (const [effect, expected] of [['水', 'ミスト・ウォーターブラスト'], ['足元への刺激', 'レッグティックラー・レッグティクラー'], ['熱風', '熱風・該当なし']]) {
@@ -38,6 +50,7 @@ const checkProof = (row, columns) => {
   check(!get('#proof-shape').hidden && get('#shape-links a') && get('#shape-date time'), '側面の方式に形状の調査資料を補足')
   get('#proof-close').click()
   row.cells[6].querySelector('.proof').click()
+  check(get('#proof-extra').hidden, '演出以外では共通演出を表示しない')
   check(get('#proof-shape').hidden, '別の項目には側面の形状を表示しない')
   check(get('#proof-box').open && get('#proofLinks a') && get('#proof-date time'), '出典と日付')
   get('#proof-close').click()
@@ -141,6 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     check(Array.from(get('#fx-filters').children, item => item.textContent).join(' ') === effects, '4D演出のフィルター')
     check(hasColumn('熱風') && hasColumn('背中への刺激'), '4D演出の列')
     checkEffectNames(columns)
+    checkEffectSources(get('tbody tr:not([hidden])').cells[columns.indexOf('雨')].querySelector('.proof'))
     const partial = Array.from(document.querySelectorAll('tbody .proof.needs-info')).find(button => button.closest('td').textContent.includes('共通'))
     check(partial, '共通演出の出典を確認')
     partial.click()
@@ -151,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     check(common.has('顔への風') && common.has('座面への刺激'), '共通演出の名称に刺激の種類を表示')
     check(document.querySelectorAll('thead .seat-term br').length === 3, '座席演出の見出しは2行で表示')
     layout('cards')
+    checkEffectSources(get('#cards .effects-grid .proof'))
     const seatTerms = Array.from(get('#cards .effects-grid').querySelectorAll('.seat-term'), term => term.textContent)
     check(seatTerms.join(' ') === '耳・首元への風 足元への刺激 背中への刺激', 'カードでも部位と刺激の種類を表示')
     layout('table')

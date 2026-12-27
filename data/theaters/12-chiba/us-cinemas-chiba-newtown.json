@@ -9,7 +9,6 @@
     "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/chiban/",
     "共通演出案内": "https://uscinemas.jp/4dx/",
     "スクリーン番号": "https://freetherock.com/service/cinemaad/theater/uscinemas_chiban/",
-    "座席": "https://funtadelei4dx.exblog.jp/30631956/",
     "演出の鑑賞記": "https://funtadelei4dx.exblog.jp/30444105/",
     "千葉興行の4DX導入発表（2015年）": "https://uscinemas.jp/nt20150425.pdf#page=2",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
@@ -31,7 +30,7 @@
       "facility": "https://uscinemas.jp/category/chiban/",
       "seatMap": "https://uscinemas.jp/wp-content/themes/cinemax_bootstrap/images/cinema4.pdf",
       "cinefav": "https://cinefav.com/review/360/2514",
-      "references": ["劇場トップから「劇場案内」を選択", "共通演出案内", "スクリーン番号", "座席", "演出の鑑賞記", "千葉興行の4DX導入発表（2015年）"],
+      "references": ["劇場トップから「劇場案内」を選択", "共通演出案内", "スクリーン番号", "演出の鑑賞記", "千葉興行の4DX導入発表（2015年）"],
       "seats": {
         "value": 128,
         "sources": ["劇場トップから「劇場案内」を選択"],
@@ -54,104 +53,112 @@
       "effects": {
         "雨": {
           "value": "あり",
-          "sources": ["演出の鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["千葉興行の4DX導入発表（2015年）"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "嵐": {
           "value": "休止情報",
-          "sources": ["演出の鑑賞記"],
-          "description": "作動しなかったとの報告があり、再開状況は不明です。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["千葉興行の4DX導入発表（2015年）", "演出の鑑賞記"],
+          "description": "2015年の導入発表に記載がありますが、2024年9月に稼働停止の報告があり、再開は未確認です。",
+          "researchedAt": "2026-12-27",
+          "method": "導入発表と鑑賞記の照合"
         },
         "風": {
           "value": "あり",
-          "sources": ["演出の鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["千葉興行の4DX導入発表（2015年）"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "煙": {
           "value": "あり",
-          "sources": ["演出の鑑賞記"],
-          "description": "2024年9月の鑑賞記では、煙の装置が3台あったと報告されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["千葉興行の4DX導入発表（2015年）"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "雪": {
           "value": "あり",
           "sources": ["千葉興行の4DX導入発表（2015年）"],
-          "description": "2015年の導入発表に記載された演出です。現在の稼働状況は未確認です。",
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
           "checkedAt": "2026-12-27",
-          "method": "導入時の公式発表"
+          "method": "公式導入資料"
         },
         "ミスト": {
           "value": "あり",
-          "sources": ["演出の鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["千葉興行の4DX導入発表（2015年）"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "熱風": {
           "value": "なし",
-          "sources": ["座席"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["演出の鑑賞記"],
+          "description": "2024年9月の鑑賞記で、熱風非対応の座席と報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "フラッシュ": {
           "value": "あり",
-          "sources": ["演出の鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["千葉興行の4DX導入発表（2015年）"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "香り": {
           "value": "あり",
           "sources": ["千葉興行の4DX導入発表（2015年）"],
-          "description": "2015年の導入発表に記載された演出です。現在の稼働状況は未確認です。",
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
           "checkedAt": "2026-12-27",
-          "method": "導入時の公式発表"
+          "method": "公式導入資料"
         },
         "泡": {
           "value": "あり",
           "sources": ["千葉興行の4DX導入発表（2015年）"],
-          "description": "2015年の導入発表に記載された演出です。現在の稼働状況は未確認です。",
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
           "checkedAt": "2026-12-27",
-          "method": "導入時の公式発表"
+          "method": "公式導入資料"
         },
         "顔への噴射": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "耳・首元": {
           "value": "あり",
           "sources": ["演出の鑑賞記"],
-          "checkedAt": "2026-12-25",
-          "method": "演出の鑑賞記"
+          "description": "2024年9月の鑑賞記に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["千葉興行の4DX導入発表（2015年）", "4DXの機能一覧"],
+          "description": "導入発表では足元を刺激する装置の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "あり",
           "sources": ["演出の鑑賞記"],
-          "checkedAt": "2026-12-25",
-          "method": "演出の鑑賞記"
+          "description": "2024年9月の鑑賞記に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         }
       },
       "audio": {

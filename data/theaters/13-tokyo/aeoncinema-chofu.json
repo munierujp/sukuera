@@ -10,7 +10,6 @@
     "座席　イオンシネマ シアタス調布「施設案内」": "https://www.aeoncinema.com/chofu/facility/",
     "共通演出案内　イオンシネマ「4DX」": "https://www.aeoncinema.com/facility/4dx/",
     "鑑賞記1": "https://note.com/sakurakee/n/n3ecd189fbbc8",
-    "鑑賞記2": "https://note.com/tsukinomichi82/n/nc28b643c69a3",
     "正面写真": "https://www.nire.com/2017/10/theatus-4dx-ajin-part2/",
     "調布体験記": "https://www.tohto.ne.jp/shop/chofu/topics/good/topics_shop-56349/",
     "調布の鑑賞記（泡・2023年）": "https://nandakke.hatenadiary.com/entry/2023/11/23/233000",
@@ -38,7 +37,7 @@
       "facility": "https://www.aeoncinema.com/chofu/facility/",
       "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1084/06.gif",
       "cinefav": "https://cinefav.com/review/102/759",
-      "references": ["公式4DX機能　イオンシネマ シアタス調布「4DX」", "座席　イオンシネマ シアタス調布「施設案内」", "共通演出案内　イオンシネマ「4DX」", "鑑賞記1", "鑑賞記2", "正面写真", "調布体験記", "調布の鑑賞記（泡・2023年）", "調布の停止告知の記録（2017年）"],
+      "references": ["公式4DX機能　イオンシネマ シアタス調布「4DX」", "座席　イオンシネマ シアタス調布「施設案内」", "共通演出案内　イオンシネマ「4DX」", "鑑賞記1", "正面写真", "調布体験記", "調布の鑑賞記（泡・2023年）", "調布の停止告知の記録（2017年）"],
       "seats": {
         "value": 128,
         "sources": ["座席　イオンシネマ シアタス調布「施設案内」"],
@@ -61,104 +60,112 @@
       "effects": {
         "雨": {
           "value": "あり",
-          "sources": ["鑑賞記1"],
-          "description": "この劇場での鑑賞記に作動の記録があります。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["調布体験記"],
+          "description": "シアタス調布での体験記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での体験記事"
         },
         "嵐": {
           "value": "休止情報",
           "sources": ["調布の停止告知の記録（2017年）"],
           "description": "2017年の設備調整時に停止したとの記録があります。その後の再開は確認できていません。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "researchedAt": "2026-12-27",
+          "method": "停止告知の記録"
         },
         "風": {
           "value": "あり",
           "sources": ["鑑賞記1"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "シアタス調布での鑑賞記に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "煙": {
           "value": "あり",
           "sources": ["調布体験記"],
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "シアタス調布での体験記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での体験記事"
         },
         "雪": {
           "value": "あり",
-          "sources": ["鑑賞記1"],
-          "description": "この劇場での鑑賞記に作動の記録があります。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["調布体験記"],
+          "description": "シアタス調布での体験記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での体験記事"
         },
         "ミスト": {
           "value": "あり",
-          "sources": ["鑑賞記1"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["調布の停止告知の記録（2017年）", "鑑賞記1"],
+          "description": "2017年に設備調整による停止の告知があり、その後の鑑賞記で水の作動が報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "停止告知の記録と鑑賞記の照合"
         },
         "熱風": {
-          "value": "なし",
-          "sources": ["鑑賞記1", "鑑賞記2"],
-          "description": "この劇場での鑑賞記2件で非対応と報告されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "value": "未確認",
+          "sources": ["公式4DX機能　イオンシネマ シアタス調布「4DX」", "鑑賞記1"],
+          "description": "鑑賞記では熱風を体感しなかったとされていますが、設備の非対応は確認できませんでした。",
+          "researchedAt": "2026-12-27",
+          "method": "公開資料を調査"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["鑑賞記1"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "シアタス調布での鑑賞記に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "香り": {
           "value": "あり",
-          "sources": ["鑑賞記1"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["調布体験記"],
+          "description": "シアタス調布での体験記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での体験記事"
         },
         "泡": {
           "value": "あり",
           "sources": ["調布の鑑賞記（泡・2023年）"],
           "description": "2023年11月の鑑賞記でシャボン玉の作動が報告されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "顔への噴射": {
-          "value": "あり",
+          "value": "共通",
           "sources": ["公式4DX機能　イオンシネマ シアタス調布「4DX」"],
-          "checkedAt": "2026-12-25",
-          "method": "公式4DX機能　イオンシネマ シアタス調布「4DX」"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
-          "value": "共通",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["鑑賞記1"],
+          "description": "シアタス調布での鑑賞記に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "耳・首元": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["公式4DX機能　イオンシネマ シアタス調布「4DX」"],
+          "description": "劇場の案内からは、足元を刺激する装置の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
-          "value": "共通",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["鑑賞記1"],
+          "description": "シアタス調布での鑑賞記に基づきます。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         }
       },
       "audio": {

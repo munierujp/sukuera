@@ -12,8 +12,6 @@
     "公式座席表": "https://www.unitedcinemas.jp/toyohashi/seat/04.html",
     "MAXシート案内": "https://www.unitedcinemas.jp/image/poster/TOYO_4DX_poster.pdf",
     "公式館内ポスター": "https://img.unitedcinemas.jp/image/poster/TOYO_4DX_poster2.pdf",
-    "4DX公式演出一覧": "https://www.unitedcinemas.jp/4dx/",
-    "4DXの座席演出・系列案内（2018年）": "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2",
     "施設案内・座席数": "https://www.unitedcinemas.jp/toyohashi/about_facilities.html",
     "映像方式": "https://www.unitedcinemas.jp/imax/",
     "国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
@@ -59,103 +57,99 @@
       "effects": {
         "雨": {
           "value": "あり",
-          "sources": ["公式演出一覧"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "嵐": {
           "value": "共通",
           "sources": ["公式演出一覧"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "風": {
           "value": "あり",
-          "sources": ["公式演出一覧"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "煙": {
           "value": "あり",
-          "sources": ["公式演出一覧", "公式館内ポスター"],
-          "description": "公式の館内ポスターに記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "雪": {
           "value": "あり",
           "sources": ["公式演出一覧"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "系列公式の対応演出と例外規定"
         },
         "ミスト": {
           "value": "あり",
-          "sources": ["公式演出一覧", "公式館内ポスター"],
-          "description": "公式の館内ポスターに記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "熱風": {
           "value": "あり",
           "sources": ["公式演出一覧"],
-          "checkedAt": "2026-12-25",
-          "method": "公式資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "系列公式の熱風導入劇場一覧"
         },
         "フラッシュ": {
           "value": "あり",
-          "sources": ["公式演出一覧", "公式館内ポスター"],
-          "description": "公式の館内ポスターに記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "香り": {
           "value": "あり",
-          "sources": ["公式演出一覧", "公式館内ポスター"],
-          "description": "公式の館内ポスターに記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "泡": {
           "value": "あり",
           "sources": ["公式演出一覧"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "系列公式の対応演出と例外規定"
         },
         "顔への噴射": {
-          "value": "共通",
-          "sources": ["4DX公式演出一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "座面": {
-          "value": "共通",
-          "sources": ["4DXの座席演出・系列案内（2018年）"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "振動": {
-          "value": "共通",
-          "sources": ["4DXの座席演出・系列案内（2018年）"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "耳・首元": {
-          "value": "共通",
-          "sources": ["4DX公式演出一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "足元": {
-          "value": "共通",
-          "sources": ["4DXの座席演出・系列案内（2018年）"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         },
         "背中": {
-          "value": "共通",
-          "sources": ["4DXの座席演出・系列案内（2018年）"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["公式館内ポスター"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式ポスター"
         }
       },
       "audio": {

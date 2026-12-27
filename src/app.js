@@ -1007,12 +1007,13 @@ function makeCard (r) {
     if (extra)item.classList.add(extra)
     if (Object.hasOwn(cell.dataset, 'excluded'))item.classList.add('format-excluded')
     if (label) {
-      const term = part(item, 'span', 'card-label', label)
-      if (isSeatEffect(i))term.replaceChildren(seatTerm(label))
       if (Object.hasOwn(definitions, i)) {
         item.classList.add('with-key')
-        term.append(hintKey(i))
-      }
+        const term = hintKey(i)
+        term.classList.add('card-label')
+        term.prepend(isSeatEffect(i) ? seatTerm(label) : label)
+        item.append(term)
+      } else part(item, 'span', 'card-label', label)
     }
     const value = part(item, 'span', 'card-value'); const fact = cell.querySelector('.fact')
     if (fact) {
@@ -1599,6 +1600,16 @@ document.addEventListener('keydown', e => {
 
   e.preventDefault(); closePanel()
 }, { signal: lifetime.signal })
+// パネルは一覧の後ろにあるため、先頭から逆方向に移動すると最後の劇場へ飛んでしまう。
+panel.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return
+  const first = $('film-choices').hidden ? find : $('film-choices').querySelector('button')
+  const last = $('apply')
+  if (e.shiftKey ? (e.target !== first && e.target !== panel) : e.target !== last) return
+  e.preventDefault()
+  const next = e.shiftKey ? last : first
+  next.focus()
+})
 panel.addEventListener('focusout', e => {
   if (current !== undefined && e.relatedTarget && !panel.contains(e.relatedTarget) && !e.relatedTarget.closest('.filter'))closePanel(false)
 })

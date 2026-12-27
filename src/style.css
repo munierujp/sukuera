@@ -237,7 +237,6 @@ tbody td:nth-child(n+11):nth-last-child(n+4){text-align:center}
  background:currentcolor;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M14 3h7v7M21 3 10 14'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-#proof-box .proof-notice{display:block;font-size:12px;font-weight:400;letter-spacing:normal;margin:0 0 10px;opacity:.9}
 .proof-report{display:inline-flex;border-radius:7px;text-decoration:none;gap:5px;align-items:center;padding:6px 8px;min-height:34px;font-size:13px;font-weight:650;color:var(--control-ink);border:1px solid var(--control-border);background:var(--subtle-bg)}
 .proof-report:where(:hover,:focus-visible){outline:1px solid currentcolor}
 :root[data-theme="dark"] #proof-reports{--subtle-bg:#353535;--control-ink:#eee;--control-border:#595959}

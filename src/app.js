@@ -38,14 +38,6 @@ function addRatioOptions (select) {
 function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange) {
   const film = el('filmRatio'); const screen = el('screenRatio')
   const swap = el('swap-ratios')
-  const samples = el('sample-images')
-  /** 全比較図が参照する画像を選択中のサンプルに合わせる。 */
-  function selectSample () {
-    const image = samples.querySelector(':scope input:checked + img')
-    el('sxLandscape').setAttribute('href', image.src)
-  }
-  samples.addEventListener('change', selectSample)
-  selectSample()
   addRatioOptions(film)
   addRatioOptions(screen)
   film.value = initialFilm; screen.value = initialScreen

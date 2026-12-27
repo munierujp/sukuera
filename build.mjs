@@ -57,8 +57,6 @@ export function comparisonData () {
     CODE_LICENSE: sharedNotices,
     SEAT_OFFICIAL_ICON: seatIcon,
     CINEFAVICON: asset('cinefav.png').toString('base64'),
-    ANIMEDATA: asset('anime.jpg').toString('base64'),
-    CGDATA: asset('cg.jpg').toString('base64'),
     STILLDATA: asset('landscape.jpg').toString('base64'),
     EIGA_FAVICON: asset('eiga.ico').toString('base64'),
     FXHEAD: comparisonEffects.map(name => `<th>${escapeHtml(effectLabels.get(name) ?? name)}</th>`).join(''),

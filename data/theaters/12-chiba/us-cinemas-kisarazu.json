@@ -6,7 +6,7 @@
   "url": "https://uscinemas.jp/category/kisarazu/",
   "eiga": "https://eiga.com/theater/12/120108/3260/",
   "sources": {
-    "館別案内": "https://uscinemas.jp/theater-guide/",
+    "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/kisarazu/",
     "公式効果表": "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%80%80%e6%b0%b4%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
     "全国一覧": "https://cinema.ne.jp/article/detail/45576",
     "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
@@ -16,37 +16,37 @@
     {
       "name": {
         "value": "4DX",
-        "sources": ["館別案内"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "format": {
         "value": "4DX",
-        "sources": ["館別案内"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
-      "facility": "https://uscinemas.jp/theater-guide-kisarazu/",
+      "facility": "https://uscinemas.jp/category/kisarazu/",
       "seatMap": "https://uscinemas.jp/wp-content/uploads/2024/07/4DX.png",
       "cinefav": "https://cinefav.com/review/361/2523",
-      "references": ["館別案内", "公式効果表", "全国一覧", "更新情報"],
+      "references": ["劇場トップから「劇場案内」を選択", "公式効果表", "全国一覧", "更新情報"],
       "seats": {
         "value": 100,
-        "sources": ["館別案内"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "ビスタ（FLAT）",
-        "sources": ["館別案内"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "size": {
         "value": "10.25×5.55",
-        "sources": ["館別案内"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "effects": {
         "雨": {

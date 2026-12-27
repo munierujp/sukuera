@@ -9,6 +9,7 @@
     "施設案内・座席数・映像方式": "https://humax-cinema.co.jp/narita/info/",
     "国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "IMAXシアターの取材": "https://av.watch.impress.co.jp/docs/series/entamego/1183724.html",
     "寸法の比較": "https://hirofun.com/movie/13840/",
     "寸法の比較（別資料）": "https://cinebad.net/entry/location-of-imax/"
   },
@@ -30,7 +31,7 @@
       "seatMap": "https://humax-cinema.co.jp/narita/wp-content/uploads/sites/5/2026/03/narita_screen09.jpg",
       "schedule": "https://humax-cinema.co.jp/narita/",
       "cinefav": "https://cinefav.com/review/368/2597",
-      "references": ["施設案内・座席数・映像方式", "国内導入一覧・映像方式・音響", "最大上映比率・方式の比較", "寸法の比較", "寸法の比較（別資料）"],
+      "references": ["施設案内・座席数・映像方式", "国内導入一覧・映像方式・音響", "最大上映比率・方式の比較", "IMAXシアターの取材", "寸法の比較", "寸法の比較（別資料）"],
       "seats": {
         "value": 467,
         "sources": ["施設案内・座席数・映像方式"],
@@ -45,9 +46,10 @@
       },
       "size": {
         "value": "約24.5×14.0",
-        "sources": ["寸法の比較", "寸法の比較（別資料）"],
-        "researchedAt": "2026-12-25",
-        "method": "比較資料"
+        "sources": ["IMAXシアターの取材", "寸法の比較", "寸法の比較（別資料）"],
+        "description": "AV Watchの取材記事と比較資料1件が示す幅24.5m、高さ14.0mを目安にしています。別の比較資料では幅24.4m、高さ13.8mです。",
+        "researchedAt": "2026-12-27",
+        "method": "取材記事と比較資料の照合"
       },
       "audio": {
         "value": "IMAX 5.1ch",

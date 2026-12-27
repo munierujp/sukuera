@@ -12,11 +12,13 @@ const checkEffectNames = columns => {
     check(effectNames('#glossary') === expected, effect + 'の説明に方式別の呼び名を表示')
     get('#glossary form button').click()
     row.cells[index].querySelector('.proof').click()
-    get('#proof-report').click()
     const field = '4D演出（' + effect + '）'
-    check(reportParams('information').get('entry.57076351') === field, '演出の情報提供 ' + field)
-    check(reportParams('correction').get('entry.1484164672') === field, '演出の訂正 ' + field)
-    get('#report-close').click()
+    const links = document.querySelectorAll('#proof-reports a')
+    check(links.length > 0, '演出の報告先を表示')
+    for (const link of links) {
+      const key = link.id === 'proof-information' ? 'entry.57076351' : 'entry.1484164672'
+      check(new URL(link.href).searchParams.get(key) === field, '演出の事前入力 ' + field)
+    }
     check(effectNames('#proof-box') === expected, effect + 'の出典に方式別の呼び名を表示')
     get('#proof-close').click()
   }
@@ -57,15 +59,13 @@ const checkFixedColumn = () => {
 
 const reportParams = kind => new URL(get('#report-' + kind).href).searchParams
 const checkReport = row => {
-  get('#proof-report').click()
-  const entries = reportParams('correction')
-  check(get('#report-box').open && get('#report-correction.recommended') && entries.get('entry.1484164672') === '座席数', '座席数の訂正を案内')
+  const entries = new URL(get('#proof-correction').href).searchParams
+  check(!get('#proof-information') && entries.get('entry.1484164672') === '座席数', '座席数は訂正フォームに直接案内')
   check(entries.get('entry.466080836') === 'USシネマつくば' && entries.get('entry.1312907020') === 'ADMIX' && entries.get('entry.1594034207') === 'ScreenX', '劇場とスクリーンの引き継ぎ')
   check(entries.get('entry.192872499') === row.cells[5].querySelector('.cell-value').textContent + '席', '訂正前の座席数')
-  get('#report-close').click()
   get('#proof-close').click()
   get('#request-post').click()
-  check(reportParams('information').size === 0 && reportParams('correction').size === 0 && get('#report-context').hidden, '別の報告に項目を残さない')
+  check(reportParams('information').size === 0 && reportParams('correction').size === 0, '別の報告に項目を残さない')
   check(reportParams('bug').get('entry.731562387') === '単体HTML', '単体HTMLの不具合報告')
   get('#report-close').click()
 }
@@ -139,6 +139,12 @@ document.addEventListener('DOMContentLoaded', () => {
     check(Array.from(get('#fx-filters').children, item => item.textContent).join(' ') === effects, '4D演出のフィルター')
     check(hasColumn('熱風') && hasColumn('背中への刺激'), '4D演出の列')
     checkEffectNames(columns)
+    const partial = Array.from(document.querySelectorAll('tbody .proof.needsInfo')).find(button => button.closest('td').textContent.includes('共通'))
+    check(partial, '共通演出の出典を確認')
+    partial.click()
+    check(get('#proof-information') && get('#proof-correction'), '一部確認済みの項目は情報提供と訂正の両方を表示')
+    check(new URL(get('#proof-correction').href).searchParams.get('entry.192872499') === '共通', '共通演出の訂正前の値')
+    get('#proof-close').click()
     const common = new Set(Array.from(document.querySelectorAll('#guide li b'), b => b.textContent))
     check(common.has('顔への風') && common.has('座面への刺激'), '共通演出の名称に刺激の種類を表示')
     check(document.querySelectorAll('thead .seat-term br').length === 3, '座席演出の見出しは2行で表示')

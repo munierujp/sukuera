@@ -142,27 +142,25 @@ const reportEntries = {
 }
 
 /**
- * 報告の種類ごとに、選んだ項目または表示中のページだけを引き継ぐ。
- * @param {object} [item] - 出典から引き継ぐスクリーンの掲載情報
+ * 選んだフォームの事前入力欄だけをURLに含める。
+ * @param {string} kind - フォームの種類
+ * @param {object} values - 掲載情報または表示中のページ
+ * @returns {string} Googleフォームの回答用URL
  */
-function openReport (item) {
-  const box = el('report-box')
-  const values = { page: reportPage(), ...item }
-  for (const [kind, entries] of Object.entries(reportEntries)) {
-    const link = el('report-' + kind)
-    const url = new URL(link.href)
-    url.search = ''
-    for (const [key, id] of Object.entries(entries)) {
-      const value = values[key]
-      if (value)url.searchParams.set('entry.' + id, value)
-    }
-    if (url.search)url.searchParams.set('usp', 'pp_url')
-    link.href = url.href
-    link.classList.toggle('recommended', kind === item?.preferred)
+function reportUrl (kind, values) {
+  const url = new URL(el('report-' + kind).href)
+  url.search = 'usp=pp_url'
+  const entries = Object.entries(reportEntries[kind])
+  for (const [key, id] of entries) {
+    url.searchParams.set('entry.' + id, values[key])
   }
-  const context = el('report-context')
-  context.hidden = !item
-  context.textContent = item ? item.place + '（' + item.format + '） ／ ' + item.field : ''
+  return url.href
+}
+
+/** 一覧上部とヘルプでは報告先を選択する。 */
+function openReport () {
+  const box = el('report-box')
+  el('report-bug').href = reportUrl('bug', { page: reportPage() })
   box.showModal()
   box.scrollTop = 0
 }
@@ -172,7 +170,7 @@ function mountReports () {
   const box = el('report-box')
   enableBackdropClose(box)
   el('report-close').addEventListener('click', () => box.close())
-  el('guide-report').addEventListener('click', () => openReport())
+  el('guide-report').addEventListener('click', openReport)
 }
 
 /** 各ページで共通のヘルプを開く。 */
@@ -561,24 +559,39 @@ const rows = rowElements.map(el => {
   return { el, cells, text, screenId, descriptions }
 })
 const proof = $('proof-box')
-const proofTarget = {}
-$('proof-report').addEventListener('click', () => {
-  const { row, index } = proofTarget
-  const { cells } = row
+/**
+ * 出典からは報告先を選び直さず、該当するフォームを直接開く。
+ * @param {string[]} cells - スクリーンの掲載情報
+ * @param {number} index - 列番号
+ */
+function showProofReports (cells, index) {
   const value = cells[index]
   let current = value
   if (index === 5)current += '席'
   if (index === 7 && value.includes('×'))current += ' m'
-  openReport({
-    place: $('proofPlace').textContent,
+  const item = {
     theater: cells[venueIndex],
     screen: cells[3],
     format: cells[formatIndex],
     field: isEffect(index) ? '4D演出（' + headers[index] + '）' : headers[index],
     current,
-    preferred: isIncomplete(index, value) ? 'information' : 'correction',
-  })
-})
+  }
+  const links = $('proof-reports')
+  links.replaceChildren()
+  const add = (kind, label) => {
+    const link = document.createElement('a')
+    link.id = 'proof-' + kind
+    link.className = 'proof-report'
+    link.href = reportUrl(kind, item)
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.textContent = label
+    link.setAttribute('aria-label', label + '（Googleフォームを新しいタブで開く）')
+    links.append(link)
+  }
+  if (value === '未確認' || isIncomplete(index, value))add('information', '情報提供')
+  if (value !== '未確認')add('correction', '誤りを報告')
+}
 $('proof-close').addEventListener('click', () => proof.close())
 proof.addEventListener('click', e => {
   const r = proof.getBoundingClientRect()
@@ -839,11 +852,7 @@ function showProof (r, i) {
   const room = r.cells[3]; const place = r.cells[venueIndex] + ' ／ ' + (/^\d+$/.test(room) ? 'スクリーン' + room : room)
   const cell = r.el.cells[i]
   const isMissing = v === '未確認'
-  const isPartial = !isMissing && isIncomplete(i, v)
-  const correctionLabel = isPartial ? '情報提供・訂正' : '誤りを報告'
-  $('proofReportText').textContent = isMissing ? '情報提供' : correctionLabel
-  proofTarget.row = r
-  proofTarget.index = i
+  showProofReports(r.cells, i)
   $('proofPlace').textContent = place
   $('proofTitle').textContent = col + '\u{3000}' + v + (i === 7 && v.includes('×') ? ' m' : '')
   if (Object.hasOwn(cell.dataset, 'excluded')) $('proof-date').textContent = '上映方式による判定'

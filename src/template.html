@@ -225,7 +225,7 @@ FORMAT_TOTALS
 </section>
 <section><h2>掲載情報</h2>
 <h3>出典・確認日と情報提供</h3><div class="help-body">
-<p>値の横の情報アイコンから、出典と日付を確認できます。誤りを見つけたときは同じ画面から、未確認の項目は吹き出しから情報をお寄せください。</p>
+<p>値の横の情報アイコンから、出典と日付を確認できます。出典の「誤りを報告」から訂正フォームを開けます。未確認の項目は吹き出しから「情報提供」を選んでください。</p>
 <h4>出典の選び方</h4>
 <p>劇場・運営会社・設備メーカーの公式資料を優先します。公式資料にない情報や導入後の休止報告には、取材記事や鑑賞記、Xの投稿も使います。リンクには資料の種類と発信元を表示し、発信元が不明な場合はドメインを表示します。</p>
 <h4>日付の違い</h4>
@@ -251,7 +251,6 @@ FORMAT_TOTALS
 <dialog id="report-box" aria-labelledby="reportTitle" aria-describedby="report-help" closedby="any">
 <div class="report-top"><h2 id="reportTitle">情報提供・訂正・不具合報告</h2><button type="button" id="report-close" aria-label="閉じる" autofocus><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
 <p id="report-help">Googleフォームを新しいタブで開きます。ログインは不要です。回答は非公開で、メールアドレスは収集しません。氏名や予約番号などの個人情報は入力しないでください。</p>
-<p id="report-context" hidden></p>
 <div id="report-options">
 <a id="report-information" href="https://docs.google.com/forms/d/e/1FAIpQLSfp_zPQS3mape5NCdTwFqzhL86SXEn2PjX44R8wSpbNOzTpHg/viewform" target="_blank" rel="noopener noreferrer"><b>情報提供</b><span>未確認の項目、新しい設備、未掲載の劇場</span></a>
 <a id="report-correction" href="https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform" target="_blank" rel="noopener noreferrer"><b>掲載情報の訂正</b><span>座席数やスクリーン比率などの誤り</span></a>
@@ -266,9 +265,8 @@ FORMAT_TOTALS
 <div class="proof-top"><small id="proofPlace"></small><button id="proof-close" type="button" aria-label="閉じる" autofocus><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
 <h2 id="proofTitle">掲載内容</h2>
 <div class="proof-meta"><p class="field-date" id="proof-date"></p>
-<button id="proof-report" type="button" aria-haspopup="dialog" aria-controls="report-box">
-<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 16 17 3a2.83 2.83 0 0 1 4 4L8 20l-5 1 1-5ZM13 21h8"/></svg>
-<span id="proofReportText">誤りを報告</span></button></div>
+<div id="proof-reports"></div></div>
+<small class="proof-notice">Googleフォーム（ログイン不要）<br>回答は非公開です。メールアドレスは収集しません。</small>
 <div id="seat-access" hidden></div>
 <dl class="effect-names" aria-label="方式別の呼び名" hidden><dt>4DX・ULTRA 4DX</dt><dd></dd><dt>MX4D</dt><dd></dd></dl>
 <p id="proofContext"></p>

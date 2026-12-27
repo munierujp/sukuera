@@ -100,6 +100,9 @@ export async function checkResults (page) {
     await checkWithoutFilm(page, layout)
   }
 
+  const bestOption = '#screen-order option[value="best"]:not([hidden])'
+  assert.deepEqual(await page.$$eval('#screen-order option', options => options.map(option => option.value)), ['default', 'many', 'few', 'best'])
+  assert.ok(await page.$(bestOption + ':disabled'))
   const sort = value => page.select('#screen-order', value)
   for (const direction of [-1, 1]) {
     await sort(direction === -1 ? 'many' : 'few')
@@ -108,11 +111,6 @@ export async function checkResults (page) {
   }
   await sort('default')
   assert.deepEqual(await readResults(page, 'table', screens.length), screens)
-  await sort('wide')
-  assert.equal(await page.$eval('tbody .ratio-line', el => el.textContent), '2.59:1')
-  await sort('tall')
-  assert.equal(await page.$eval('tbody .ratio-line', el => el.textContent), '1.43:1')
-  await sort('default')
   const original = entries.filter(({ row }) => row.都道府県 === '東京都').map(entry => screen(entry))
   const total = original.length
   const resultCount = new Set(original.map(([name]) => name)).size + '館・' + total + 'スクリーン'
@@ -135,6 +133,7 @@ export async function checkResults (page) {
   assert.equal(mutations, 0)
   await page.click('#panel-close')
   await page.select('#compareFilm', '2.39')
+  assert.ok(await page.$(bestOption + ':enabled'))
   assert.deepEqual(await readResults(page, 'cards', total), original)
   await sort('best')
   const sorted = await readResults(page, 'cards', total)
@@ -161,8 +160,9 @@ export async function checkResults (page) {
   assert.deepEqual(await readResults(page, 'cards', 0), [])
   await selectOnly(page, prefecture, '東京都')
   assert.deepEqual(await readResults(page, 'cards', total), sorted)
-  await sort('default')
   await page.select('#compareFilm', '')
+  assert.ok(await page.$(bestOption + ':disabled'))
+  assert.equal(await page.$eval('#screen-order', select => select.value), 'default')
   await page.click(prefecture)
   await page.click('#remove-filter')
   assert.equal(await count(), initialCount)

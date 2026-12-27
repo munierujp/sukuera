@@ -1343,7 +1343,6 @@ fitHead.innerHTML = '<span class="fit-score-heading">相性</span><span class="f
 headerCells[6].after(fitHead)
 const sortColumns = [
   [headerCells[5], 'many', 'few'],
-  [headerCells[6], 'wide', 'tall'],
   [fitHead, 'best'],
 ]
 /** 選択した並び順を読み上げ用の列見出しに反映する。 */
@@ -1424,7 +1423,7 @@ function updateCompatibility () {
   else viewGrid.style.removeProperty('--film')
   compareFilm.options[0].textContent = f ? '相性を表示しない' : '作品の比率を選択'
   if (!f && order.value === 'best')order.value = 'default'
-  order.querySelector('[value="best"]').hidden = !f
+  order.querySelector('[value="best"]').disabled = !f
   prepareCompatibility(f)
   applyOrder()
 }
@@ -1455,11 +1454,8 @@ function prepareCompatibility (f) {
  */
 function sortValue (row) {
   if (order.value === 'best') return row.difference
-  const isSeats = order.value === 'many' || order.value === 'few'
-  if (!isSeats)row.ratioOrder ??= Math.max(0, ...row.cells[6].split('／').map(value => screenRatio(value)).filter(Boolean))
-  const value = isSeats ? row.seats : row.ratioOrder
-  if (!value) return Infinity
-  return order.value === 'many' || order.value === 'wide' ? -value : value
+  if (!row.seats) return Infinity
+  return order.value === 'many' ? -row.seats : row.seats
 }
 /** 同率なら元の順序を保ち、絞り込み・ページ分割前の全行を並べ替える。 */
 function applyOrder () {

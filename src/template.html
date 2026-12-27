@@ -108,7 +108,7 @@ SIDE_FIGURES
 </div>
 <div class="result-summary">
 <output id="count" aria-label="該当件数">VENUECOUNT館・SCREENCOUNTスクリーン</output>
-<select id="screen-order" aria-label="並べ替え" aria-controls="grid"><option value="default">通常順</option><option value="many">座席数が多い順</option><option value="few">座席数が少ない順</option><option value="wide">画面が横長な順</option><option value="tall">画面が正方形に近い順</option><option value="best" hidden>相性が良い順</option></select>
+<select id="screen-order" aria-label="並べ替え" aria-controls="grid"><option value="default">通常順</option><option value="many">座席数が多い順</option><option value="few">座席数が少ない順</option><option value="best" disabled>相性が良い順</option></select>
 <div id="layout-switch" role="group" aria-label="表示形式">
 <button type="button" data-layout="table" aria-pressed="true" class="active" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>リスト</button>
 <button type="button" data-layout="cards" aria-pressed="false" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>カード</button>
@@ -171,8 +171,7 @@ FORMAT_TOTALS
 <li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
 <li><strong>カット率</strong>　画面いっぱいに映したときに、元の映像のうち画面からはみ出す割合です。</li></ul>
 <p>相性は100%から黒帯率を引いた値です。例えばビスタ作品（1.85:1）をシネスコのスクリーン（2.39:1）に映すと、相性は77.4%です。映像全体を映すと左右の黒帯が合計22.6%、正面スクリーン全体に映すと上下のカットが合計22.6%になります。</p>
-<p>リストとカードのどちらでも、一覧上部の「通常順」から座席数順や正面スクリーンの比率順に並べ替えられます。作品の比率を選ぶと「相性が良い順」も選べます。</p>
-<p>「画面が横長な順」は正面スクリーンの横幅を高さで割った値が大きい順です。例えば、2.39:1 → 1.85:1 → 1.43:1 と並びます。「画面が正方形に近い順」はその逆です。複数の比率がある場合は、どちらの並び順でも最も横長の比率を使います。</p>
+<p>リストとカードのどちらでも、一覧上部の「通常順」から座席数が多い順・少ない順に並べ替えられます。「作品との相性」で作品の比率を選ぶと「相性が良い順」も選べます。</p>
 <p>「相性が良い順」を選ぶと、作品と比率が近いスクリーンから順に並びます。比率が未確認のスクリーンは相性を計算せず、末尾に残します。IMAXは設備の最大上映比率を使います。側面映像は含みません。</p>
 </div>
 </section>

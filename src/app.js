@@ -1063,7 +1063,7 @@ function makeCard (r) {
 }
 // 単体版は全行を維持し、Nuxt版だけ表示件数を段階的に増やす。
 const pageSize = Number(viewGrid.dataset.pageSize) || Infinity
-const paging = { limit: pageSize, observer: undefined }
+const paging = { matches: [], limit: 0, observer: undefined }
 
 /** レイアウトに合わせて末尾を監視し、次のまとまりを表示する。 */
 function observeEnd () {
@@ -1086,28 +1086,46 @@ lifetime.signal.addEventListener('abort', () => {
 })
 
 /**
- * 絞り込み、並び順、表示形式を共通の行データから反映する。
- * @param {number} [start] - 既に描画している件数。追加時は既存の行とフォーカスを維持する。
+ * 検索後も同じ並びで残る行やカードは、DOMから外さずに使い続ける。
+ * @param {globalThis.Element} parent - 表本体またはカード一覧
+ * @param {globalThis.Element[]} elements - 次に表示する順の要素
+ */
+function reconcileRows (parent, elements) {
+  const keep = new Set(elements)
+  for (const child of parent.querySelectorAll(':scope > *')) {
+    if (!keep.has(child))child.remove()
+  }
+  let next = parent.firstElementChild
+  for (const element of elements) {
+    if (next === element)next = next.nextElementSibling
+    else if (next)next.before(element)
+    else parent.append(element)
+  }
+}
+
+/**
+ * 絞り込み、並び順、表示形式を共通の検索結果から反映する。
+ * @param {number} [start] - 既に描画している件数。追加時は新しい分だけを末尾に連結する。
  */
 function syncRows (start = 0) {
   paging.observer?.disconnect()
   paging.observer = undefined
-  const matches = displayRows.filter(r => !r.el.hidden)
-  const visible = matches.slice(start, paging.limit)
-  for (const r of visible)prepareRow(r)
   const isCards = viewGrid.dataset.layout === 'cards'
-  const cards = $('cards')
-  if (!start) {
-    cards.replaceChildren()
-    if (deferred)body.replaceChildren()
-  }
-  for (const r of visible) {
-    if (isCards) {
-      r.card ??= makeCard(r)
-      cards.append(r.card)
-    } else if (deferred)body.append(r.el)
-  }
-  if (matches.length > paging.limit)observeEnd()
+  // カードは1件が縦に長いため、最初の描画を少なくする。
+  if (!start)paging.limit = deferred && isCards ? 8 : pageSize
+  const visible = paging.matches.slice(start, paging.limit)
+  for (const r of visible)prepareRow(r)
+  if (!isCards && !deferred) return
+
+  const parent = isCards ? $('cards') : body
+  const elements = visible.map(r => {
+    if (!isCards) return r.el
+    r.card ??= makeCard(r)
+    return r.card
+  })
+  if (start)parent.append(...elements)
+  else reconcileRows(parent, elements)
+  if (paging.matches.length > paging.limit)observeEnd()
 }
 /**
  * 画面幅とユーザーの選択からリストとカードを切り替える。
@@ -1123,8 +1141,9 @@ function applyLayout (isInitial = false) {
     const isOn = b.dataset.layout === layout
     b.classList.toggle('active', isOn); b.setAttribute('aria-pressed', String(isOn))
   }
-  if (isInitial) return
-  syncRows()
+  if (layout === 'table')$('cards').replaceChildren()
+  else if (deferred)body.replaceChildren()
+  if (!isInitial)syncRows()
 }
 for (const b of document.querySelectorAll('#layout-switch button')) {
   b.addEventListener('click', () => {
@@ -1166,11 +1185,16 @@ function isInMode (r) {
 /**
  * 検索語と選択中のフィルターを照合する。
  * @param {object} r - 表示するスクリーンの行
+ * @param {string} keyword - 正規化した検索語
  * @param {number} [exclude] - 集計から除く列番号
  * @returns {boolean} すべての条件に一致すれば真
  */
-function isMatch (r, exclude) {
-  return isInMode(r) ? r.text.includes(norm(q.value)) && fields.every(([i]) => i === exclude || !state.has(i) || choices(r, i).some(v => state.get(i).has(v))) : false
+function isMatch (r, keyword, exclude) {
+  if (!isInMode(r) || !r.text.includes(keyword)) return false
+  for (const [i, selected] of state) {
+    if (i !== exclude && choices(r, i).every(v => !selected.has(v))) return false
+  }
+  return true
 }
 const unknownRatio = $('unknown-ratio')
 unknownRatio.addEventListener('click', () => {
@@ -1194,26 +1218,36 @@ function updateEffectColumns () {
   }
 }
 /** 現在の条件に合う行を表示し、館数とスクリーン数を集計する。 */
-function update () {
-  paging.limit = pageSize
-  if (deferred)viewGrid.scrollTop = 0
-  if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
+function updateResults () {
+  const keyword = norm(q.value)
   const sites = new Set(); const screens = new Set()
-  for (const r of rows) {
-    r.el.hidden = !isMatch(r)
-    if (r.el.hidden) {
-      continue
-    }
-
+  const matches = []
+  for (const r of displayRows) {
+    const isHidden = !isMatch(r, keyword)
+    if (!deferred && r.el.hidden !== isHidden)r.el.hidden = isHidden
+    if (isHidden) continue
+    matches.push(r)
     sites.add(r.cells[venueIndex]); screens.add(r.screenId)
   }
-  const n = screens.size
-  $('count').textContent = sites.size + '館・' + n + 'スクリーン'; $('empty').hidden = n !== 0; syncRows()
+  const count = sites.size + '館・' + screens.size + 'スクリーン'
+  if ($('count').textContent !== count)$('count').textContent = count
+  $('empty').hidden = screens.size > 0
+  // 同じ結果なら、スクロールで追加した分もそのまま残す。
+  if (matches.length !== paging.matches.length || matches.some((r, i) => r !== paging.matches[i])) {
+    if (deferred)viewGrid.scrollTop = 0
+    paging.matches = matches
+    syncRows()
+  }
   const ratios = state.get(6)
-  const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && isMatch(r, 6)).length : 0
+  const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && isMatch(r, keyword, 6)).length : 0
   const included = ratios?.has('未確認')
   unknownRatio.hidden = !unknownCount || (included && ratios.size === 1)
-  unknownRatio.textContent = '正面比率が未確認の' + unknownCount + '件' + (included ? 'を除く' : 'も表示')
+  if (!unknownRatio.hidden)unknownRatio.textContent = '正面比率が未確認の' + unknownCount + '件' + (included ? 'を除く' : 'も表示')
+}
+/** フィルターや上映方式を変更したときに検索結果と操作部品を更新する。 */
+function update () {
+  if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
+  updateResults()
   $('chips').replaceChildren()
   for (const [i, name] of fields) {
     const b = buttons.get(i); const set = state.get(i); b.classList.toggle('active', !!set); b.textContent = name + (set ? ' (' + set.size + ')' : '')
@@ -1363,7 +1397,7 @@ function updateCompatibility () {
   const sorted = closestFirst.checked ? rows.toSorted((a, b) => a.difference === b.difference ? 0 : a.difference - b.difference) : rows
   if (!deferred && sorted.some((r, i) => displayRows[i] !== r))viewGrid.querySelector('tbody').replaceChildren(...sorted.map(r => r.el))
   displayRows = sorted
-  syncRows()
+  update()
   viewGrid.scrollTop = 0
 }
 compareFilm.addEventListener('change', () => {
@@ -1433,8 +1467,9 @@ function summary () { $('selected').textContent = draft.size + ' / ' + panelOpti
 /** フィルター候補ごとに該当件数を数え、チェックボックスを描画する。 */
 function render () {
   const list = $('list'); list.replaceChildren(); const counts = new Map()
+  const keyword = norm(q.value)
   for (const r of rows) {
-    if (isMatch(r, current)) {
+    if (isMatch(r, keyword, current)) {
       for (const v of choices(r, current)) {
         if (!counts.has(v))counts.set(v, new Set())
         counts.get(v).add(r.screenId)
@@ -1571,7 +1606,7 @@ $('apply').addEventListener('click', () => {
   }
   closePanel(); update()
 })
-$('cancel').addEventListener('click', () => closePanel()); $('reset').addEventListener('click', () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility(); update() })
+$('cancel').addEventListener('click', () => closePanel()); $('reset').addEventListener('click', () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility() })
 /**
  * 上映方式に合わせて表示する列とフィルターを切り替える。
  * @param {string} mode - 表示する上映方式の区分
@@ -1592,7 +1627,7 @@ function setView (mode) {
   viewGrid.scrollLeft = 0; viewGrid.scrollTop = 0; update()
 }
 document.querySelectorAll('[data-view]').forEach(b => { b.addEventListener('click', () => setView(b.dataset.view)) })
-q.addEventListener('input', update); find.addEventListener('input', () => { render(); $('list').scrollTop = 0; position() })
+q.addEventListener('input', updateResults); find.addEventListener('input', () => { render(); $('list').scrollTop = 0; position() })
 document.addEventListener('keydown', e => {
   if (current === undefined || e.key !== 'Escape' || e.isComposing) {
     return

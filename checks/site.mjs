@@ -163,6 +163,13 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     const filmBox = () => box('#crop-film .still')
     const resetStates = () => page.$$eval('.crop-controls button', buttons => buttons.map(button => button.disabled))
     assert.deepEqual(await resetStates(), [true, true])
+    // タップによるリセットを、タッチドラッグとは独立して確認する。
+    await page.focus('#ratios .ratio-stage[role="slider"]')
+    await page.keyboard.press('ArrowDown')
+    assert.deepEqual(await resetStates(), [false, false])
+    await page.tap('#center-crop')
+    await page.waitForSelector('#center-crop:disabled', { timeout: 3000 })
+    assert.deepEqual(await resetStates(), [true, true])
     const frame = await frameBox()
     const film = await filmBox()
     const x = frame.x + frame.width / 2
@@ -179,8 +186,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     }
     assert.ok(Math.abs(await page.$eval('#sxFill .front svg', svg => Number(svg.getAttribute('y')))) < 0.001)
     assert.deepEqual(await resetStates(), [false, false])
-    await page.tap('#center-crop')
-    await page.waitForSelector('#center-crop:disabled', { timeout: 3000 })
+    await page.click('#center-crop')
     assert.deepEqual(await resetStates(), [true, true])
     assert.deepEqual(await filmBox(), film)
     await page.$eval('#sxFill', el => el.scrollIntoView({ block: 'center' }))
@@ -192,8 +198,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     assert.deepEqual(await box('#sxFill .front'), panel)
     assert.equal(await page.$eval('#fillResult small', el => el.textContent), '上 22.6%・下 0%')
     assert.deepEqual(await resetStates(), [false, false])
-    await page.tap('#sx-center-crop')
-    await page.waitForSelector('#sx-center-crop:disabled', { timeout: 3000 })
+    await page.click('#sx-center-crop')
     assert.deepEqual(await resetStates(), [true, true])
     assert.equal(await page.$eval('#fillResult small', el => el.textContent), '上 11.3%・下 11.3%')
     await page.click('#swap-ratios')

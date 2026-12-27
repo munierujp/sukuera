@@ -86,18 +86,6 @@ THEME_JS</script>
 <button data-view="dolby" aria-pressed="false">Dolby Cinema</button>
 <button data-view="imax" aria-pressed="false">IMAX</button>
 </div>
-<div id="fx-help" hidden>
-<p>4DX・ULTRA 4DX・MX4Dで、劇場や方式によって違いがある12種類の演出を比較できます。共通する演出はヘルプにまとめています。</p>
-<p>✅ 対応　❌ 非対応　「共通」は方式や系列の案内にあり、劇場ごとの対応は未確認です。項目名横の「？」で方式ごとの違いを確認できます。</p>
-</div>
-<div id="imax-help" hidden>
-<p><b>1.43:1の上映に対応するのは池袋と大阪エキスポシティの2館です。</b>「映像方式」でレーザー／GTテクノロジー、レーザー、デジタルシアターを選べます。</p>
-<p>比率欄には設備の最大上映比率（GTは1.43:1、その他は1.90:1）を掲載しています。実寸比とは異なる場合があります。寸法の「約」は概算です。<a href="https://note.com/owlcat291/n/n1ae79dc816e8" target="_blank" rel="noopener noreferrer">IMAXの各方式の違い（OwlCat）</a></p>
-</div>
-<div id="dolby-help" hidden>
-<p><a href="https://www.dolby.com/ja/experience/cinema/" target="_blank" rel="noopener noreferrer">Dolby Cinema</a> は映像・音響に加え、劇場の設計にもドルビーの仕様があります。<br>
-<a href="https://www.cinemasunshine.co.jp/pages/bestia_dolbyvision_atmos/" target="_blank" rel="noopener noreferrer">Dolby Vision+Atmos</a> は劇場独自のシアターに両技術を導入する方式です。三郷の「BESTIA」はこちらに含めます。</p>
-</div>
 <div id="result-bar">
 <div id="compat-controls">
 <label for="compareFilm">作品との相性<select id="compareFilm" aria-controls="grid" aria-describedby="compat-info"><option value="">作品の比率を選択</option></select></label>
@@ -188,7 +176,7 @@ FORMAT_TOTALS
 <p>座席図や場内写真、鑑賞記をもとにした当サイト独自の分類です。写真の遠近感だけで角度は決めず、判別できない場合は「未確認」としています。</p>
 </div>
 <h3>4Dの演出と対応状況</h3><div class="help-body">
-<p>「4D」では4DX・ULTRA 4DX・MX4Dを比較できます。</p>
+<p>「4D」では、4DX・ULTRA 4DX・MX4Dで劇場や方式によって違いがある12種類の演出を比較できます。演出名の横の「？」で方式ごとの違いを確認できます。</p>
 <ul><li>✅ 対応　❌ 非対応（方式自体が対応しない場合も含む）</li>
 <li><i class="status neutral">共通</i> 方式や系列の共通案内のみで、劇場ごとの対応は未確認です。</li>
 <li><i class="status caution">休止情報</i> 休止の報告後に再開を確認できていません。</li></ul>
@@ -208,9 +196,10 @@ FORMAT_TOTALS
 <h3>IMAX・Dolby Cinemaと音響</h3><div class="help-body">
 <h4>IMAX</h4>
 <p>「IMAX」では「映像方式」でレーザー／GTテクノロジー、レーザー、デジタルシアターを絞り込めます。レーザーのうちCoLaとXTは区別していません。座席数は2D上映時の値を優先しています。</p>
-<p>IMAXの正面スクリーン比率と作品との相性には、設備が対応する最大上映比率を使います。例えば池袋の正面スクリーンは幅25.8 m、高さ18.9 mで、最大1.43:1の映像を上映できます。実際の映像の比率は作品やシーンによって変わります。寸法の「約」は比較記事の概算で、公式の実測値とは差がある場合があります。</p>
+<p>IMAXの正面スクリーン比率と作品との相性には、設備が対応する最大上映比率を使います。1.43:1に対応するのは池袋と大阪エキスポシティの2館です。池袋の正面スクリーンは幅25.8 m、高さ18.9 mで、最大1.43:1の映像を上映できます。実際の映像の比率は作品やシーンによって変わります。寸法の「約」は比較記事の概算で、公式の実測値とは差がある場合があります。</p>
+<p>参考　<a href="https://note.com/owlcat291/n/n1ae79dc816e8" target="_blank" rel="noopener noreferrer">IMAXの各方式の違い（OwlCat）</a></p>
 <h4>Dolby CinemaとDolby Vision+Atmos</h4>
-<p>「Dolby Cinema」では、Dolby Visionの映像とDolby Atmosの立体音響を組み合わせた2つの上映方式を比較できます。<a href="https://www.phileweb.com/sp/review/column/202610/09/3200.html" target="_blank" rel="noopener noreferrer">ドルビージャパンの担当者による解説</a>によると、Dolby Cinemaには劇場の設計にもドルビーの仕様があり、Dolby Vision+Atmosでは劇場側が客席や内装を設計します。集計は上映方式ごとに分けています。</p>
+<p>「Dolby Cinema」では、Dolby Visionの映像とDolby Atmosの立体音響を組み合わせた2つの上映方式を比較できます。<a href="https://www.phileweb.com/sp/review/column/202610/09/3200.html" target="_blank" rel="noopener noreferrer">ドルビージャパンの担当者による解説</a>によると、<a href="https://www.dolby.com/ja/experience/cinema/" target="_blank" rel="noopener noreferrer">Dolby Cinema</a>には劇場の設計にもドルビーの仕様があり、<a href="https://www.cinemasunshine.co.jp/pages/bestia_dolbyvision_atmos/" target="_blank" rel="noopener noreferrer">Dolby Vision+Atmos</a>では劇場側が客席や内装を設計します。集計は上映方式ごとに分けています。</p>
 <h4>音響</h4>
 <p>音響は各スクリーンの設備情報です。公式の施設案内を優先し、映画情報サイトの記載も参照しています。チャンネル数、音声方式、独自の音響システム名を掲載し、複数の記載は「／」で区切っています。6chは出典の表記通りです。SR・SRD・SRD-EX・DTSは資料に掲載された音声方式で、現在のデジタル上映のチャンネル数を示すものではありません。Dolby Atmosなどの利用は作品・上映回によって異なります。</p>
 </div>

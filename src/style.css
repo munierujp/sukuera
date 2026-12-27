@@ -516,6 +516,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
  #compat-controls>label:first-child{width:100%}
  #compat-controls select{min-width:0;flex:1;width:0;max-width:none}
  #compat-controls{row-gap:2px}
+ .result-summary #count{flex-basis:100%}
 }
 :root #grid .hint-key{padding:0;display:inline-grid;place-items:center;width:28px;height:28px;vertical-align:middle;flex:none;background:none;color:inherit;border:0;border-radius:50%;cursor:help}
 #grid .hint-key svg{display:block;width:17px;height:17px}

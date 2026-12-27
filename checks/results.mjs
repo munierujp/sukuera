@@ -19,6 +19,7 @@ async function checkWithoutFilm (page, layout) {
   await trigger.focus()
   await page.keyboard.press('Enter')
   await page.waitForSelector('#fit-dialog[open] #fit-film:focus')
+  assert.deepEqual(await page.$$eval('#compareFilm, #fit-film', selects => selects.map(select => select.selectedOptions[0].textContent)), ['指定なし', '指定なし'])
   assert.ok(await page.$('#fit-preview[hidden]'))
   await page.select('#fit-film', '1.85')
   await page.waitForSelector('#fit-preview:not([hidden]) #preview-originalFilm use')
@@ -142,6 +143,12 @@ export async function checkResults (page) {
   assert.deepEqual(sorted.toSorted(byName), original.toSorted(byName))
   const switchPosition = () => page.$eval('#layout-switch', el => [el.offsetLeft, el.offsetTop])
   const cardsPosition = await switchPosition()
+  if (page.viewport().width === 390) {
+    const countBottom = await page.$eval('#count', el => el.offsetTop + el.offsetHeight)
+    const orderTop = await page.$eval('#screen-order', el => el.offsetTop)
+    assert.ok(countBottom < orderTop)
+    assert.equal(orderTop, cardsPosition[1])
+  }
   assert.deepEqual(await readResults(page, 'table', total), sorted)
   assert.equal(await count(), resultCount)
   await checkPreview(page, 'tbody .fit-open')

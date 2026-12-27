@@ -12,6 +12,11 @@ const checkEffectNames = columns => {
     check(effectNames('#glossary') === expected, effect + 'の説明に方式別の呼び名を表示')
     get('#glossary form button').click()
     row.cells[index].querySelector('.proof').click()
+    get('#proof-report').click()
+    const field = '4D演出（' + effect + '）'
+    check(reportParams('information').get('entry.57076351') === field, '演出の情報提供 ' + field)
+    check(reportParams('correction').get('entry.1484164672') === field, '演出の訂正 ' + field)
+    get('#report-close').click()
     check(effectNames('#proof-box') === expected, effect + 'の出典に方式別の呼び名を表示')
     get('#proof-close').click()
   }
@@ -50,30 +55,18 @@ const checkFixedColumn = () => {
   grid.scrollLeft = 0
 }
 
+const reportParams = kind => new URL(get('#report-' + kind).href).searchParams
 const checkReport = row => {
   get('#proof-report').click()
-  const form = get('#report-correction')
-  const entries = new FormData(form)
-  check(get('#report-box').open && !form.hidden && entries.get('field') === '座席数', '座席数の訂正フォームを表示')
-  check(entries.get('theater') === 'USシネマつくば' && entries.get('screen') === 'ADMIX' && entries.get('screening_format') === 'ScreenX', '劇場とスクリーンの引き継ぎ')
-  check(entries.get('current') === row.cells[5].querySelector('.cell-value').textContent + '席', '訂正前の座席数')
-  check(!form.checkValidity(), '訂正内容・確認方法・時期は必須')
-  form.elements.correction.value = '100席 & 車いすスペース'
-  form.elements.source.value = '劇場での現地確認'
-  form.elements.checked_at.value = '2026年12月'
-  form.requestSubmit()
-  const url = new URL(get('#report-send').href)
-  check(!get('#report-preview').hidden && url.origin + url.pathname === 'https://github.com/munierujp/sukuera/issues/new', '下書きからGitHubへ')
-  check(url.searchParams.get('body') === get('#report-body').textContent && url.searchParams.get('body').includes('100席 & 車いすスペース'), '本文の引き継ぎ')
-  check(url.searchParams.get('body').includes('### 上映方式\n\nScreenX'), '選んだ上映方式を本文に表示')
-  check(!url.searchParams.has('format') && !url.searchParams.has('template'), 'プルダウンのURL指定を使わない')
-  get('#report-edit').click()
-  check(!form.hidden && form.elements.correction.value === '100席 & 車いすスペース', '編集に戻っても入力を保持')
+  const entries = reportParams('correction')
+  check(get('#report-box').open && get('#report-correction.recommended') && entries.get('entry.1484164672') === '座席数', '座席数の訂正を案内')
+  check(entries.get('entry.466080836') === 'USシネマつくば' && entries.get('entry.1312907020') === 'ADMIX' && entries.get('entry.1594034207') === 'ScreenX', '劇場とスクリーンの引き継ぎ')
+  check(entries.get('entry.192872499') === row.cells[5].querySelector('.cell-value').textContent + '席', '訂正前の座席数')
   get('#report-close').click()
   get('#proof-close').click()
   get('#request-post').click()
-  check(!form.elements.theater.value && !form.elements.correction.value, '別の報告に入力内容を残さない')
-  check(get('#report-bug').elements.page.value === '単体HTML', '単体HTMLの不具合報告')
+  check(reportParams('information').size === 0 && reportParams('correction').size === 0 && get('#report-context').hidden, '別の報告に項目を残さない')
+  check(reportParams('bug').get('entry.731562387') === '単体HTML', '単体HTMLの不具合報告')
   get('#report-close').click()
 }
 

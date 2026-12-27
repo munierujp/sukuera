@@ -134,110 +134,45 @@ function reportPage () {
   return el('grid').dataset.layout === 'cards' ? 'スクリーン一覧（カード表示）' : 'スクリーン一覧（リスト表示）'
 }
 
-/**
- * 報告する内容を切り替える。別の種類に移っても、入力途中の内容は残す。
- * @param {string} id - 表示するフォームのID
- */
-function selectReport (id) {
-  for (const button of el('report-options').children) {
-    const target = button.getAttribute('aria-controls')
-    button.setAttribute('aria-pressed', String(target === id))
-    el(target).hidden = target !== id
-  }
+// Googleフォームの事前入力用ID。質問を作り直した場合は対応するIDを更新する。
+const reportEntries = {
+  information: { theater: 1222615068, screen: 70689976, format: 1930921636, field: 57076351 },
+  correction: { theater: 466080836, screen: 1312907020, format: 1594034207, field: 1484164672, current: 192872499 },
+  bug: { page: 731562387 },
 }
 
 /**
- * 出典を開いた項目に合わせて入力欄と報告の種類を初期化する。
+ * 報告の種類ごとに、選んだ項目または表示中のページだけを引き継ぐ。
  * @param {object} [item] - 出典から引き継ぐスクリーンの掲載情報
  */
 function openReport (item) {
   const box = el('report-box')
   const values = { page: reportPage(), ...item }
-  for (const form of box.querySelectorAll('form')) {
-    form.reset()
-    for (const control of form.elements) {
-      control.setCustomValidity('')
-      if (Object.hasOwn(values, control.name))control.value = values[control.name]
+  for (const [kind, entries] of Object.entries(reportEntries)) {
+    const link = el('report-' + kind)
+    const url = new URL(link.href)
+    url.search = ''
+    for (const [key, id] of Object.entries(entries)) {
+      const value = values[key]
+      if (value)url.searchParams.set('entry.' + id, value)
     }
+    if (url.search)url.searchParams.set('usp', 'pp_url')
+    link.href = url.href
+    link.classList.toggle('recommended', kind === item?.preferred)
   }
-  selectReport(item?.confirmed ? 'report-correction' : 'report-information')
-  el('report-editor').hidden = false
-  el('report-preview').hidden = true
+  const context = el('report-context')
+  context.hidden = !item
+  context.textContent = item ? item.place + '（' + item.format + '） ／ ' + item.field : ''
   box.showModal()
   box.scrollTop = 0
 }
 
-/**
- * 選択した値も含めてGitHubで編集可能なタイトルと本文を作る。
- * @param {globalThis.HTMLFormElement} form - 入力済みの報告フォーム
- * @returns {object} Issueのタイトルと本文
- */
-function reportDraft (form) {
-  const fields = Object.fromEntries(new FormData(form))
-  const target = fields.page ?? [fields.theater, fields.screen, fields.screening_format, fields.field].filter(Boolean).join(' ')
-  const title = '【' + form.getAttribute('aria-label') + '】' + Array.from(target).slice(0, 160).join('')
-  const body = Object.entries(fields).filter(([, value]) => value.trim()).map(([name, value]) => {
-    const label = form.elements.namedItem(name).labels[0].querySelector('b').textContent
-    return '### ' + label + '\n\n' + value.trim()
-  }).join('\n\n')
-  return { title, body }
-}
-
-/**
- * GitHubに移る前に投稿予定の内容を表示する。長いURLは本文をコピーして渡す。
- * @param {globalThis.HTMLFormElement} form - 選択中の報告フォーム
- */
-function previewReport (form) {
-  const draft = reportDraft(form)
-  const link = el('report-send')
-  link.search = new URLSearchParams(draft).toString()
-  const isCopy = link.href.length > 6000
-  if (isCopy)link.search = new URLSearchParams({ title: draft.title }).toString()
-  el('report-subject').textContent = draft.title
-  el('report-body').textContent = draft.body
-  el('report-copy').hidden = !isCopy
-  el('report-feedback').textContent = ''
-  el('report-notice').textContent = isCopy
-    ? '本文が長いため、コピーしてGitHubの本文欄に貼り付けてください。タイトルはURLに含まれます。'
-    : '「GitHubで確認」を押すと、タイトルと本文をURLに含めて新しいタブを開きます。GitHubで投稿するまで公開されません。'
-  el('report-editor').hidden = true
-  el('report-preview').hidden = false
-  el('report-preview').querySelector('h3').focus()
-  el('report-box').scrollTop = 0
-}
-
-/** 報告画面の切り替えと必須項目の検査を設定する。 */
+/** ヘルプからも報告先を選べるようにする。 */
 function mountReports () {
   const box = el('report-box')
   enableBackdropClose(box)
   el('report-close').addEventListener('click', () => box.close())
   el('guide-report').addEventListener('click', () => openReport())
-  for (const button of el('report-options').children) {
-    button.addEventListener('click', () => selectReport(button.getAttribute('aria-controls')))
-  }
-  box.addEventListener('input', event => event.target.setCustomValidity(''))
-  box.addEventListener('submit', event => {
-    event.preventDefault()
-    const form = event.target
-    for (const control of form.elements) {
-      if (control.required && !control.value.trim())control.setCustomValidity('内容を入力してください。')
-    }
-    if (form.reportValidity())previewReport(form)
-  })
-  el('report-edit').addEventListener('click', () => {
-    el('report-preview').hidden = true
-    el('report-editor').hidden = false
-    box.querySelector('[aria-pressed="true"]').focus()
-    box.scrollTop = 0
-  })
-  el('report-copy').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(el('report-body').textContent)
-      el('report-feedback').textContent = '本文をコピーしました。'
-    } catch {
-      el('report-feedback').textContent = '本文を選択してコピーしてください。'
-    }
-  })
 }
 
 /** 各ページで共通のヘルプを開く。 */
@@ -635,12 +570,13 @@ $('proof-report').addEventListener('click', () => {
   if (index === 5)current += '席'
   if (index === 7 && value.includes('×'))current += ' m'
   openReport({
+    place: $('proofPlace').textContent,
     theater: cells[venueIndex],
     screen: cells[3],
-    screening_format: cells[formatIndex],
-    field: headers[index],
+    format: cells[formatIndex],
+    field: isEffect(index) ? '4D演出（' + headers[index] + '）' : headers[index],
     current,
-    confirmed: !isIncomplete(index, value),
+    preferred: isIncomplete(index, value) ? 'information' : 'correction',
   })
 })
 $('proof-close').addEventListener('click', () => proof.close())

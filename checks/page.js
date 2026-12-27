@@ -95,6 +95,38 @@ const checkCounts = () => {
   check(coverage.querySelector('time[datetime]').textContent.includes('最終確認日'), '内訳に最終確認日を表示')
 }
 
+const checkLiveFilters = layout => {
+  const total = get('#count')
+  const initial = total.textContent
+  for (const display of ['cards', 'table']) {
+    layout(display)
+    const trigger = get(display === 'cards' ? '#field-filters .filter:nth-child(3)' : 'thead th:nth-child(3) .column-filter')
+    trigger.click()
+    get('#clear').click()
+    check(!get('#empty').hidden && total.textContent === '0館・0スクリーン', 'クリア直後に該当なし')
+    const tokyo = get('#list input[value="東京都"]')
+    tokyo.focus()
+    const top = get('#list').scrollTop
+    tokyo.click()
+    const first = total.textContent
+    check(get('#empty').hidden && first !== initial, '個別選択を即時反映')
+    check(document.activeElement === tokyo && get('#list').scrollTop === top, '候補のフォーカスと位置を維持')
+    const find = get('#find')
+    find.value = '神奈川'
+    find.dispatchEvent(new Event('input'))
+    get('#all').click()
+    check(total.textContent !== first && !get('#panel').hidden, '検索結果を追加してもパネルを維持')
+    check(get('#panel-count').textContent === total.textContent, 'パネルに該当件数を表示')
+    get('#clear').click()
+    check(total.textContent === first, '検索結果のクリアで非表示の選択を維持')
+    document.body.click()
+    check(get('#panel').hidden && total.textContent === first, '外側を押しても条件を維持')
+    trigger.click()
+    get('#remove-filter').click()
+    check(total.textContent === initial, '絞り込み解除で全件表示')
+  }
+}
+
 const checkFormatHelp = (layout, query) => {
   for (const display of ['cards', 'table']) {
     layout(display)
@@ -117,6 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const layout = value => get(`#layout-switch [data-layout="${value}"]`).click()
     const query = get('#q')
     checkCounts()
+    checkLiveFilters(layout)
     checkFormatHelp(layout, query)
     get('#theme-toggle').click()
     check(!get('#theme-menu').hidden, 'テーマメニューを開く')
@@ -159,11 +192,11 @@ document.addEventListener('DOMContentLoaded', () => {
     get('thead th:nth-child(2) .column-filter').click()
     check(get('#list').textContent.includes('USシネマ'), 'グループ名を選択肢に表示')
     check(!get('#list img'), 'グループの選択肢に画像を表示しない')
-    get('#cancel').click()
+    get('#panel-close').click()
     get('thead th:nth-child(7) .column-filter').click()
     const choices = Array.from(document.querySelectorAll('#list label'), label => label.textContent)
     check(choices.every((value, i) => !value.startsWith('未確認') || i === choices.length - 1), '未確認はフィルターの末尾')
-    get('#cancel').click()
+    get('#panel-close').click()
     get('button[data-view="fx"]').click()
     checkFixedColumn()
     const effects = '雨 嵐 煙 雪 水 熱風 フラッシュ 香り バブル 耳・首元への風 足元への刺激 背中への刺激'

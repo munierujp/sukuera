@@ -4,7 +4,7 @@
       "count": 8
     },
     "unicorn/no-top-level-assignment-in-function": {
-      "count": 18
+      "count": 17
     },
     "unicorn/prefer-observer-apis": {
       "count": 3

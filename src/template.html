@@ -111,7 +111,7 @@ THEME_JS</script>
 <div role="group" aria-label="作品に合わせて一括選択"><button type="button" data-shape="1.85">ビスタ作品向け</button><button type="button" data-shape="2.39">シネスコ作品向け</button></div>
 <small id="ratio-help"></small></div><input type="search" id="find" placeholder="候補を検索" aria-label="候補を検索">
 <div class="bar"><button id="all">全選択</button><button id="clear">クリア</button><small id="selected"></small></div>
-<div id="list"></div><footer><button type="button" id="remove-filter" hidden>絞り込み解除</button><button id="cancel">キャンセル</button><button id="apply">適用</button></footer></section>
+<div id="list"></div><footer><span id="panel-count"></span><button type="button" id="remove-filter" hidden>絞り込み解除</button><button type="button" id="panel-close">閉じる</button></footer></section>
 <dialog id="guide" aria-labelledby="helpTitle" closedby="any">
 <form method="dialog"><h2 id="helpTitle">ヘルプ</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
 <section><h2>スクエラとは</h2>
@@ -130,7 +130,7 @@ FORMAT_TOTALS
 <p>「すべて」では全方式に共通する項目を比較できます。上映方式のボタンを選ぶと、その方式に特有の項目も表示されます。</p>
 <h4>複数の条件で探す</h4>
 <ol><li>リストでは列名か漏斗アイコン、カードでは一覧上部のフィルターを押します。</li>
-<li>候補を選んで「適用」を押します。リストとカードを切り替えても条件は残ります。</li></ol>
+<li>候補の選択はすぐに反映されます。続けて複数の候補を選べます。パネルを閉じても選択は残ります。リストとカードで条件は共通です。</li></ol>
 <p>同じ項目の候補はどれかに、別の項目の条件はすべてに一致するスクリーンを表示します。たとえば東京都と千葉県を選び、上映方式でScreenXを選ぶと、両都県のScreenXを探せます。</p>
 <h4>作品の比率で絞り込む</h4>
 <p>「正面スクリーン比率」で「ビスタ作品向け」か「シネスコ作品向け」を選べます。中間の比率は、作品全体を映したときに余白が少ないほうに含めます。</p>

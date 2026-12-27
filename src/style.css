@@ -147,8 +147,6 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
 .f6{--format-bg:#0095d5;--format-ink:#001018} /* MX4D */
 :is(#grid,#list) strong{background:var(--format-bg);color:var(--format-ink)}
 #list strong{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
-#fx-help,#imax-help{font-size:13px;line-height:1.8;margin:8px 0 12px}
-#dolby-help{font-size:13px;margin:8px 0 12px;line-height:1.8}
 #grid[data-mode="dolby"] tr>:is(:nth-last-child(3),:nth-last-child(2)){display:none}
 #grid[data-mode="dolby"] tr>:nth-child(n+3){padding-inline:5px}
 #cards .card-location{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;min-width:0}
@@ -290,7 +288,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 .site-footer nav a{display:grid;place-items:center;color:inherit;width:44px;height:44px;border-radius:50%}
 .site-footer nav a:is(:hover,:focus-visible){background:color-mix(in srgb,currentcolor 10%,transparent)}
 .site-footer nav a:focus-visible{outline:2px solid currentcolor}
-#dolby-help a{display:inline-block;font-weight:600}
 #seat-access a{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:34px;font-weight:650}
 #panel.ratio-menu{width:min(380px,calc(100vw - 20px));max-height:min(630px,94dvh)}
 #film-choices>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -302,8 +299,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #proof-box h2{font-size:19px;margin:8px 0 3px}
 #ratios>p{font-size:13px;line-height:1.7;margin:6px 0}
 #ratios p{font-size:12px;opacity:.86;margin:7px 0 0}
-#fx-help p,#imax-help p{margin:.3em 0}
-#dolby-help p{margin:.3em 0}
 #proof-box p{margin:6px 0;font-size:13px}
 #report-box{color:inherit;background:white;width:min(560px,94vw);max-height:90dvh;padding:20px;border:1px solid var(--control-border);border-radius:14px;box-shadow:0 14px 54px #0003;overflow-wrap:anywhere;overscroll-behavior:contain}
 #report-box::backdrop{background:#08121d80}
@@ -580,6 +575,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid .column-filter .funnel{width:17px;height:17px;flex:none;opacity:.85}
 #grid th .col-actions .hint-key{margin-left:0}
 :root #grid th .head-term+.hint-key{margin-left:0}
+#grid:not([data-mode="dolby"]) th:nth-child(5) .hint-key{display:none}
 #grid th.filterable .head-term .prefix{line-height:1.25}
 #panel #list{overscroll-behavior:contain;scrollbar-gutter:stable}
 #panel #list label span{flex:none}

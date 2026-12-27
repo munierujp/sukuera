@@ -215,14 +215,18 @@ function screenDiagram (ratio) {
   return 'M15 ' + (33 - height / 2) + 'h' + width + 'v' + height + 'H15Z'
 }
 const definitions = {
-  6: ['正面スクリーンの幅と高さの比率です。IMAXは設備が対応する最大上映比率を示します。長方形は横幅をそろえて形を比較したもので、実際の大きさは「正面スクリーンサイズ」で確認できます。', [
+  [formatIndex]: ['「Dolby Cinema」では、Dolby Visionの映像とDolby Atmosの立体音響を組み合わせた2つの上映方式を比較できます。', [
+    ['Dolby Cinema', '客席や内装など、劇場の設計にもドルビーの仕様があります。'],
+    ['Dolby Vision+Atmos', '劇場が独自に設計したシアターに両技術を導入します。三郷の「BESTIA」もこの方式です。']
+  ]],
+  6: ['正面スクリーンの幅と高さの比率です。IMAXは設備が対応する最大上映比率を示すため、スクリーンの実寸比とは異なる場合があります。長方形は横幅をそろえて形を比較したもので、実際の大きさは「正面スクリーンサイズ」で確認できます。', [
     ['ビスタ（FLAT）', '約1.85:1。シネスコより縦方向に余裕があります。', screenDiagram(1.85)],
     ['シネスコ', '約2.39:1。ビスタより横長です。', screenDiagram(2.39)],
     ['その他の比率', '数値は高さを1としたときの幅です。'],
     ['1.43:1', 'IMAXレーザー／GTテクノロジーで上映できる最大の画角です。対応作品では1.90:1より上下に映像が広がります。', screenDiagram(1.43)],
     ['1.90:1', 'IMAXレーザーとIMAXデジタルシアターで上映できる最大の画角です。GTでも上映できます。', screenDiagram(1.9)]
   ], '「作品との相性」を選ぶと、作品全体を映した場合の映像を青、黒帯を黒で示します。'],
-  7: ['正面のスクリーンを幅 × 高さの順にメートルで表示しています。左右の投影面は含みません。', [
+  7: ['正面のスクリーンを幅 × 高さの順にメートルで表示しています。左右の投影面は含みません。「約」は概算です。', [
     ['幅 × 高さ', '例えば 16.0×8.6 は幅16.0 m、高さ8.6 mです。作品によって実際に映像が出る範囲は変わります。']
   ]],
   [sideTypeIndex]: ['側面の素材と投影機による、スクエラ独自の分類です。', [
@@ -1046,12 +1050,13 @@ function makeCard (r) {
       const { childNodes } = link || cell
       for (const child of childNodes) if (!child.classList?.contains('compat'))value.append(child.cloneNode(true))
     }
+    if (i === formatIndex && isDolby(r.cells[i]))item.append(hintKey(i))
     parent.append(item)
   }
   const top = part(card, 'div', 'card-top')
   const location = part(top, 'span', 'card-location')
   location.append(r.cells[groupIndex], prefectureBadge(r.cells[prefIndex]))
-  field(top, 4)
+  field(top, formatIndex)
   const venue = r.el.cells[venueIndex].querySelector('.venue-links').cloneNode(true)
   venue.querySelector('.theater').classList.replace('theater', 'card-theater')
   part(card, 'h2').append(venue)
@@ -1634,11 +1639,8 @@ $('cancel').addEventListener('click', () => closePanel()); $('reset').addEventLi
  */
 function setView (mode) {
   closePanel(false); viewGrid.dataset.mode = mode
-  $('dolby-help').hidden = mode !== 'dolby'
-  $('imax-help').hidden = mode !== 'imax'
   buttons.get(videoIndex).hidden = mode !== 'imax'
   $('fx-filters').hidden = mode !== 'fx'
-  $('fx-help').hidden = mode !== 'fx'
   for (const btn of document.querySelectorAll('[data-view]')) {
     const isOn = btn.dataset.view === mode; btn.classList.toggle('active', isOn); btn.setAttribute('aria-pressed', String(isOn))
   }

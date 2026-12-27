@@ -95,11 +95,29 @@ const checkCounts = () => {
   check(coverage.querySelector('time[datetime]').textContent.includes('最終確認日'), '内訳に最終確認日を表示')
 }
 
+const checkFormatHelp = (layout, query) => {
+  for (const display of ['cards', 'table']) {
+    layout(display)
+    const top = query.getBoundingClientRect().top
+    for (const mode of ['sx', 'fx', 'imax', 'dolby']) {
+      get(`button[data-view="${mode}"]`).click()
+      check(query.getBoundingClientRect().top === top, display + 'で検索欄の位置を維持 ' + mode)
+    }
+    const hint = get(display === 'cards' ? '#cards .card-top .hint-key' : 'thead th:nth-child(5) .hint-key')
+    check(hint.getClientRects().length, '上映方式の説明ボタンを表示')
+    hint.click()
+    check(get('#explain').textContent.includes('Dolby Vision+Atmos'), 'Dolbyの2方式を説明')
+    get('#glossary form button').click()
+    get('button[data-view="base"]').click()
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   try {
     const layout = value => get(`#layout-switch [data-layout="${value}"]`).click()
     const query = get('#q')
     checkCounts()
+    checkFormatHelp(layout, query)
     get('#theme-toggle').click()
     check(!get('#theme-menu').hidden, 'テーマメニューを開く')
     get('#theme-menu button[value="dark"]').click()

@@ -305,6 +305,15 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         await page.waitForSelector('#' + id + ':focus')
         assert.equal(new URL(page.url()).hash, '#' + id)
       }
+      for (const hash of ['', '#examples-title']) {
+        const href = '/simulator/' + hash
+        await page.click('#help a[href="' + href + '"]')
+        await page.waitForSelector('#ratios', { visible: true })
+        assert.equal(page.url(), origin + href)
+        if (hash) await page.waitForFunction(() => document.querySelector('#examples-title').getBoundingClientRect().top < globalThis.innerHeight)
+        await page.goBack()
+        await page.waitForSelector('#help')
+      }
     })
 
     await t.test(width + 'pxで全件の追加表示・再検索・相性順をリストとカードで照合する', async context => {

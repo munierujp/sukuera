@@ -96,6 +96,8 @@ export function renderTemplate (template, values) {
 export function build (output = nodePath.join(root, 'build')) {
   const { values, rows, screens, dates } = comparisonData()
   const template = comparisonTemplate()
+    .replace('href="/simulator/"', 'href="#ratios"')
+    .replace('href="/simulator/#examples-title"', 'href="#examples-title"')
     .replace('BRAND_ICON', () => readFileSync(nodePath.join(root, 'public/favicon.svg')).toString('base64'))
     .replace('SITE_CSS', () => read('src/style.css') + read('src/help.css'))
     .replace('THEME_JS', () => read('src/theme.js'))

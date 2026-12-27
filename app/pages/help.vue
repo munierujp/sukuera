@@ -12,12 +12,23 @@ useHead({
   link: [{ rel: 'canonical', href: url }],
 })
 useSeoMeta({ description, ogTitle: title, ogDescription: description, ogUrl: url, twitterTitle: title, twitterDescription: description })
+
+// 生成した本文の内部リンクでも一覧の絞り込みを保つ。
+const router = useRouter()
+function openSimulator(event: MouseEvent) {
+  if (event.defaultPrevented || !(event.target instanceof Element)) return
+  const link = event.target.closest('a[href^="/simulator/"]')
+  if (!(link instanceof HTMLAnchorElement)) return
+  event.preventDefault()
+  return router.push(link.pathname + link.hash)
+}
 </script>
 
 <template>
   <main
     id="help"
     tabindex="-1"
+    @click.left.exact="openSimulator"
   >
     <h2>ヘルプ</h2>
     <!-- 単体版と共有するビルド時生成の本文のみ。 -->

@@ -509,6 +509,16 @@ function mountGuide () {
     const link = event.target.closest('a[href^="#"]')
     if (!link) return
     event.preventDefault()
+    // 単体版のシミュレーターと上映例はヘルプの外にある。
+    if (link.hash === '#ratios' || link.hash === '#examples-title') {
+      guide.close()
+      const ratios = el('ratios')
+      ratios.open = true
+      const target = link.hash === '#ratios' ? ratios.querySelector('summary') : el('examples-title')
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'start' })
+      return
+    }
     const heading = guide.querySelector(link.hash)
     heading.focus({ preventScroll: true })
     heading.scrollIntoView({ block: 'start' })

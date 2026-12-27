@@ -121,7 +121,18 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     }
     await page.goto(origin, { waitUntil: 'networkidle2' })
     await key('Tab', '.skip-link')
+    const checkStickyHeader = async selector => {
+      assert.ok(await page.$eval(selector, target => {
+        const top = target.getBoundingClientRect().top
+        return top >= document.querySelector('.site-header').getBoundingClientRect().bottom && top < globalThis.innerHeight
+      }), selector + 'がヘッダーの下に表示される')
+      assert.ok(await page.evaluate(() => {
+        globalThis.scrollTo(0, 100)
+        return globalThis.scrollY > 0 && document.querySelector('.site-header').getBoundingClientRect().top === 0
+      }), 'スクロール後もヘッダーを上部に固定')
+    }
     await key('Enter', '#grid')
+    await checkStickyHeader('#grid')
     await page.click('#layout-switch [data-layout="table"]')
     const trigger = 'thead th:first-child .column-filter'
     await page.focus(trigger)
@@ -147,6 +158,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await page.goto(origin + '/simulator/', { waitUntil: 'networkidle2' })
     await key('Tab', '.skip-link')
     await key('Enter', '#ratios')
+    await checkStickyHeader('#ratios')
   })
 
   await t.test('白枠を固定して映像を上下・左右に移動できる', async context => {

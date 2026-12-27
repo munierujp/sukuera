@@ -84,24 +84,24 @@
   }
 }
 
-/* ヘルプでは章を移動してもタブと見出しが重ならないようにする。 */
+/* ページ内リンクの移動先が固定ヘッダーに隠れないようにする。 */
 @media screen and (height >= 480px) {
-  html:has(#help) {
-    --help-header-height: 104px;
+  html {
+    --site-header-height: 104px;
 
-    scroll-padding-top: var(--help-header-height);
+    scroll-padding-top: var(--site-header-height);
   }
 
-  .comparison-page:has(#help) > .site-header {
+  .site-header {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 5;
     padding-top: 8px;
     margin-top: -8px;
     background: #f8f8f8;
   }
 
-  :root[data-theme="dark"] .comparison-page:has(#help) > .site-header {
+  :root[data-theme="dark"] .site-header {
     background: #151515;
   }
 }

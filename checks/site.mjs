@@ -436,10 +436,11 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(blankCorrection.href, 'https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform')
       const bugReport = await reportUrl('bug')
       assert.equal(bugReport.href, 'https://docs.google.com/forms/d/e/1FAIpQLScX5puNfoSlEt_ayt93AHjQW8ysrpYBRibG74xHWah4QfjUBg/viewform')
+      const linksFor = id => page.$$eval('#help #' + id + ' ~ ul a', links =>
+        links.map(link => [link.href, link.target, link.relList.contains('noreferrer')]))
       const checkReportOptions = async () => {
-        const options = await page.$$eval('#help #report-options a', links =>
-          links.map(link => [link.href, link.target, link.relList.contains('noreferrer')]))
-        assert.deepEqual(options, [[blankInfo.href, '_blank', true], [blankCorrection.href, '_blank', true], [bugReport.href, '_blank', true]])
+        assert.deepEqual(await linksFor('report'), [[blankInfo.href, '_blank', true], [blankCorrection.href, '_blank', true]])
+        assert.deepEqual(await linksFor('bug-report'), [[bugReport.href, '_blank', true]])
       }
       await checkReportOptions()
       await page.goBack()

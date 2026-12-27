@@ -44,7 +44,7 @@
 .help-layout .mapnote li>:first-child{display:grid;place-items:center;height:24px;margin:0;justify-self:center}
 .help-layout .mapnote :is(.source-icon,.seat-icon){width:18px;height:18px}
 
-.help-toc>ul>li:is(:first-child,:last-child){grid-column:1/-1}
+.help-toc>ul>li:first-child{grid-column:1/-1}
 .help-toc>ul>li>a{font-weight:700}
 .help-toc ul ul{border-inline-start:2px solid var(--divider);padding-inline-start:12px;margin-inline-start:4px}
 .help-layout a:hover{text-decoration-thickness:2px}

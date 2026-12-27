@@ -33,7 +33,7 @@ Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映�
 - [掲載情報の訂正](https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform) — 座席数やスクリーン比率などの誤り
 - [不具合報告](https://docs.google.com/forms/d/e/1FAIpQLScX5puNfoSlEt_ayt93AHjQW8ysrpYBRibG74xHWah4QfjUBg/viewform) — スクエラの表示や操作に関する問題
 
-スクエラのヘルプにある[「情報提供・訂正・不具合報告」](https://sukuera.munieru.app/help/#report)からもフォームを選べます。各項目の出典では「情報提供」「誤りを報告」から該当するフォームが直接開きます。劇場名・スクリーン・上映方式・対象項目が入力され、訂正の場合は現在の掲載内容も入ります。
+スクエラのヘルプにある[「情報提供・訂正」](https://sukuera.munieru.app/help/#report)と[「不具合報告」](https://sukuera.munieru.app/help/#bug-report)からもフォームを選べます。各項目の出典では「情報提供」「誤りを報告」から該当するフォームが直接開きます。劇場名・スクリーン・上映方式・対象項目が入力され、訂正の場合は現在の掲載内容も入ります。
 
 ## 開発・参加方法
 

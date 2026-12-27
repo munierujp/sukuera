@@ -60,13 +60,54 @@ test('検索向けの案内に公開する2ページの正規URLだけを含め�
 })
 
 test('Nuxtの静的出力をChromeで操作する', async t => {
-  const server = createServer((req, res) => serve(req, res, { public: '.output/public' }))
+  const server = createServer((req, res) => serve(req, res, {
+    public: '.output/public',
+    // GitHub Pagesと同様にindex.htmlへのリクエストをそのまま返す。
+    cleanUrls: !req.url.split('?', 1)[0].endsWith('/index.html'),
+  }))
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(() => server.close())
   const origin = 'http://127.0.0.1:' + server.address().port
   const browser = await launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' })
   t.after(() => browser.close())
+
+  await t.test('初期表示でURLを正規化し、旧ページからもクエリとハッシュを引き継ぐ', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    const errors = []
+    page.on('pageerror', error => { errors.push(error.message) })
+    page.on('console', message => {
+      if (/hydration|mismatch/i.test(message.text())) errors.push(message.text())
+    })
+    const suffix = '?format=imax&test=a%2Fb#content'
+    for (const path of ['/index.html', '/simulator', '/simulator/index.html', '/aspect-ratio/', '/aspect-ratio/index.html']) {
+      const target = path === '/index.html' ? '/' : '/simulator/'
+      const requests = []
+      const record = request => {
+        if (request.isNavigationRequest()) requests.push(new URL(request.url()).pathname)
+      }
+      page.on('request', record)
+      await page.goto(origin + path + suffix, { waitUntil: 'networkidle0' })
+      page.off('request', record)
+      // Vue Routerは %2F を / に戻すため、クエリは復号した値で比較する。
+      const actual = new URL(page.url())
+      const expected = new URL(target + suffix, origin)
+      assert.equal(actual.origin + actual.pathname, origin + target, path)
+      assert.deepEqual([...actual.searchParams], [...expected.searchParams], path)
+      assert.equal(actual.hash, expected.hash, path)
+      assert.equal(await page.$eval('.skip-link', link => link.hash), target === '/' ? '#grid' : '#ratios')
+      assert.deepEqual(requests, path.startsWith('/aspect-ratio/') ? [path, target] : [path])
+      assert.ok(await page.$(target === '/' ? '#grid' : '#filmRatio option'))
+      assert.deepEqual(errors, [])
+    }
+    await page.setJavaScriptEnabled(false)
+    await page.goto(origin + '/index.html')
+    assert.ok(await page.$('#grid'))
+    await page.goto(origin + '/aspect-ratio/', { waitUntil: 'networkidle0' })
+    assert.equal(page.url(), origin + '/simulator/')
+    assert.ok(await page.$('#ratios'))
+  })
 
   await t.test('スキップリンク、絞り込み、出典をキーボードで操作して元の位置に戻る', async context => {
     const page = await browser.newPage()
@@ -179,6 +220,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       page.setDefaultTimeout(6000)
       await page.goto(origin, { waitUntil: 'networkidle2' })
       const checkUrl = async path => {
+        assert.equal(new URL(page.url()).pathname, '/' + path)
         const expected = new URL(path, PUBLIC_BASE).href
         await page.waitForSelector(`link[rel="canonical"][href="${expected}"]`)
         assert.deepEqual(await page.$$eval('link[rel="canonical"]', links => links.map(el => el.href)), [expected])
@@ -315,7 +357,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(await page.$eval('#guide section:first-of-type p', el => el.textContent), summary)
       await page.keyboard.press('Escape')
       await page.select('#compareFilm', '2.08')
-      await page.click('nav a[href="/simulator"]')
+      await page.click('nav a[href="/simulator/"]')
       await page.waitForSelector('#filmRatio option')
       assert.equal(await page.$eval('#filmRatio', el => el.value), '1.85')
       await checkUrl('simulator/')
@@ -338,7 +380,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await checkUrl('')
       assert.equal(await page.$eval('#cards .card-theater', el => el.textContent), 'USシネマつくば')
       assert.equal(await page.$eval('#compareFilm', el => el.value), '2.08')
-      await page.click('nav a[href="/simulator"]')
+      await page.click('nav a[href="/simulator/"]')
       await page.waitForSelector('#filmRatio option')
       assert.equal(await page.$eval('#filmRatio', el => el.value), '2.39')
       assert.equal(await page.$eval('#screenRatio', el => el.value), '1.85')

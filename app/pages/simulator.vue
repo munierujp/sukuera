@@ -3,6 +3,8 @@ import { PUBLIC_BASE, siteName } from '../../src/metadata.mjs'
 import { mountRatios } from '../../generated/shared.mjs'
 import ratios from '../../generated/ratios.html?raw'
 
+definePageMeta({ path: '/simulator/' })
+
 const title = '見え方シミュレーター｜' + siteName
 const description = '作品と映画館のスクリーンの比率を選んで、黒帯の位置や映像がカットされる範囲を図で比較できます。ScreenX・ULTRA 4DXの見え方も確認できます。'
 const url = new URL('simulator/', PUBLIC_BASE).href

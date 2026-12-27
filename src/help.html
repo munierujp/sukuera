@@ -44,7 +44,7 @@
 HELP_INTRODUCTION
 <div id="coverage" tabindex="-1">
 <h4>上映方式別のスクリーン数</h4>
-<div class="coverage-summary"><b>全国VENUECOUNT館・SCREENCOUNTスクリーン</b><time datetime="LASTCHECKISO">最終確認日　LASTCHECKDATE</time></div>
+<div class="coverage-summary"><b>掲載数　VENUECOUNT館・SCREENCOUNTスクリーン</b><time datetime="LASTCHECKISO">最終確認日　LASTCHECKDATE</time></div>
 <dl>
 FORMAT_TOTALS
 </dl>
@@ -84,6 +84,7 @@ FORMAT_TOTALS
 </tbody>
 </table>
 <h5>絞り込みの解除</h5>
+<p>一覧上部で「すべて」に戻しても、都道府県などの絞り込み条件は残ります。</p>
 <p>条件を外したい項目のフィルターを開き、「絞り込み解除」を押します。ほかの項目の条件は残ります。</p>
 <p>「クリア」は候補の選択をすべて外すため、一覧の表示が0件になります。</p>
 <h5>並べ替え</h5>
@@ -103,7 +104,7 @@ FORMAT_TOTALS
 <section>
 <h3 id="comparison" tabindex="-1">見え方を比較する</h3>
 <h4 id="compatibility" tabindex="-1">作品との相性</h4>
-<p>「作品の比率」を選ぶと、映像全体が正面スクリーンを占める割合が分かります。比率が同じなら相性は100%です。</p>
+<p>「作品の比率」を選ぶと、映像全体が正面スクリーンを占める割合が分かります。黒帯が少ないほど相性は高く、比率が同じなら100%です。スクリーンの大きさや画質・音質は評価に含みません。</p>
 <p>作品の比率は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</p>
 <p>「相性が良い順」は黒帯の割合が小さい順で、未確認は末尾です。側面は計算に含めず、IMAXは最大上映比率を使います。</p>
 <p>「正面スクリーン比率」の「ビスタ作品向け」「シネスコ作品向け」では、中間の比率を黒帯が少ないほうに含めます。</p>
@@ -125,7 +126,7 @@ FORMAT_TOTALS
 </div>
 </figure>
 <p>黒帯率はスクリーンの余白、カット率は元の映像が白枠からはみ出す割合です。この例の相性は100% − 22.6% ＝ <b>77.4%</b>です。</p>
-<p>一覧の「見え方」で選んだ比率は、一覧やシミュレーターには影響しません。</p>
+<p>一覧の「見え方」を押すと、そのスクリーンでの黒帯や映像がカットされる範囲を確認できます。ここで選んだ作品の比率は、この画面だけに反映されます。</p>
 <h4 id="simulation" tabindex="-1">見え方シミュレーター</h4>
 <p><a href="/simulator/">見え方シミュレーター</a>のサンプル画像では、作品と正面スクリーンの比率を選べます。入れ替えボタンSWAP_ICONを押すと、2つの比率が入れ替わります。</p>
 <p>図はアスペクト比に基づく目安です。実際に映る範囲や切り出し位置は、作品・劇場・シーンによって異なります。<a href="/simulator/#examples-title">実際の上映例</a>もご覧ください。</p>
@@ -195,7 +196,8 @@ FORMAT_TOTALS
 <dt><i class="status neutral">共通</i></dt><dd>方式・系列の案内のみで、劇場ごとの対応は未確認です。</dd>
 <dt><i class="status caution">休止情報</i></dt><dd>休止の報告後、再開を確認できていません。</dd>
 </dl>
-<p>館別の案内や導入資料、記事、鑑賞記が食い違う場合は「未確認」です。ユナイテッド・シネマの雪とバブルは公式の例外一覧を反映しています。現在の稼働状況は劇場にご確認ください。</p>
+<p>館別の案内や導入資料、記事、鑑賞記が食い違う場合は「未確認」です。ユナイテッド・シネマの雪とバブルは公式の例外一覧を反映しています。</p>
+<p>劇場が対応している演出でも、作品によっては使われないことがあります。現在の稼働状況は劇場にご確認ください。</p>
 <h5>方式別の呼び名</h5>
 <p>4DXにはULTRA 4DXも含みます。「-」はその方式にない演出です。</p>
 <table class="help-table help-effects">
@@ -219,7 +221,7 @@ FORMAT_TOTALS
 <p>4DXの「雨」は上から降る水滴、「水」は顔や体にかかるミストです。「嵐」は風と水を組み合わせた演出で、「バブル」はシャボン玉です。</p>
 <p>一覧では、劇場や上映方式によって対応が分かれる演出に絞っています。次の4種類は両方式で案内されており、掲載劇場で非対応と確認できた例はありません。</p>
 <table class="help-table help-effects">
-<caption>両方式に共通する演出</caption>
+<caption>4DX・MX4Dの両方にある演出</caption>
 <thead><tr><th scope="col">スクエラ</th><th scope="col">4DX</th><th scope="col">MX4D</th></tr></thead>
 <tbody>
 <tr><th scope="row">風</th><td>風</td><td>ウインド</td></tr>

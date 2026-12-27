@@ -123,7 +123,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     for (const layout of ['table', 'cards']) {
       await page.tap('#layout-switch [data-layout="' + layout + '"]')
       const root = layout === 'table' ? '#grid table' : '#cards'
-      for (const control of ['.venue-actions a', '.screen-link', '.seatmap', '.review-link', '.proof', '.hint-key']) {
+      for (const control of ['.venue-actions a', '.screen-link', '.seatmap', '.review-link', '.proof', '.hint-key', '.fit-open']) {
         await checkSize(root + ' ' + control)
       }
       for (const group of ['.venue-actions', '.room-links']) {

@@ -8,6 +8,51 @@ const screens = entries.map(entry => screen(entry))
 const initialCount = new Set(screens.map(([name]) => name)).size + '館・' + screens.length + 'スクリーン'
 
 /**
+ * 一覧で作品を選ぶ前に、ダイアログだけで上映イメージを試す。
+ * @param {import('puppeteer-core').Page} page - 一覧のページ
+ * @param {string} layout - 表示形式
+ */
+async function checkWithoutFilm (page, layout) {
+  const root = layout === 'cards' ? '#cards' : 'tbody'
+  assert.ok(!await page.$(root + ' .compat-value'))
+  const trigger = await page.$(root + ' .fit-open')
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+  await page.waitForSelector('#fit-dialog[open] #fit-film:focus')
+  assert.ok(await page.$('#fit-preview[hidden]'))
+  await page.select('#fit-film', '1.85')
+  await page.waitForSelector('#fit-preview:not([hidden]) #preview-originalFilm use')
+  assert.match(await page.$eval('#fit-description', el => el.textContent), /相性 .*%/)
+  await page.click('#fit-dialog button')
+  assert.equal(await page.$eval('#compareFilm', el => el.value), '')
+  assert.ok(await trigger.evaluate(el => document.activeElement === el))
+}
+
+/**
+ * 絞り込み・並べ替え後の見え方ボタンにキーボードで戻れることを確認する。
+ * @param {import('puppeteer-core').Page} page - 一覧のページ
+ * @param {string} selector - 表示中の見え方ボタン
+ */
+async function checkPreview (page, selector) {
+  const buttons = await page.$$(selector)
+  const trigger = buttons[Math.floor(buttons.length / 2)]
+  await trigger.evaluate(el => {
+    el.scrollIntoView({ block: 'center', inline: 'center' })
+    el.focus()
+  })
+  const position = () => page.$eval('#grid', grid => [globalThis.scrollY, grid.scrollTop, grid.scrollLeft])
+  const before = await position()
+  await page.keyboard.press('Enter')
+  await page.waitForSelector('#fit-dialog[open] #preview-originalFilm use')
+  assert.ok(await page.$eval('#fit-dialog', dialog => dialog.scrollWidth <= dialog.clientWidth))
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('#fit-dialog:not([open])')
+  assert.ok(await trigger.evaluate(el => document.activeElement === el))
+  assert.deepEqual(await position(), before)
+  assert.equal(await page.$eval('#screen-order', select => select.value), 'best')
+}
+
+/**
  * 実際に末尾までスクロールし、追加表示された分も含めて順序を取得する。
  * @param {import('puppeteer-core').Page} page - 一覧のページ
  * @param {string} layout - リストまたはカード
@@ -52,6 +97,7 @@ export async function checkResults (page) {
   for (const layout of ['cards', 'table']) {
     assert.equal(await count(), initialCount)
     assert.deepEqual(await readResults(page, layout, screens.length), screens)
+    await checkWithoutFilm(page, layout)
   }
 
   const seats = 'th:nth-child(6) .sort-column'
@@ -93,10 +139,12 @@ export async function checkResults (page) {
   assert.deepEqual(await readResults(page, 'cards', total), original)
   await page.select('#screen-order', 'best')
   const sorted = await readResults(page, 'cards', total)
+  await checkPreview(page, '#cards .fit-open')
   assert.notDeepEqual(sorted, original)
   assert.deepEqual(sorted.toSorted(byName), original.toSorted(byName))
   assert.deepEqual(await readResults(page, 'table', total), sorted)
   assert.equal(await count(), resultCount)
+  await checkPreview(page, 'tbody .fit-open')
   assert.ok(await page.$('th.fit-col[aria-sort="descending"]'))
   assert.ok(await page.$('#screen-order[hidden]'))
   await page.click('th.fit-col button')

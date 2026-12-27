@@ -178,6 +178,45 @@ const checkFormatHelp = (layout) => {
   }
 }
 
+const checkPreview = (statsFor, screen) => {
+  statsFor('シネスコ').querySelector('button').click()
+  check(get('#fit-description').textContent.includes('2.39:1'), '正面の比率を表示')
+  check(get('#fit-film').value === '1.85', '一覧の選択を引き継ぐ')
+  check(get('#preview-fitResult .bars').textContent === '左右に黒帯 22.6%', '左右に黒帯')
+  check(get('#preview-fillResult .cut').textContent === '上下をカット 22.6%', '上下をカット')
+  check(get('#preview-fitResult small').textContent === '左右各 11.3%', '片側の黒帯率')
+  check(get('#preview-fillResult small').textContent === '上下各 11.3%', '片側のカット率')
+  check(get('#preview-originalFilm use').getAttribute('href') === '#sxLandscape', 'シミュレーターと同じ元映像')
+  check(get('#preview-crop-film .cutMask'), 'カット部分を表示')
+  get('#fit-film').value = '2.39'
+  get('#fit-film').dispatchEvent(new Event('change'))
+  check(get('#fit-description').textContent.includes('100%'), 'ダイアログで相性を再計算')
+  check(get('#compareFilm').value === '1.85', '一覧の選択を保つ')
+  check(screen.value === '1.85' && get('#filmRatio').value === '2.39', '単体版のシミュレーターの選択を保つ')
+  get('#fit-dialog button').click()
+  get('tbody .exact .fit-open').click()
+  check(get('#fit-film').value === '1.85', '開き直すと一覧の比率に戻る')
+  check(get('#preview-fitResult').textContent.includes('黒帯・カットなし') && !document.querySelector('#preview-crop-film .cutMask'), '一致時はカット部分を消す')
+  get('#fit-dialog button').click()
+  for (const format of ['ScreenX', 'ULTRA 4DX']) {
+    const row = Array.from(document.querySelectorAll('tbody tr')).find(tr => tr.querySelector('strong')?.textContent === format && tr.querySelector('.fit-open'))
+    row.querySelector('.fit-open').click()
+    check(!get('#fit-sides').hidden && document.querySelectorAll('#fit-sides .wing').length === 4, format + 'の左右の模式図')
+    check(get('#preview-sxFitText').textContent === get('#preview-fitResult').textContent, '正面と側面図で黒帯の表示をそろえる')
+    check(get('#preview-sxFillText').textContent === get('#preview-fillResult').textContent, '正面と側面図でカットの表示をそろえる')
+    check(Boolean(get('#preview-sxFill .cutMask')) === Boolean(get('#preview-crop-film .cutMask')), '側面図でもカット部分に斜線を表示')
+    get('#fit-dialog button').click()
+  }
+  check(!get('tbody .compat-item.unknown button'), '未確認は選択できない')
+  const cell = statsFor('シネスコ').parentElement
+  const saved = [...cell.childNodes]
+  cell.innerHTML = globalThis.projectionStats([1.85, 2.39], 1.85)
+  cell.querySelector(':scope .compat-item:nth-child(2) button').click()
+  check(get('#preview-fitResult .bars').textContent === '左右に黒帯 22.6%', '選択した2番目の比率で比較')
+  get('#fit-dialog button').click()
+  cell.replaceChildren(...saved)
+}
+
 const checkFooterIcons = color => {
   const paths = document.querySelectorAll('.site-footer nav a svg path')
   check(paths.length === 2 && Array.from(paths).every(path => globalThis.getComputedStyle(path).fill === color), 'XとGitHubのアイコンの色')
@@ -228,7 +267,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const statsFor = ratio => Array.from(document.querySelectorAll('tbody .ratio-line')).find(line => line.textContent === ratio).closest('tr').querySelector(':scope .fit-col .compat-item')
     const stats = statsFor('1.43:1')
     stats.querySelector('button').click()
-    check(get('#fit-dialog[open] b').textContent === '31.3%', '黒帯率を小数第1位に丸める')
+    check(get('#fit-dialog[open] #preview-fitResult').textContent.includes('上下各 15.6%'), '横長の作品は上下に黒帯')
+    check(get('#preview-fillResult').textContent.includes('左右各 15.6%'), '横長の作品は左右をカット')
+    check(get('#preview-fitResult .bars').textContent === '上下に黒帯 31.3%', '黒帯率を小数第1位に丸める')
+    check(get('#fit-sides').hidden, 'IMAXでは側面を表示しない')
     get('#fit-dialog button').click()
     check(stats.querySelector('.compat-value').textContent === '68.7%', '丸めた黒帯率と相性の合計は100%')
     get('#filmRatio').value = '2.39'
@@ -239,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     layout('table')
     check(statsFor('シネスコ').querySelector('.compat-value').textContent === '77.4%', 'ビスタ作品とシネスコの相性')
     check(get('tbody .exact .compat-value').textContent === '100%', '比率が一致する場合の相性')
+    checkPreview(statsFor, screen)
     const footerBottom = get('.site-footer').getBoundingClientRect().bottom + globalThis.scrollY
     const bottomPadding = Number(globalThis.getComputedStyle(document.body).paddingBottom.replace('px', ''))
     check(document.documentElement.scrollHeight <= Math.ceil(footerBottom + bottomPadding), 'フッターの下に余分なスクロール領域がない')

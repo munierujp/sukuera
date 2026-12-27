@@ -18,6 +18,21 @@ const asset = name => readFileSync(nodePath.join(root, 'assets', name))
 const json = name => JSON.parse(read('data/' + name))
 
 /**
+ * 単体版では比較ページと一覧の図が同居するため、一覧のIDを分ける。
+ * @returns {string} 比較図を展開したテンプレート
+ */
+export function comparisonTemplate () {
+  const front = read('src/front.html')
+  const sides = read('src/sides.html')
+  return renderTemplate(read('src/template.html'), {
+    FRONT_FIGURES: front,
+    SIDE_FIGURES: sides,
+    PREVIEW_FRONT: front.replaceAll('id="', 'id="preview-'),
+    PREVIEW_SIDES: sides.replaceAll('id="', 'id="preview-'),
+  })
+}
+
+/**
  * Nuxtと単体HTMLで同じデータ検証とHTML生成を使う。
  * @returns {object} 表示用の値、行ごとのHTML、CSVの元データ
  */
@@ -73,7 +88,7 @@ export function renderTemplate (template, values) {
  */
 export function build (output = nodePath.join(root, 'build')) {
   const { values, rows, screens, dates } = comparisonData()
-  const template = read('src/template.html')
+  const template = comparisonTemplate()
     .replace('BRAND_ICON', () => readFileSync(nodePath.join(root, 'public/favicon.svg')).toString('base64'))
     .replace('SITE_CSS', () => read('src/style.css'))
     .replace('THEME_JS', () => read('src/theme.js'))

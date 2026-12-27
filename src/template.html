@@ -25,7 +25,26 @@ THEME_JS</script>
 </div></div></header>
 
 <main id="content" aria-label="スクリーン比較">
-<dialog id="fit-dialog" aria-labelledby="fit-title" closedby="any"><h2 id="fit-title">作品との相性</h2><p id="fit-description"></p><div id="fit-body"></div><p class="fit-note">黒帯率は作品全体を映したときの余白の割合、カット率は正面いっぱいに映したときに映像が切れる割合です。実際の上映方法は作品や劇場によって異なります。</p><form method="dialog"><button>閉じる</button></form></dialog>
+<svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<image id="sxLandscape" x="-300" y="0" width="600" height="200" href="data:image/jpeg;base64,STILLDATA"/>
+<pattern id="cutStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="16" height="16" fill="#bd390c" opacity=".23"/><rect width="2" height="16" fill="#ffb56f" opacity=".75"/></pattern>
+</defs></svg>
+<dialog id="fit-dialog" aria-labelledby="fit-title" closedby="any">
+<header><h2 id="fit-title">作品との相性</h2><form method="dialog"><button>閉じる</button></form></header>
+<label for="fit-film">作品の比率<select id="fit-film"><option value="">作品の比率を選択</option></select></label>
+<p id="fit-description" aria-live="polite"></p>
+<div id="fit-preview" hidden>
+<div class="ratio-layout">PREVIEW_FRONT</div>
+<section id="fit-sides" hidden>
+<h3>左右のスクリーンを含む模式図</h3>
+PREVIEW_SIDES
+<p>側面の角度や幅、映像のつながりは劇場や作品によって異なります。</p>
+</section>
+<p class="fit-note">黒帯とカットの割合は正面スクリーンのみで計算しています。実際の上映方法は作品や劇場によって異なります。</p>
+</div>
+</dialog>
 <details id="ratios">
 <summary>見え方シミュレーター</summary>
 <div class="ratio-layout">
@@ -40,29 +59,10 @@ THEME_JS</script>
 <svg class="film-info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9h.01"/></svg>
 <span>作品の比率は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</span>
 </p>
-<div class="ratio-pair">
-<figure class="ratio-original"><figcaption>元の映像</figcaption>
-<div class="ratio-stage" aria-hidden="true"><div id="originalFilm"></div></div>
-</figure>
-<figure class="projection"><figcaption>映像全体を映す</figcaption>
-<div class="ratio-stage" aria-hidden="true"><div id="fit-screen"><div id="fitFilm"></div></div></div>
-<div class="ratio-result" id="fitResult" aria-live="polite" aria-atomic="true"></div></figure>
-<figure class="projection"><figcaption>正面スクリーン<span>全体に映す</span></figcaption>
-<div class="ratio-stage" aria-hidden="true"><div id="crop-film"><div id="crop-screen"></div></div></div>
-<div class="ratio-result" id="fillResult" aria-live="polite" aria-atomic="true"></div></figure>
-</div>
-<svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<image id="sxLandscape" x="-300" y="0" width="600" height="200" href="data:image/jpeg;base64,STILLDATA"/>
-<pattern id="cutStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-<rect width="16" height="16" fill="#bd390c" opacity=".23"/><rect width="2" height="16" fill="#ffb56f" opacity=".75"/></pattern>
-</defs></svg>
+FRONT_FIGURES
 <section id="wings" aria-labelledby="wing-title">
 <h2 id="wing-title">ScreenX・ULTRA 4DXでの見え方</h2>
-<div class="ratio-pair sx-pair">
-<figure><figcaption>映像全体を映す</figcaption><div class="sx-stage" id="sxFit" aria-hidden="true"></div><div class="ratio-result" id="sxFitText"></div></figure>
-<figure><figcaption>正面スクリーン<span>全体に映す</span></figcaption><div class="sx-stage" id="sxFill" aria-hidden="true"></div><div class="ratio-result" id="sxFillText"></div></figure>
-</div>
+SIDE_FIGURES
 <p>実際の見え方は作品や劇場によって異なります。</p>
 </section>
 <section id="screening-examples" aria-labelledby="examples-title">
@@ -156,7 +156,8 @@ FORMAT_TOTALS
 <p>シネファボのアイコンはスクリーン別のページがある場合に表示します。改装前の口コミも含まれることがあります。</p>
 </div>
 <h3>作品との相性・黒帯率とカット率</h3><div class="help-body">
-<p>「作品との相性」で作品の比率を選ぶと、一覧に相性が表示されます。相性の数値を押すと、黒帯率とカット率を確認できます。</p>
+<p>「作品との相性」で作品の比率を選ぶと、一覧に相性が表示されます。「見え方」を押すと、元の映像と見比べながら、黒帯やカットの位置と割合を確認できます。</p>
+<p>一覧で作品の比率を選んでいなくても、「見え方」を開いて比率を選べます。ここで比率を変えても、一覧や見え方シミュレーターの選択は変わりません。</p>
 <ul><li><strong>相性</strong>　作品全体を映したときに映像が占める正面スクリーンの面積の割合です。作品とスクリーンの比率が同じなら100%です。</li>
 <li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
 <li><strong>カット率</strong>　画面いっぱいに映したときに、元の映像のうち画面からはみ出す割合です。</li></ul>

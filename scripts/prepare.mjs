@@ -13,11 +13,14 @@ rmSync(assets, { recursive: true, force: true })
 mkdirSync(assets, { recursive: true })
 writeFileSync(new URL('LICENSE.txt', assets), sharedNotices + '\n')
 
-const template = comparisonTemplate().replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg')
+const template = comparisonTemplate()
+  .replace('data:image/jpeg;base64,ANIMEDATA', '/comparison/anime.jpg')
+  .replace('data:image/jpeg;base64,CGDATA', '/comparison/cg.jpg')
+  .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg')
 const pageSize = 24
 
 // 画像は静的ファイルで配信し、一覧のHTMLやクライアントJSに重複して埋め込まない。
-for (const name of ['landscape.jpg', 'cinefav.png', 'eiga.ico']) {
+for (const name of ['landscape.jpg', 'anime.jpg', 'cg.jpg', 'cinefav.png', 'eiga.ico']) {
   copyFileSync(new URL('../assets/' + name, import.meta.url), new URL(name, assets))
 }
 const { values, rows } = comparisonData()
@@ -46,6 +49,8 @@ write('site.html', license + renderTemplate(guide + footer, values)
 
 const content = section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
 const html = renderTemplate(content
+  // 一覧にはサンプル選択欄がないため、比較図に風景画像を指定する。
+  .replace('id="sxLandscape"', 'id="sxLandscape" href="/comparison/landscape.jpg"')
   .replace('id="grid"', () => `id="grid" data-page-size="${pageSize}"`), {
   ...values,
   ROWSHERE: rows.slice(0, pageSize).join('\n'),

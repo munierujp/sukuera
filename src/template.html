@@ -27,7 +27,7 @@ THEME_JS</script>
 <main id="content" aria-label="スクリーン比較">
 <svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<image id="sxLandscape" x="-300" y="0" width="600" height="200" href="data:image/jpeg;base64,STILLDATA"/>
+<image id="sxLandscape" x="-300" y="0" width="600" height="200"/>
 <pattern id="cutStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="16" height="16" fill="#bd390c" opacity=".23"/><rect width="2" height="16" fill="#ffb56f" opacity=".75"/></pattern>
 </defs></svg>
@@ -59,9 +59,18 @@ PREVIEW_SIDES
 <svg class="film-info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9h.01"/></svg>
 <span>作品の比率は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</span>
 </p>
+<fieldset id="sample-images">
+<legend>サンプル画像</legend>
+<label><input type="radio" name="sample" value="landscape" checked><img src="data:image/jpeg;base64,STILLDATA" alt="実写風" width="168" height="56"></label>
+<label><input type="radio" name="sample" value="anime"><img src="data:image/jpeg;base64,ANIMEDATA" alt="アニメ風" width="168" height="56"></label>
+<label><input type="radio" name="sample" value="cg"><img src="data:image/jpeg;base64,CGDATA" alt="CGアニメ風" width="168" height="56"></label>
+</fieldset>
 FRONT_FIGURES
 <section id="wings" aria-labelledby="wing-title">
 <h2 id="wing-title">ScreenX・ULTRA 4DXでの見え方</h2>
+<figure class="sx-original"><figcaption>元の映像</figcaption>
+<svg viewBox="-300 0 600 200" aria-hidden="true"><use href="#sxLandscape"/></svg>
+</figure>
 SIDE_FIGURES
 <p>実際の見え方は作品や劇場によって異なります。</p>
 </section>

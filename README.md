@@ -20,7 +20,7 @@ Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映�
 
 [スクリーン一覧](https://sukuera.munieru.app/) · [見え方シミュレーター](https://sukuera.munieru.app/simulator/)
 
-比較図の[風景画像](assets/landscape.jpg)は、スクエラ用に ChatGPT で生成した風景をもとに、上下の見切れが分かるようワシと犬を加えて再生成しました。正面と左右のスクリーンには、同じ画像の異なる範囲を表示しています。[元画像の生成元と利用条件の確認記録](https://github.com/munierujp/sukuera/issues/88)
+比較図の[風景画像](assets/landscape.jpg)は、スクエラ用に ChatGPT で生成した風景をもとに、上下の見切れが分かるようワシと犬を加えて再生成しました。[アニメ風の画像](assets/anime.jpg)と[CGアニメ風の画像](assets/cg.jpg)もスクエラ用に ChatGPT で生成しました。正面と左右のスクリーンには、同じ画像の異なる範囲を表示しています。[元画像の生成元と利用条件の確認記録](https://github.com/munierujp/sukuera/issues/88)
 
 ### ScreenXで絞り込んだ例
 

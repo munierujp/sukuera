@@ -27,13 +27,13 @@ THEME_JS</script>
 <main id="content" aria-label="スクリーン比較">
 <svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<image id="sxLandscape" x="-300" y="0" width="600" height="200"/>
+<image id="sxLandscape" href="data:image/jpeg;base64,STILLDATA" x="-300" y="0" width="600" height="200"/>
 <pattern id="cutStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="16" height="16" fill="#bd390c" opacity=".23"/><rect width="2" height="16" fill="#ffb56f" opacity=".75"/></pattern>
 </defs></svg>
 <dialog id="fit-dialog" aria-labelledby="fit-title" closedby="any">
 <header><h2 id="fit-title">作品との相性</h2><form method="dialog"><button>閉じる</button></form></header>
-<label for="fit-film">作品の比率<select id="fit-film"><option value="">作品の比率を選択</option></select></label>
+<label for="fit-film">作品の比率<select id="fit-film"><option value="">指定なし</option></select></label>
 <p id="fit-description" aria-live="polite"></p>
 <div id="fit-preview" hidden>
 <div class="ratio-layout">PREVIEW_FRONT</div>
@@ -59,12 +59,6 @@ PREVIEW_SIDES
 <svg class="film-info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9h.01"/></svg>
 <span>作品の比率は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</span>
 </p>
-<fieldset id="sample-images">
-<legend>サンプル画像</legend>
-<label><input type="radio" name="sample" value="landscape" checked><img src="data:image/jpeg;base64,STILLDATA" alt="実写風" width="168" height="56"></label>
-<label><input type="radio" name="sample" value="anime"><img src="data:image/jpeg;base64,ANIMEDATA" alt="アニメ風" width="168" height="56"></label>
-<label><input type="radio" name="sample" value="cg"><img src="data:image/jpeg;base64,CGDATA" alt="CGアニメ風" width="168" height="56"></label>
-</fieldset>
 FRONT_FIGURES
 <section id="wings" aria-labelledby="wing-title">
 <h2 id="wing-title">ScreenX・ULTRA 4DXでの見え方</h2>
@@ -104,11 +98,11 @@ SIDE_FIGURES
 </div>
 <div id="result-bar">
 <div id="compat-controls">
-<label for="compareFilm">作品との相性<select id="compareFilm" aria-controls="grid"><option value="">作品の比率を選択</option></select></label>
+<label for="compareFilm">作品の比率<select id="compareFilm" aria-controls="grid"><option value="">指定なし</option></select></label>
 </div>
 <div class="result-summary">
 <output id="count" aria-label="該当件数">VENUECOUNT館・SCREENCOUNTスクリーン</output>
-<select id="screen-order" aria-label="並べ替え" aria-controls="grid" hidden><option value="default">通常順</option><option value="many">座席数が多い順</option><option value="few">座席数が少ない順</option><option value="wide">横長順</option><option value="tall">縦長順</option><option value="best">相性が高い順</option></select>
+<select id="screen-order" aria-label="並べ替え" aria-controls="grid"><option value="default">通常順</option><option value="many">座席数が多い順</option><option value="few">座席数が少ない順</option><option value="best" disabled>相性が良い順</option></select>
 <div id="layout-switch" role="group" aria-label="表示形式">
 <button type="button" data-layout="table" aria-pressed="true" class="active" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>リスト</button>
 <button type="button" data-layout="cards" aria-pressed="false" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>カード</button>
@@ -165,14 +159,14 @@ FORMAT_TOTALS
 <p>シネファボのアイコンはスクリーン別のページがある場合に表示します。改装前の口コミも含まれることがあります。</p>
 </div>
 <h3>作品との相性・黒帯率とカット率</h3><div class="help-body">
-<p>「作品との相性」で作品の比率を選ぶと、一覧に相性が表示されます。「見え方」を押すと、元の映像と見比べながら、黒帯やカットの位置と割合を確認できます。</p>
+<p>「作品の比率」を指定すると、一覧に相性が表示されます。「見え方」を押すと、元の映像と見比べながら、黒帯やカットの位置と割合を確認できます。</p>
 <p>一覧で作品の比率を選んでいなくても、「見え方」を開いて比率を選べます。ここで比率を変えても、一覧や見え方シミュレーターの選択は変わりません。</p>
 <ul><li><strong>相性</strong>　作品全体を映したときに映像が占める正面スクリーンの面積の割合です。作品とスクリーンの比率が同じなら100%です。</li>
 <li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
 <li><strong>カット率</strong>　画面いっぱいに映したときに、元の映像のうち画面からはみ出す割合です。</li></ul>
 <p>相性は100%から黒帯率を引いた値です。例えばビスタ作品（1.85:1）をシネスコのスクリーン（2.39:1）に映すと、相性は77.4%です。映像全体を映すと左右の黒帯が合計22.6%、正面スクリーン全体に映すと上下のカットが合計22.6%になります。</p>
-<p>リストでは「座席数」「正面スクリーン比率」の矢印を押すと、降順 → 昇順 → 通常順と切り替わります。「相性」は高い順と通常順を切り替えます。カードでは並べ替えメニューから選べます。</p>
-<p>複数の比率がある場合、横長順・縦長順では最も横長の比率を使います。「相性が高い順」を選ぶと、作品と比率が近いスクリーンから順に並びます。比率が未確認のスクリーンは相性を計算せず、末尾に残します。IMAXは設備の最大上映比率を使います。側面映像は含みません。</p>
+<p>リストとカードのどちらでも、一覧上部のメニューで並び順を選べます。「通常順」では都道府県順に表示し、同じ都道府県内では劇場名順に並べます。座席数が多い順・少ない順にも並べ替えられます。「作品の比率」を指定すると「相性が良い順」も選べます。</p>
+<p>「相性が良い順」を選ぶと、作品と比率が近いスクリーンから順に並びます。比率が未確認のスクリーンは相性を計算せず、末尾に残します。IMAXは設備の最大上映比率を使います。側面映像は含みません。</p>
 </div>
 </section>
 <section><h2>比較項目</h2>

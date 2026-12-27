@@ -84,28 +84,6 @@
   }
 }
 
-/* ページ内リンクの移動先が固定ヘッダーに隠れないようにする。 */
-@media screen and (height >= 480px) {
-  html {
-    --site-header-height: 104px;
-
-    scroll-padding-top: var(--site-header-height);
-  }
-
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    padding-top: 8px;
-    margin-top: -8px;
-    background: #f8f8f8;
-  }
-
-  :root[data-theme="dark"] .site-header {
-    background: #151515;
-  }
-}
-
 @media print {
   .page-tabs {
     display: none;

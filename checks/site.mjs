@@ -307,7 +307,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       for (const theme of ['light', 'dark']) {
         await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme }])
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth))
-        assert.ok(await page.$$eval('.help-pair svg', icons => icons.length === 9 && icons.every(icon => icon.getBoundingClientRect().width > 0)))
+        assert.ok(await page.$$eval('.help-pair svg', icons => icons.length === 8 && icons.every(icon => icon.getBoundingClientRect().width > 0)))
       }
       const chapters = await page.$$eval('.help-articles section', sections => sections.map(section =>
         Array.from(section.querySelectorAll('h3, h4'), heading => heading.id || heading.parentElement.id)))

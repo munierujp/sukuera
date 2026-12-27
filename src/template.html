@@ -25,6 +25,7 @@ THEME_JS</script>
 </div></div></header>
 
 <main id="content" aria-label="スクリーン比較">
+<dialog id="fit-dialog" aria-labelledby="fit-title" closedby="any"><h2 id="fit-title">作品との相性</h2><p id="fit-description"></p><div id="fit-body"></div><p class="fit-note">黒帯率は作品全体を映したときの余白の割合、カット率は正面いっぱいに映したときに映像が切れる割合です。実際の上映方法は作品や劇場によって異なります。</p><form method="dialog"><button>閉じる</button></form></dialog>
 <details id="ratios">
 <summary>アスペクト比について</summary>
 <p>作品のアスペクト比は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</p>
@@ -89,19 +90,18 @@ THEME_JS</script>
 </div>
 <div id="result-bar">
 <div id="compat-controls">
-<label for="compareFilm">作品との相性<select id="compareFilm" aria-controls="grid" aria-describedby="compat-info"><option value="">作品の比率を選択</option></select></label>
-<label class="sort-fit" hidden><input type="checkbox" id="closestFirst" aria-controls="grid">相性が高い順</label>
+<label for="compareFilm">作品との相性<select id="compareFilm" aria-controls="grid"><option value="">作品の比率を選択</option></select></label>
 </div>
 <div class="result-summary">
 <output id="count" aria-label="該当件数">VENUECOUNT館・SCREENCOUNTスクリーン</output>
 <button type="button" id="reset">リセット</button>
+<select id="screen-order" aria-label="並べ替え" aria-controls="grid" hidden><option value="default">通常順</option><option value="many">座席数が多い順</option><option value="few">座席数が少ない順</option><option value="wide">横長順</option><option value="tall">縦長順</option><option value="best">相性が高い順</option></select>
 <div id="layout-switch" role="group" aria-label="表示形式">
 <button type="button" data-layout="table" aria-pressed="true" class="active" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>リスト</button>
 <button type="button" data-layout="cards" aria-pressed="false" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>カード</button>
 </div>
 </div>
 </div>
-<div id="compat-info" role="status" hidden><b id="compatFilmName"></b> の作品全体を映したとき、正面スクリーンの何％を使えるかを「相性」で示します。<small>黒帯率は作品全体を映した場合、カット率は正面いっぱいに映した場合の値です。IMAXは最大上映比率で計算しています。実際の上映方法は作品・劇場によって異なります。</small></div>
 <div id="quick-filters" hidden><div id="field-filters"></div><div id="fx-filters" hidden></div></div>
 <button id="unknown-ratio" hidden type="button" aria-controls="grid"></button>
 <div id="grid" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>劇場</th><th>グループ</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
@@ -152,12 +152,13 @@ FORMAT_TOTALS
 <p>シネファボのアイコンはスクリーン別のページがある場合に表示します。改装前の口コミも含まれることがあります。</p>
 </div>
 <h3>作品との相性・黒帯率とカット率</h3><div class="help-body">
-<p>「作品との相性」で作品の比率を選ぶと、各スクリーンに次の3つの数値を表示します。</p>
+<p>「作品との相性」で作品の比率を選ぶと、一覧に相性が表示されます。相性の数値を押すと、黒帯率とカット率を確認できます。</p>
 <ul><li><strong>相性</strong>　作品全体を映したときに映像が占める正面スクリーンの面積の割合です。作品とスクリーンの比率が同じなら100%です。</li>
 <li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
 <li><strong>カット率</strong>　画面いっぱいに映したときに、元の映像のうち画面からはみ出す割合です。</li></ul>
 <p>相性は100%から黒帯率を引いた値です。例えばビスタ作品（1.85:1）をシネスコのスクリーン（2.39:1）に映すと、相性は77.4%です。作品全体を映すと左右の黒帯が合計22.6%、正面いっぱいに映すと上下のカットが合計22.6%になります。</p>
-<p>「相性が高い順」を選ぶと、作品と比率が近いスクリーンから順に並びます。比率が未確認のスクリーンは相性を計算せず、末尾に残します。IMAXは設備の最大上映比率を使います。側面映像は含みません。</p>
+<p>リストでは「座席数」「正面スクリーン比率」の矢印を押すと、降順 → 昇順 → 通常順と切り替わります。「相性」は高い順と通常順を切り替えます。カードでは並べ替えメニューから選べます。</p>
+<p>複数の比率がある場合、横長順・縦長順では最も横長の比率を使います。「相性が高い順」を選ぶと、作品と比率が近いスクリーンから順に並びます。比率が未確認のスクリーンは相性を計算せず、末尾に残します。IMAXは設備の最大上映比率を使います。側面映像は含みません。</p>
 </div>
 </section>
 <section><h2>比較項目</h2>

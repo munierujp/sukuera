@@ -153,7 +153,9 @@ const $ = id => document.getElementById(id); const panel = $('panel'); const fin
 const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim()
 const viewGrid = $('grid')
 const lifetime = new AbortController()
-const headers = Array.from(document.querySelector('thead tr').cells, th => th.textContent)
+// 相性列を挿入しても元のデータと同じ列番号で見出しとセルを参照する。
+const headerCells = Array.from(document.querySelector('thead tr').cells)
+const headers = headerCells.map(th => th.textContent)
 const venueIndex = headers.indexOf('劇場'); const prefIndex = headers.indexOf('都道府県')
 const formatIndex = headers.indexOf('上映方式')
 const formatBadges = new Map()
@@ -396,7 +398,7 @@ tip.addEventListener('pointerenter', () => clearTimeout(delay)); tip.addEventLis
 document.addEventListener('keydown', e => { if (e.key === 'Escape')hideTip() }, { signal: lifetime.signal })
 document.addEventListener('scroll', hideTip, { capture: true, signal: lifetime.signal }); window.addEventListener('resize', hideTip, { signal: lifetime.signal })
 document.addEventListener('pointerdown', hideTip, { capture: true, signal: lifetime.signal })
-for (const [i, th] of Array.from(document.querySelector('thead tr').cells).entries()) {
+for (const [i, th] of headerCells.entries()) {
   if (!Object.hasOwn(definitions, i)) continue
   if (sideColumns.includes(i))th.innerHTML = '<span class="head-term"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
   if (isSeatEffect(i))th.replaceChildren(seatTerm(headers[i]))
@@ -489,7 +491,8 @@ const body = viewGrid.querySelector('tbody')
 const deferred = $('deferred-rows')
 const rowElements = [...body.rows, ...(deferred?.content.querySelectorAll('tr') ?? [])]
 const rows = rowElements.map(el => {
-  const cells = Array.from(el.cells, (cell, i) => i === 3 ? cell.querySelector('.room-name').textContent : cell.textContent)
+  const dataCells = Array.from(el.cells)
+  const cells = dataCells.map((cell, i) => i === 3 ? cell.querySelector('.room-name').textContent : cell.textContent)
   for (const [i] of effectColumns) {
     if (cells[i] !== '-' || !isExcludedByFormat(cells[4], i)) continue
     cells[i] = 'なし'
@@ -501,7 +504,7 @@ const rows = rowElements.map(el => {
   if (isDolby(format))el.dataset.dolby = ''
   const screenId = el.cells[venueIndex].querySelector('.theater').href + '|' + cells[3]
   const descriptions = JSON.parse(el.dataset.descriptions || '{}')
-  return { el, cells, screenId, descriptions }
+  return { el, cells, dataCells, screenId, descriptions, seats: Number(cells[5]) }
 })
 // Googleフォームの事前入力用ID。質問を作り直した場合は対応するIDを更新する。
 const reportEntries = {
@@ -850,9 +853,9 @@ function showExtraEffects (data, refs) {
  */
 function showProof (r, i) {
   hideTip(); closePanel(false)
-  const v = r.cells[i]; const col = i === 5 ? '座席数' : document.querySelector('thead tr').cells[i].textContent
+  const v = r.cells[i]; const col = i === 5 ? '座席数' : headers[i]
   const room = r.cells[3]; const place = r.cells[venueIndex] + ' ／ ' + (/^\d+$/.test(room) ? 'スクリーン' + room : room)
-  const cell = r.el.cells[i]
+  const cell = r.dataCells[i]
   const isMissing = v === '未確認'
   showProofReports(r.cells, i)
   $('proofPlace').textContent = place
@@ -953,6 +956,8 @@ function prepareRow (r) {
     describe(value, i, v)
     addProofButton({ r, i, cell, value, fact, v })
   }
+  r.fitCell = el.insertCell(7)
+  r.fitCell.className = 'fit-col'
   if (r.compatibility)renderCompatibility(r)
   const ratio = el.cells[6].querySelector('.cell-value')
   if (ratio)ratio.replaceChildren(ratioFigures(cells[6]))
@@ -1005,7 +1010,7 @@ function makeCard (r) {
    * @param {string} [extra] - 追加するCSSクラス
    */
   function field (parent, i, label, extra = '') {
-    const cell = r.el.cells[i]; const link = cell.querySelector('a.screen-link')
+    const cell = r.dataCells[i]; const link = cell.querySelector('a.screen-link')
     const item = link ? link.cloneNode(false) : document.createElement('div')
     item.classList.add('card-field')
     if (extra)item.classList.add(extra)
@@ -1046,7 +1051,7 @@ function makeCard (r) {
   for (const link of roomLinks)room.append(link.cloneNode(true))
   field(meta, 5, '座席数')
   field(card, 6, '正面スクリーン比率')
-  const compat = r.el.cells[6].querySelector('.compat')
+  const compat = r.fitCell.querySelector('.compat')
   if (compat) card.append(compat.cloneNode(true))
   else part(card, 'div', 'compat')
   field(card, 7, '正面スクリーンサイズ')
@@ -1140,6 +1145,7 @@ function applyLayout (isInitial = false) {
   const layout = savedLayout || (compactScreen.matches ? 'cards' : 'table')
   if (!isInitial && viewGrid.dataset.layout === layout) return
   closePanel(false); viewGrid.dataset.layout = layout
+  order.hidden = layout === 'table'
   $('quick-filters').hidden = layout !== 'cards'
   viewGrid.tabIndex = layout === 'table' ? 0 : -1
   for (const b of document.querySelectorAll('#layout-switch button')) {
@@ -1309,7 +1315,60 @@ function ratioFigures (value) {
   })
   return figures
 }
-const compareFilm = $('compareFilm'); const closestFirst = $('closestFirst')
+const compareFilm = $('compareFilm'); const order = $('screen-order')
+const fitHead = document.createElement('th')
+fitHead.className = 'fit-col'
+fitHead.scope = 'col'
+const sortColumns = [
+  [headerCells[5], '座席数', 'many', 'few'],
+  [headerCells[6], '正面スクリーン比率', 'wide', 'tall'],
+  [fitHead, '相性', 'best'],
+]
+/** 並べ替え対象と方向を見出しに反映し、次の操作を読み上げ可能にする。 */
+function updateSortHeaders () {
+  for (const [th, label, desc, asc] of sortColumns) {
+    const control = th.querySelector('.sort-column')
+    const isDown = order.value === desc
+    const isUp = order.value === asc
+    th.removeAttribute('aria-sort')
+    if (isDown || isUp)th.setAttribute('aria-sort', isDown ? 'descending' : 'ascending')
+    const first = isUp ? 'default' : desc
+    const next = isDown ? (asc ?? 'default') : first
+    control.value = next
+    control.title = order.querySelector('[value="' + next + '"]').textContent
+    control.setAttribute('aria-label', label + '、' + control.title)
+  }
+}
+/** 絞り込みボタンのある比率列には独立した並べ替えボタンを置く。 */
+function setupSorting () {
+  headerCells[6].after(fitHead)
+  for (const [th, label] of sortColumns) {
+    const filter = th.querySelector('.column-filter')
+    const control = button(filter ? '' : label, () => {
+      order.value = control.value
+      applyOrder()
+    })
+    control.className = 'sort-column'
+    if (filter)filter.after(control)
+    else if (th === fitHead)th.append(control)
+    else th.firstChild.replaceWith(control)
+  }
+  order.value = 'default'
+  order.querySelector('[value="best"]').hidden = true
+  updateSortHeaders()
+}
+enableBackdropClose($('fit-dialog'))
+viewGrid.addEventListener('click', event => {
+  const score = event.target.closest('.compat-score')
+  if (!score) return
+  const row = score.closest('tr,article')
+  $('fit-title').textContent = row.querySelector('.theater,.card-theater').textContent + ' ／ ' + row.querySelector('.room-name').textContent
+  $('fit-description').textContent = '作品\u{3000}' + compareFilm.selectedOptions[0].textContent
+  const copy = score.closest('.compat-item').cloneNode(true)
+  copy.querySelector('.compat-score').replaceWith('相性 ' + score.querySelector('.compat-value').textContent)
+  $('fit-body').replaceChildren(copy)
+  $('fit-dialog').showModal()
+})
 addRatioOptions(compareFilm)
 compareFilm.value = ''
 let displayRows = rows
@@ -1337,12 +1396,12 @@ function projectionIcon (f, s, isFill) {
  */
 function projectionStats (screen, film) {
   if (!film) return ''
-  if (screen.length === 0) return '<div class="compat-item unknown">比率不明のため計算できません</div>'
+  if (screen.length === 0) return '<div class="compat-item unknown">—</div>'
   return screen.map(s => {
     const label = screen.length > 1 ? '<span class="ratio-name">' + s.toFixed(2) + ':1 の場合</span>' : ''
     const diff = unusedArea(s, film)
     const match = ratioPercent(diff, true)
-    const score = `<div class="compat-score">相性 <span class="compat-bar" aria-hidden="true" style="--match:${match}"></span><span class="compat-value">${match}</span></div>`
+    const score = `<button type="button" aria-haspopup="dialog" class="compat-score"><span class="fit-label">相性</span><span class="compat-value">${match}</span></button>`
     if (!diff) return '<div class="compat-item exact">' + label + score + '<span class="projection-stat">比率一致<b>黒帯・カット 0%</b></span></div>'
     const pct = ratioPercent(diff)
     const line = fill => {
@@ -1359,7 +1418,7 @@ function projectionStats (screen, film) {
  * @param {object} r - 比較結果を持つ行
  */
 function renderCompatibility (r) {
-  const cell = r.el.cells[6]
+  const cell = r.fitCell
   let detail = cell.querySelector('.compat')
   if (!detail) { detail = document.createElement('div'); detail.className = 'compat'; cell.append(detail) }
   detail.innerHTML = r.compatibility
@@ -1373,10 +1432,8 @@ function updateCompatibility () {
   if (f)viewGrid.style.setProperty('--film', f)
   else viewGrid.style.removeProperty('--film')
   compareFilm.options[0].textContent = f ? '相性を表示しない' : '作品の比率を選択'
-  if (!f)closestFirst.checked = false
-  closestFirst.parentElement.hidden = !f
-  $('compat-info').hidden = !f
-  $('compatFilmName').textContent = compareFilm.selectedOptions[0].textContent
+  if (!f && order.value === 'best')order.value = 'default'
+  order.querySelector('[value="best"]').hidden = !f
   const resultByRatio = new Map()
   for (const r of rows) {
     const key = r.cells[6]
@@ -1391,7 +1448,25 @@ function updateCompatibility () {
     r.compatibility = result.markup
     if (r.prepared)renderCompatibility(r)
   }
-  const sorted = closestFirst.checked ? rows.toSorted((a, b) => a.difference === b.difference ? 0 : a.difference - b.difference) : rows
+  applyOrder()
+}
+/**
+ * 未確認を末尾に置くため、並べ替え方向にかかわらず小さい値を先にする。
+ * @param {object} row - スクリーンの行
+ * @returns {number} 並べ替え用の値
+ */
+function sortValue (row) {
+  if (order.value === 'best') return row.difference
+  const isSeats = order.value === 'many' || order.value === 'few'
+  if (!isSeats)row.ratioOrder ??= Math.max(0, ...row.cells[6].split('／').map(value => screenRatio(value)).filter(Boolean))
+  const value = isSeats ? row.seats : row.ratioOrder
+  if (!value) return Infinity
+  return order.value === 'many' || order.value === 'wide' ? -value : value
+}
+/** 同率なら元の順序を保ち、絞り込み・ページ分割前の全行を並べ替える。 */
+function applyOrder () {
+  updateSortHeaders()
+  const sorted = order.value === 'default' ? rows : rows.toSorted((a, b) => sortValue(a) - sortValue(b))
   if (!deferred && sorted.some((r, i) => displayRows[i] !== r))viewGrid.querySelector('tbody').replaceChildren(...sorted.map(r => r.el))
   displayRows = sorted
   update()
@@ -1404,7 +1479,7 @@ compareFilm.addEventListener('change', () => {
   }
   updateCompatibility()
 })
-closestFirst.addEventListener('change', updateCompatibility)
+order.addEventListener('change', applyOrder)
 $('filmRatio')?.addEventListener('change', () => {
   if (!compareFilm.value || compareFilm.value === $('filmRatio').value) {
     return
@@ -1501,7 +1576,7 @@ function addFilters (i, name) {
   toolbar.className = 'filter'
   buttons.set(i, toolbar)
   $(isEffect(i) ? 'fx-filters' : 'field-filters').append(toolbar)
-  const th = document.querySelector('thead tr').cells[i]; const hint = th.querySelector('.hint-key')
+  const th = headerCells[i]; const hint = th.querySelector('.hint-key')
   th.scope = 'col'; th.classList.add('filterable')
   const group = document.createElement('span'); group.className = 'col-actions'
   const header = button('', () => openPanel(i, name, header))
@@ -1627,7 +1702,7 @@ function selectVisible (action) {
 }
 for (const action of ['only', 'all', 'clear'])$(action).addEventListener('click', () => selectVisible(action))
 $('panel-close').addEventListener('click', () => closePanel())
-$('reset').addEventListener('click', () => { closePanel(false); state.clear(); compareFilm.value = ''; updateCompatibility() })
+$('reset').addEventListener('click', () => { closePanel(false); state.clear(); order.value = 'default'; compareFilm.value = ''; updateCompatibility() })
 /**
  * 上映方式に合わせて表示する列とフィルターを切り替える。
  * @param {string} mode - 表示する上映方式の区分
@@ -1667,4 +1742,6 @@ panel.addEventListener('focusout', e => {
   if (current !== undefined && e.relatedTarget && !panel.contains(e.relatedTarget) && !e.relatedTarget.closest('.filter'))closePanel(false)
 })
 document.addEventListener('click', e => { if (!panel.contains(e.target) && !e.target.closest('.filter'))closePanel(false) }, { signal: lifetime.signal })
-window.addEventListener('resize', position, { signal: lifetime.signal }); applyLayout(true); setView('base')
+window.addEventListener('resize', position, { signal: lifetime.signal })
+setupSorting()
+applyLayout(true); setView('base')

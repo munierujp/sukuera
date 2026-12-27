@@ -12,6 +12,8 @@
 
 # スクエラ
 
+映画館のスクリーン選びに
+
 IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF（プレミアム・ラージ・フォーマット）を中心に、全国の映画館のスクリーンを比較できるウェブサービスです。スクリーンのサイズやアスペクト比、座席数、音響、特殊演出などを比較できます。
 
 Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映方式で絞り込めるほか、作品の縦横比を指定すると、正面スクリーンに映したときの黒帯とカットの割合を試算できます。
@@ -142,7 +144,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 - [app/](app) にページと Vue コンポーネント、[nuxt.config.ts](nuxt.config.ts) に静的生成と画面の共通設定があります。
 - 比較機能は単体 HTML と [テンプレート](src/template.html)、[スタイル](src/style.css)、[操作処理](src/app.js) を共有します。公開サイトの初期表示はリストが24件、カードが8件です。末尾に近づくと24件ずつ追加します。検索と絞り込みは初めから全件が対象です。
-- [public/](public) にファビコンと共有用画像があります。正規 URL と共有画像の URL は [src/metadata.mjs](src/metadata.mjs) の `PUBLIC_BASE` を参照します。
+- [public/](public) にファビコンと共有用画像があります。[画像の再生成手順](docs/ogp.md)を参照してください。正規 URL と共有画像の URL は [src/metadata.mjs](src/metadata.mjs) の `PUBLIC_BASE` を参照します。
 - `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧とアスペクト比比較の正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
 
 ## 情報提供・訂正

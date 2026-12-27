@@ -38,6 +38,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'ja' },
       title: siteName,
       link: [
+        { rel: 'manifest', href: '/site.webmanifest' },
         { rel: 'canonical', href: PUBLIC_BASE },
         ...icons.map(([rel, type, sizes, file]) => ({ rel, type, sizes, href: '/' + file })),
       ],

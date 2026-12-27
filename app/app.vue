@@ -4,6 +4,10 @@ import { mountGuide } from '../generated/shared.mjs'
 import '../generated/comparison.css'
 
 const route = useRoute()
+const color = useColorMode()
+useHead(() => ({
+  meta: [{ name: 'theme-color', content: color.value === 'dark' ? '#151515' : '#f8f8f8' }],
+}))
 onMounted(mountGuide)
 </script>
 
@@ -16,7 +20,15 @@ onMounted(mountGuide)
         :href="route.path === '/' ? '#grid' : '#ratios'"
       >{{ route.path === '/' ? 'スクリーン一覧へスキップ' : '本文へスキップ' }}</a>
       <header>
-        <h1>スクエラ</h1>
+        <h1>
+          <img
+            src="/favicon.svg"
+            alt=""
+            width="32"
+            height="32"
+          >
+          スクエラ
+        </h1>
         <div class="header-actions">
           <button
             id="help-button"

@@ -32,6 +32,20 @@ test('公開用ライセンスにクライアントの各バージョンと許�
   assert.doesNotMatch(text, /eslint@|markuplint@|puppeteer-core@/)
 })
 
+test('公開用マニフェストの起動先と各アイコンの寸法が一致する', () => {
+  const manifest = JSON.parse(readFileSync('.output/public/site.webmanifest', 'utf8'))
+  assert.equal(manifest.name, 'スクエラ')
+  assert.equal(manifest.short_name, manifest.name)
+  assert.equal(manifest.start_url, '/')
+  assert.equal(manifest.background_color, '#260e18')
+  assert.deepEqual(manifest.icons.map(icon => icon.sizes), ['192x192', '512x512', '512x512'])
+  assert.ok(manifest.icons.some(icon => icon.purpose === 'maskable'))
+  for (const icon of manifest.icons) {
+    const png = readFileSync('.output/public' + icon.src)
+    assert.equal(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20), icon.sizes)
+  }
+})
+
 test('検索向けの案内に公開する2ページの正規URLだけを含める', () => {
   const robots = readFileSync('.output/public/robots.txt', 'utf8')
   assert.ok(robots.includes('Sitemap: ' + PUBLIC_BASE + 'sitemap.xml'))
@@ -174,6 +188,11 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         const checkMeta = async (selector, value) => {
           assert.deepEqual(await page.$$eval(selector, els => els.map(el => el.content)), [value])
         }
+        assert.ok(await page.$('link[rel="manifest"][href="/site.webmanifest"]'))
+        assert.ok(await page.$eval('header h1 img', image => image.naturalWidth > 0 && image.alt === ''))
+        const alt = '赤い客席の奥の白いスクリーンに「映画館のスクリーン選びに」「スクエラ」と映っている。'
+        await checkMeta('meta[property="og:image:alt"]', alt)
+        await checkMeta('meta[name="twitter:image:alt"]', alt)
         await checkMeta('meta[property="og:url"]', expected)
         await checkMeta('meta[property="og:site_name"]', 'スクエラ')
         await checkMeta('meta[property="og:title"]', title)
@@ -201,9 +220,22 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(await page.$eval('.site-footer a[href^="https://github.com/"]', el => el.href), 'https://github.com/munierujp/sukuera')
       assert.equal(await page.$eval('meta[name="twitter:image"]', el => el.content), PUBLIC_BASE + shareImage)
       assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + shareImage)
+      const checkTheme = async color => {
+        await page.waitForSelector(`meta[name="theme-color"][content="${color}"]`)
+      }
+      await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
+      await page.click('#theme-toggle')
+      await page.click('#theme-menu button[value="system"]')
+      await checkTheme('#f8f8f8')
+      await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }])
+      await checkTheme('#151515')
+      await page.click('#theme-toggle')
+      await page.click('#theme-menu button[value="light"]')
+      await checkTheme('#f8f8f8')
       await page.click('#theme-toggle')
       await page.click('#theme-menu button[value="dark"]')
       await page.waitForSelector('html[data-theme="dark"]')
+      await checkTheme('#151515')
       const reportUrl = async kind => new URL(await page.$eval('#report-' + kind, link => link.href))
       await page.click('#layout-switch [data-layout="table"]')
       await page.click('#help-button')

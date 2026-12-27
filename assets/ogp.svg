@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="light" cx=".5" cy="1" r=".94">
+      <stop stop-color="#fff"/>
+      <stop offset=".45" stop-color="#faf9f5"/>
+      <stop offset="1" stop-color="#d8d8db"/>
+    </radialGradient>
+    <linearGradient id="fabric" x2="0" y2="1">
+      <stop stop-color="#ba3446"/>
+      <stop offset=".8" stop-color="#320d1b"/>
+    </linearGradient>
+    <g id="chair">
+      <path d="M-46 110V26Q-46 4 -28 2Q0 -2 28 2Q46 4 46 26V110Z" fill="url(#fabric)" stroke="#260e18" stroke-width="5"/>
+      <path d="M-43 26Q-43 7 -27 6Q0 2 27 6Q43 7 43 26" fill="none" stroke="#ff8585" stroke-width="2" opacity=".75"/>
+    </g>
+    <g id="wall">
+      <path d="M0 0V540M44 0V540M85 0V540" stroke="#260e18" stroke-width="7"/>
+      <g fill="#ff9c9c">
+        <rect x="10" y="215" width="10" height="58" rx="3"/>
+        <rect x="54" y="227" width="8" height="34" rx="3"/>
+        <rect x="95" y="239" width="6" height="10" rx="3"/>
+        <path d="M10 215l-14 -95h35l-13 95ZM54 227l-14 -95h35l-13 95ZM95 239l-14 -95h35l-13 95Z" opacity=".09"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#c82942"/>
+  <use href="#wall"/>
+  <use href="#wall" transform="translate(1200 0) scale(-1 1)"/>
+  <path d="M123 44Q600 83 1077 44V466Q600 423 123 466Z" fill="url(#light)" stroke="#fff" stroke-width="4"/>
+  <path d="M123 44L600 444L1077 44V466Q600 423 123 466Z" fill="#ff9c9c" opacity=".055"/>
+  <g text-anchor="middle" fill="#260e18" font-family="Hiragino Sans, sans-serif">
+    <text id="tagline" x="600" y="173" font-size="49" font-weight="700" letter-spacing="2"/>
+    <text id="name" x="600" y="360" font-size="182" font-weight="900" letter-spacing="-4"/>
+  </g>
+  <g id="seats"/>
+</svg>

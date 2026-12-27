@@ -2,9 +2,12 @@
 <nav class="help-toc" aria-label="ヘルプの目次" id="help-top" tabindex="-1">
 <h3>目次</h3>
 <ul>
-<li><a href="#about">スクエラとは</a>
+<li><a href="#about">スクエラとは</a></li>
+<li><a href="#information">掲載情報について</a>
 <ul>
 <li><a href="#coverage">上映方式別のスクリーン数</a></li>
+<li><a href="#sources">出典と日付</a></li>
+<li><a href="#counting">分類と数え方</a></li>
 </ul>
 </li>
 <li><a href="#cinemas">スクリーンを探す</a>
@@ -30,12 +33,6 @@
 <li><a href="#audio">音響の表記</a></li>
 </ul>
 </li>
-<li><a href="#information">掲載情報について</a>
-<ul>
-<li><a href="#sources">出典と日付</a></li>
-<li><a href="#counting">分類と数え方</a></li>
-</ul>
-</li>
 <li><a href="#report">情報提供・訂正</a></li>
 <li><a href="#bug-report">不具合報告</a></li>
 </ul>
@@ -44,6 +41,9 @@
 <section>
 <h3 id="about" class="help-intro" tabindex="-1">スクエラとは</h3>
 HELP_INTRODUCTION
+</section>
+<section>
+<h3 id="information" tabindex="-1">掲載情報について</h3>
 <div id="coverage" tabindex="-1">
 <h4>上映方式別のスクリーン数</h4>
 <div class="coverage-summary"><b>掲載数　VENUECOUNT館・SCREENCOUNTスクリーン</b><time datetime="LASTCHECKISO">最終確認日　LASTCHECKDATE</time></div>
@@ -52,6 +52,20 @@ FORMAT_TOTALS
 </dl>
 <p>最終確認日は、掲載項目のうち最も新しい確認日です。</p>
 </div>
+<h4 id="sources" tabindex="-1">出典と日付</h4>
+<p>劇場・運営会社・メーカーの公式資料を優先し、不足分や休止情報は記事、鑑賞記、Xも参照します。出典アイコンSOURCE_ICONで判定理由と発信元（不明ならドメイン）を確認できます。</p>
+<dl class="help-rows">
+<dt>最終確認日</dt><dd>資料と照合した日。保存資料も使うため、当日の稼働を保証しません。</dd>
+<dt>最終調査日</dt><dd>確認日の記録がない場合に、個別に調べた日。未確認の項目も含みます。</dd>
+<dt>掲載記録日</dt><dd>両方とも不明なとき、過去の一覧に記録がある日。</dd>
+</dl>
+<p>「未確認」は、判断に必要な情報が足りない項目です。備考には3D上映時の座席数や映像の見切れなどを記載します。</p>
+<h4 id="counting" tabindex="-1">分類と数え方</h4>
+<dl class="help-rows">
+<dt>スクリーン数</dt><dd>リスト表示では1行、カード表示では1枚が1スクリーンに対応します。ULTRA 4DXで通常の4DXを上映しても重複して数えません。</dd>
+<dt>グループ</dt><dd>公式サイトの系列で分類。ローソン・ユナイテッドシネマとシネプレックスは「ユナイテッド・シネマ」、横浜ブルク13は「T・ジョイ」に含めます。</dd>
+<dt>座席数</dt><dd>特別席を含み、別掲の車いすスペースは除きます。内訳がない場合は公表収容人数を使います。</dd>
+</dl>
 </section>
 <section>
 <h3 id="cinemas" tabindex="-1">スクリーンを探す</h3>
@@ -268,23 +282,6 @@ FORMAT_TOTALS
 </ul>
 <h4 id="audio" tabindex="-1">音響の表記</h4>
 <p>公式案内を優先し、映画情報サイトも参照します。「／」は複数の設備や方式の区切りです。6chは出典の表記です。SR・SRD・SRD-EX・DTSは音声方式で、現在のチャンネル数を示しません。Dolby Atmosなどの利用は上映回によります。</p>
-</section>
-<section>
-<h3 id="information" tabindex="-1">掲載情報について</h3>
-<h4 id="sources" tabindex="-1">出典と日付</h4>
-<p>劇場・運営会社・メーカーの公式資料を優先し、不足分や休止情報は記事、鑑賞記、Xも参照します。出典アイコンSOURCE_ICONで判定理由と発信元（不明ならドメイン）を確認できます。</p>
-<dl class="help-rows">
-<dt>最終確認日</dt><dd>資料と照合した日。保存資料も使うため、当日の稼働を保証しません。</dd>
-<dt>最終調査日</dt><dd>確認日の記録がない場合に、個別に調べた日。未確認の項目も含みます。</dd>
-<dt>掲載記録日</dt><dd>両方とも不明なとき、過去の一覧に記録がある日。</dd>
-</dl>
-<p>「未確認」は、判断に必要な情報が足りない項目です。備考には3D上映時の座席数や映像の見切れなどを記載します。</p>
-<h4 id="counting" tabindex="-1">分類と数え方</h4>
-<dl class="help-rows">
-<dt>スクリーン数</dt><dd>リスト表示では1行、カード表示では1枚が1スクリーンに対応します。ULTRA 4DXで通常の4DXを上映しても重複して数えません。</dd>
-<dt>グループ</dt><dd>公式サイトの系列で分類。ローソン・ユナイテッドシネマとシネプレックスは「ユナイテッド・シネマ」、横浜ブルク13は「T・ジョイ」に含めます。</dd>
-<dt>座席数</dt><dd>特別席を含み、別掲の車いすスペースは除きます。内訳がない場合は公表収容人数を使います。</dd>
-</dl>
 </section>
 <section>
 <h3 id="report" tabindex="-1">情報提供・訂正</h3>

@@ -32,7 +32,7 @@ THEME_JS</script>
 <pattern id="cutStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="16" height="16" fill="#bd390c" opacity=".23"/><rect width="2" height="16" fill="#ffb56f" opacity=".75"/></pattern>
 </defs></svg>
-<template id="list-icons">SOURCE_ICON REVIEW_ICON FILTER_ICON</template>
+<template id="list-icons">SOURCE_ICON REVIEW_ICON FILTER_ICON HINT_ICON</template>
 <dialog id="fit-dialog" aria-labelledby="fit-title" closedby="any">
 <header><h2 id="fit-title">作品との相性</h2><form method="dialog"><button>閉じる</button></form></header>
 <label for="fit-film">作品の比率<select id="fit-film"><option value="">指定なし</option></select></label>
@@ -53,7 +53,7 @@ PREVIEW_SIDES
 <div class="ratio-controls">
 <label for="filmRatio">作品の比率<span id="film-source" hidden>画像に合わせて自動設定</span></label><select id="filmRatio" aria-describedby="film-help"></select>
 <button type="button" id="swap-ratios" aria-label="作品と正面スクリーンの比率を入れ替える" title="作品と正面スクリーンの比率を入れ替える">
-<svg class="swap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>
+SWAP_ICON
 </button>
 <label for="screenRatio">正面スクリーンの比率</label><select id="screenRatio"></select>
 </div>

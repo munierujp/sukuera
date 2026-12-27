@@ -644,6 +644,8 @@ const meanings = { あり: '対応', なし: '非対応', 未確認: 'この館�
 for (let i = firstEffect; i < audioIndex; i++) {
   definitions[i] = [effects[headers[i]], [['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。']
 }
+const icons = $('list-icons').content
+const hintIcon = icons.querySelector('.hint-icon')
 /**
  * 列の用語説明を開くボタンを作る。
  * @param {number} i - 列番号
@@ -652,7 +654,7 @@ for (let i = firstEffect; i < audioIndex; i++) {
 function hintKey (i) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'hint-key'
   b.setAttribute('aria-label', headers[i] + 'の説明'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-controls', 'glossary')
-  b.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>'
+  b.append(hintIcon.cloneNode(true))
   b.addEventListener('click', () => openDefinition(i)); return b
 }
 /**
@@ -1304,7 +1306,6 @@ const requestStatuses = new Set(['未確認', '共通', '休止情報', 'デジ�
 function isIncomplete (index, value) {
   return index >= 6 && index <= audioIndex && requestStatuses.has(value)
 }
-const icons = $('list-icons').content
 const sourceIcon = icons.querySelector('.source-icon')
 /**
  * 出典や図形はその行を初めて表示するときに組み立てる。

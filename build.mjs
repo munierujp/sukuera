@@ -76,7 +76,6 @@ export function build (output = nodePath.join(root, 'build')) {
   const template = read('src/template.html')
     .replace('SITE_CSS', () => read('src/style.css'))
     .replace('THEME_JS', () => read('src/theme.js'))
-    .replace('BANNER_JS', () => read('src/banner.js'))
     .replace('APP_JS', () => read('src/app.js'))
   for (const key of Object.keys(values)) assert.ok(template.includes(key), `テンプレートに ${key} がありません`)
   const page = renderTemplate(template, values)

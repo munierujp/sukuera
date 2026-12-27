@@ -152,7 +152,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 - [情報提供](https://docs.google.com/forms/d/e/1FAIpQLSfp_zPQS3mape5NCdTwFqzhL86SXEn2PjX44R8wSpbNOzTpHg/viewform) — 未確認の項目、新しい設備、未掲載の劇場・スクリーン
 - [掲載情報の訂正](https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform) — 座席数やスクリーン比率などの誤り
 
-スクエラの一覧上部やヘルプからもフォームを選べます。各項目の出典では「情報提供」「誤りを報告」から該当するフォームが直接開きます。劇場名・スクリーン・上映方式・対象項目が入力され、訂正の場合は現在の掲載内容も入ります。
+スクエラのヘルプにある「情報提供・訂正」からもフォームを選べます。各項目の出典では「情報提供」「誤りを報告」から該当するフォームが直接開きます。劇場名・スクリーン・上映方式・対象項目が入力され、訂正の場合は現在の掲載内容も入ります。
 
 掲載データの訂正とコードの改善はプルリクエストでも受け付けています。[参加方法](CONTRIBUTING.md) をご覧ください。
 

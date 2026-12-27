@@ -124,23 +124,14 @@ function enableBackdropClose (dialog) {
   })
 }
 
-/** 一覧上部とヘルプでは報告先を選択する。 */
-function openReport () {
-  const box = el('report-box')
-  box.showModal()
-  box.scrollTop = 0
-}
-
-/** ヘルプからも報告先を選べるようにする。 */
+/** ヘルプから情報提供・訂正フォームを選べるようにする。 */
 function mountReports () {
   const box = el('report-box')
   enableBackdropClose(box)
   el('report-close').addEventListener('click', () => box.close())
-  el('guide-report').addEventListener('click', openReport)
-  el('request-restore').addEventListener('click', () => {
-    document.documentElement.toggleAttribute('data-contribute-hidden', false)
-    try { localStorage.removeItem('screenx-contribute-hidden') } catch {}
-    el('guide-report').focus()
+  el('guide-report').addEventListener('click', () => {
+    box.showModal()
+    box.scrollTop = 0
   })
 }
 
@@ -975,14 +966,6 @@ function addProofButton (parts) {
   b.addEventListener('click', () => showProof(r, i))
   fact.append(value, b); cell.append(fact)
 }
-$('request-close').addEventListener('click', () => {
-  document.documentElement.toggleAttribute('data-contribute-hidden', true)
-  try { localStorage.setItem('screenx-contribute-hidden', '1') } catch {}
-})
-$('request-post').addEventListener('click', () => {
-  closePanel(false)
-  openReport()
-})
 const compactScreen = globalThis.matchMedia('(max-width: 700px)')
 let savedLayout
 try { savedLayout = localStorage.getItem('screenx-layout') } catch {}

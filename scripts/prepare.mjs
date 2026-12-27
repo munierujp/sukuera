@@ -60,8 +60,8 @@ write('comparison.css', source('style.css').replace('data:image/x-icon;base64,EI
 const app = source('app.js')
 const [helpers, list] = app.split('\nmountRatios()\nmountGuide()\n', 2)
 assert.ok(helpers && list)
-write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, mountGuide, openReport, ratioBox, ratioPercent, unusedArea }\n')
-write('comparison.mjs', `import { addRatioOptions, enableBackdropClose, openReport, ratioBox, ratioPercent, unusedArea } from './shared.mjs'
+write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, mountGuide, ratioBox, ratioPercent, unusedArea }\n')
+write('comparison.mjs', `import { addRatioOptions, enableBackdropClose, ratioBox, ratioPercent, unusedArea } from './shared.mjs'
 export function mountComparison () {
 ${list}
 return {

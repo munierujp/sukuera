@@ -54,6 +54,20 @@ export async function checkResults (page) {
     assert.deepEqual(await readResults(page, layout, screens.length), screens)
   }
 
+  const seats = 'th:nth-child(6) .sort-column'
+  for (const direction of [-1, 1]) {
+    await page.click(seats)
+    const expected = entries.toSorted((a, b) => direction * (a.row.座席数 - b.row.座席数)).map(entry => screen(entry))
+    assert.deepEqual(await readResults(page, 'table', screens.length), expected)
+  }
+  await page.click(seats)
+  assert.deepEqual(await readResults(page, 'table', screens.length), screens)
+  const ratio = 'th:nth-child(7) .sort-column'
+  await page.click(ratio)
+  assert.equal(await page.$eval('tbody .ratio-line', el => el.textContent), '2.59:1')
+  await page.click(ratio)
+  assert.equal(await page.$eval('tbody .ratio-line', el => el.textContent), '1.43:1')
+  await page.click(ratio)
   const original = entries.filter(({ row }) => row.都道府県 === '東京都').map(entry => screen(entry))
   const total = original.length
   const resultCount = new Set(original.map(([name]) => name)).size + '館・' + total + 'スクリーン'
@@ -76,13 +90,18 @@ export async function checkResults (page) {
   assert.equal(mutations, 0)
   await page.click('#panel-close')
   await page.select('#compareFilm', '2.39')
-  await page.click('#closestFirst')
+  assert.deepEqual(await readResults(page, 'cards', total), original)
+  await page.select('#screen-order', 'best')
   const sorted = await readResults(page, 'cards', total)
   assert.notDeepEqual(sorted, original)
   assert.deepEqual(sorted.toSorted(byName), original.toSorted(byName))
   assert.deepEqual(await readResults(page, 'table', total), sorted)
   assert.equal(await count(), resultCount)
-  assert.ok(await page.$('#closestFirst:checked'))
+  assert.ok(await page.$('th.fit-col[aria-sort="descending"]'))
+  assert.ok(await page.$('#screen-order[hidden]'))
+  await page.click('th.fit-col button')
+  assert.deepEqual(await readResults(page, 'table', total), original)
+  await page.click('th.fit-col button')
 
   await page.click('thead th:nth-child(3) .column-filter')
   await page.click('#clear')

@@ -1,7 +1,7 @@
 {
   "src/app.js": {
     "sonarjs/cognitive-complexity": {
-      "count": 7
+      "count": 6
     },
     "unicorn/no-top-level-assignment-in-function": {
       "count": 17

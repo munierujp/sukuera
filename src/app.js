@@ -303,7 +303,7 @@ function setupCrop (f, s, signal) {
   const axis = isHorizontal ? '左右' : '上下'
   for (const prefix of ['', 'sx-']) {
     el(prefix + 'crop-controls').hidden = f === s
-    el(prefix + 'crop-help').textContent = `白枠内の映像を${axis}にドラッグ`
+    el(prefix + 'crop-help').textContent = `白枠内の映像を${axis}にドラッグして、切り出し位置を調整できます。`
   }
   if (f === s) return
   const fw = 100 * f

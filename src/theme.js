@@ -5,6 +5,7 @@ try { const saved = localStorage.getItem('screenx-theme'); if (['light', 'dark']
 function applyTheme () {
   const system = scheme.matches ? 'dark' : 'light'
   document.documentElement.dataset.theme = themeState.preference === 'auto' ? system : themeState.preference
+  document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === 'dark' ? '#151515' : '#f8f8f8'
 }
 applyTheme()
 scheme.addEventListener('change', applyTheme)

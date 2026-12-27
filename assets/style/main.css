@@ -58,7 +58,7 @@
 }
 
 :root[data-theme="dark"] .page-tabs a[aria-current="page"] {
-  color: #a9cff7;
+  color: #e4e4e4;
 }
 
 :root[data-theme="dark"] .page-tabs a:hover {

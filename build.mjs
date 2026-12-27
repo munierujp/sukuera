@@ -74,6 +74,7 @@ export function renderTemplate (template, values) {
 export function build (output = nodePath.join(root, 'build')) {
   const { values, rows, screens, dates } = comparisonData()
   const template = read('src/template.html')
+    .replace('BRAND_ICON', () => readFileSync(nodePath.join(root, 'public/favicon.svg')).toString('base64'))
     .replace('SITE_CSS', () => read('src/style.css'))
     .replace('THEME_JS', () => read('src/theme.js'))
     .replace('APP_JS', () => read('src/app.js'))

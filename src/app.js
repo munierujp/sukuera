@@ -1274,18 +1274,12 @@ function updateResults () {
 function update () {
   if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
   updateResults()
-  $('chips').replaceChildren()
   for (const [i, name] of fields) {
     const b = buttons.get(i); const set = state.get(i); b.classList.toggle('active', !!set); b.textContent = name + (set ? ' (' + set.size + ')' : '')
     const head = headerButtons.get(i)
     head.classList.toggle('is-filtered', !!set)
     const description = name + 'で絞り込み' + (set ? '（' + set.size + '件選択中）' : '')
     head.setAttribute('aria-label', description); head.title = description
-    if (!set) continue
-    const vals = [...set]
-    const extra = vals.length > 3 ? ' ほか' + (vals.length - 3) + '件' : ''
-    const msg = vals.length > 0 ? vals.slice(0, 3).map(v => effectLabel(i, v)).join('、') + extra : '選択なし'
-    const chip = button(name + '\u{3000}' + msg + ' ×', () => { state.delete(i); update() }); chip.title = vals.join('、') + ' ／ 条件を解除'; $('chips').append(chip)
   }
 }
 /**

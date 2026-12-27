@@ -132,10 +132,10 @@ details#ratios{border:1px solid var(--stroke);background:var(--paper);border-rad
 .ratio-result span::before{content:"";display:inline-block;width:.78em;height:.78em;margin-right:.35em}
 .ratio-result .cut::before{background:repeating-linear-gradient(135deg,#bc4c18 0 3px,#ffbc78 3px 5px)}
 .ratio-stage:has(.crop-film){overflow:hidden}
-.crop-film[data-axis]{touch-action:none;user-select:none;cursor:ns-resize}
-.crop-film[data-axis="x"]{cursor:ew-resize;touch-action:pan-y}
+:is(.crop-film,.sx-stage)[data-axis]{touch-action:none;user-select:none;cursor:ns-resize}
+:is(.crop-film,.sx-stage)[data-axis="x"]{cursor:ew-resize;touch-action:pan-y}
 .crop-controls:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:14px;margin:-8px auto 20px}
-.ratio-stage:focus-visible{outline:2px solid var(--link-color);outline-offset:3px}
+:is(.ratio-stage,.sx-stage):focus-visible{outline:2px solid var(--link-color);outline-offset:3px}
 .crop-screen{box-shadow:inset 0 0 0 1px #fff9}
 
 @media(width <=480px){

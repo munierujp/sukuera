@@ -298,23 +298,14 @@ function cutPath (fw, cw, ch, x, y) {
  */
 function setupCrop (f, s, signal) {
   const film = el('crop-film')
-  const stage = film.parentElement
+  const stages = [film.parentElement, el('sxFill')]
   const isHorizontal = f > s
   const axis = isHorizontal ? '左右' : '上下'
-  el('crop-controls').hidden = f === s
-  delete film.dataset.axis
-  if (f === s) {
-    stage.setAttribute('aria-hidden', 'true')
-    for (const name of ['tabindex', 'role', 'aria-label', 'aria-orientation', 'aria-valuenow', 'aria-valuetext']) stage.removeAttribute(name)
-    return
+  for (const prefix of ['', 'sx-']) {
+    el(prefix + 'crop-controls').hidden = f === s
+    el(prefix + 'crop-help').textContent = `白枠内の映像を${axis}にドラッグ`
   }
-  stage.removeAttribute('aria-hidden')
-  stage.tabIndex = 0
-  stage.setAttribute('role', 'slider')
-  stage.setAttribute('aria-label', '映像の切り出し位置')
-  stage.setAttribute('aria-orientation', isHorizontal ? 'horizontal' : 'vertical')
-  film.dataset.axis = isHorizontal ? 'x' : 'y'
-  el('crop-help').textContent = `白枠内の映像を${axis}にドラッグ`
+  if (f === s) return
   const fw = 100 * f
   const zoom = Math.max(1, s / f)
   const cw = Math.min(fw, 100 * s)
@@ -328,7 +319,6 @@ function setupCrop (f, s, signal) {
   let position = 0
   const move = value => {
     position = Math.max(-1, Math.min(1, value))
-    stage.setAttribute('aria-valuenow', Math.round(50 + (isHorizontal ? position : -position) * 50))
     const x = (fw - cw) * position
     const y = (100 - ch) * position
     still.style.translate = `${50 * x / fw}% ${y / 2}%`
@@ -340,31 +330,52 @@ function setupCrop (f, s, signal) {
     // 表示値の和が常に合計と一致するよう、後半は差し引いて求める。
     const first = Math.round(total * (1 - position) / 2)
     const text = `${axis[0]} ${first / 10}%・${axis[1]} ${(total - first) / 10}%`
-    stage.setAttribute('aria-valuetext', text)
+    for (const stage of stages) {
+      stage.setAttribute('aria-valuenow', Math.round(50 + (isHorizontal ? position : -position) * 50))
+      stage.setAttribute('aria-valuetext', text)
+    }
     el('fillResult').querySelector('small').textContent = text
     el('sxFillText').querySelector('small').textContent = text
   }
-  const keys = isHorizontal ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']
-  stage.addEventListener('keydown', event => {
-    const step = keys.indexOf(event.key)
-    if (step === -1) return
-    event.preventDefault()
-    move(position + (step === 0 ? -0.02 : 0.02))
-  }, { signal })
-  el('center-crop').addEventListener('click', () => move(0), { signal })
-  const coordinate = event => isHorizontal ? event.clientX : event.clientY
-  let start = 0
-  let limit = 0
-  film.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return
-    const rect = film.getBoundingClientRect()
-    limit = (isHorizontal ? rect.width : rect.height) * difference / 2
-    start = coordinate(event) - position * limit
-    film.setPointerCapture(event.pointerId)
-  }, { signal })
-  film.addEventListener('pointermove', event => {
-    if (film.hasPointerCapture(event.pointerId)) move((coordinate(event) - start) / limit)
-  }, { signal })
+  const bindCrop = stage => {
+    const isSideView = stage === el('sxFill')
+    el(isSideView ? 'sx-center-crop' : 'center-crop').addEventListener('click', () => move(0), { signal })
+    const target = isSideView ? stage : film
+    const frame = isSideView ? stage.querySelector('.front') : el('crop-screen')
+    stage.removeAttribute('aria-hidden')
+    stage.tabIndex = 0
+    stage.setAttribute('role', 'slider')
+    stage.setAttribute('aria-label', isSideView ? 'ScreenX・ULTRA 4DXの映像の切り出し位置' : '映像の切り出し位置')
+    stage.setAttribute('aria-orientation', isHorizontal ? 'horizontal' : 'vertical')
+    target.dataset.axis = isHorizontal ? 'x' : 'y'
+    signal.addEventListener('abort', () => {
+      delete target.dataset.axis
+      stage.setAttribute('aria-hidden', 'true')
+      for (const name of ['tabindex', 'role', 'aria-label', 'aria-orientation', 'aria-valuenow', 'aria-valuetext']) stage.removeAttribute(name)
+    })
+    const keys = isHorizontal ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']
+    stage.addEventListener('keydown', event => {
+      const step = keys.indexOf(event.key)
+      if (step === -1) return
+      event.preventDefault()
+      move(position + (step === 0 ? -0.02 : 0.02))
+    }, { signal })
+    const coordinate = event => isHorizontal ? event.clientX : event.clientY
+    let start = 0
+    let limit = 0
+    target.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return
+      const rect = frame.getBoundingClientRect()
+      // 白枠の寸法から、各図の縮尺に応じた片側のはみ出し量を求める。
+      limit = (isHorizontal ? rect.width : rect.height) * difference / (1 - difference) / 2
+      start = coordinate(event) - position * limit
+      target.setPointerCapture(event.pointerId)
+    }, { signal })
+    target.addEventListener('pointermove', event => {
+      if (target.hasPointerCapture(event.pointerId)) move((coordinate(event) - start) / limit)
+    }, { signal })
+  }
+  for (const stage of stages) bindCrop(stage)
   move(0)
 }
 

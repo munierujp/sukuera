@@ -18,9 +18,9 @@ IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF（プレミ�
 
 Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映方式で絞り込めるほか、作品の縦横比を指定すると、正面スクリーンに映したときの黒帯とカットの割合を試算できます。
 
-[スクリーン一覧](https://sukuera.munieru.app/) · [アスペクト比を図で比較](https://sukuera.munieru.app/aspect-ratio/)
+[スクリーン一覧](https://sukuera.munieru.app/) · [見え方シミュレーター](https://sukuera.munieru.app/simulator/)
 
-比較図の[風景画像](assets/landscape.jpg)は、スクエラ用に ChatGPT で生成したものです。正面と左右のスクリーンには、同じ画像の異なる範囲を表示しています。[生成元と利用条件の確認記録](https://github.com/munierujp/sukuera/issues/88)
+比較図の[風景画像](assets/landscape.jpg)は、スクエラ用に ChatGPT で生成した風景をもとに、上下の見切れが分かるようワシと犬を加えて再生成しました。正面と左右のスクリーンには、同じ画像の異なる範囲を表示しています。[元画像の生成元と利用条件の確認記録](https://github.com/munierujp/sukuera/issues/88)
 
 ### ScreenXで絞り込んだ例
 
@@ -38,7 +38,7 @@ npm ci
 npm run dev
 ```
 
-ターミナルに表示された URL を開きます。一覧は `/`、アスペクト比比較は `/aspect-ratio` です。タブで行き来すると、一覧の絞り込み条件を維持できます。単体 HTML では同じページで比較できます。
+ターミナルに表示された URL を開きます。一覧は `/`、見え方シミュレーターは `/simulator/` です。タブで行き来すると、一覧の絞り込み条件を維持できます。単体 HTML では同じページで比較できます。
 
 開発サーバーの起動時に [scripts/prepare.mjs](scripts/prepare.mjs) が劇場データ、比較画面の HTML、CSS、JavaScript と画像を準備します。`src/`、`data/` や `assets/`を変更したときは開発サーバーを再起動してください。`generated/` と `public/comparison/` は自動生成されます。
 
@@ -82,7 +82,7 @@ Settings → Pages では GitHub Actions を選び、独自ドメイン `sukuera
 
 `npm test` で劇場データ、出典リンク、CSV、単体 HTML の検査を実行します。
 
-`npm run test:e2e` はビルド後、Nuxt の静的サイトと単体 HTML を Chrome で開き、スマホ幅と PC 幅で候補検索と絞り込み、カード表示、出典、ヘルプ、テーマとアスペクト比比較を検査します。Chrome または Chromium の実行ファイルは環境変数 `CHROME_BIN` で指定できます。
+`npm run test:e2e` はビルド後、Nuxt の静的サイトと単体 HTML を Chrome で開き、スマホ幅と PC 幅で候補検索と絞り込み、カード表示、出典、ヘルプ、テーマと見え方シミュレーターを検査します。Chrome または Chromium の実行ファイルは環境変数 `CHROME_BIN` で指定できます。
 
 
 ## 開発用の検査
@@ -145,7 +145,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 - [app/](app) にページと Vue コンポーネント、[nuxt.config.ts](nuxt.config.ts) に静的生成と画面の共通設定があります。
 - 比較機能は単体 HTML と [テンプレート](src/template.html)、[スタイル](src/style.css)、[操作処理](src/app.js) を共有します。公開サイトの初期表示はリストが24件、カードが8件です。末尾に近づくと24件ずつ追加します。絞り込みは初めから全件が対象です。
 - [public/](public) にファビコンと共有用画像があります。[画像の再生成手順](docs/ogp.md)を参照してください。正規 URL と共有画像の URL は [src/metadata.mjs](src/metadata.mjs) の `PUBLIC_BASE` を参照します。
-- `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧とアスペクト比比較の正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
+- `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧と見え方シミュレーターの正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
 
 ## 情報提供・訂正
 
@@ -163,5 +163,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 [MIT License](LICENSE)
 
 第三者の著作物、商標等に関する権利は、それぞれの権利者に帰属します。公開サイトでは `comparison/LICENSE.txt` に表記を収録し、HTML コメントに参照先を記載しています。単体 HTML では HTML コメントに該当するライセンスの本文を収録しています。
+
+映画.comとシネファボのファビコン、XとGitHubのロゴは、リンク先を示すために使用しています。スクエラの MIT ライセンスはこれらのアイコンの利用を許諾するものではありません。素材を再利用するときは [映画.comの利用規約](https://eiga.com/info/kiyaku/)、[シネファボの利用規約](https://cinefav.com/terms)、[Xのブランドガイド](https://about.x.com/en/who-we-are/brand-toolkit)、[GitHubのロゴガイド](https://brand.github.com/foundations/logo) を確認してください。
 
 公開用ビルドでは Vite がクライアントに含まれるパッケージのバージョンと許諾文を収集します。アイコンは別途 [scripts/licenses.mjs](scripts/licenses.mjs) で補っています。Lucide の更新時は [収録した原文](https://github.com/lucide-icons/lucide/blob/d12716834ef2abe45c351e72f023ab69b6738fe2/LICENSE) と更新先を比較し、変更があれば [licenses/Lucide.txt](licenses/Lucide.txt) と参照先を更新してください。素材を追加したときは単体 HTML にも含まれるか確認し、該当する表記を追加して `npm run test:e2e` を実行します。

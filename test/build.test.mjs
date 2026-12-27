@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import nodePath from 'node:path'
 import test from 'node:test'
 import { loadTheaters, screenRecord, headers } from '../src/theaters.mjs'
-import { packageNotices } from '../scripts/licenses.mjs'
+import { packageNotices, sharedNotices } from '../scripts/licenses.mjs'
 import { build } from '../build.mjs'
 import { description, shortDescription } from '../src/metadata.mjs'
 import { encodeCsv, host, parseCsv } from '../src/data.mjs'
@@ -115,8 +115,12 @@ test('単体 HTML と CSV を劇場データと照合する', t => {
   const read = name => readFileSync(nodePath.join(dir, name))
   const preview = read('screenx.html').toString()
   const license = readFileSync(nodePath.join(import.meta.dirname, '../LICENSE'), 'utf8').trim()
-  const notices = preview.match(/<!--\nスクエラ\n\n([\s\S]*?)-->/)?.[1]
+  const notices = preview.match(/<!--\n(スクエラ\n\n[\s\S]*?)-->/)?.[1]
   assert.ok(notices?.includes(license))
+  assert.ok(notices.includes(sharedNotices))
+  for (const host of ['eiga.com', 'cinefav.com', 'about.x.com', 'brand.github.com']) {
+    assert.ok(notices.includes('https://' + host + '/'), host)
+  }
   assert.ok(notices.includes('Simple Icons v13'))
   assert.ok(!preview.includes('/comparison/LICENSE.txt'))
   assert.ok(preview.includes('<p>' + description + '</p>'))

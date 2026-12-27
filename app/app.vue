@@ -52,18 +52,10 @@ onMounted(mountGuide)
         aria-label="メインナビゲーション"
       >
         <NuxtLink to="/">
-          <UIcon
-            name="i-lucide-table-properties"
-            mode="svg"
-          />
           スクリーン一覧
         </NuxtLink>
-        <NuxtLink to="/aspect-ratio">
-          <UIcon
-            name="i-lucide-proportions"
-            mode="svg"
-          />
-          アスペクト比を図で比較
+        <NuxtLink to="/simulator">
+          見え方シミュレーター
         </NuxtLink>
       </nav>
       <!-- 比較図を見て戻ったときに検索条件・表示形式・表示済みの行を維持する。 -->

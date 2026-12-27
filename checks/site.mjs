@@ -5,16 +5,18 @@ import test from 'node:test'
 import { once } from 'node:events'
 import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
+import { sharedNotices } from '../scripts/licenses.mjs'
 import { checkResults, selectOnly } from './results.mjs'
 import { PUBLIC_BASE, shareImage, description as siteDescription } from '../src/metadata.mjs'
 
 test('公開用ライセンスにクライアントの各バージョンと許諾文、アイコンの表記が揃う', () => {
-  for (const page of ['index.html', 'aspect-ratio/index.html']) {
+  for (const page of ['index.html', 'simulator/index.html']) {
     const html = readFileSync('.output/public/' + page, 'utf8')
     assert.ok(html.includes('<!-- ライセンス /comparison/LICENSE.txt -->'), page)
     assert.ok(!html.includes('href="/comparison/LICENSE.txt"'), page)
   }
   const text = readFileSync('.output/public/comparison/LICENSE.txt', 'utf8')
+  assert.ok(text.includes(sharedNotices))
   for (const name of ['nuxt', '@nuxt/ui', '@vue/runtime-dom', 'tailwindcss']) {
     const dir = 'node_modules/' + name + '/'
     const { version } = JSON.parse(readFileSync(dir + 'package.json', 'utf8'))
@@ -54,7 +56,7 @@ test('検索向けの案内に公開する2ページの正規URLだけを含め�
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1])
   assert.equal(urls.length, 2)
   assert.ok(urls.includes(PUBLIC_BASE))
-  assert.ok(urls.includes(PUBLIC_BASE + 'aspect-ratio/'))
+  assert.ok(urls.includes(PUBLIC_BASE + 'simulator/'))
 })
 
 test('Nuxtの静的出力をChromeで操作する', async t => {
@@ -101,7 +103,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await key('Escape', proof)
     assert.ok(await page.$eval(proof, button => button === document.activeElement))
 
-    await page.goto(origin + '/aspect-ratio/', { waitUntil: 'networkidle2' })
+    await page.goto(origin + '/simulator/', { waitUntil: 'networkidle2' })
     await key('Tab', '.skip-link')
     await key('Enter', '#ratios')
   })
@@ -182,7 +184,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         assert.deepEqual(await page.$$eval('link[rel="canonical"]', links => links.map(el => el.href)), [expected])
         const title = await page.title()
         const description = await page.$eval('meta[name="description"]', el => el.content)
-        assert.equal(title, path ? 'アスペクト比を図で比較｜スクエラ' : 'スクエラ')
+        assert.equal(title, path ? '見え方シミュレーター｜スクエラ' : 'スクエラ')
         assert.equal(await page.$eval('header h1', el => el.textContent.trim()), 'スクエラ')
         assert.match(description, path ? /黒帯/ : /IMAX.*PLF/)
         const checkMeta = async (selector, value) => {
@@ -222,6 +224,9 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + shareImage)
       const checkTheme = async color => {
         await page.waitForSelector(`meta[name="theme-color"][content="${color}"]`)
+        const fill = color === '#151515' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)'
+        const colors = await page.$$eval('.site-footer nav a svg path', paths => paths.map(path => globalThis.getComputedStyle(path).fill))
+        assert.deepEqual(colors, [fill, fill])
       }
       await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
       await page.click('#theme-toggle')
@@ -309,18 +314,37 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       const summary = await page.$eval('meta[name="description"]', el => el.content)
       assert.equal(await page.$eval('#guide section:first-of-type p', el => el.textContent), summary)
       await page.keyboard.press('Escape')
-      await page.click('nav a[href="/aspect-ratio"]')
-      await page.waitForSelector('#sxLandscape[href]')
-      await checkUrl('aspect-ratio/')
+      await page.select('#compareFilm', '2.08')
+      await page.click('nav a[href="/simulator"]')
+      await page.waitForSelector('#filmRatio option')
+      assert.equal(await page.$eval('#filmRatio', el => el.value), '1.85')
+      await checkUrl('simulator/')
       assert.match(await page.$eval('#fitResult', el => el.textContent), /22\.6%/)
       assert.match(await page.$eval('#fillResult', el => el.textContent), /22\.6%/)
+      const linkColor = await page.$eval('.film-info-icon', icon => globalThis.getComputedStyle(icon).color)
+      for (const selector of ['#film-help a', '.example-sources a']) {
+        assert.equal(await page.$eval(selector, link => globalThis.getComputedStyle(link).color), linkColor)
+      }
+      await page.focus('#filmRatio')
+      await page.keyboard.press('Tab')
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'swap-ratios')
+      await page.keyboard.press('Enter')
+      await page.keyboard.press('Tab')
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'screenRatio')
+      assert.match(await page.$eval('#fitResult', el => el.textContent), /上下に黒帯/)
+      assert.match(await page.$eval('#sxFillText', el => el.textContent), /左右をカット/)
       await page.click('nav a[href="/"]')
       await page.waitForSelector('#cards .card-theater')
       await checkUrl('')
       assert.equal(await page.$eval('#cards .card-theater', el => el.textContent), 'USシネマつくば')
-      await page.goto(origin + '/aspect-ratio/', { waitUntil: 'networkidle2' })
+      assert.equal(await page.$eval('#compareFilm', el => el.value), '2.08')
+      await page.click('nav a[href="/simulator"]')
+      await page.waitForSelector('#filmRatio option')
+      assert.equal(await page.$eval('#filmRatio', el => el.value), '2.39')
+      assert.equal(await page.$eval('#screenRatio', el => el.value), '1.85')
+      await page.goto(origin + '/simulator/', { waitUntil: 'networkidle2' })
       await page.waitForSelector('#sxLandscape[href]')
-      await checkUrl('aspect-ratio/')
+      await checkUrl('simulator/')
       await page.click('#help-button')
       await page.click('#guide-report')
       await checkReportOptions()

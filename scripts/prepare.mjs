@@ -13,7 +13,7 @@ rmSync(assets, { recursive: true, force: true })
 mkdirSync(assets, { recursive: true })
 writeFileSync(new URL('LICENSE.txt', assets), sharedNotices + '\n')
 
-const template = comparisonTemplate()
+const template = comparisonTemplate().replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg')
 const pageSize = 24
 
 // 画像は静的ファイルで配信し、一覧のHTMLやクライアントJSに重複して埋め込まない。
@@ -38,11 +38,7 @@ function section (start, end) {
 const footer = section('<footer class="site-footer"', '</html>')
 const ratios = section('<details id="ratios">', '<div id="views"')
 const definitions = section('<svg width="0" height="0" class="svg-definitions"', '<dialog id="fit-dialog"')
-  .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg')
-write('ratios.html', definitions + section('</summary>', '</details>')
-  .replace('</summary>', '')
-  .replace('<h3>アスペクト比を図で比較</h3>', '')
-)
+write('ratios.html', definitions + ratios.slice(ratios.indexOf('</summary>') + '</summary>'.length, ratios.lastIndexOf('</details>')))
 const guide = section('<dialog id="guide"', '<dialog id="glossary"')
 const license = '<!-- ライセンス /comparison/LICENSE.txt -->\n'
 write('site.html', license + renderTemplate(guide + footer, values)
@@ -50,7 +46,6 @@ write('site.html', license + renderTemplate(guide + footer, values)
 
 const content = section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
 const html = renderTemplate(content
-  .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg')
   .replace('id="grid"', () => `id="grid" data-page-size="${pageSize}"`), {
   ...values,
   ROWSHERE: rows.slice(0, pageSize).join('\n'),

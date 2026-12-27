@@ -164,10 +164,10 @@ const checkLiveFilters = layout => {
 const checkFormatHelp = (layout) => {
   for (const display of ['cards', 'table']) {
     layout(display)
-    const top = get('#reset').getBoundingClientRect().top
+    const top = get('#count').getBoundingClientRect().top
     for (const mode of ['sx', 'fx', 'imax', 'dolby']) {
       get(`button[data-view="${mode}"]`).click()
-      check(get('#reset').getBoundingClientRect().top === top, display + 'でリセットの位置を維持 ' + mode)
+      check(get('#count').getBoundingClientRect().top === top, display + 'で該当件数の位置を維持 ' + mode)
     }
     const hint = get(display === 'cards' ? '#cards .card-top .hint-key' : 'thead th:nth-child(5) .hint-key')
     check(hint.getClientRects().length, '上映方式の説明ボタンを表示')
@@ -181,19 +181,24 @@ const checkFormatHelp = (layout) => {
 const checkPreview = (statsFor, screen) => {
   statsFor('シネスコ').querySelector('button').click()
   check(get('#fit-description').textContent.includes('2.39:1'), '正面の比率を表示')
-  check(get('#preview-fitResult').textContent.includes('左右に各 11.3%'), '左右に黒帯')
-  check(get('#preview-fillResult').textContent.includes('上下を各 11.3%'), '上下をカット')
-  check(get('#preview-originalFilm use').getAttribute('href') === '#sxLandscape', '比較ページと同じ元映像')
+  check(get('#preview-fitResult .bars').textContent === '左右に黒帯 22.6%', '左右に黒帯')
+  check(get('#preview-fillResult .cut').textContent === '上下をカット 22.6%', '上下をカット')
+  check(get('#preview-fitResult small').textContent === '左右各 11.3%', '片側の黒帯率')
+  check(get('#preview-fillResult small').textContent === '上下各 11.3%', '片側のカット率')
+  check(get('#preview-originalFilm use').getAttribute('href') === '#sxLandscape', 'シミュレーターと同じ元映像')
   check(get('#preview-crop-film .cutMask'), 'カット部分を表示')
-  check(screen.value === '1.85', '単体版の比較図の選択を保つ')
+  check(screen.value === '1.85' && get('#filmRatio').value === '2.39', '単体版のシミュレーターの選択を保つ')
   get('#fit-dialog button').click()
   get('tbody .exact .compat-score').click()
-  check(get('#preview-fitResult').textContent.includes('余白・カットなし') && !document.querySelector('#preview-crop-film .cutMask'), '一致時はカット部分を消す')
+  check(get('#preview-fitResult').textContent.includes('黒帯・カットなし') && !document.querySelector('#preview-crop-film .cutMask'), '一致時はカット部分を消す')
   get('#fit-dialog button').click()
   for (const format of ['ScreenX', 'ULTRA 4DX']) {
     const row = Array.from(document.querySelectorAll('tbody tr')).find(tr => tr.querySelector('strong')?.textContent === format && tr.querySelector('.compat-score'))
     row.querySelector('.compat-score').click()
     check(!get('#fit-sides').hidden && document.querySelectorAll('#fit-sides .wing').length === 4, format + 'の左右の模式図')
+    check(get('#preview-sxFitText').textContent === get('#preview-fitResult').textContent, '正面と側面図で黒帯の表示をそろえる')
+    check(get('#preview-sxFillText').textContent === get('#preview-fillResult').textContent, '正面と側面図でカットの表示をそろえる')
+    check(Boolean(get('#preview-sxFill .cutMask')) === Boolean(get('#preview-crop-film .cutMask')), '側面図でもカット部分に斜線を表示')
     get('#fit-dialog button').click()
   }
   check(!get('tbody .compat-item.unknown button'), '未確認は選択できない')
@@ -201,9 +206,24 @@ const checkPreview = (statsFor, screen) => {
   const saved = [...cell.childNodes]
   cell.innerHTML = globalThis.projectionStats([1.85, 2.39], 1.85)
   cell.querySelector(':scope .compat-item:nth-child(2) button').click()
-  check(get('#preview-fitResult').textContent.includes('左右に各 11.3%'), '選択した2番目の比率で比較')
+  check(get('#preview-fitResult .bars').textContent === '左右に黒帯 22.6%', '選択した2番目の比率で比較')
   get('#fit-dialog button').click()
   cell.replaceChildren(...saved)
+}
+
+const checkFooterIcons = color => {
+  const paths = document.querySelectorAll('.site-footer nav a svg path')
+  check(paths.length === 2 && Array.from(paths).every(path => globalThis.getComputedStyle(path).fill === color), 'XとGitHubのアイコンの色')
+}
+
+/** 作品と正面スクリーンの比率を入れ替え、元に戻せることを確認する。 */
+function checkRatioSwap () {
+  const screen = get('#screenRatio')
+  const swap = get('#swap-ratios')
+  swap.click()
+  check(screen.value === '1.85' && get('#filmRatio').value === '2.39', '作品とスクリーンの比率を入れ替える')
+  swap.click()
+  check(screen.value === '2.39' && get('#filmRatio').value === '1.85', '再度入れ替えて元に戻す')
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -216,36 +236,42 @@ document.addEventListener('DOMContentLoaded', () => {
     get('#theme-toggle').click()
     check(!get('#theme-menu').hidden, 'テーマメニューを開く')
     get('#theme-menu button[value="dark"]').click()
+    checkFooterIcons('rgb(255, 255, 255)')
     check(document.documentElement.dataset.theme === 'dark' && get('#theme-menu').hidden, 'ダークテーマ')
     get('#theme-toggle').click()
     get('#theme-menu button[value="light"]').click()
+    checkFooterIcons('rgb(0, 0, 0)')
     check(document.documentElement.dataset.theme === 'light' && get('#theme-menu').hidden, 'ライトテーマ')
     const fit = get('#fitResult')
     const fill = get('#fillResult')
     check(fit.textContent.includes('左右') && fit.textContent.includes('22.6%'), '左右の余白率')
     check(fill.textContent.includes('上下') && fill.textContent.includes('22.6%'), '上下のカット率')
     const screen = get('#screenRatio')
+    checkRatioSwap()
     screen.value = get('#filmRatio').value
     screen.dispatchEvent(new Event('change'))
-    check([fit, fill].every(el => el.textContent.includes('余白・カットなし')), '同じ比率での比較')
+    check(get('#swap-ratios').disabled, '同じ比率では入れ替えを無効にする')
+    check([fit, fill].every(el => el.textContent.includes('黒帯・カットなし')), '同じ比率での比較')
     const compare = get('#compareFilm')
     compare.value = '2.39'
     compare.dispatchEvent(new Event('change'))
-    check(get('#filmRatio').value === '2.39', '一覧から比率比較へ反映')
+    check(get('#filmRatio').value === '1.85', '一覧の操作で比較図の作品比率は変わらない')
     compare.value = '2.08'
     compare.dispatchEvent(new Event('change'))
     const statsFor = ratio => Array.from(document.querySelectorAll('tbody .ratio-line')).find(line => line.textContent === ratio).closest('tr').querySelector(':scope .fit-col .compat-item')
     const stats = statsFor('1.43:1')
     stats.querySelector('button').click()
-    check(get('#fit-dialog[open] #preview-fitResult').textContent.includes('上下に各 15.6%'), '横長の作品は上下に黒帯')
-    check(get('#preview-fillResult').textContent.includes('左右を各 15.6%'), '横長の作品は左右をカット')
-    check(get('#preview-fitResult dd').textContent === '31.3%', '黒帯率を小数第1位に丸める')
+    check(get('#fit-dialog[open] #preview-fitResult').textContent.includes('上下各 15.6%'), '横長の作品は上下に黒帯')
+    check(get('#preview-fillResult').textContent.includes('左右各 15.6%'), '横長の作品は左右をカット')
+    check(get('#preview-fitResult .bars').textContent === '上下に黒帯 31.3%', '黒帯率を小数第1位に丸める')
     check(get('#fit-sides').hidden, 'IMAXでは側面を表示しない')
     get('#fit-dialog button').click()
     check(stats.querySelector('.compat-value').textContent === '68.7%', '丸めた黒帯率と相性の合計は100%')
-    get('#filmRatio').value = '1.85'
+    get('#filmRatio').value = '2.39'
     get('#filmRatio').dispatchEvent(new Event('change'))
-    check(compare.value === '1.85', '比率比較から一覧へ反映')
+    check(compare.value === '2.08', '比較図の操作で一覧の作品比率は変わらない')
+    compare.value = '1.85'
+    compare.dispatchEvent(new Event('change'))
     layout('table')
     check(statsFor('シネスコ').querySelector('.compat-value').textContent === '77.4%', 'ビスタ作品とシネスコの相性')
     check(get('tbody .exact .compat-value').textContent === '100%', '比率が一致する場合の相性')

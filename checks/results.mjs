@@ -86,12 +86,16 @@ export async function checkResults (page) {
 
   await page.click('#field-filters .filter:nth-child(3)')
   await page.click('#clear')
-  await page.$$eval('#list label', labels => {
-    for (const label of labels) {
-      if (/^(東京都|神奈川県)/.test(label.textContent))label.click()
-    }
-  })
-  await page.click('#apply')
+  assert.equal(await count(), '0館・0スクリーン')
+  await page.click('#list input[value="東京都"]')
+  assert.equal(await count(), resultCount)
+  await page.click('#list input[value="神奈川県"]')
+  const combined = await count()
+  assert.notEqual(combined, resultCount)
+  assert.equal(await page.$eval('#panel-count', el => el.textContent), combined)
+  await page.keyboard.press('Escape')
+  assert.ok(await page.$('#panel[hidden]'))
+  assert.equal(await count(), combined)
   await search('ｉｍａｘ')
   const imax = entries.filter(({ row }) => ['東京都', '神奈川県'].includes(row.都道府県) && row.上映方式 === 'IMAX')
     .map(entry => screen(entry))

@@ -148,6 +148,49 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await key('Enter', '#ratios')
   })
 
+  await t.test('白枠を固定して映像を上下・左右に移動できる', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
+    await page.goto(origin + '/simulator/', { waitUntil: 'networkidle2' })
+    await page.waitForSelector('#crop-film .still')
+    await page.$eval('#crop-screen', frame => frame.scrollIntoView({ block: 'center' }))
+    const box = async selector => {
+      const element = await page.$(selector)
+      return element.boundingBox()
+    }
+    const frameBox = () => box('#crop-screen')
+    const filmBox = () => box('#crop-film .still')
+    const frame = await frameBox()
+    const film = await filmBox()
+    const x = frame.x + frame.width / 2
+    const y = frame.y + frame.height / 2
+    const touch = await page.touchscreen.touchStart(x, y)
+    await touch.move(x + 20, y + 80)
+    await touch.end()
+    await page.waitForFunction(() => document.getElementById('crop-position').value === '100')
+    assert.deepEqual(await frameBox(), frame)
+    const shifted = await filmBox()
+    assert.ok(Math.abs(shifted.y - frame.y) < 0.1)
+    for (const selector of ['#fillResult', '#sxFillText']) {
+      assert.equal(await page.$eval(selector, el => el.textContent), '上下をカット 22.6%上 0%・下 22.6%')
+    }
+    assert.ok(Math.abs(await page.$eval('#sxFill .front svg', svg => Number(svg.getAttribute('y')))) < 0.001)
+    await page.tap('#center-crop')
+    assert.deepEqual(await filmBox(), film)
+    await page.click('#swap-ratios')
+    await page.$eval('#crop-screen', el => el.scrollIntoView({ block: 'center' }))
+    const wide = await frameBox()
+    await page.mouse.move(wide.x + wide.width / 2, wide.y + wide.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(wide.x, wide.y)
+    await page.mouse.up()
+    assert.deepEqual(await frameBox(), wide)
+    const moved = await filmBox()
+    assert.ok(Math.abs(moved.x + moved.width - wide.x - wide.width) < 0.1)
+    assert.equal(await page.$eval('#sxFillText small', el => el.textContent), '左 22.6%・右 0%')
+  })
+
   await t.test('タッチ端末の一覧とカードで隣り合うリンクと出典を押し分けられる', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())
@@ -401,6 +444,10 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(await page.$eval('.sx-original svg', svg => svg.getAttribute('viewBox')), '-100 0 200 200')
       assert.equal(await page.$eval('.sx-original use', use => use.getAttribute('href')), '#user-film')
       assert.equal(await page.$eval('#swap-ratios', el => el.disabled), true)
+      await page.focus('#crop-position')
+      await page.keyboard.press('Home')
+      assert.equal(await page.$eval('#sxFillText small', el => el.textContent), '上 58.2%・下 0%')
+      await page.click('#center-crop')
       const picker = await page.$('#image-file')
       const drop = await page.$eval('#choose-image', async button => {
         const canvas = document.createElement('canvas')

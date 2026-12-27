@@ -84,6 +84,28 @@
   }
 }
 
+/* ヘルプでは章を移動してもタブと見出しが重ならないようにする。 */
+@media screen and (height >= 480px) {
+  html:has(#help) {
+    --help-header-height: 104px;
+
+    scroll-padding-top: var(--help-header-height);
+  }
+
+  .comparison-page:has(#help) > .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding-top: 8px;
+    margin-top: -8px;
+    background: #f8f8f8;
+  }
+
+  :root[data-theme="dark"] .comparison-page:has(#help) > .site-header {
+    background: #151515;
+  }
+}
+
 @media print {
   .page-tabs {
     display: none;

@@ -284,7 +284,14 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.goto(origin + '/help/#screenx', { waitUntil: 'networkidle2' })
       assert.deepEqual(await page.$$eval('.help-intro ~ p', paragraphs => paragraphs.map(p => p.textContent)), helpIntroduction)
       await page.waitForSelector('#screenx', { visible: true })
-      assert.ok(await page.$eval('#screenx', el => el.getBoundingClientRect().top < 100))
+      const checkHeading = async id => {
+        assert.ok(await page.$eval('#' + id, el => {
+          const header = document.querySelector('.site-header').getBoundingClientRect()
+          const heading = el.getBoundingClientRect()
+          return header.top === 0 && heading.top >= header.bottom && heading.top < globalThis.innerHeight
+        }), id + 'の見出しを固定ヘッダーの下に表示')
+      }
+      await checkHeading('screenx')
       for (const theme of ['light', 'dark']) {
         await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme }])
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth))
@@ -303,6 +310,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
           await page.keyboard.press('Enter')
         }
         await page.waitForSelector('#' + id + ':focus')
+        await checkHeading(id)
         assert.equal(new URL(page.url()).hash, '#' + id)
       }
     })

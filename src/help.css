@@ -54,7 +54,7 @@
 @media(width >= 850px){
  #help .help-layout{display:grid;grid-template-columns:254px minmax(0,1fr);gap:clamp(28px,4vw,60px)}
  #help .help-toc>ul{grid-template-columns:1fr}
- #help .help-toc{align-self:start;position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}
+ #help .help-toc{align-self:start;position:sticky;top:calc(var(--help-header-height,0px) + 16px);max-height:calc(100dvh - var(--help-header-height,0px) - 32px);overflow:auto}
  #help .help-intro{margin-top:0}
 }
 

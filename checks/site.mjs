@@ -108,6 +108,47 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.click('#theme-toggle')
       await page.click('#theme-menu button[value="dark"]')
       await page.waitForSelector('html[data-theme="dark"]')
+      const reportUrl = async kind => new URL(await page.$eval('#report-' + kind, link => link.href))
+      await page.click('#layout-switch [data-layout="table"]')
+      await page.click('#help-button')
+      await page.click('#guide-report')
+      await page.waitForSelector('#report-box[open]')
+      const blankInfo = await reportUrl('information')
+      const blankCorrection = await reportUrl('correction')
+      assert.equal(blankInfo.href, 'https://docs.google.com/forms/d/e/1FAIpQLSfp_zPQS3mape5NCdTwFqzhL86SXEn2PjX44R8wSpbNOzTpHg/viewform')
+      assert.equal(blankCorrection.href, 'https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform')
+      const checkReportOptions = async () => {
+        const options = await page.$$eval('#report-box[open] #report-options a', links =>
+          links.map(link => [link.href, link.target, link.relList.contains('noreferrer')]))
+        assert.deepEqual(options, [[blankInfo.href, '_blank', true], [blankCorrection.href, '_blank', true]])
+      }
+      await checkReportOptions()
+      await page.click('#report-close')
+      await page.keyboard.press('Escape')
+      const checkProofIcons = async selector => {
+        assert.ok(await page.$$eval(selector + ' .proof', buttons => {
+          const icon = document.querySelector('.source-legend svg')
+          return buttons.some(button => button.classList.contains('needs-info')) &&
+            buttons.every(button => icon.isEqualNode(button.querySelector('svg')))
+        }))
+      }
+      await checkProofIcons('#grid tbody')
+      await page.click('#grid tbody .proof.needs-info')
+      const directReport = async kind => {
+        assert.equal(await page.$eval('#report-box', box => box.open), false)
+        return new URL(await page.$eval('#proof-' + kind + '[target="_blank"][rel~="noreferrer"]', link => link.href))
+      }
+      const infoLink = await directReport('information')
+      assert.equal(infoLink.origin + infoLink.pathname, blankInfo.href)
+      assert.equal(infoLink.searchParams.size, 5)
+      for (const id of [1222615068, 70689976, 1930921636, 57076351]) {
+        assert.ok(infoLink.searchParams.get('entry.' + id))
+      }
+      const missing = await page.$eval('#proofTitle', title => title.textContent.endsWith('未確認'))
+      assert.equal(Boolean(await page.$('#proof-correction')), !missing)
+      await page.click('#proof-close')
+      await page.click('#layout-switch [data-layout="cards"]')
+      await checkProofIcons('#cards')
       await page.click('button[data-view="sx"]')
       await page.type('#q', 'USシネマつくば')
       await page.click('#layout-switch [data-layout="table"]')
@@ -122,7 +163,20 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.click('#layout-switch [data-layout="cards"]')
       assert.match(await page.$eval('#cards article', card => card.textContent), /ADMIX/)
       assert.match(await page.$eval('#cards article .card-location', el => el.textContent), /USシネマ/)
+      await page.click('#cards .proof[aria-label*="座席数"]')
+      const correctionLink = await directReport('correction')
+      assert.equal(correctionLink.origin + correctionLink.pathname, blankCorrection.href)
+      assert.ok(!await page.$('#proof-information'))
+      const correction = correctionLink.searchParams
+      assert.equal(correction.get('entry.466080836'), 'USシネマつくば')
+      assert.equal(correction.get('entry.1594034207'), 'ScreenX')
+      assert.equal(correction.get('entry.1484164672'), '座席数')
+      assert.match(correction.get('entry.192872499'), /^\d+席$/)
+      await page.click('#proof-close')
       await page.click('#help-button')
+      await page.click('#guide-report')
+      await checkReportOptions()
+      await page.click('#report-close')
       await page.waitForSelector('#guide[open]')
       const summary = await page.$eval('meta[name="description"]', el => el.content)
       assert.equal(await page.$eval('#guide section:first-of-type p', el => el.textContent), summary)
@@ -139,6 +193,11 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.goto(origin + '/aspect-ratio/', { waitUntil: 'networkidle2' })
       await page.waitForSelector('#sxLandscape[href]')
       await checkUrl('aspect-ratio/')
+      await page.click('#help-button')
+      await page.click('#guide-report')
+      await checkReportOptions()
+      await page.keyboard.press('Escape')
+      assert.equal(await page.$eval('#guide', dialog => dialog.open), true)
       assert.deepEqual(errors, [])
     })
   }

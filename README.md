@@ -147,7 +147,12 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 ## 情報提供・訂正
 
-一覧の情報アイコンまたは吹き出しから情報提供できます。[GitHub Issues](https://github.com/munierujp/sukuera/issues) を利用する場合は、劇場名、スクリーン、該当項目、確認時期、参考URLをお知らせください。Issueは公開されます。予約番号などの個人情報は含めないでください。
+劇場やスクリーンに関する情報提供と掲載内容の訂正を、次の Google フォームで受け付けています。ログインは不要です。回答は非公開で、メールアドレスは収集しません。氏名や予約番号などの個人情報は入力しないでください。
+
+- [情報提供](https://docs.google.com/forms/d/e/1FAIpQLSfp_zPQS3mape5NCdTwFqzhL86SXEn2PjX44R8wSpbNOzTpHg/viewform) — 未確認の項目、新しい設備、未掲載の劇場・スクリーン
+- [掲載情報の訂正](https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform) — 座席数やスクリーン比率などの誤り
+
+スクエラのヘルプにある「情報提供・訂正」からもフォームを選べます。各項目の出典では「情報提供」「誤りを報告」から該当するフォームが直接開きます。劇場名・スクリーン・上映方式・対象項目が入力され、訂正の場合は現在の掲載内容も入ります。
 
 掲載データの訂正とコードの改善はプルリクエストでも受け付けています。[参加方法](CONTRIBUTING.md) をご覧ください。
 

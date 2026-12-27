@@ -124,10 +124,22 @@ function enableBackdropClose (dialog) {
   })
 }
 
+/** ヘルプから情報提供・訂正フォームを選べるようにする。 */
+function mountReports () {
+  const box = el('report-box')
+  enableBackdropClose(box)
+  el('report-close').addEventListener('click', () => box.close())
+  el('guide-report').addEventListener('click', () => {
+    box.showModal()
+    box.scrollTop = 0
+  })
+}
+
 /** 各ページで共通のヘルプを開く。 */
 function mountGuide () {
   const guide = el('guide')
   enableBackdropClose(guide)
+  mountReports()
   el('help-button').addEventListener('click', () => {
     guide.showModal()
     guide.scrollTop = 0
@@ -318,7 +330,7 @@ enableBackdropClose(glossary)
  */
 function brief (i, v) {
   if (isEffect(i)) return headers[i] + '\u{3000}' + (['あり', 'なし'].includes(v) ? meanings[v] + '。' : meanings[v] || v) + ' ' + effects[headers[i]]
-  if (v === '未確認') return headers[i] + 'は未確認です。吹き出しから調査内容の確認や情報提供ができます。'
+  if (v === '未確認') return headers[i] + 'は未確認です。情報アイコンから調査内容の確認や情報提供ができます。'
   if (i === audioIndex && v === 'SAION -SR EDITION-') return '109シネマズプレミアム新宿の音響システムです。'
   const def = definitions[i][1].find(([label]) => label === v || label.split('・').includes(v))
   if (def && i === sideAngleIndex) return definitions[i][0] + ' ' + def[1]
@@ -508,12 +520,62 @@ const rows = rowElements.map(el => {
   const text = norm(terms.join(' '))
   return { el, cells, text, screenId, descriptions }
 })
+// Googleフォームの事前入力用ID。質問を作り直した場合は対応するIDを更新する。
+const reportEntries = {
+  information: { theater: 1222615068, screen: 70689976, format: 1930921636, field: 57076351 },
+  correction: { theater: 466080836, screen: 1312907020, format: 1594034207, field: 1484164672, current: 192872499 },
+}
+
+/**
+ * 選んだフォームの事前入力欄だけをURLに含める。
+ * @param {string} kind - フォームの種類
+ * @param {object} values - スクリーンの掲載情報
+ * @returns {string} Googleフォームの回答用URL
+ */
+function reportUrl (kind, values) {
+  const url = new URL($('report-' + kind).href)
+  url.search = 'usp=pp_url'
+  const entries = Object.entries(reportEntries[kind])
+  for (const [key, id] of entries) {
+    url.searchParams.set('entry.' + id, values[key])
+  }
+  return url.href
+}
+
 const proof = $('proof-box')
-const proofTarget = {}
-$('proof-report').addEventListener('click', () => {
-  const { row, index } = proofTarget
-  openReport(row.el.cells[index], row.cells, index, row.cells[index] !== '未確認')
-})
+/**
+ * 出典からは報告先を選び直さず、該当するフォームを直接開く。
+ * @param {string[]} cells - スクリーンの掲載情報
+ * @param {number} index - 列番号
+ */
+function showProofReports (cells, index) {
+  const value = cells[index]
+  let current = value
+  if (index === 5)current += '席'
+  if (index === 7 && value.includes('×'))current += ' m'
+  const item = {
+    theater: cells[venueIndex],
+    screen: cells[3],
+    format: cells[formatIndex],
+    field: isEffect(index) ? '4D演出（' + headers[index] + '）' : headers[index],
+    current,
+  }
+  const links = $('proof-reports')
+  links.replaceChildren()
+  const add = (kind, label) => {
+    const link = document.createElement('a')
+    link.id = 'proof-' + kind
+    link.className = 'proof-report'
+    link.href = reportUrl(kind, item)
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.textContent = label
+    link.setAttribute('aria-label', label + '（Googleフォームを新しいタブで開く）')
+    links.append(link)
+  }
+  if (value === '未確認' || isIncomplete(index, value))add('information', '情報提供')
+  if (value !== '未確認')add('correction', '誤りを報告')
+}
 $('proof-close').addEventListener('click', () => proof.close())
 proof.addEventListener('click', e => {
   const r = proof.getBoundingClientRect()
@@ -774,11 +836,7 @@ function showProof (r, i) {
   const room = r.cells[3]; const place = r.cells[venueIndex] + ' ／ ' + (/^\d+$/.test(room) ? 'スクリーン' + room : room)
   const cell = r.el.cells[i]
   const isMissing = v === '未確認'
-  const isPartial = !isMissing && isIncomplete(i, v)
-  const correctionLabel = isPartial ? '情報を追加・訂正する' : '訂正を知らせる'
-  $('proofReportText').textContent = isMissing ? '情報を提供する' : correctionLabel
-  proofTarget.row = r
-  proofTarget.index = i
+  showProofReports(r.cells, i)
   $('proofPlace').textContent = place
   $('proofTitle').textContent = col + '\u{3000}' + v + (i === 7 && v.includes('×') ? ' m' : '')
   if (Object.hasOwn(cell.dataset, 'excluded')) $('proof-date').textContent = '上映方式による判定'
@@ -850,7 +908,7 @@ const requestStatuses = new Set(['未確認', '共通', '休止情報', 'デジ�
 function isIncomplete (index, value) {
   return index >= 6 && index <= audioIndex && requestStatuses.has(value)
 }
-const sourceIcon = document.querySelector('.source-legend svg'); const requestIcon = document.querySelector('.request-legend svg')
+const sourceIcon = document.querySelector('.source-legend svg')
 /**
  * 出典や図形はその行を初めて表示するときに組み立てる。
  * @param {object} r - スクリーンの行
@@ -898,93 +956,15 @@ function prepareRow (r) {
 function addProofButton (parts) {
   const { r, i, cell, value, fact, v } = parts
   const b = document.createElement('button'); const isPending = isIncomplete(i, v)
-  b.type = 'button'; b.className = isPending ? 'proof needsInfo' : 'proof'
+  b.type = 'button'; b.className = isPending ? 'proof needs-info' : 'proof'
   const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日'
-  b.title = isPending ? '出典・確認日を確認して情報を提供する' : info + 'を見る'
+  b.title = isPending ? '出典・確認日と情報提供' : info + 'を見る'
   b.setAttribute('aria-controls', 'proof-box'); b.setAttribute('aria-haspopup', 'dialog')
   b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (isPending ? '・情報提供' : ''))
   if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
-  b.append((isPending ? requestIcon : sourceIcon).cloneNode(true))
+  b.append(sourceIcon.cloneNode(true))
   b.addEventListener('click', () => showProof(r, i))
   fact.append(value, b); cell.append(fact)
-}
-$('contribute').hidden = rows.every(r => r.cells.every((value, i) => !isIncomplete(i, value)))
-const reportBox = $('report-box'); const reportDraft = $('report-draft'); const reportPost = $('report-post')
-const draftByCell = new WeakMap()
-let activeCell
-/** 入力中の文面をセルごとに保存し、投稿用リンクを更新する。 */
-function updateReport () {
-  const text = reportDraft.value
-  draftByCell.set(activeCell, text)
-  $('report-feedback').textContent = ''
-  if (!text.trim()) {
-    reportPost.removeAttribute('href')
-    reportPost.setAttribute('aria-disabled', 'true')
-    return
-  }
-  const post = new URL($('request-post').href)
-  post.searchParams.set('text', text)
-  reportPost.href = post.href
-  reportPost.removeAttribute('aria-disabled')
-}
-reportDraft.addEventListener('input', updateReport)
-$('report-close').addEventListener('click', () => reportBox.close())
-$('reportCopy').addEventListener('click', async () => {
-  const cell = activeCell; const text = reportDraft.value
-  if (!text.trim()) { reportDraft.focus(); return }
-  try {
-    await navigator.clipboard.writeText(text)
-    if (activeCell === cell && reportDraft.value === text)$('report-feedback').textContent = '投稿文をコピーしました。'
-  } catch {
-    if (activeCell !== cell || !reportBox.open) return
-    reportDraft.select()
-    $('report-feedback').textContent = '選択した投稿文を端末のコピー機能でコピーしてください。'
-  }
-})
-/**
- * 情報提供の対象を特定できるよう劇場名と項目名を組み立てる。
- * @param {string[]} cells - 掲載値の一覧
- * @param {number} index - 列番号
- * @returns {object} 掲載場所と項目名
- */
-function reportDetails (cells, index) {
-  const room = /^\d+$/.test(cells[3]) ? 'スクリーン' + cells[3] : cells[3]
-  const place = cells[venueIndex] + '\u{3000}' + room + (room === cells[4] ? '' : '（' + cells[4] + '）')
-  const field = index === 5 ? '座席数' : document.querySelector('thead tr').cells[index].textContent
-  const topic = isEffect(index) ? cells[4] + 'の演出「' + field + '」' : field
-  return { place, topic }
-}
-/**
- * セルに応じた下書きで情報提供のダイアログを開く。
- * @param {globalThis.HTMLElement} cell - 情報提供の対象セル
- * @param {string[]} cells - 掲載値の一覧
- * @param {number} index - 列番号
- * @param {boolean} isCorrection - 訂正として開くか
- */
-function openReport (cell, cells, index, isCorrection) {
-  closePanel(false)
-  const { place, topic } = reportDetails(cells, index)
-  const value = cells[index]
-  let status = value
-  if (value === '共通') status = '方式・系列の共通案内のみ'
-  else if (index === 5) status += '席'
-  else if (index === 7 && value.includes('×')) status += ' m'
-  const prompt = index === 7 ? '正面スクリーンサイズ（幅×高さ、m）' : topic
-  const excerpt = status.length > 35 ? status.slice(0, 34) + '…' : status
-  const isPartial = isCorrection && isIncomplete(index, value)
-  const correctionField = isPartial ? '追加・訂正内容' : '訂正内容'
-  const draft = (isCorrection ? '@munieru_jp スクエラの掲載内容について\n' + place + '\n' + topic + '（掲載中）：' + excerpt + '\n' + correctionField : '@munieru_jp スクエラへの情報提供\n' + place + '\n' + prompt) + '：\n確認時期・参考URL：'
-  activeCell = cell
-  const reportTitle = isCorrection ? '掲載内容の訂正を知らせる' : '情報提供'
-  $('reportTitle').textContent = isPartial ? '情報の追加・訂正' : reportTitle
-  $('report-place').textContent = place
-  $('report-status').textContent = topic + ' ／ ' + status
-  $('report-help').textContent = (isCorrection && !isPartial ? '正しい内容と、分かれば確認時期や参考URLをご記入ください。' : '分かる範囲で内容や確認時期、参考URLをご記入ください。') + 'Xの投稿画面で公開するまでは投稿されません。'
-  reportDraft.value = draftByCell.get(cell) ?? draft
-  updateReport()
-  reportBox.showModal(); reportBox.scrollTop = 0
-  const pos = reportDraft.value.indexOf('：\n') + 1
-  reportDraft.setSelectionRange(pos || reportDraft.value.length, pos || reportDraft.value.length)
 }
 const compactScreen = globalThis.matchMedia('(max-width: 700px)')
 let savedLayout

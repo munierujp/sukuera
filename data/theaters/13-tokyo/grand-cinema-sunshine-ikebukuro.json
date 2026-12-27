@@ -15,16 +15,15 @@
       "label": "鑑賞記",
       "url": "https://note.com/kaito_tabirou/n/n67b9a82ff0fc"
     },
-    "熱風比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
     "池袋と豊洲": "https://note.com/royal_hyssop2951/n/n733d7e66e783",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://ride-on-movie.com/2019/08/18/theater13/",
     "側面の角度・現地の記録": "https://note.com/kachi2_namako/n/n4ee5d6bc40db",
-    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
     "施設案内・座席数・音響・寸法": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
     "映像方式・最大上映比率": "https://www.cinemasunshine.co.jp/pages/imax-about/",
-    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8"
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "池袋・沼津の4DXScreenの公式紹介（2022年）": "https://prtimes.jp/main/html/rd/p/000000034.000006849.html"
   },
   "screens": [
     {
@@ -43,7 +42,7 @@
       "facility": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
       "schedule": "https://www.cinemasunshine.co.jp/theater/gdcs/#schedule",
       "cinefav": "https://cinefav.com/review/267/1813",
-      "references": ["館別設備・音響・公式寸法", "共通演出案内", "Martの体験記事", "鑑賞記", "演出", "鑑賞記 2", "熱風比較", "池袋と豊洲", "全国比較"],
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "Martの体験記事", "鑑賞記", "演出", "鑑賞記 2", "池袋と豊洲", "全国比較"],
       "seats": {
         "value": 160,
         "sources": ["館別設備・音響・公式寸法"],
@@ -86,103 +85,107 @@
         "雨": {
           "value": "あり",
           "sources": ["Martの体験記事"],
-          "description": "Martの体験記事に記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "池袋のスクリーンでの体験記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "嵐": {
           "value": "あり",
           "sources": ["Martの体験記事"],
-          "description": "Martの体験記事に記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "池袋のスクリーンでの体験記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "風": {
           "value": "あり",
-          "sources": ["鑑賞記", "演出", "鑑賞記 2", "池袋と豊洲"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["池袋・沼津の4DXScreenの公式紹介（2022年）"],
+          "checkedAt": "2026-12-27",
+          "method": "運営会社の4DXScreen紹介"
         },
         "煙": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "雪": {
           "value": "なし",
-          "sources": ["鑑賞記", "演出", "鑑賞記 2", "池袋と豊洲"],
-          "description": "この劇場では非対応との報告があります。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["演出"],
+          "description": "館別の設備調査で非対応と報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "熱風": {
           "value": "あり",
-          "sources": ["鑑賞記", "演出", "鑑賞記 2", "熱風比較"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["Martの体験記事"],
+          "description": "池袋のスクリーンでの体験記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "香り": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "泡": {
           "value": "未確認",
-          "sources": ["館別設備・音響・公式寸法", "共通演出案内", "鑑賞記", "演出", "鑑賞記 2", "池袋と豊洲"],
+          "sources": ["館別設備・音響・公式寸法", "演出"],
           "conflicting": true,
-          "description": "系列の公式4DX紹介にはバブルが掲載されていますが、池袋のULTRA 4DXを扱った鑑賞記2件では非対応とされています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "池袋の公式施設案内にはバブルがありますが、館別の設備調査では非対応とされています。",
+          "researchedAt": "2026-12-27",
+          "method": "公式資料と現地記録の照合"
         },
         "顔への噴射": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
-          "value": "共通",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["Martの体験記事"],
+          "description": "池袋のスクリーンでの体験記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "振動": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "耳・首元": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["館別設備・音響・公式寸法", "4DXの機能一覧"],
+          "description": "施設案内では足元を刺激する装置の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
-          "value": "共通",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["Martの体験記事"],
+          "description": "池袋のスクリーンでの体験記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         }
       },
       "audio": {

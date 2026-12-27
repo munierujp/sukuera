@@ -11,7 +11,6 @@
     "熱風の導入発表（2017年）": "https://prtimes.jp/main/html/rd/p/000000003.000024925.html",
     "公式体験会レポート": "https://prtimes.jp/main/html/rd/p/000000002.000024925.html",
     "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
-    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
   },
   "screens": [
@@ -53,101 +52,101 @@
         "雨": {
           "value": "共通",
           "sources": ["共通演出案内"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "嵐": {
           "value": "共通",
           "sources": ["共通演出案内"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "風": {
           "value": "あり",
           "sources": ["熱風の導入発表（2017年）"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "2017年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "煙": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "description": "公式の体験会レポートに記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "雪": {
           "value": "共通",
           "sources": ["共通演出案内"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "熱風": {
           "value": "あり",
           "sources": ["熱風の導入発表（2017年）"],
-          "description": "2017年の熱風の導入発表に基づく情報です。現在の稼働状況は未確認です。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "2017年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "香り": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "泡": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "description": "公式施設案内にバブルの記載があります。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "顔への噴射": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "耳・首元": {
           "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["館別設備・音響・公式寸法", "4DXの機能一覧"],
+          "description": "施設案内では足元を刺激する装置の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         }
       },
       "audio": {

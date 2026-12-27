@@ -19,14 +19,9 @@
     },
     "共通演出案内": "https://109cinemas.net/4dx/",
     "全国一覧": "https://cinema.ne.jp/article/detail/45576",
-    "対応館調査": "https://funtadelei4dx.exblog.jp/30077187/",
-    "富谷紹介": "https://localtomiya.com/109cinematomiya4dx/",
     "名取と富谷": "https://www.zest-system.com/leader-blog/%E6%98%A0%E7%94%BB%E9%A4%A8%E8%AA%9E%E3%82%8A/",
     "画型別寸法": "https://www.cinemadeamo.com/info_109.html",
-    "富谷の体験取材（泡・2015年）": "https://ameblo.jp/cinemadeamo/entry-12045510401.html",
-    "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
-    "4DX導入発表・座席の機能": "https://prtimes.jp/main/html/rd/p/000000194.000001956.html",
-    "109シネマズの4DX共通演出案内": "https://109cinemas.net/4dx/"
+    "4DX導入発表・演出一覧": "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
   },
   "screens": [
     {
@@ -108,7 +103,7 @@
       },
       "facility": "https://109cinemas.net/tomiya/establishment.html",
       "seatMap": "https://109cinemas.net/tomiya/seat/theater-3.gif",
-      "references": ["公式 2", "共通演出案内", "音響", "全国一覧", "対応館調査", "富谷紹介", "名取と富谷", "画型別寸法", "富谷の体験取材（泡・2015年）", "更新情報"],
+      "references": ["公式 2", "共通演出案内", "音響", "全国一覧", "名取と富谷", "画型別寸法"],
       "seats": {
         "value": 112,
         "sources": ["公式 2"],
@@ -131,104 +126,116 @@
       "effects": {
         "雨": {
           "value": "あり",
-          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "嵐": {
           "value": "あり",
-          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "風": {
           "value": "あり",
-          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "煙": {
           "value": "あり",
-          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "雪": {
           "value": "未確認",
-          "sources": ["富谷紹介", "名取と富谷"],
+          "sources": ["4DX導入発表・演出一覧", "名取と富谷"],
           "conflicting": true,
-          "description": "トミコスでは対応、ゼストシステムの鑑賞記では非対応と記載されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "2015年の導入発表には雪と泡がありますが、2025年の鑑賞記ではどちらも非対応とされています。",
+          "researchedAt": "2026-12-27",
+          "method": "公式資料と現地記録の照合"
         },
         "ミスト": {
           "value": "あり",
-          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "熱風": {
-          "value": "なし",
-          "sources": ["全国一覧", "更新情報"],
-          "description": "全国一覧に熱風対応の印がなく、更新版の対応館一覧にも掲載されていません。劇場が非対応と明記した資料は確認できていません。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "value": "未確認",
+          "sources": ["共通演出案内", "全国一覧"],
+          "description": "熱風の導入や非対応を明記した館別の公式資料は確認できませんでした。",
+          "researchedAt": "2026-12-27",
+          "method": "公開資料を調査"
         },
         "フラッシュ": {
           "value": "あり",
-          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "香り": {
           "value": "あり",
-          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "泡": {
           "value": "未確認",
-          "sources": ["富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
+          "sources": ["4DX導入発表・演出一覧", "名取と富谷"],
           "conflicting": true,
-          "description": "トミコスでは対応、ゼストシステムの鑑賞記では非対応と記載されています。2015年のデモ上映では作動しましたが、2025年の報告と異なるため、現在の対応は未確認です。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "2015年の導入発表には雪と泡がありますが、2025年の鑑賞記ではどちらも非対応とされています。",
+          "researchedAt": "2026-12-27",
+          "method": "公式資料と現地記録の照合"
         },
         "顔への噴射": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "座面": {
           "value": "共通",
-          "sources": ["109シネマズの4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "耳・首元": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "足元": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "背中": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["4DX導入発表・演出一覧"],
+          "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         }
       },
       "audio": {

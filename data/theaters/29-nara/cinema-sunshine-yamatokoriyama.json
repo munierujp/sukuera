@@ -13,7 +13,6 @@
     "体感評価": "https://note.com/owlcat291/n/n1ae79dc816e8",
     "現地取材": "https://www.lmaga.jp/news/2026/01/1003125/",
     "大和郡山の取材記事": "https://www.narakko.jp/cinemasunshine-yk2/",
-    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
     "施設案内・座席数・音響": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/floor-guide/",
     "映像方式": "https://www.cinemasunshine.co.jp/pages/imax-about/",
@@ -61,101 +60,107 @@
         "雨": {
           "value": "あり",
           "sources": ["大和郡山の取材記事"],
-          "description": "大和郡山の取材記事に記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "大和郡山の取材記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "嵐": {
           "value": "あり",
           "sources": ["大和郡山の取材記事"],
-          "description": "大和郡山の取材記事に記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "大和郡山の取材記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "風": {
           "value": "あり",
           "sources": ["現地取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "大和郡山のデモ上映での作動が報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "煙": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "雪": {
           "value": "あり",
           "sources": ["現地取材"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "大和郡山のデモ上映での作動が報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "熱風": {
           "value": "あり",
           "sources": ["熱風の導入発表（2017年）"],
-          "description": "2017年の熱風の導入発表に基づく情報です。現在の稼働状況は未確認です。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "2017年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "香り": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "泡": {
           "value": "あり",
           "sources": ["館別設備・音響・公式寸法"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "劇場別の施設案内"
         },
         "顔への噴射": {
-          "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["大和郡山の取材記事"],
+          "description": "大和郡山の取材記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "座面": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
-          "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["大和郡山の取材記事"],
+          "description": "大和郡山の取材記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "耳・首元": {
-          "value": "共通",
-          "sources": ["4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "value": "あり",
+          "sources": ["大和郡山の取材記事"],
+          "description": "大和郡山の取材記事に記載があります。",
+          "researchedAt": "2026-12-27",
+          "method": "体験取材"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["館別設備・音響・公式寸法", "4DXの機能一覧"],
+          "description": "施設案内では足元を刺激する装置の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         }
       },
       "audio": {

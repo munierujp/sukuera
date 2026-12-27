@@ -11,8 +11,6 @@
     "公式導入資料": "https://prtimes.jp/main/html/rd/p/000000252.000001956.html",
     "画型別寸法・音響": "https://www.ne.jp/asahi/makoto/hobby/109.html",
     "全国一覧": "https://cinema.ne.jp/article/detail/45576",
-    "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
-    "4DX導入発表・座席の機能": "https://prtimes.jp/main/html/rd/p/000000252.000001956.html",
     "施設案内・座席数": "https://109cinemas.net/shobu/establishment.html",
     "映像方式": "https://109cinemas.net/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -37,7 +35,7 @@
       "facility": "https://109cinemas.net/shobu/establishment.html",
       "seatMap": "https://109cinemas.net/shobu/seat/theater-3.gif",
       "cinefav": "https://cinefav.com/review/324/2047",
-      "references": ["公式", "共通演出案内", "公式導入資料", "画型別寸法・音響", "全国一覧", "更新情報"],
+      "references": ["公式", "共通演出案内", "公式導入資料", "画型別寸法・音響", "全国一覧"],
       "seats": {
         "value": 84,
         "sources": ["公式"],
@@ -61,103 +59,114 @@
         "雨": {
           "value": "あり",
           "sources": ["公式導入資料"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "嵐": {
           "value": "あり",
           "sources": ["公式導入資料"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "風": {
           "value": "あり",
           "sources": ["公式導入資料"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "煙": {
           "value": "あり",
           "sources": ["公式導入資料"],
-          "description": "2016年の運営会社の導入発表に記載されています。現在の稼働状況は未確認です。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "雪": {
           "value": "あり",
           "sources": ["公式導入資料"],
-          "description": "2016年の運営会社の導入発表に記載されています。現在の稼働状況は未確認です。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["公式導入資料"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "熱風": {
-          "value": "なし",
-          "sources": ["全国一覧", "更新情報"],
-          "description": "全国一覧に熱風対応の印がなく、更新版の対応館一覧にも掲載されていません。劇場が非対応と明記した資料は確認できていません。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "value": "未確認",
+          "sources": ["共通演出案内", "全国一覧"],
+          "description": "熱風の導入や非対応を明記した館別の公式資料は確認できませんでした。",
+          "researchedAt": "2026-12-27",
+          "method": "公開資料を調査"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["公式導入資料"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "香り": {
           "value": "あり",
           "sources": ["公式導入資料"],
-          "description": "2016年の運営会社の導入発表に記載されています。現在の稼働状況は未確認です。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "泡": {
           "value": "あり",
           "sources": ["公式導入資料"],
-          "description": "2016年の運営会社の導入発表に記載されています。現在の稼働状況は未確認です。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "顔への噴射": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["公式導入資料"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "座面": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["公式導入資料"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "振動": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["公式導入資料"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "耳・首元": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["公式導入資料"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "足元": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["公式導入資料"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         },
         "背中": {
           "value": "あり",
-          "sources": ["4DX導入発表・座席の機能"],
-          "checkedAt": "2026-12-25",
-          "method": "4DX導入発表・座席の機能"
+          "sources": ["公式導入資料"],
+          "description": "2016年の導入発表に基づきます。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "公式導入資料"
         }
       },
       "audio": {

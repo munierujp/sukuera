@@ -51,98 +51,99 @@
         "雨": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "嵐": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "風": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "煙": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "雪": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "熱風": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "香り": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "泡": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
-          "method": "保存資料の照合"
+          "checkedAt": "2026-12-27",
+          "method": "店舗別ギミックスペックリスト"
         },
         "顔への噴射": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "耳・首元": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["公式効果表", "4DXの機能一覧"],
+          "description": "店舗別のスペック表では足元への刺激の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "共通",
           "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         }
       },
       "audio": {

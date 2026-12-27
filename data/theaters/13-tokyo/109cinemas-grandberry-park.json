@@ -14,17 +14,16 @@
       "url": "https://funtadelei4dx.exblog.jp/30200793/"
     },
     "演出": "https://funtadelei4dx.exblog.jp/30077187/",
-    "熱風比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
     "シアター8鑑賞記": "https://trga.psumega.net/archives/2565",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・公式施設案内": "https://109cinemas.net/grandberrypark/establishment.html",
     "側面の角度・公式施設案内": "https://109cinemas.net/grandberrypark/establishment.html",
-    "109シネマズの4DX共通演出案内": "https://109cinemas.net/4dx/",
     "施設案内・座席数": "https://109cinemas.net/grandberrypark/establishment.html",
     "映像方式": "https://109cinemas.net/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
     "音響・映像方式": "https://109cinemas.net/imax/imax-laser.html",
-    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/",
+    "グランベリーパークのULTRA 4DXへの名称変更": "https://109cinemas.net/news/8077.html"
   },
   "screens": [
     {
@@ -42,7 +41,7 @@
       },
       "facility": "https://109cinemas.net/grandberrypark/establishment.html",
       "seatMap": "https://109cinemas.net/grandberrypark/seat/theater-8.gif",
-      "references": ["座席", "共通演出案内", "鑑賞記", "鑑賞記 2", "演出", "熱風比較", "シアター8鑑賞記", "全国比較"],
+      "references": ["座席", "共通演出案内", "鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記", "全国比較"],
       "seats": {
         "value": 72,
         "sources": ["座席"],
@@ -85,100 +84,106 @@
       "effects": {
         "雨": {
           "value": "あり",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["鑑賞記 2"],
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "嵐": {
           "value": "あり",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["鑑賞記 2"],
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "風": {
           "value": "あり",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["グランベリーパークのULTRA 4DXへの名称変更"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式の名称変更案内"
         },
         "煙": {
           "value": "なし",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["演出"],
+          "description": "館別の設備調査で煙の装置がないと報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "雪": {
-          "value": "なし",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "value": "未確認",
+          "sources": ["グランベリーパークのULTRA 4DXへの名称変更", "演出"],
+          "conflicting": true,
+          "description": "劇場の名称変更のお知らせには雪と泡がありますが、設備調査ではどちらも非対応とされています。",
+          "researchedAt": "2026-12-27",
+          "method": "公式資料と現地記録の照合"
         },
         "ミスト": {
           "value": "あり",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["鑑賞記 2"],
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "熱風": {
           "value": "あり",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "熱風比較", "シアター8鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["鑑賞記 2"],
+          "description": "鑑賞記で熱風の作動が報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "フラッシュ": {
           "value": "あり",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "sources": ["鑑賞記 2"],
           "description": "スクリーンに光を当てる方式との報告があります。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "香り": {
           "value": "あり",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["鑑賞記 2"],
+          "researchedAt": "2026-12-27",
+          "method": "劇場での鑑賞記"
         },
         "泡": {
-          "value": "なし",
-          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "value": "未確認",
+          "sources": ["グランベリーパークのULTRA 4DXへの名称変更", "演出"],
+          "conflicting": true,
+          "description": "劇場の名称変更のお知らせには雪と泡がありますが、設備調査ではどちらも非対応とされています。",
+          "researchedAt": "2026-12-27",
+          "method": "公式資料と現地記録の照合"
         },
         "顔への噴射": {
           "value": "共通",
-          "sources": ["109シネマズの4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "座面": {
           "value": "共通",
-          "sources": ["109シネマズの4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "振動": {
           "value": "共通",
-          "sources": ["109シネマズの4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "耳・首元": {
           "value": "共通",
-          "sources": ["109シネマズの4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "足元": {
           "value": "共通",
-          "sources": ["109シネマズの4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         },
         "背中": {
           "value": "共通",
-          "sources": ["109シネマズの4DX共通演出案内"],
-          "researchedAt": "2026-12-25",
-          "method": "公開資料を調査"
+          "sources": ["共通演出案内"],
+          "researchedAt": "2026-12-27",
+          "method": "方式・系列の案内"
         }
       },
       "audio": {

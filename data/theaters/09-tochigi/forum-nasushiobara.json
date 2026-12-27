@@ -52,98 +52,98 @@
         "雨": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "嵐": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "風": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "煙": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "雪": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "熱風": {
           "value": "なし",
           "sources": ["公式効果表"],
-          "description": "公式の効果表に熱風の終了が明記されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "description": "劇場の効果表に熱風の終了が明記されています。",
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "香り": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "泡": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "顔への噴射": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "座面": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "振動": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "耳・首元": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "足元": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "背中": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         }
       },

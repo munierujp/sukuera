@@ -12,11 +12,9 @@
     "鑑賞記": "https://trga.psumega.net/archives/2749",
     "演出": "https://funtadelei4dx.exblog.jp/30077187/",
     "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
-    "熱風比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://trga.psumega.net/archives/2749",
     "側面の角度・現地の記録": "https://trga.psumega.net/archives/2749",
-    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
     "施設案内・座席数・音響": "https://earthcinemas.co.jp/theaters/",
     "映像方式": "https://earthcinemas.co.jp/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -39,7 +37,7 @@
       "facility": "https://earthcinemas.co.jp/theaters/",
       "schedule": "https://reserve.smart-theater.com/projects/earthcinemas-production",
       "cinefav": "https://cinefav.com/review/201/1601",
-      "references": ["公式・音響", "公式4DX機能", "公式機能図", "鑑賞記", "演出", "スクリーン番号", "熱風比較", "全国比較"],
+      "references": ["公式・音響", "公式4DX機能", "公式機能図", "鑑賞記", "演出", "スクリーン番号", "全国比較"],
       "seats": {
         "value": 96,
         "sources": ["公式・音響"],
@@ -82,106 +80,102 @@
       "effects": {
         "雨": {
           "value": "あり",
-          "sources": ["公式4DX機能", "公式機能図"],
-          "description": "劇場公式の機能図に記載されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["公式4DX機能"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式の4DX案内"
         },
         "嵐": {
           "value": "未確認",
-          "sources": ["公式機能図"],
-          "description": "公式の機能図には記載がありません。全機能を掲載した図か分からないため、非対応とは判定していません。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["公式4DX機能", "公式機能図"],
+          "description": "劇場の案内と機能図からは、この演出の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
+          "method": "公開資料を調査"
         },
         "風": {
           "value": "あり",
-          "sources": ["公式4DX機能", "公式機能図"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["公式4DX機能"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式の4DX案内"
         },
         "煙": {
           "value": "あり",
-          "sources": ["公式4DX機能", "公式機能図"],
-          "description": "劇場の公式案内に記載されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["公式4DX機能"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式の4DX案内"
         },
         "雪": {
           "value": "未確認",
-          "sources": ["公式機能図"],
-          "description": "公式の機能図には記載がありません。全機能を掲載した図か分からないため、非対応とは判定していません。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["公式4DX機能", "公式機能図"],
+          "description": "劇場の案内と機能図からは、この演出の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
+          "method": "公開資料を調査"
         },
         "ミスト": {
           "value": "あり",
-          "sources": ["公式4DX機能", "公式機能図"],
-          "description": "劇場の公式案内に記載されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["公式4DX機能"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式の4DX案内"
         },
         "熱風": {
           "value": "なし",
-          "sources": ["鑑賞記", "演出", "熱風比較"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["鑑賞記"],
+          "description": "2022年6月の現地記録で熱風非対応の座席と報告されています。",
+          "researchedAt": "2026-12-27",
+          "method": "座席・設備の調査記録"
         },
         "フラッシュ": {
           "value": "あり",
-          "sources": ["公式4DX機能", "公式機能図"],
-          "description": "劇場の公式案内に記載されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["公式4DX機能"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式の4DX案内"
         },
         "香り": {
           "value": "あり",
-          "sources": ["公式4DX機能", "公式機能図"],
-          "description": "劇場の公式案内に記載されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["公式4DX機能"],
+          "checkedAt": "2026-12-27",
+          "method": "劇場公式の4DX案内"
         },
         "泡": {
           "value": "あり",
-          "sources": ["公式4DX機能", "公式機能図"],
-          "description": "劇場公式の機能図に記載されています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "sources": ["公式機能図"],
+          "checkedAt": "2026-12-27",
+          "method": "公式機能図"
         },
         "顔への噴射": {
           "value": "あり",
           "sources": ["公式機能図"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式機能図"
         },
         "座面": {
           "value": "あり",
           "sources": ["公式機能図"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式機能図"
         },
         "振動": {
           "value": "あり",
           "sources": ["公式機能図"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式機能図"
         },
         "耳・首元": {
           "value": "あり",
           "sources": ["公式機能図"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式機能図"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["公式4DX機能", "公式機能図"],
+          "description": "劇場の案内と機能図からは、この演出の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "あり",
           "sources": ["公式機能図"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式機能図"
         }
       },

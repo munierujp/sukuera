@@ -15,7 +15,8 @@
     "熱風の導入発表（2017年）": "https://prtimes.jp/main/html/rd/p/000000005.000023468.html",
     "館別座席": "https://www.livewalker.com/web/detail/26886",
     "熱風の休止報告": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
-    "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "座席タイプの比較・実地記録": "https://funtadelei4dx.exblog.jp/30631956/"
   },
   "screens": [
     {
@@ -123,101 +124,102 @@
         "雨": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "嵐": {
           "value": "なし",
           "sources": ["公式効果表"],
           "description": "劇場の公式効果表で対象外とされています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "風": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "煙": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "雪": {
           "value": "なし",
           "sources": ["公式効果表"],
           "description": "劇場の公式効果表で対象外とされています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "ミスト": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "熱風": {
           "value": "休止情報",
-          "sources": ["熱風の導入発表（2017年）", "熱風の休止報告"],
-          "description": "導入後に休止・終了の報告があり、再開は確認できていません。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["熱風の導入発表（2017年）", "座席タイプの比較・実地記録", "熱風の休止報告"],
+          "description": "2017年の導入発表後に休止・終了の報告があります。劇場からの終了告知や再開の案内は確認できませんでした。",
+          "researchedAt": "2026-12-27",
+          "method": "導入発表と休止報告の照合"
         },
         "フラッシュ": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "香り": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "泡": {
           "value": "なし",
           "sources": ["公式効果表"],
           "description": "劇場の公式効果表で対象外とされています。",
-          "recordedAt": "2026-12-24",
-          "method": "掲載記録のみ"
+          "checkedAt": "2026-12-27",
+          "method": "公式効果表"
         },
         "顔への噴射": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "座面": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "振動": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "耳・首元": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         },
         "足元": {
           "value": "未確認",
-          "sources": ["4DXの機能一覧"],
-          "researchedAt": "2026-12-25",
+          "sources": ["公式効果表", "4DXの機能一覧"],
+          "description": "劇場の効果表からは足元を刺激する装置の有無を確認できませんでした。",
+          "researchedAt": "2026-12-27",
           "method": "公開資料を調査"
         },
         "背中": {
           "value": "あり",
           "sources": ["公式効果表"],
-          "checkedAt": "2026-12-25",
+          "checkedAt": "2026-12-27",
           "method": "公式効果表"
         }
       },

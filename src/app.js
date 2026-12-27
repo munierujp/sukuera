@@ -701,7 +701,7 @@ function sourceInfo (source) {
     switch (host) {
       case 'prtimes.jp': {
         kind = '公式発表'
-        const company = { '000023468': 'CJ 4DPLEX', '000001956': '109シネマズ', '000034304': 'ユナイテッド・シネマ', '000024925': 'シネマサンシャイン' }[path.split('.').at(-2)]
+        const company = { '000023468': 'CJ 4DPLEX', '000001956': '109シネマズ', '000034304': 'ユナイテッド・シネマ', '000024925': 'シネマサンシャイン', '000006849': 'シネマサンシャイン' }[path.split('.').at(-2)]
         publisher = company ? company + ' · PR TIMES' : 'PR TIMES'
 
         break
@@ -826,6 +826,41 @@ function showShape (data, refs) {
   $('shape-links').replaceChildren(...shape.citations.map(index => sourceLink(refs[index])))
 }
 /**
+ * 指定した親要素に子要素を追加する。
+ * @param {globalThis.HTMLElement} parent - 追加先
+ * @param {string} tag - タグ名
+ * @param {string} [className] - CSSクラス
+ * @param {string} [text] - 表示テキスト
+ * @returns {globalThis.HTMLElement} 追加した要素
+ */
+function part (parent, tag, className, text) {
+  const node = document.createElement(tag)
+  if (className)node.className = className
+  if (text)node.textContent = text
+  parent.append(node)
+  return node
+}
+/**
+ * 比較列のない4D演出にも、劇場ごとの判定と出典を表示する。
+ * @param {string | undefined} data - 共通演出の調査記録
+ * @param {object[]} refs - スクリーンの出典一覧
+ */
+function showExtraEffects (data, refs) {
+  const box = $('proof-extra')
+  box.open = false
+  box.hidden = !data
+  const list = box.querySelector('div')
+  list.replaceChildren()
+  if (!data) return
+  for (const effect of JSON.parse(data)) {
+    const section = part(list, 'section')
+    part(section, 'h3', '', effect.label + '\u{3000}' + effect.value)
+    if (effect.description) part(section, 'p', '', effect.description)
+    showFieldDate(part(section, 'p', 'field-date'), effect.stamp)
+    part(section, 'div', 'refs').append(...effect.citations.map(index => sourceLink(refs[index])))
+  }
+}
+/**
  * 対象セルの資料と確認日、情報提供先を表示する。
  * @param {object} r - 表示するスクリーンの行
  * @param {number} i - 列番号
@@ -894,6 +929,7 @@ function showProof (r, i) {
   $('proofHeading').textContent = heading
   $('proofLinks').replaceChildren(...(chosen.length > 0 ? chosen : official).map(value => sourceLink(value)))
   showShape(i === sideTypeIndex ? r.el.dataset.shape : undefined, refs)
+  showExtraEffects(isEffect(i) ? r.el.dataset.extra : undefined, refs)
   $('proofMore').open = false; $('proofMore').hidden = rest.length === 0
   $('moreLinks').replaceChildren(...rest.map(value => sourceLink(value)))
   proof.showModal(); proof.scrollTop = 0
@@ -977,21 +1013,6 @@ if (!['table', 'cards'].includes(savedLayout))savedLayout = undefined
  */
 function makeCard (r) {
   const card = document.createElement('article')
-  /**
-   * カードに要素を追加する。
-   * @param {globalThis.HTMLElement} parent - 追加先
-   * @param {string} tag - タグ名
-   * @param {string} [className] - CSSクラス
-   * @param {string} [text] - 表示テキスト
-   * @returns {globalThis.HTMLElement} 追加した要素
-   */
-  function part (parent, tag, className, text) {
-    const node = document.createElement(tag)
-    if (className)node.className = className
-    if (text)node.textContent = text
-    parent.append(node)
-    return node
-  }
   // Reuse the table's links, status symbols, and source information.
   /**
    * リストのリンクや出典ボタンをカードの項目に引き継ぐ。

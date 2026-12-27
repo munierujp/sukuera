@@ -250,7 +250,7 @@ const definitions = {
     ['その他の比率', '数値は高さを1としたときの幅です。'],
     ['1.43:1', 'IMAXレーザー／GTテクノロジーで上映できる最大の画角です。対応作品では1.90:1より上下に映像が広がります。', screenDiagram(1.43)],
     ['1.90:1', 'IMAXレーザーとIMAXデジタルシアターで上映できる最大の画角です。GTでも上映できます。', screenDiagram(1.9)]
-  ], '「作品との相性」を選ぶと、作品全体を映した場合の映像を青、黒帯を黒で示します。'],
+  ], '「作品の比率」を指定すると、作品全体を映した場合の映像を青、黒帯を黒で示します。'],
   7: ['正面のスクリーンを幅 × 高さの順にメートルで表示しています。左右の投影面は含みません。「約」は概算です。', [
     ['幅 × 高さ', '例えば 16.0×8.6 は幅16.0 m、高さ8.6 mです。作品によって実際に映像が出る範囲は変わります。']
   ]],
@@ -1421,7 +1421,6 @@ function updateCompatibility () {
   viewGrid.classList.toggle('show-film', !!f)
   if (f)viewGrid.style.setProperty('--film', f)
   else viewGrid.style.removeProperty('--film')
-  compareFilm.options[0].textContent = f ? '相性を表示しない' : '作品の比率を選択'
   if (!f && order.value === 'best')order.value = 'default'
   order.querySelector('[value="best"]').disabled = !f
   prepareCompatibility(f)

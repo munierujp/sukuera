@@ -181,7 +181,6 @@ span.pref-badge{
 .mapnote .map-pin{width:16px;height:16px;vertical-align:-3px}
 #cards .map-pin{width:21px;height:21px}
 .mapnote .eiga-mark{width:16px;height:16px;margin:0 4px;vertical-align:-3px}
-#cards .eiga-mark{width:21px;height:21px}
 
 @media print{#grid .venue-actions{display:none}}
 .review-mark{display:block;flex:none;width:19px;height:19px;border-radius:4px;box-shadow:0 0 0 1px #8996a560}
@@ -412,7 +411,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 
 @media(width <=640px){
  #grid table{--venue-width:118px}
- #grid table .venue-links{flex-direction:column;align-items:flex-start;gap:2px}
+ #grid table .venue-links{flex-direction:column;align-items:flex-start;gap:4px}
 }
 #seat-access a.secondary-map{font-weight:400;font-size:13px;border-top:1px solid #869caf55}
 #grid td:nth-last-child(3){white-space:normal;min-width:116px;max-width:155px;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
@@ -443,7 +442,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards .card-top,#cards .card-meta,#cards .card-field,#cards .card-value{display:flex;align-items:center;gap:6px}
 #cards .card-top,#cards .card-field,#cards .card-meta{justify-content:space-between}
 #cards .card-top,.card-label{font-size:13px;color:var(--muted)}
-#grid .venue-links :is(.theater,.card-theater){color:var(--control-ink);text-decoration:underline;text-underline-offset:3px}
+#grid .venue-links :where(a):is(.theater,.card-theater){color:var(--control-ink);text-decoration:underline;text-underline-offset:3px}
 #cards .card-meta{flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-bottom:4px;padding-bottom:6px}
 #cards .card-field{width:100%;margin:0;padding:5px 0;min-height:36px;border:0;background:transparent;font:inherit;border-radius:5px;text-align:left}
 #cards .room-links .card-field{flex:none}
@@ -459,11 +458,11 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards .card-field .card-label{flex-shrink:0}
 #cards .card-value{justify-content:flex-end;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;min-width:0}
 #cards details .card-value{text-align:left;font-weight:400;line-height:1.7;width:100%}
-#proof-box .refs a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:10px 0;border-top:1px solid #8b99a344;text-decoration:none}
+#proof-box .refs > :is(a,div){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:10px 0;border-top:1px solid #8b99a344;text-decoration:none}
 
 @media(width <=400px){
  #cards article{padding-inline:12px}
- #proof-box .refs a{column-gap:7px}
+ #proof-box .refs > :is(a,div){column-gap:7px}
  #proof-box .refs .kind{font-size:11px}
  #proof-box .refs .topic{font-size:13px}
 }

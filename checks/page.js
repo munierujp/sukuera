@@ -178,6 +178,18 @@ const checkFormatHelp = (layout) => {
   }
 }
 
+const checkTextSources = () => {
+  for (const theater of ['シアタス調布', 'TOHOシネマズ新宿']) {
+    selectTheater(theater)
+    const row = get('tbody tr:not([hidden])')
+    check(row.querySelector('span.theater') && row.querySelector('span.screen-link') && !row.querySelector('.seatmap'), '単体版での劇場とスクリーンの文字表示 ' + theater)
+    row.cells[5].querySelector('.proof').click()
+    check(get('#proofLinks div[data-label] .topic') && get('#proof-date time'), 'リンクのない出典と確認日 ' + theater)
+    check(!get('#proof-box a[href*="aeoncinema.com"], #proof-box a[href*="tohotheater.jp"]'), '出典と座席案内のリンク ' + theater)
+    get('#proof-close').click()
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   try {
     const layout = value => get(`#layout-switch [data-layout="${value}"]`).click()
@@ -295,6 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
     check(get('#seat-access a').href === guide.href, '座席数の出典からも対象館のトップを開く')
     check(get('#seat-access a').textContent.includes('劇場案内'), '座席数の出典でも同じ手順を案内')
     get('#proof-close').click()
+    checkTextSources()
     document.title = 'PASS'
   } catch (error) {
     document.title = 'FAIL ' + error.message

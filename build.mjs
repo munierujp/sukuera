@@ -19,9 +19,10 @@ const json = name => JSON.parse(read('data/' + name))
 
 /**
  * Nuxtと単体HTMLで同じデータ検証とHTML生成を使う。
+ * @param {boolean} [isStandalone] - 単体HTML用のリンク設定を使うか
  * @returns {object} 表示用の値、行ごとのHTML、CSVの元データ
  */
-export function comparisonData () {
+export function comparisonData (isStandalone = false) {
   const entries = loadTheaters(nodePath.join(root, 'data/theaters'))
   const screens = entries.map(entry => entry.row)
   const dates = entries.flatMap(entry => entry.dates)
@@ -34,7 +35,7 @@ export function comparisonData () {
   const rows = entries.map(({ row, meta, stamps }) => {
     assert.ok(Object.hasOwn(groups, row.グループ), 'グループが未登録です ' + row.劇場)
     counts.set(row.上映方式, (counts.get(row.上映方式) ?? 0) + 1)
-    return renderRow(row, meta, stamps, headers)
+    return renderRow(row, meta, stamps, headers, isStandalone)
   })
 
   const values = {
@@ -72,7 +73,7 @@ export function renderTemplate (template, values) {
  * @returns {string} 劇場数、スクリーン数と単体HTMLのパス
  */
 export function build (output = nodePath.join(root, 'build')) {
-  const { values, rows, screens, dates } = comparisonData()
+  const { values, rows, screens, dates } = comparisonData(true)
   const template = read('src/template.html')
     .replace('BRAND_ICON', () => readFileSync(nodePath.join(root, 'public/favicon.svg')).toString('base64'))
     .replace('SITE_CSS', () => read('src/style.css'))

@@ -33,30 +33,54 @@ export function inlineJson (value) {
     token.length === 1 ? token + ' ' : token)
 }
 
+const theaterTops = new Map([
+  ['humax-cinema.co.jp', ['https://www.humax-cinema.co.jp/', 'HUMAXシネマズ総合トップ']],
+  ['109cinemas.net', ['https://109cinemas.net/', '109シネマズ総合トップ']],
+])
+
 /**
- * 劇場の公式情報と地図、上映予定へのリンクを作る。
+ * 出典の記録は保持し、直接リンクを表示できるかだけを判定する（#89）。
+ * @param {string} url - 検証対象のURL
+ * @param {boolean} isStandalone - 単体HTMLか
+ * @returns {boolean} 直接リンクを表示するか
+ */
+function canLink (url, isStandalone) {
+  const domain = host(url)
+  const hasRestrictedLinks = theaterTops.has(domain.replace(/^www\./, '')) || ['www.aeoncinema.com', 'theater.aeoncinema.com', 'eiga.com'].includes(domain)
+  const isWebOnly = ['www.tohotheater.jp', 'hlo.tohotheater.jp'].includes(domain)
+  return !hasRestrictedLinks && !(isStandalone && isWebOnly)
+}
+
+/**
+ * 劇場の公式情報と地図へのリンクを作る。
  * @param {object} row - 掲載行
- * @param {string} schedule - 上映予定ページのURL
+ * @param {boolean} isStandalone - 単体HTMLか
  * @returns {string} 劇場欄のHTML
  */
-function theaterLinks (row, schedule) {
+function theaterLinks (row, isStandalone) {
   const name = escapeHtml(row.劇場)
-  const official = `<a class="theater" href="${escapeHtml(row.公式サイト)}" target="_blank" rel="noopener noreferrer">${name}</a>`
+  const top = theaterTops.get(host(row.公式サイト).replace(/^www\./, ''))
+  let official = `<span class="theater">${name}</span>`
+  if (canLink(row.公式サイト, isStandalone)) {
+    official = `<a class="theater" href="${escapeHtml(row.公式サイト)}" target="_blank" rel="noopener noreferrer">${name}</a>`
+  } else if (top) {
+    const [url, title] = top
+    official = `<a class="theater" href="${url}" target="_blank" rel="noopener noreferrer" title="${title}" aria-description="${title}">${name}</a>`
+  }
   const query = new URLSearchParams({ api: '1', query: row.都道府県 + ' ' + row.劇場 })
   const label = name + 'をGoogle マップで開く（別タブ）'
   const location = `<a href="https://www.google.com/maps/search/?${escapeHtml(query.toString())}" target="_blank" rel="noopener noreferrer" class="mapLink" title="${label}" aria-label="${label}">${mapIcon}</a>`
-  const movieLabel = name + 'の上映スケジュールを映画.comで開く（別タブ）'
-  const movie = `<a href="${escapeHtml(schedule)}" target="_blank" rel="noopener noreferrer" class="eigaLink" title="${movieLabel}" aria-label="${movieLabel}"><span class="eiga-mark" aria-hidden="true"></span></a>`
-  return `<span class="venue-links">${official}<span class="venue-actions">${location}${movie}</span></span>`
+  return `<span class="venue-links">${official}<span class="venue-actions">${location}</span></span>`
 }
 
 /**
  * 公式施設案内と座席表のリンク先を検証する。
  * @param {object} row - 掲載行
  * @param {string} facility - 施設案内のURL
+ * @param {boolean} isStandalone - 単体HTMLか
  * @returns {string} スクリーン欄のHTML
  */
-function screenLink (row, facility) {
+function screenLink (row, facility, isStandalone) {
   const site = host(row.公式サイト)
   assert.equal(host(facility), site, `施設案内のドメインを確認してください ${facility}`)
   const room = escapeHtml(row.スクリーン)
@@ -67,13 +91,14 @@ function screenLink (row, facility) {
     : 'の公式施設案内を別タブで開く'
   const label = `<span class="visually-hidden">${escapeHtml(row.劇場)}（</span><span class="room-name">${room}</span><span class="visually-hidden">）${hint}</span>`
   let result = `<a class="screen-link" href="${escapeHtml(facility)}" target="_blank" rel="noopener noreferrer" title="${name}${hint}">${label}</a>`
+  if (!canLink(facility, isStandalone)) result = `<span class="screen-link"><span class="room-name">${room}</span></span>`
   const seat = row.座席表URL
   if (seat) {
     const allowed = new Set([site])
     if (site === 'www.aeoncinema.com') allowed.add('theater.aeoncinema.com')
     assert.ok(allowed.has(host(seat)) && row.座席表出典 === '劇場公式', `公式座席表を確認してください ${seat}`)
     const seatLabel = name + 'の座席表を開く（劇場公式・別タブ）'
-    result += `<a class="seatmap" href="${escapeHtml(seat)}" target="_blank" rel="noopener noreferrer" title="${seatLabel}" aria-label="${seatLabel}">${seatIcon}</a>`
+    if (canLink(seat, isStandalone)) result += `<a class="seatmap" href="${escapeHtml(seat)}" target="_blank" rel="noopener noreferrer" title="${seatLabel}" aria-label="${seatLabel}">${seatIcon}</a>`
   }
   return `<span class="room-links">${result}</span>`
 }
@@ -84,18 +109,20 @@ function screenLink (row, facility) {
  * @param {object} meta - 参照先と出典
  * @param {object} stamps - 各セルの日付情報
  * @param {string[]} headers - 列の順序
+ * @param {boolean} [isStandalone] - 単体HTMLか
  * @returns {string} 一覧の行のHTML
  */
-export function renderRow (row, meta, stamps, headers) {
+export function renderRow (row, meta, stamps, headers, isStandalone = false) {
   const key = row.劇場 + ' ' + row.スクリーン
   assert.ok(/^[1-9]\d*$/.test(row.座席数), `座席数が不正です ${key}`)
   assert.equal(host(meta.eiga), 'eiga.com', key)
   assert.ok(formats.has(row.上映方式), `未登録の上映方式です ${key}`)
-  for (const [, url] of meta.refs) host(url)
-  const attrs = { refs: meta.refs, dates: JSON.stringify(stamps) }
+  const refs = meta.refs.map(([label, url]) => canLink(url, isStandalone) ? [label, url] : [label, url, false])
+  const attrs = { refs, dates: JSON.stringify(stamps) }
   for (const name of ['common', 'citations', 'conflicts', 'descriptions', 'shape', 'extra', 'schedule', 'cinefav']) {
     if (!Object.hasOwn(meta, name)) continue
-    if (name === 'schedule' || name === 'cinefav') host(meta[name])
+    if (name === 'schedule' && !canLink(meta[name], isStandalone)) continue
+    if (name === 'cinefav') host(meta[name])
     attrs[name] = meta[name]
   }
   const data = Object.entries(attrs).map(([name, value]) => {
@@ -103,8 +130,8 @@ export function renderRow (row, meta, stamps, headers) {
     return `data-${name}="${escapeHtml(text)}"`
   }).join(' ')
   const values = headers.map(column => escapeHtml(row[column]))
-  values[headers.indexOf('劇場')] = theaterLinks(row, meta.eiga)
-  values[3] = screenLink(row, meta.facility)
+  values[headers.indexOf('劇場')] = theaterLinks(row, isStandalone)
+  values[3] = screenLink(row, meta.facility, isStandalone)
   values[4] = `<strong class="f${formats.get(row.上映方式)}">${values[4]}</strong>`
   const cells = values.map(value => {
     const start = ['-', '—', '未確認'].includes(value) ? '<td class="na">' : '<td>'

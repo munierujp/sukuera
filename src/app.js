@@ -502,7 +502,7 @@ const rows = rowElements.map(el => {
   const format = cells[formatIndex]
   if (!formatBadges.has(format))formatBadges.set(format, el.cells[formatIndex].querySelector('strong'))
   if (isDolby(format))el.dataset.dolby = ''
-  const screenId = el.cells[venueIndex].querySelector('.theater').href + '|' + cells[3]
+  const screenId = cells[venueIndex] + '|' + cells[3]
   const descriptions = JSON.parse(el.dataset.descriptions || '{}')
   return { el, cells, dataCells, screenId, descriptions, seats: Number(cells[5]) }
 })
@@ -668,11 +668,11 @@ const outsideSites = {
 }
 /**
  * 出典のラベルとURLから発信元と資料の種類を読み取る。
- * @param {string[]} source - 資料名とURLの組
+ * @param {Array} source - 資料名、URL、リンク表示の可否
  * @returns {object} 出典の表示情報
  */
 function sourceInfo (source) {
-  const [label, href] = source
+  const [label, href, linked = true] = source
   const url = new URL(href); const host = url.hostname.replace(/^www\./, ''); const path = url.pathname
   const account = path.split('/', 2)[1]
   const official = sourceSites[host]
@@ -735,21 +735,25 @@ function sourceInfo (source) {
   if (label.startsWith('共通演出案内\u{3000}'))topic = '共通演出案内・4DX'
   if (label === '座席' && host === 'funtadelei4dx.exblog.jp')topic = '座席・4DX設備の比較'
   if (path.endsWith('.pdf') && !topic.includes('PDF'))topic += '（PDF）'
-  return { label, href, host, path, kind, publisher, topic }
+  return { label, href, linked, host, path, kind, publisher, topic }
 }
 /**
  * 資料の種類と発信元を示すリンクを作る。
  * @param {object} s - 資料の表示情報
- * @returns {globalThis.HTMLAnchorElement} 出典へのリンク
+ * @returns {globalThis.HTMLElement} 出典へのリンクまたは資料名
  */
 function sourceLink (s) {
-  const a = document.createElement('a')
-  a.dataset.label = s.label; a.href = s.href; a.target = '_blank'; a.rel = 'noopener noreferrer'
+  const a = document.createElement(s.linked ? 'a' : 'div')
+  a.dataset.label = s.label
+  if (s.linked) {
+    a.href = s.href; a.target = '_blank'; a.rel = 'noopener noreferrer'
+  }
   a.title = s.publisher + '（' + s.host + '）'
   for (const [cls, text] of [['topic', s.topic], ['kind', s.kind], ['publisher', s.publisher]]) {
     const span = document.createElement('span')
     span.className = cls; span.textContent = text; a.append(span)
   }
+  if (!s.linked) return a
   const arrow = document.createElement('span'); arrow.className = 'out'; arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '↗'
   a.append(arrow)
   return a
@@ -780,7 +784,7 @@ function showSeatAccess (r, i) {
     box.append(link)
   }
   const isTheaterTop = r.cells[groupIndex] === 'USシネマ' && screen.href === r.el.querySelector('a.theater').href
-  addLink(screen.href, isTheaterTop ? '劇場トップを開いて「劇場案内」を選択' : '劇場公式の施設案内を見る')
+  if (screen) addLink(screen.href, isTheaterTop ? '劇場トップを開いて「劇場案内」を選択' : '劇場公式の施設案内を見る')
   if (seat)addLink(seat.href, '劇場公式の座席表を見る')
   if (schedule) {
     addLink(schedule, '公式の上映スケジュールを開く', true)
@@ -1010,7 +1014,7 @@ function makeCard (r) {
    * @param {string} [extra] - 追加するCSSクラス
    */
   function field (parent, i, label, extra = '') {
-    const cell = r.dataCells[i]; const link = cell.querySelector('a.screen-link')
+    const cell = r.dataCells[i]; const link = cell.querySelector('.screen-link')
     const item = link ? link.cloneNode(false) : document.createElement('div')
     item.classList.add('card-field')
     if (extra)item.classList.add(extra)

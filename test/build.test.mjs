@@ -5,7 +5,7 @@ import nodePath from 'node:path'
 import test from 'node:test'
 import { loadTheaters, screenRecord, headers } from '../src/theaters.mjs'
 import { packageNotices } from '../scripts/licenses.mjs'
-import { build } from '../build.mjs'
+import { build, comparisonData } from '../build.mjs'
 import { description, shortDescription } from '../src/metadata.mjs'
 import { encodeCsv, host, parseCsv } from '../src/data.mjs'
 import { escapeHtml, inlineJson, renderRow } from '../src/render.mjs'
@@ -96,9 +96,24 @@ test('非公式の座席表や施設案内を拒否する', () => {
     座席表URL: 'https://theater.aeoncinema.com/seat/',
   }
   const meta = { facility: row.公式サイト, eiga: 'https://eiga.com/', refs: [] }
-  assert.match(render(row, meta), /class="seatmap"/)
+  assert.doesNotMatch(render(row, meta), /class="seatmap"|href="https:\/\/(www|theater)\.aeoncinema\.com/)
+  assert.match(render({ ...row, 公式サイト: 'https://example.org/', 座席表URL: 'https://example.org/seat/' }, { ...meta, facility: 'https://example.org/' }), /class="seatmap"/)
   assert.throws(() => render({ ...row, 座席表URL: 'https://example.org/' }, meta), /公式座席表/)
   assert.throws(() => render(row, { ...meta, facility: 'https://example.org/' }), /施設案内/)
+})
+
+test('劇場別のリンク設定を一覧、座席案内、出典に反映する', () => {
+  const web = comparisonData().rows.join('')
+  const file = comparisonData(true).rows.join('')
+  for (const html of [web, file]) {
+    assert.doesNotMatch(html, /(?:href|data-schedule)="https:\/\/(?:(?:www|theater)\.aeoncinema\.com|humax-cinema\.co\.jp|eiga\.com)\//)
+    assert.ok(html.includes('href="https://109cinemas.net/"'))
+    assert.doesNotMatch(html, /(?:href|data-schedule)="https:\/\/109cinemas\.net\/[^"]/)
+    assert.ok(html.includes('href="https://www.humax-cinema.co.jp/"'))
+  }
+  assert.ok(web.includes('href="https://www.tohotheater.jp/'))
+  assert.ok(web.includes('data-schedule="https://hlo.tohotheater.jp/'))
+  assert.doesNotMatch(file, /(?:href|data-schedule)="https:\/\/(?:www|hlo)\.tohotheater\.jp\//)
 })
 
 test('パッケージと README の説明がサイトの短文・長文と一致する', () => {

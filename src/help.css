@@ -24,10 +24,11 @@
 .help-rows{display:grid;grid-template-columns:fit-content(36%) 1fr;gap:0 12px;margin:14px 0;font-size:14px}
 .help-rows dt,.help-rows dd{margin:0;padding:9px 0;border-top:1px solid var(--divider)}
 .help-rows dt{font-weight:650}
-.help-effects{table-layout:fixed;margin:14px 0;font-size:14px;line-height:1.5}
-.help-effects caption{text-align:left;font-weight:650;padding-bottom:6px}
-.help-layout .help-effects :is(th,td){position:static;min-width:0;max-width:none;width:auto;white-space:normal;padding:8px;color:inherit;background:transparent;text-wrap:balance}
-.help-layout .help-effects thead th{background:var(--tint);color:var(--ink)}
+.help-table{table-layout:fixed;margin:14px 0;font-size:14px;line-height:1.5}
+.help-table caption{text-align:left;font-weight:650;padding-bottom:6px}
+.help-layout .help-table :is(th,td){position:static;min-width:0;max-width:none;width:auto;white-space:normal;padding:8px;color:inherit;background:transparent;text-wrap:balance}
+.help-layout .help-table thead th{background:var(--tint);color:var(--ink)}
+.help-table td:has(wbr){word-break:keep-all}
 .help-layout .help-effects thead th:first-child{width:28%}
 .help-figure{margin:16px 0;padding:14px;border-radius:12px;background:var(--tint);text-align:center;font-size:14px}
 .help-figure figcaption{font-weight:600;text-wrap:balance}
@@ -59,8 +60,8 @@
 
 @media(width < 520px){
  .help-layout{font-size:14px}
- .help-effects{font-size:13px}
- .help-layout .help-effects :is(th,td){padding:7px 4px}
+ .help-table{font-size:13px}
+ .help-layout .help-table :is(th,td){padding:7px 4px}
  .help-toc{padding:12px}
  .help-toc>ul{gap:8px}
  .help-toc ul ul{padding-inline-start:8px;margin-inline-start:2px}

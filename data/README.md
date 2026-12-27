@@ -59,7 +59,7 @@
 
 ## 検証と変更の提出
 
-[JSON Schema](theater.schema.json) に対応するエディタでは入力候補が表示されます。リポジトリのルートで [Node.js 26の準備](../README.md#手元で見る) を済ませ、次を実行します。
+[JSON Schema](theater.schema.json) に対応するエディタでは入力候補が表示されます。リポジトリのルートで [Node.js 26の準備](../docs/development.md#手元で見る) を済ませ、次を実行します。
 
 ```sh
 node build.mjs

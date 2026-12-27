@@ -66,7 +66,7 @@ const checkReport = row => {
   get('#proof-close').click()
   get('#request-post').click()
   check(reportParams('information').size === 0 && reportParams('correction').size === 0, '別の報告に項目を残さない')
-  check(reportParams('bug').get('entry.731562387') === '単体HTML', '単体HTMLの不具合報告')
+  check(get('#report-box').open && get('#report-options').querySelectorAll('a').length === 2, '情報提供と掲載情報の訂正だけを表示')
   get('#report-close').click()
 }
 

@@ -124,43 +124,9 @@ function enableBackdropClose (dialog) {
   })
 }
 
-/**
- * 報告を始めた画面に合わせて不具合報告の対象を選ぶ。
- * @returns {string} 不具合報告フォームのページ名
- */
-function reportPage () {
-  if (el('ratios') && el('grid')) return '単体HTML'
-  if (!el('grid')) return 'アスペクト比を図で比較'
-  return el('grid').dataset.layout === 'cards' ? 'スクリーン一覧（カード表示）' : 'スクリーン一覧（リスト表示）'
-}
-
-// Googleフォームの事前入力用ID。質問を作り直した場合は対応するIDを更新する。
-const reportEntries = {
-  information: { theater: 1222615068, screen: 70689976, format: 1930921636, field: 57076351 },
-  correction: { theater: 466080836, screen: 1312907020, format: 1594034207, field: 1484164672, current: 192872499 },
-  bug: { page: 731562387 },
-}
-
-/**
- * 選んだフォームの事前入力欄だけをURLに含める。
- * @param {string} kind - フォームの種類
- * @param {object} values - 掲載情報または表示中のページ
- * @returns {string} Googleフォームの回答用URL
- */
-function reportUrl (kind, values) {
-  const url = new URL(el('report-' + kind).href)
-  url.search = 'usp=pp_url'
-  const entries = Object.entries(reportEntries[kind])
-  for (const [key, id] of entries) {
-    url.searchParams.set('entry.' + id, values[key])
-  }
-  return url.href
-}
-
 /** 一覧上部とヘルプでは報告先を選択する。 */
 function openReport () {
   const box = el('report-box')
-  el('report-bug').href = reportUrl('bug', { page: reportPage() })
   box.showModal()
   box.scrollTop = 0
 }
@@ -558,6 +524,28 @@ const rows = rowElements.map(el => {
   const text = norm(terms.join(' '))
   return { el, cells, text, screenId, descriptions }
 })
+// Googleフォームの事前入力用ID。質問を作り直した場合は対応するIDを更新する。
+const reportEntries = {
+  information: { theater: 1222615068, screen: 70689976, format: 1930921636, field: 57076351 },
+  correction: { theater: 466080836, screen: 1312907020, format: 1594034207, field: 1484164672, current: 192872499 },
+}
+
+/**
+ * 選んだフォームの事前入力欄だけをURLに含める。
+ * @param {string} kind - フォームの種類
+ * @param {object} values - スクリーンの掲載情報
+ * @returns {string} Googleフォームの回答用URL
+ */
+function reportUrl (kind, values) {
+  const url = new URL($('report-' + kind).href)
+  url.search = 'usp=pp_url'
+  const entries = Object.entries(reportEntries[kind])
+  for (const [key, id] of entries) {
+    url.searchParams.set('entry.' + id, values[key])
+  }
+  return url.href
+}
+
 const proof = $('proof-box')
 /**
  * 出典からは報告先を選び直さず、該当するフォームを直接開く。

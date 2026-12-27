@@ -6,6 +6,3 @@ contact_links:
   - name: 掲載情報の訂正
     url: https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform
     about: 座席数やスクリーン比率などの誤りを知らせる（Googleフォーム）
-  - name: 不具合報告
-    url: https://docs.google.com/forms/d/e/1FAIpQLScX5puNfoSlEt_ayt93AHjQW8ysrpYBRibG74xHWah4QfjUBg/viewform
-    about: サイトや単体HTMLの表示・操作の問題を知らせる（Googleフォーム）

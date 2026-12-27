@@ -109,12 +109,6 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.click('#theme-menu button[value="dark"]')
       await page.waitForSelector('html[data-theme="dark"]')
       const reportUrl = async kind => new URL(await page.$eval('#report-' + kind, link => link.href))
-      const checkBugPage = async expected => {
-        const url = await reportUrl('bug')
-        assert.equal(url.origin + url.pathname, 'https://docs.google.com/forms/d/e/1FAIpQLScX5puNfoSlEt_ayt93AHjQW8ysrpYBRibG74xHWah4QfjUBg/viewform')
-        assert.equal(url.searchParams.get('entry.731562387'), expected)
-        assert.equal(url.searchParams.size, 2)
-      }
       await page.click('#layout-switch [data-layout="table"]')
       await page.click('#request-post')
       await page.waitForSelector('#report-box[open]')
@@ -122,8 +116,12 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       const blankCorrection = await reportUrl('correction')
       assert.equal(blankInfo.href, 'https://docs.google.com/forms/d/e/1FAIpQLSfp_zPQS3mape5NCdTwFqzhL86SXEn2PjX44R8wSpbNOzTpHg/viewform')
       assert.equal(blankCorrection.href, 'https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform')
-      assert.equal(await page.$$eval('#report-options a[target="_blank"][rel~="noreferrer"][href^="https://docs.google.com/forms/"]', links => links.length), 3)
-      await checkBugPage('スクリーン一覧（リスト表示）')
+      const checkReportOptions = async () => {
+        const options = await page.$$eval('#report-box[open] #report-options a', links =>
+          links.map(link => [link.href, link.target, link.relList.contains('noreferrer')]))
+        assert.deepEqual(options, [[blankInfo.href, '_blank', true], [blankCorrection.href, '_blank', true]])
+      }
+      await checkReportOptions()
       await page.keyboard.press('Escape')
       const checkProofIcons = async selector => {
         assert.ok(await page.$$eval(selector + ' .proof', buttons => {
@@ -174,7 +172,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.match(correction.get('entry.192872499'), /^\d+席$/)
       await page.click('#proof-close')
       await page.click('#request-post')
-      await checkBugPage('スクリーン一覧（カード表示）')
+      await checkReportOptions()
       await page.click('#report-close')
       await page.click('#help-button')
       await page.waitForSelector('#guide[open]')
@@ -195,7 +193,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await checkUrl('aspect-ratio/')
       await page.click('#help-button')
       await page.click('#guide-report')
-      await checkBugPage('アスペクト比を図で比較')
+      await checkReportOptions()
       await page.keyboard.press('Escape')
       assert.equal(await page.$eval('#guide', dialog => dialog.open), true)
       assert.deepEqual(errors, [])

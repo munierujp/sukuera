@@ -1702,7 +1702,6 @@ function selectVisible (action) {
 }
 for (const action of ['only', 'all', 'clear'])$(action).addEventListener('click', () => selectVisible(action))
 $('panel-close').addEventListener('click', () => closePanel())
-$('reset').addEventListener('click', () => { closePanel(false); state.clear(); order.value = 'default'; compareFilm.value = ''; updateCompatibility() })
 /**
  * 上映方式に合わせて表示する列とフィルターを切り替える。
  * @param {string} mode - 表示する上映方式の区分

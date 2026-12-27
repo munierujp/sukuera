@@ -62,7 +62,7 @@
     "nuxt": "4.7.1",
     "nuxt-schema-org": "7.2.0",
     "puppeteer-core": "26.3.0",
-    "secretlint": "15.0.0",
+    "secretlint": "15.0.1",
     "serve": "14.2.8",
     "serve-handler": "6.1.8",
     "stylelint": "18.2.0",

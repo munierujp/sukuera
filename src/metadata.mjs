@@ -2,10 +2,10 @@ export const PUBLIC_BASE = 'https://sukuera.munieru.app/'
 export const siteName = 'スクエラ'
 export const shareImage = 'sukuera-ogp.png'
 const formats = 'IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF'
-const purpose = 'を中心に、全国の映画館のスクリーンを比較できるウェブサービス'
-export const shortDescription = formats + purpose
+const purpose = 'を中心に、全国の映画館のスクリーン'
+export const shortDescription = formats + purpose + 'を比較。見え方シミュレーターで黒帯の位置や映像がカットされる範囲も確認できます。'
 export const description = formats + '（プレミアム・ラージ・フォーマット）' + purpose +
-  'です。スクリーンのサイズやアスペクト比、座席数、音響、特殊演出などを比較できます。'
+  'のサイズやアスペクト比、座席数、音響、特殊演出などを比較できます。見え方シミュレーターでは、作品とスクリーンの比率を選んで、黒帯の位置や映像がカットされる範囲を確認できます。'
 export const tagline = '映画館のスクリーン選びに'
 const alt = `赤い客席の奥の白いスクリーンに「${tagline}」「${siteName}」と映っている。`
 export const icons = /** @type {const} */ ([

@@ -164,10 +164,10 @@ const checkLiveFilters = layout => {
 const checkFormatHelp = (layout) => {
   for (const display of ['cards', 'table']) {
     layout(display)
-    const top = get('#reset').getBoundingClientRect().top
+    const top = get('#count').getBoundingClientRect().top
     for (const mode of ['sx', 'fx', 'imax', 'dolby']) {
       get(`button[data-view="${mode}"]`).click()
-      check(get('#reset').getBoundingClientRect().top === top, display + 'でリセットの位置を維持 ' + mode)
+      check(get('#count').getBoundingClientRect().top === top, display + 'で該当件数の位置を維持 ' + mode)
     }
     const hint = get(display === 'cards' ? '#cards .card-top .hint-key' : 'thead th:nth-child(5) .hint-key')
     check(hint.getClientRects().length, '上映方式の説明ボタンを表示')

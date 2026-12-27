@@ -125,7 +125,15 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(await page.$$eval('#report-options a[target="_blank"][rel~="noreferrer"][href^="https://docs.google.com/forms/"]', links => links.length), 3)
       await checkBugPage('スクリーン一覧（リスト表示）')
       await page.keyboard.press('Escape')
-      await page.click('#grid tbody .proof.needsInfo')
+      const checkProofIcons = async selector => {
+        assert.ok(await page.$$eval(selector + ' .proof', buttons => {
+          const icon = document.querySelector('.source-legend svg')
+          return buttons.some(button => button.classList.contains('needs-info')) &&
+            buttons.every(button => icon.isEqualNode(button.querySelector('svg')))
+        }))
+      }
+      await checkProofIcons('#grid tbody')
+      await page.click('#grid tbody .proof.needs-info')
       const directReport = async kind => {
         assert.equal(await page.$eval('#report-box', box => box.open), false)
         return new URL(await page.$eval('#proof-' + kind + '[target="_blank"][rel~="noreferrer"]', link => link.href))
@@ -139,6 +147,8 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       const missing = await page.$eval('#proofTitle', title => title.textContent.endsWith('未確認'))
       assert.equal(Boolean(await page.$('#proof-correction')), !missing)
       await page.click('#proof-close')
+      await page.click('#layout-switch [data-layout="cards"]')
+      await checkProofIcons('#cards')
       await page.click('button[data-view="sx"]')
       await page.type('#q', 'USシネマつくば')
       await page.click('#layout-switch [data-layout="table"]')

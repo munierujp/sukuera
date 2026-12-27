@@ -368,7 +368,7 @@ enableBackdropClose(glossary)
  */
 function brief (i, v) {
   if (isEffect(i)) return headers[i] + '\u{3000}' + (['あり', 'なし'].includes(v) ? meanings[v] + '。' : meanings[v] || v) + ' ' + effects[headers[i]]
-  if (v === '未確認') return headers[i] + 'は未確認です。吹き出しから調査内容の確認や情報提供ができます。'
+  if (v === '未確認') return headers[i] + 'は未確認です。情報アイコンから調査内容の確認や情報提供ができます。'
   if (i === audioIndex && v === 'SAION -SR EDITION-') return '109シネマズプレミアム新宿の音響システムです。'
   const def = definitions[i][1].find(([label]) => label === v || label.split('・').includes(v))
   if (def && i === sideAngleIndex) return definitions[i][0] + ' ' + def[1]
@@ -924,7 +924,7 @@ const requestStatuses = new Set(['未確認', '共通', '休止情報', 'デジ�
 function isIncomplete (index, value) {
   return index >= 6 && index <= audioIndex && requestStatuses.has(value)
 }
-const sourceIcon = document.querySelector('.source-legend svg'); const requestIcon = document.querySelector('.request-legend svg')
+const sourceIcon = document.querySelector('.source-legend svg')
 /**
  * 出典や図形はその行を初めて表示するときに組み立てる。
  * @param {object} r - スクリーンの行
@@ -972,13 +972,13 @@ function prepareRow (r) {
 function addProofButton (parts) {
   const { r, i, cell, value, fact, v } = parts
   const b = document.createElement('button'); const isPending = isIncomplete(i, v)
-  b.type = 'button'; b.className = isPending ? 'proof needsInfo' : 'proof'
+  b.type = 'button'; b.className = isPending ? 'proof needs-info' : 'proof'
   const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日'
   b.title = isPending ? '出典・確認日と情報提供' : info + 'を見る'
   b.setAttribute('aria-controls', 'proof-box'); b.setAttribute('aria-haspopup', 'dialog')
   b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (isPending ? '・情報提供' : ''))
   if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
-  b.append((isPending ? requestIcon : sourceIcon).cloneNode(true))
+  b.append(sourceIcon.cloneNode(true))
   b.addEventListener('click', () => showProof(r, i))
   fact.append(value, b); cell.append(fact)
 }

@@ -326,7 +326,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 
 @media(width <=480px){#report-box{padding:14px}}
 
-@media print{#report-box,.request-icon,.request-legend{display:none}}
+@media print{#report-box{display:none}}
 #result-bar{gap:8px 18px;flex-wrap:wrap;margin:8px 0}
 #result-bar #count{margin:0}
 #layout-switch{margin-left:auto}
@@ -443,8 +443,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 .ratio-menu #list label{display:grid;grid-template-columns:auto 1fr auto;gap:1px 6px}
 .ratio-menu #list span{white-space:nowrap}
 :root[data-theme="dark"] #contribute{--accent:#b6d6ff;--line:#405168;background:#1d252f}
-.request-icon{width:16px;height:16px;vertical-align:-3px;flex:none;color:var(--control-ink)}
-:root[data-theme="dark"] .request-icon{color:#a8cfff}
 #result-bar,.result-summary,#layout-switch,#layout-switch button{display:flex;align-items:center}
 .result-summary{gap:8px;margin-left:auto;flex-wrap:wrap}
 
@@ -494,7 +492,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
  #cards .card-label,#cards .card-top{font-size:12px}
  #cards .effects-grid{column-gap:12px}
  #cards .card-field:not(.card-meta *, .card-top *){flex-wrap:wrap}
- #cards .effects-grid .card-field:has(.request-icon){grid-column:1/-1}
  #cards .card-value{margin-left:auto}
 }
 #compat-controls .sort-fit{font-weight:400;cursor:pointer;min-height:32px}
@@ -563,8 +560,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards .with-key .card-value{font-weight:600}
 #cards a.screen-link .card-value{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 #grid a.screen-link:hover{text-decoration-thickness:3px}
-#cards .with-key .card-value .request-icon{margin-left:0}
-#cards .effects-grid .with-key:has(.request-icon){grid-column:1/-1}
+#cards .effects-grid .with-key:has(.needs-info){grid-column:1/-1}
 
 @container (max-width:323px){#cards .effects-grid{grid-template-columns:1fr}}
 
@@ -662,7 +658,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #guide .mapnote{list-style:none;padding:0}
 #guide .mapnote li{display:grid;grid-template-columns:24px 1fr;gap:6px;align-items:start}
 #guide .mapnote li>:first-child{display:grid;place-items:center;height:24px;margin:0;justify-self:center}
-#guide .mapnote :is(.source-icon,.request-icon,.seat-icon){width:18px;height:18px}
+#guide .mapnote :is(.source-icon,.seat-icon){width:18px;height:18px}
 
 @media(width <=760px){
  .header-actions{align-self:start;gap:5px}

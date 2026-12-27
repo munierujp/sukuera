@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     check(Array.from(get('#fx-filters').children, item => item.textContent).join(' ') === effects, '4D演出のフィルター')
     check(hasColumn('熱風') && hasColumn('背中への刺激'), '4D演出の列')
     checkEffectNames(columns)
-    const partial = Array.from(document.querySelectorAll('tbody .proof.needsInfo')).find(button => button.closest('td').textContent.includes('共通'))
+    const partial = Array.from(document.querySelectorAll('tbody .proof.needs-info')).find(button => button.closest('td').textContent.includes('共通'))
     check(partial, '共通演出の出典を確認')
     partial.click()
     check(get('#proof-information') && get('#proof-correction'), '一部確認済みの項目は情報提供と訂正の両方を表示')

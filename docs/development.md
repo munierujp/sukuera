@@ -33,6 +33,20 @@ npm run preview
 
 公開用ファイルだけなら `npm run generate`、単体 HTML と CSV だけなら `npm run export` を使います。後者は Node.js の標準モジュールだけで動き、`node build.mjs` でも実行できます。
 
+### 公開サイトのセキュリティ設定
+
+GitHub Pages の静的配信では任意のレスポンスヘッダーを指定できません。`npm run generate` の最後に [scripts/security.mjs](../scripts/security.mjs) が全公開 HTML の文字コード宣言の直後にメタタグを追加し、同じ方針でプレビュー用の `.output/serve.json` を生成します。開発サーバーと単体 HTML は対象外です。
+
+| 設定 | GitHub Pages | プレビューの HTTP ヘッダー |
+| --- | --- | --- |
+| Content-Security-Policy | `http-equiv` で適用 | 同じ制限に `frame-ancestors 'none'` を追加し、他ページへの埋め込みを禁止 |
+| Referrer-Policy | `meta name="referrer"` で適用 | `strict-origin-when-cross-origin`。外部の HTTPS サイトへは最大でもオリジンだけを送信 |
+| X-Content-Type-Options | メタタグでは指定不可 | `nosniff` で MIME タイプの推測を抑止 |
+
+[CSP](https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/CSP) は同一オリジンを基本とし、Nuxt のインラインスクリプトにはビルドごとに SHA-256 ハッシュを計算します。生成後にスクリプトを編集するとハッシュが一致しなくなるため、変更時は再生成してください。動的な比較図とテーマに必要なインラインスタイル、画像の `data:` を許可します。基底 URL の変更、オブジェクト、フレームの読み込み、フォーム送信は禁止します。地図・座席表・情報提供は外部リンクで開きます。
+
+`npm run preview` の起動後に `curl -I http://127.0.0.1:3827/` でヘッダーを確認できます。`node --test checks/site.mjs` ではヘッダーとメタタグを照合し、Chrome で主要操作中のセキュリティ警告とエラーを検査します。配信先を変更する場合は、生成した設定に合わせて [frame-ancestors](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors) と [nosniff](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options) も HTTP ヘッダーで指定し、公開 URL で再確認してください。
+
 ### GitHub Pages への公開
 
 [公開サイト](https://sukuera.munieru.app/) は独自ドメインのルートで配信します。[公開ワークフロー](../.github/workflows/pages.yml) は `munierujp/sukuera` の `main` へのプッシュ、または `main` を選んだ手動実行で動きます。PR の作成・更新では公開しません。

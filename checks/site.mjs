@@ -60,7 +60,9 @@ test('検索向けの案内に公開する2ページの正規URLだけを含め�
 })
 
 test('Nuxtの静的出力をChromeで操作する', async t => {
+  const config = JSON.parse(readFileSync('.output/serve.json', 'utf8'))
   const server = createServer((req, res) => serve(req, res, {
+    ...config,
     public: '.output/public',
     // GitHub Pagesと同様にindex.htmlへのリクエストをそのまま返す。
     cleanUrls: !req.url.split('?', 1)[0].endsWith('/index.html'),
@@ -69,6 +71,20 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
   await once(server, 'listening')
   t.after(() => server.close())
   const origin = 'http://127.0.0.1:' + server.address().port
+  for (const path of ['/', '/simulator/', '/200.html', '/404.html', '/favicon.svg']) {
+    const response = await fetch(origin + path)
+    const policy = response.headers.get('content-security-policy')
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff')
+    assert.equal(response.headers.get('referrer-policy'), 'strict-origin-when-cross-origin')
+    assert.match(policy, /script-src 'self' 'sha256-/)
+    assert.doesNotMatch(policy, /script-src[^;]*unsafe/)
+    if (path.endsWith('.svg')) continue
+    const html = await response.text()
+    const head = html.slice(0, html.indexOf('<script'))
+    const meta = head.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)
+    assert.equal(policy, meta?.[1] + "; frame-ancestors 'none'")
+    assert.ok(head.includes('<meta name="referrer" content="strict-origin-when-cross-origin">'))
+  }
   const browser = await launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' })
   t.after(() => browser.close())
 
@@ -212,12 +228,27 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       page.on('console', message => {
         if (/hydration|mismatch/i.test(message.text())) errors.push(message.text())
       })
+      const session = await page.createCDPSession()
+      session.on('Log.entryAdded', ({ entry }) => {
+        if (entry.source === 'security' && ['error', 'warning'].includes(entry.level)) errors.push(entry.text)
+      })
+      await session.send('Log.enable')
       page.on('response', response => {
         if (response.status() >= 400) errors.push(response.url())
       })
       await page.setViewport({ width, height: 820 })
       page.setDefaultTimeout(6000)
       await page.goto(origin, { waitUntil: 'networkidle2' })
+      for (const selector of ['.mapLink', '.seatmap']) {
+        const links = await page.$$eval('#grid ' + selector, items => items.map(link =>
+          [link.href, link.target, link.relList.contains('noreferrer')]))
+        assert.ok(links.length > 0)
+        for (const [href, target, noreferrer] of links) {
+          assert.match(href, selector === '.mapLink' ? /^https:\/\/www\.google\.com\/maps\/search\// : /^https?:\/\//)
+          assert.equal(target, '_blank')
+          assert.ok(noreferrer)
+        }
+      }
       const checkUrl = async path => {
         assert.equal(new URL(page.url()).pathname, '/' + path)
         const expected = new URL(path, PUBLIC_BASE).href

@@ -6,7 +6,7 @@
   "url": "https://uscinemas.jp/category/palnalnashiki/",
   "eiga": "https://eiga.com/theater/8/80901/3217/",
   "sources": {
-    "館別案内・音響": "https://uscinemas.jp/theater-guide/",
+    "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/palnalnashiki/",
     "公式効果表": "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-4/",
     "館別座席": "https://www.livewalker.com/web/detail/30761",
     "熱風の終了報告": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
@@ -22,18 +22,18 @@
       },
       "format": {
         "value": "4DX",
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
-      "facility": "https://uscinemas.jp/theater-guide-palnalnashiki/",
+      "facility": "https://uscinemas.jp/category/palnalnashiki/",
       "schedule": "https://uscinemas.jp/category/palnalnashiki/#Schedules",
-      "references": ["館別案内・音響", "公式効果表", "館別座席", "熱風の終了報告"],
+      "references": ["劇場トップから「劇場案内」を選択", "公式効果表", "館別座席", "熱風の終了報告"],
       "seats": {
         "value": 84,
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "未確認",
@@ -43,7 +43,7 @@
       },
       "size": {
         "value": "未確認",
-        "sources": ["館別案内・音響"],
+        "sources": ["劇場トップから「劇場案内」を選択"],
         "description": "劇場案内には84席と記載されていますが、寸法の記載はありません。",
         "recordedAt": "2026-12-24",
         "method": "掲載記録のみ"
@@ -149,9 +149,9 @@
       },
       "audio": {
         "value": "5.1ch",
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "notes": null
     }

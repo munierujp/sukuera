@@ -73,6 +73,16 @@ test('出典の JSON と HTML の特殊文字を正しく扱う', () => {
 
 const render = (r, m) => renderRow(r, m, {}, headers.slice(0, 5))
 
+test('USシネマは劇場を選び直せる出典を開き、専用の施設案内は直接開く', () => {
+  const theater = fixture()
+  const [admix, fourDx] = theater.screens.map(screen => screenRecord(theater, screen))
+  assert.match(render(admix.row, admix.meta), /href="https:\/\/uscinemas\.jp\/admixscreenx\/"/)
+  assert.equal(fourDx.meta.facility, theater.url)
+  assert.match(render(fourDx.row, fourDx.meta), /劇場トップ.*「劇場案内」/)
+  const [index] = fourDx.meta.citations[headers.indexOf('座席数')]
+  assert.equal(fourDx.meta.refs[index][1], theater.url)
+})
+
 test('非公式の座席表や施設案内を拒否する', () => {
   const row = {
     グループ: 'イオンシネマ',

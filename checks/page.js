@@ -183,6 +183,18 @@ document.addEventListener('DOMContentLoaded', () => {
     check(get('#guide').scrollWidth === get('#guide').clientWidth, 'ヘルプの横幅')
     get('#guide form button').click()
     check(!get('#guide').open && query.value === 'USシネマつくば', '検索条件の維持')
+    layout('table')
+    get('button[data-view="fx"]').click()
+    query.value = 'パルナ稲敷'
+    query.dispatchEvent(new Event('input', { bubbles: true }))
+    const palna = get('tbody tr:not([hidden])')
+    const guide = palna.querySelector('.screen-link')
+    check(guide.href === 'https://uscinemas.jp/category/palnalnashiki/', '施設案内のリンク先は対象館のトップ')
+    check(guide.title.includes('劇場案内'), '施設案内の開き方を表示')
+    palna.cells[5].querySelector('.proof').click()
+    check(get('#seat-access a').href === guide.href, '座席数の出典からも対象館のトップを開く')
+    check(get('#seat-access a').textContent.includes('劇場案内'), '座席数の出典でも同じ手順を案内')
+    get('#proof-close').click()
     document.title = 'PASS'
   } catch (error) {
     document.title = 'FAIL ' + error.message

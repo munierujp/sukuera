@@ -6,7 +6,7 @@
   "url": "https://uscinemas.jp/category/tsukuba/",
   "eiga": "https://eiga.com/theater/8/80401/3253/",
   "sources": {
-    "館別案内・音響": "https://uscinemas.jp/theater-guide/",
+    "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/tsukuba/",
     "公式": "https://uscinemas.jp/admixscreenx/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・公式施設案内": "https://uscinemas.jp/admixscreenx/",
@@ -21,9 +21,9 @@
     {
       "name": {
         "value": "ADMIX",
-        "sources": ["館別案内・音響"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "format": {
         "value": "ScreenX",
@@ -33,26 +33,26 @@
       },
       "facility": "https://uscinemas.jp/admixscreenx/",
       "schedule": "https://uscinemas.jp/category/tsukuba/#Schedules",
-      "references": ["館別案内・音響", "公式", "全国比較"],
+      "references": ["劇場トップから「劇場案内」を選択", "公式", "全国比較"],
       "seats": {
         "value": 341,
-        "sources": ["館別案内・音響"],
+        "sources": ["劇場トップから「劇場案内」を選択"],
         "description": "車いすスペースが別に3台分あります。改装前の417席の座席図は現行の配置と異なるため掲載していません。",
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "シネスコ",
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "size": {
         "value": "16.0×6.8",
-        "sources": ["館別案内・音響"],
+        "sources": ["劇場トップから「劇場案内」を選択"],
         "description": "シネスコ上映時の寸法です。ビスタ上映時は16.0×8.6 mです。",
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "sideType": {
         "value": "新型",
@@ -76,10 +76,10 @@
       },
       "audio": {
         "value": "SRD／SRD-EX／DTS",
-        "sources": ["館別案内・音響", "公式"],
+        "sources": ["劇場トップから「劇場案内」を選択", "公式"],
         "description": "ADMIX独自のサウンドシステムを採用しています。",
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "notes": null
     },
@@ -92,32 +92,32 @@
       },
       "format": {
         "value": "4DX",
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
-      "facility": "https://uscinemas.jp/theater-guide-tsukuba/",
+      "facility": "https://uscinemas.jp/category/tsukuba/",
       "seatMap": "https://uscinemas.jp/wp-content/uploads/2014/04/%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC4DX%E3%81%A4%E3%81%8F%E3%81%B0.png",
-      "references": ["館別案内・音響", "公式効果表", "熱風の導入発表（2017年）", "館別座席", "熱風の休止報告"],
+      "references": ["劇場トップから「劇場案内」を選択", "公式効果表", "熱風の導入発表（2017年）", "館別座席", "熱風の休止報告"],
       "seats": {
         "value": 96,
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "2.59:1",
-        "sources": ["館別案内・音響"],
+        "sources": ["劇場トップから「劇場案内」を選択"],
         "description": "シネスコ上映時の公表寸法から計算した比率です。",
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "size": {
         "value": "12.80×4.95",
-        "sources": ["館別案内・音響"],
+        "sources": ["劇場トップから「劇場案内」を選択"],
         "description": "シネスコ上映時の寸法です。ビスタ上映時は11.00×5.95 mです。",
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "effects": {
         "雨": {
@@ -223,9 +223,9 @@
       },
       "audio": {
         "value": "SRD／SRD-EX／DTS",
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "notes": null
     }

@@ -6,12 +6,12 @@
   "url": "https://uscinemas.jp/category/chiban/",
   "eiga": "https://eiga.com/theater/12/120202/3167/",
   "sources": {
-    "館別案内・音響": "https://uscinemas.jp/theater-guide/",
+    "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/chiban/",
     "共通演出案内": "https://uscinemas.jp/4dx/",
     "スクリーン番号": "https://freetherock.com/service/cinemaad/theater/uscinemas_chiban/",
     "座席": "https://funtadelei4dx.exblog.jp/30631956/",
     "演出の鑑賞記": "https://funtadelei4dx.exblog.jp/30444105/",
-    "千葉興行の導入発表（2015年・転載）": "https://expydoc.com/doc/5724907/2015-%E5%B9%B4-4-%E6%9C%88-23-%E6%97%A5-%E5%8D%83%E8%91%89%E8%88%88%E8%A1%8C%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-%C2%AE-%E5%8D%83%E8%91%89%E8%88%88%E8%A1%8C%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%81%AF",
+    "千葉興行の4DX導入発表（2015年）": "https://uscinemas.jp/nt20150425.pdf#page=2",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
   },
   "screens": [
@@ -24,32 +24,32 @@
       },
       "format": {
         "value": "4DX",
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
-      "facility": "https://uscinemas.jp/theater-guide-chiban/",
+      "facility": "https://uscinemas.jp/category/chiban/",
       "seatMap": "https://uscinemas.jp/wp-content/themes/cinemax_bootstrap/images/cinema4.pdf",
       "cinefav": "https://cinefav.com/review/360/2514",
-      "references": ["館別案内・音響", "共通演出案内", "スクリーン番号", "座席", "演出の鑑賞記", "千葉興行の導入発表（2015年・転載）"],
+      "references": ["劇場トップから「劇場案内」を選択", "共通演出案内", "スクリーン番号", "座席", "演出の鑑賞記", "千葉興行の4DX導入発表（2015年）"],
       "seats": {
         "value": 128,
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "ビスタ（FLAT）",
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "size": {
         "value": "11.28×6.10",
-        "sources": ["館別案内・音響"],
+        "sources": ["劇場トップから「劇場案内」を選択"],
         "description": "館別案内の4DX（128席）の寸法を幅×高さの順で掲載しています。",
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "effects": {
         "雨": {
@@ -80,10 +80,10 @@
         },
         "雪": {
           "value": "あり",
-          "sources": ["千葉興行の導入発表（2015年・転載）"],
-          "description": "2015年の千葉興行の導入発表を転載した資料に記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["千葉興行の4DX導入発表（2015年）"],
+          "description": "2015年の導入発表に記載された演出です。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "導入時の公式発表"
         },
         "ミスト": {
           "value": "あり",
@@ -105,17 +105,17 @@
         },
         "香り": {
           "value": "あり",
-          "sources": ["千葉興行の導入発表（2015年・転載）"],
-          "description": "2015年の千葉興行の導入発表を転載した資料に記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["千葉興行の4DX導入発表（2015年）"],
+          "description": "2015年の導入発表に記載された演出です。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "導入時の公式発表"
         },
         "泡": {
           "value": "あり",
-          "sources": ["千葉興行の導入発表（2015年・転載）"],
-          "description": "2015年の千葉興行の導入発表を転載した資料に記載されています。",
-          "researchedAt": "2026-12-25",
-          "method": "項目別の調査記録"
+          "sources": ["千葉興行の4DX導入発表（2015年）"],
+          "description": "2015年の導入発表に記載された演出です。現在の稼働状況は未確認です。",
+          "checkedAt": "2026-12-27",
+          "method": "導入時の公式発表"
         },
         "顔への噴射": {
           "value": "共通",
@@ -156,9 +156,9 @@
       },
       "audio": {
         "value": "5.1ch",
-        "sources": ["館別案内・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["劇場トップから「劇場案内」を選択"],
+        "checkedAt": "2026-12-27",
+        "method": "劇場公式"
       },
       "notes": null
     }

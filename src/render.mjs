@@ -61,7 +61,10 @@ function screenLink (row, facility) {
   assert.equal(host(facility), site, `施設案内のドメインを確認してください ${facility}`)
   const room = escapeHtml(row.スクリーン)
   const name = `${escapeHtml(row.劇場)}（${room}）`
-  const hint = 'の公式施設案内を別タブで開く'
+  // USシネマの案内ページは、最後に選んだ劇場の情報を表示する。
+  const hint = site === 'uscinemas.jp' && facility === row.公式サイト
+    ? 'の劇場トップを別タブで開く。「劇場案内」を選択してください'
+    : 'の公式施設案内を別タブで開く'
   const label = `<span class="visually-hidden">${escapeHtml(row.劇場)}（</span><span class="room-name">${room}</span><span class="visually-hidden">）${hint}</span>`
   let result = `<a class="screen-link" href="${escapeHtml(facility)}" target="_blank" rel="noopener noreferrer" title="${name}${hint}">${label}</a>`
   const seat = row.座席表URL

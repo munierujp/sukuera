@@ -655,7 +655,6 @@ const outsideSites = {
   'asoview.com': ['施設情報', 'アソビュー！'],
   'lmaga.jp': ['取材記事', 'Lmaga.jp'],
   'narakko.jp': ['取材記事', 'Narakko'],
-  'expydoc.com': ['資料転載', 'expydoc.com'],
   'chikushino.aeonmall.jp': ['施設公式', 'イオンモール筑紫野'],
   'parcocity.jp': ['施設公式', 'PARCO CITY'],
   'zest-system.com': ['鑑賞記', 'ゼストシステム'],
@@ -794,7 +793,8 @@ function showSeatAccess (r, i) {
     if (isSecondary)link.className = 'secondary-map'
     box.append(link)
   }
-  addLink(screen.href, '劇場公式の施設案内を見る')
+  const isTheaterTop = r.cells[groupIndex] === 'USシネマ' && screen.href === r.el.querySelector('a.theater').href
+  addLink(screen.href, isTheaterTop ? '劇場トップを開いて「劇場案内」を選択' : '劇場公式の施設案内を見る')
   if (seat)addLink(seat.href, '劇場公式の座席表を見る')
   if (schedule) {
     addLink(schedule, '公式の上映スケジュールを開く', true)

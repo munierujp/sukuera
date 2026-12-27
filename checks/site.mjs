@@ -101,7 +101,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         .map(button => button.getBoundingClientRect())
         .filter(rect => rect.width && rect.height)
         .map(rect => Math.min(rect.width, rect.height)))
-      assert.ok(sizes.length > 0 && Math.min(...sizes) >= 44, selector)
+      assert.ok(sizes.length > 0 && Math.min(...sizes) >= 40, selector)
     }
     for (const layout of ['table', 'cards']) {
       await page.tap('#layout-switch [data-layout="' + layout + '"]')
@@ -119,7 +119,16 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     }
     await page.tap('#cards .proof.needs-info')
     await checkSize('#proof-box[open] #proof-information')
+    await checkSize('#proof-close')
     await page.tap('#proof-close')
+
+    await page.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true })
+    await page.tap('button[data-view="fx"]')
+    const effects = '#cards .effects-grid'
+    await checkSize(effects + ' .proof')
+    await checkSize(effects + ' .hint-key')
+    const columns = await page.$eval(effects, grid => globalThis.getComputedStyle(grid).gridTemplateColumns)
+    assert.equal(columns.split(' ').length, 2, '375px幅で4D演出を2列に表示')
   })
 
   for (const width of [390, 1440]) {

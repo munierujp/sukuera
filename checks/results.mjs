@@ -8,6 +8,30 @@ const screens = entries.map(entry => screen(entry))
 const initialCount = new Set(screens.map(([name]) => name)).size + '館・' + screens.length + 'スクリーン'
 
 /**
+ * 絞り込み・並べ替え後の相性ボタンにキーボードで戻れることを確認する。
+ * @param {import('puppeteer-core').Page} page - 一覧のページ
+ * @param {string} selector - 表示中の相性ボタン
+ */
+async function checkPreview (page, selector) {
+  const scores = await page.$$(selector)
+  const score = scores[Math.floor(scores.length / 2)]
+  await score.evaluate(el => {
+    el.scrollIntoView({ block: 'center', inline: 'center' })
+    el.focus()
+  })
+  const position = () => page.$eval('#grid', grid => [globalThis.scrollY, grid.scrollTop, grid.scrollLeft])
+  const before = await position()
+  await page.keyboard.press('Enter')
+  await page.waitForSelector('#fit-dialog[open] #preview-originalFilm use')
+  assert.ok(await page.$eval('#fit-dialog', dialog => dialog.scrollWidth <= dialog.clientWidth))
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('#fit-dialog:not([open])')
+  assert.ok(await score.evaluate(el => document.activeElement === el))
+  assert.deepEqual(await position(), before)
+  assert.equal(await page.$eval('#screen-order', select => select.value), 'best')
+}
+
+/**
  * 実際に末尾までスクロールし、追加表示された分も含めて順序を取得する。
  * @param {import('puppeteer-core').Page} page - 一覧のページ
  * @param {string} layout - リストまたはカード
@@ -93,10 +117,12 @@ export async function checkResults (page) {
   assert.deepEqual(await readResults(page, 'cards', total), original)
   await page.select('#screen-order', 'best')
   const sorted = await readResults(page, 'cards', total)
+  await checkPreview(page, '#cards .compat-score')
   assert.notDeepEqual(sorted, original)
   assert.deepEqual(sorted.toSorted(byName), original.toSorted(byName))
   assert.deepEqual(await readResults(page, 'table', total), sorted)
   assert.equal(await count(), resultCount)
+  await checkPreview(page, 'tbody .compat-score')
   assert.ok(await page.$('th.fit-col[aria-sort="descending"]'))
   assert.ok(await page.$('#screen-order[hidden]'))
   await page.click('th.fit-col button')

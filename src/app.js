@@ -2,7 +2,6 @@ const el = id => document.getElementById(id)
 // Each wing pivots around its shared edge with the front screen.
 const screenPanel = (cls, start, width, content) =>
     `<svg class="${cls}" viewBox="${start} 0 ${width} 200" preserveAspectRatio="none">${content}</svg>`
-const ratioBox = (a, b, color) => '<rect x="' + (14 - a / 2) + '" y="' + (11 - b / 2) + '" width="' + a + '" height="' + b + '" rx=".8" fill="' + color + '"/>'
 /**
  * 正面の比率差から余白率またはカット率を計算する。
  * @param {number} screen - 正面スクリーンの比率
@@ -41,75 +40,86 @@ function mountRatios (initialFilm = '1.85', initialScreen = '2.39') {
   addRatioOptions(film)
   addRatioOptions(screen)
   film.value = initialFilm; screen.value = initialScreen
-  const original = el('sx-original')
-  /** 作品と正面スクリーンの選択に合わせて比較図を描き直す。 */
-  function draw () {
-    const f = Number(film.value); const s = Number(screen.value)
-    const pct = ratioPercent
-    /**
-     * 比較図の枠の寸法を親要素に対する割合で指定する。
-     * @param {string} id - 要素のID
-     * @param {number} w - 幅の割合
-     * @param {number} h - 高さの割合
-     */
-    function box (id, w, h) {
-      const style = el(id).style
-      style.width = w * 100 + '%'; style.height = h * 100 + '%'
-    }
-    box('originalFilm', Math.min(1, f / 2), Math.min(1, 2 / f))
-    // Keep the screen at the same scale in both projections, including overscan.
-    const h = Math.min(1, 2 / Math.max(f, s), f / s); const w = h * s / 2
-    box('fit-screen', w, h); box('fitFilm', Math.min(1, f / s), Math.min(1, s / f))
-    box('crop-film', w * Math.max(1, f / s), h * Math.max(1, s / f))
-    box('crop-screen', Math.min(1, s / f), Math.min(1, f / s))
-    const fw = 100 * f; const cw = Math.min(fw, 100 * s); const ch = Math.min(100, 100 * f / s)
-    const mask = `<path class="cutMask" fill="url(#cutStripes)" fill-rule="evenodd" d="M${-fw} 0H${fw}V200H${-fw}Z M${-cw} ${100 - ch}H${cw}V${100 + ch}H${-cw}Z"/>`
-    const still = (marked) => `<svg class="still" viewBox="${-fw} 0 ${2 * fw} 200"><use href="#sxLandscape"/>${marked && f !== s ? mask : ''}</svg>`
-    el('originalFilm').innerHTML = el('fitFilm').innerHTML = still(false)
-    el('crop-film').querySelector('svg')?.remove()
-    el('crop-film').insertAdjacentHTML('afterbegin', still(true))
-    original.style.aspectRatio = f
-    original.innerHTML = still(false)
-
-    const difference = unusedArea(s, f); const half = pct(difference / 2)
-    const metric = (label, value) => `<div><dt>${label}</dt><dd class="${value === 0 ? 'zero' : ''}">${pct(value)}</dd></div>`
-    for (const mode of ['Fit', 'Fill']) {
-      const isFill = mode === 'Fill'; const root = el('sx' + mode)
-      const cropAxis = f < s ? '上下' : '左右'
-      const barAxis = f < s ? '左右' : '上下'
-      let detail = '余白・カットなし'
-      if (f !== s) {
-        detail = isFill ? cropAxis + 'を各 ' + half + ' カット' : barAxis + 'に各 ' + half + ' の余白'
-      }
-      const result = `<dl>${metric('余白率', isFill ? 0 : difference)}${metric('カット率', isFill ? difference : 0)}</dl><div>${detail}</div>`
-      el(isFill ? 'fillResult' : 'fitResult').innerHTML = result
-      el('sx' + mode + 'Text').innerHTML = result
-      const zoom = isFill ? Math.max(1, s / f) : Math.min(1, s / f)
-      const edge = 100 * s; const band = edge * 0.8
-      const x = Math.min(edge, 100 * f * zoom); const y = Math.min(100, 100 * zoom)
-      const art = (scale = zoom) => '<use href="#sxLandscape" transform="translate(' + 0 + ' ' + (100 - 100 * scale) + ') scale(' + scale + ')"/>'
-      const sideZoom = Math.max(1, zoom); const sideWidth = (300 - fw) * sideZoom
-      const clip = 'sxClip' + mode
-      const height = Math.max(300, 200 * s / f)
-      const mx = fw * zoom; const my = 100 * zoom
-      const spill = isFill && f !== s
-        ? `<defs><clipPath id="spill">
-    <path clip-rule="evenodd" d="M${-mx} ${100 - my}H${mx}V${100 + my}H${-mx}Z M${-edge} 0H${edge}V200H${-edge}Z"/>
-    </clipPath></defs><g clip-path="url(#spill)"><rect x="${-mx}" y="${100 - my}" width="${2 * mx}" height="${2 * my}" fill="#10121a"/><g opacity=".47">${art()}</g></g>`
-        : ''
-      const front = `<defs><clipPath id="${clip}"><rect x="${-x}" y="${100 - y}" width="${2 * x}" height="${2 * y}"/></clipPath></defs>
-    <g clip-path="url(#${clip})">${art()}</g>${spill}`
-      root.innerHTML = `<div class="sx-scene" style="aspect-ratio:${2 * (edge + band)} / ${height};--panel-height:${20000 / height}%">
-    ${screenPanel('wing left', -300 * sideZoom, sideWidth, art(sideZoom))}
-    ${screenPanel('front', -edge, 2 * edge, front)}
-    ${screenPanel('wing right', fw * sideZoom, sideWidth, art(sideZoom))}
-    </div><div class="sx-labels"><span>左側面</span><span>正面スクリーン</span><span>右側面</span></div>`
-    }
-  }
+  const draw = () => drawRatios(Number(film.value), Number(screen.value))
   film.addEventListener('change', draw)
   screen.addEventListener('change', draw)
   draw()
   return { film, screen }
+}
+
+/**
+ * 比較ページと一覧のダイアログに同じ縮尺で映像を描く。
+ * @param {number} f - 作品の比率
+ * @param {number} s - 正面スクリーンの比率
+ * @param {string} [prefix] - 図のIDの接頭辞
+ * @param {boolean} [shouldShowSides] - 側面の模式図も描くか
+ */
+function drawRatios (f, s, prefix = '', shouldShowSides = true) {
+  const target = id => el(prefix + id)
+  const pct = ratioPercent
+  /**
+   * 比較図の枠の寸法を親要素に対する割合で指定する。
+   * @param {string} id - 要素のID
+   * @param {number} w - 幅の割合
+   * @param {number} h - 高さの割合
+   */
+  function box (id, w, h) {
+    const style = target(id).style
+    style.width = w * 100 + '%'; style.height = h * 100 + '%'
+  }
+  box('originalFilm', Math.min(1, f / 2), Math.min(1, 2 / f))
+  // Keep the screen at the same scale in both projections, including overscan.
+  const h = Math.min(1, 2 / Math.max(f, s), f / s); const w = h * s / 2
+  box('fit-screen', w, h); box('fitFilm', Math.min(1, f / s), Math.min(1, s / f))
+  box('crop-film', w * Math.max(1, f / s), h * Math.max(1, s / f))
+  box('crop-screen', Math.min(1, s / f), Math.min(1, f / s))
+  const fw = 100 * f; const cw = Math.min(fw, 100 * s); const ch = Math.min(100, 100 * f / s)
+  const mask = `<path class="cutMask" fill="url(#cutStripes)" fill-rule="evenodd" d="M${-fw} 0H${fw}V200H${-fw}Z M${-cw} ${100 - ch}H${cw}V${100 + ch}H${-cw}Z"/>`
+  const still = (marked) => `<svg class="still" viewBox="${-fw} 0 ${2 * fw} 200"><use href="#sxLandscape"/>${marked && f !== s ? mask : ''}</svg>`
+  target('originalFilm').innerHTML = target('fitFilm').innerHTML = still(false)
+  target('crop-film').querySelector('svg')?.remove()
+  target('crop-film').insertAdjacentHTML('afterbegin', still(true))
+  if (shouldShowSides) {
+    const original = target('sx-original')
+    original.style.aspectRatio = f
+    original.innerHTML = still(false)
+  }
+
+  const difference = unusedArea(s, f); const half = pct(difference / 2)
+  const metric = (label, value) => `<div><dt>${label}</dt><dd class="${value === 0 ? 'zero' : ''}">${pct(value)}</dd></div>`
+  for (const mode of ['Fit', 'Fill']) {
+    const isFill = mode === 'Fill'; const root = target('sx' + mode)
+    const cropAxis = f < s ? '上下' : '左右'
+    const barAxis = f < s ? '左右' : '上下'
+    let detail = '余白・カットなし'
+    if (f !== s) {
+      detail = isFill ? cropAxis + 'を各 ' + half + ' カット' : barAxis + 'に各 ' + half + ' の余白'
+    }
+    const result = `<dl>${metric('余白率', isFill ? 0 : difference)}${metric('カット率', isFill ? difference : 0)}</dl><div>${detail}</div>`
+    target(isFill ? 'fillResult' : 'fitResult').innerHTML = result
+    if (!shouldShowSides) continue
+    target('sx' + mode + 'Text').innerHTML = result
+    const zoom = isFill ? Math.max(1, s / f) : Math.min(1, s / f)
+    const edge = 100 * s; const band = edge * 0.8
+    const x = Math.min(edge, 100 * f * zoom); const y = Math.min(100, 100 * zoom)
+    const art = (scale = zoom) => '<use href="#sxLandscape" transform="translate(' + 0 + ' ' + (100 - 100 * scale) + ') scale(' + scale + ')"/>'
+    const sideZoom = Math.max(1, zoom); const sideWidth = (300 - fw) * sideZoom
+    const clip = prefix + 'sxClip' + mode
+    const height = Math.max(300, 200 * s / f)
+    const mx = fw * zoom; const my = 100 * zoom
+    const spill = isFill && f !== s
+      ? `<defs><clipPath id="${prefix}spill">
+  <path clip-rule="evenodd" d="M${-mx} ${100 - my}H${mx}V${100 + my}H${-mx}Z M${-edge} 0H${edge}V200H${-edge}Z"/>
+  </clipPath></defs><g clip-path="url(#${prefix}spill)"><rect x="${-mx}" y="${100 - my}" width="${2 * mx}" height="${2 * my}" fill="#10121a"/><g opacity=".47">${art()}</g></g>`
+      : ''
+    const front = `<defs><clipPath id="${clip}"><rect x="${-x}" y="${100 - y}" width="${2 * x}" height="${2 * y}"/></clipPath></defs>
+  <g clip-path="url(#${clip})">${art()}</g>${spill}`
+    root.innerHTML = `<div class="sx-scene" style="aspect-ratio:${2 * (edge + band)} / ${height};--panel-height:${20000 / height}%">
+  ${screenPanel('wing left', -300 * sideZoom, sideWidth, art(sideZoom))}
+  ${screenPanel('front', -edge, 2 * edge, front)}
+  ${screenPanel('wing right', fw * sideZoom, sideWidth, art(sideZoom))}
+  </div><div class="sx-labels"><span>左側面</span><span>正面スクリーン</span><span>右側面</span></div>`
+  }
 }
 
 /**
@@ -169,6 +179,7 @@ const firstEffect = headers.indexOf('雨')
 const isEffect = i => i >= firstEffect && i < audioIndex
 const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
 const fields = [venueIndex, groupIndex, prefIndex, 4, 6, ...sideColumns, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
+const hasSides = format => format === 'ScreenX' || format === 'ULTRA 4DX'
 const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format)
 const mxNames = { 風: 'ウインド', 煙: 'フォグ', 水: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への風: 'エアーブラスト', 座面への刺激: 'シートポッパー', 振動: 'ランブラー', 耳・首元への風: 'ネックティクラー', 足元への刺激: 'レッグティクラー', 背中への刺激: 'バックポーカー' }
 // Keep format exclusions distinct from venue records, even though both filter as なし.
@@ -1187,7 +1198,7 @@ function choices (r, i) { return i === audioIndex ? r.cells[i].split('／') : [r
  */
 function isInMode (r) {
   const mode = viewGrid.dataset.mode; const format = r.cells[4]
-  if (mode === 'sx') return format === 'ScreenX' || format === 'ULTRA 4DX'
+  if (mode === 'sx') return hasSides(format)
   if (mode === 'fx') return is4D(format)
   if (mode === 'imax') return format === 'IMAX'
   if (mode === 'dolby') return isDolby(format)
@@ -1363,33 +1374,21 @@ viewGrid.addEventListener('click', event => {
   if (!score) return
   const row = score.closest('tr,article')
   $('fit-title').textContent = row.querySelector('.theater,.card-theater').textContent + ' ／ ' + row.querySelector('.room-name').textContent
-  $('fit-description').textContent = '作品\u{3000}' + compareFilm.selectedOptions[0].textContent
-  const copy = score.closest('.compat-item').cloneNode(true)
-  copy.querySelector('.compat-score').replaceWith('相性 ' + score.querySelector('.compat-value').textContent)
-  $('fit-body').replaceChildren(copy)
+  const screen = Number(score.value)
+  const format = rows.find(r => r.el === row || r.card === row).cells[formatIndex]
+  const shouldShowSides = hasSides(format)
+  $('fit-description').textContent = '作品 ' + compareFilm.selectedOptions[0].textContent + ' ／ 正面 ' + screen.toFixed(2) + ':1 ／ 相性 ' + score.querySelector('.compat-value').textContent
+  $('fit-sides').hidden = !shouldShowSides
+  drawRatios(Number(compareFilm.value), screen, 'preview-', shouldShowSides)
+  score.focus({ preventScroll: true })
   $('fit-dialog').showModal()
+  $('fit-dialog').scrollTop = 0
 })
 addRatioOptions(compareFilm)
 compareFilm.value = ''
 let displayRows = rows
 /**
- * 作品とスクリーンの重なりを描く。
- * @param {number} f - 作品の比率
- * @param {number} s - 正面スクリーンの比率
- * @param {boolean} isFill - スクリーン全体を使うか
- * @returns {string} 重ね合わせた図のSVG
- */
-function projectionIcon (f, s, isFill) {
-  const w = 26; const h = w / s
-  const iw = isFill ? Math.max(w, h * f) : Math.min(w, h * f)
-  const ih = iw / f
-  const scale = Math.min(1, 26 / iw, 20 / ih)
-  const full = ratioBox(w, h, isFill ? 'var(--fit-bar)' : '#0d1924')
-  const film = ratioBox(iw, ih, isFill ? 'var(--fit-clip)' : 'var(--fit-bar)')
-  return '<svg viewBox="0 0 28 22" aria-hidden="true"><g transform="translate(14 11) scale(' + scale + ') translate(-14 -11)">' + (isFill ? film + full : full + film) + '</g></svg>'
-}
-/**
- * 正面スクリーンとの相性、余白率、カット率を比率別に示す。
+ * 正面スクリーンとの相性を比率別に示す。
  * @param {number[]} screen - 正面スクリーンの各比率
  * @param {number} film - 作品の比率
  * @returns {string} 相性欄のHTML
@@ -1401,16 +1400,8 @@ function projectionStats (screen, film) {
     const label = screen.length > 1 ? '<span class="ratio-name">' + s.toFixed(2) + ':1 の場合</span>' : ''
     const diff = unusedArea(s, film)
     const match = ratioPercent(diff, true)
-    const score = `<button type="button" aria-haspopup="dialog" class="compat-score"><span class="fit-label">相性</span><span class="compat-value">${match}</span></button>`
-    if (!diff) return '<div class="compat-item exact">' + label + score + '<span class="projection-stat">比率一致<b>黒帯・カット 0%</b></span></div>'
-    const pct = ratioPercent(diff)
-    const line = fill => {
-      const isNarrower = film < s
-      const axis = isNarrower === fill ? '上下' : '左右'
-      const title = axis + (fill ? 'カット' : 'に黒帯')
-      return '<span class="projection-stat" title="' + (fill ? '正面いっぱいに映した場合のカット率' : '作品全体を映した場合の黒帯率') + '">' + projectionIcon(film, s, fill) + title + '<b>' + pct + '</b></span>'
-    }
-    return '<div class="compat-item">' + label + score + line(false) + line(true) + '</div>'
+    const score = `<button type="button" aria-haspopup="dialog" value="${s}" class="compat-score"><span class="fit-label">相性</span><span class="compat-value">${match}</span></button>`
+    return '<div class="compat-item' + (diff ? '' : ' exact') + '">' + label + score + '</div>'
   }).join('')
 }
 /**

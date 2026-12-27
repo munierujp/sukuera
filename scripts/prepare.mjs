@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { sharedNotices } from './licenses.mjs'
-import { comparisonData, renderTemplate } from '../build.mjs'
+import { comparisonData, comparisonTemplate, renderTemplate } from '../build.mjs'
 
 const generated = new URL('../generated/', import.meta.url)
 const assets = new URL('../public/comparison/', import.meta.url)
@@ -13,7 +13,7 @@ rmSync(assets, { recursive: true, force: true })
 mkdirSync(assets, { recursive: true })
 writeFileSync(new URL('LICENSE.txt', assets), sharedNotices + '\n')
 
-const template = source('template.html')
+const template = comparisonTemplate()
 const pageSize = 24
 
 // 画像は静的ファイルで配信し、一覧のHTMLやクライアントJSに重複して埋め込まない。
@@ -37,10 +37,12 @@ function section (start, end) {
 
 const footer = section('<footer class="site-footer"', '</html>')
 const ratios = section('<details id="ratios">', '<div id="views"')
-write('ratios.html', section('</summary>', '</details>')
+const definitions = section('<svg width="0" height="0" class="svg-definitions"', '<dialog id="fit-dialog"')
+  .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg')
+write('ratios.html', definitions + section('</summary>', '</details>')
   .replace('</summary>', '')
   .replace('<h3>アスペクト比を図で比較</h3>', '')
-  .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg'))
+)
 const guide = section('<dialog id="guide"', '<dialog id="glossary"')
 const license = '<!-- ライセンス /comparison/LICENSE.txt -->\n'
 write('site.html', license + renderTemplate(guide + footer, values)
@@ -48,6 +50,7 @@ write('site.html', license + renderTemplate(guide + footer, values)
 
 const content = section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
 const html = renderTemplate(content
+  .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg')
   .replace('id="grid"', () => `id="grid" data-page-size="${pageSize}"`), {
   ...values,
   ROWSHERE: rows.slice(0, pageSize).join('\n'),
@@ -60,8 +63,8 @@ write('comparison.css', source('style.css').replace('data:image/x-icon;base64,EI
 const app = source('app.js')
 const [helpers, list] = app.split('\nmountRatios()\nmountGuide()\n', 2)
 assert.ok(helpers && list)
-write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, mountGuide, ratioBox, ratioPercent, unusedArea }\n')
-write('comparison.mjs', `import { addRatioOptions, enableBackdropClose, ratioBox, ratioPercent, unusedArea } from './shared.mjs'
+write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, mountGuide, drawRatios, ratioPercent, unusedArea }\n')
+write('comparison.mjs', `import { addRatioOptions, enableBackdropClose, drawRatios, ratioPercent, unusedArea } from './shared.mjs'
 export function mountComparison () {
 ${list}
 return {

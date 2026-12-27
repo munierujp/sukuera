@@ -149,7 +149,7 @@ function mountGuide () {
 mountRatios()
 mountGuide()
 
-const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find'); const q = $('q')
+const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find')
 const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim()
 const viewGrid = $('grid')
 const lifetime = new AbortController()
@@ -498,31 +498,10 @@ const rows = rowElements.map(el => {
   }
   const format = cells[formatIndex]
   if (!formatBadges.has(format))formatBadges.set(format, el.cells[formatIndex].querySelector('strong'))
-  const seats = Number(cells[5])
-  const hasDolby = isDolby(cells[4])
-  if (hasDolby)el.dataset.dolby = ''
+  if (isDolby(format))el.dataset.dolby = ''
   const screenId = el.cells[venueIndex].querySelector('.theater').href + '|' + cells[3]
   const descriptions = JSON.parse(el.dataset.descriptions || '{}')
-  const terms = [...cells, ...Object.values(descriptions)]
-  if (cells[4] === 'MX4D') {
-    terms.push(...Object.values(mxNames), '水しぶき 突き上げ 地響き')
-  } else if (is4D(cells[4])) {
-    terms.push('フェイスエアー ボトムシェイカー ボトムティックラー シェイカー')
-    for (const [name, effect] of Object.entries(seatEffects)) {
-      if (['あり', '共通'].includes(cells[headers.indexOf(name)])) terms.push(effect.name, effect.cj)
-    }
-  }
-  if (cells[4] === 'IMAX') {
-    terms.push('アイマックス')
-    if (cells[videoIndex].includes('GT')) terms.push('レーザーGT GTレーザー 4K')
-    else terms.push(cells[videoIndex].includes('レーザー') ? '4K' : '2K')
-  }
-  terms.push(seats + '席')
-  if (hasDolby) terms.push('ドルビービジョン ドルビーアトモス')
-  if (cells[4] === 'Dolby Cinema') terms.push('ドルビーシネマ')
-  else if (cells[4] === visionFormat) terms.push('ベスティア BESTIA IN Dolby Vision+Atmos Dolby Vision + Atmos')
-  const text = norm(terms.join(' '))
-  return { el, cells, text, screenId, descriptions }
+  return { el, cells, screenId, descriptions }
 })
 // Googleフォームの事前入力用ID。質問を作り直した場合は対応するIDを更新する。
 const reportEntries = {
@@ -1209,14 +1188,13 @@ function isInMode (r) {
   return true
 }
 /**
- * 検索語と選択中のフィルターを照合する。
+ * 上映方式と選択中のフィルターを照合する。
  * @param {object} r - 表示するスクリーンの行
- * @param {string} keyword - 正規化した検索語
  * @param {number} [exclude] - 集計から除く列番号
  * @returns {boolean} すべての条件に一致すれば真
  */
-function isMatch (r, keyword, exclude) {
-  if (!isInMode(r) || !r.text.includes(keyword)) return false
+function isMatch (r, exclude) {
+  if (!isInMode(r)) return false
   for (const [i, selected] of state) {
     if (i !== exclude && choices(r, i).every(v => !selected.has(v))) return false
   }
@@ -1245,11 +1223,10 @@ function updateEffectColumns () {
 }
 /** 現在の条件に合う行を表示し、館数とスクリーン数を集計する。 */
 function updateResults () {
-  const keyword = norm(q.value)
   const sites = new Set(); const screens = new Set()
   const matches = []
   for (const r of displayRows) {
-    const isHidden = !isMatch(r, keyword)
+    const isHidden = !isMatch(r)
     if (!deferred && r.el.hidden !== isHidden)r.el.hidden = isHidden
     if (isHidden) continue
     matches.push(r)
@@ -1265,7 +1242,7 @@ function updateResults () {
     syncRows()
   }
   const ratios = state.get(6)
-  const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && isMatch(r, keyword, 6)).length : 0
+  const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && isMatch(r, 6)).length : 0
   const included = ratios?.has('未確認')
   unknownRatio.hidden = !unknownCount || (included && ratios.size === 1)
   if (!unknownRatio.hidden)unknownRatio.textContent = '正面比率が未確認の' + unknownCount + '件' + (included ? 'を除く' : 'も表示')
@@ -1477,26 +1454,24 @@ function pickFilm (shape) {
   render(); reflectSelection(); $('list').scrollTop = 0; position()
 }
 for (const b of $('film-choices').querySelectorAll('button'))b.addEventListener('click', () => pickFilm(Number(b.dataset.shape)))
-/**
- * 候補内の検索語に一致する項目を抽出する。
- * @returns {string[]} 表示中の候補
- */
-function visible () { return panelOptions.filter(x => norm(x).includes(norm(find.value))) }
 /** 選択数と候補の総数を表示する。 */
 function summary () { $('selected').textContent = panelSelection.size + ' / ' + panelOptions.length + ' 選択' }
 /** フィルター候補ごとに該当件数を数え、チェックボックスを描画する。 */
 function render () {
   const list = $('list'); list.replaceChildren(); const counts = new Map()
-  const keyword = norm(q.value)
   for (const r of rows) {
-    if (isMatch(r, keyword, current)) {
+    if (isMatch(r, current)) {
       for (const v of choices(r, current)) {
         if (!counts.has(v))counts.set(v, new Set())
         counts.get(v).add(r.screenId)
       }
     }
   }
-  for (const v of visible()) {
+  const keyword = norm(find.value)
+  const matches = panelOptions.filter(value => norm(value).includes(keyword))
+  $('only').hidden = !keyword
+  $('only').disabled = matches.length === 0
+  for (const v of matches) {
     const l = document.createElement('label'); const box = document.createElement('input'); const num = document.createElement('span')
     box.type = 'checkbox'
     box.value = v
@@ -1511,7 +1486,7 @@ function render () {
     list.append(l)
   }
   if (list.children.length === 0)list.textContent = '候補がありません'
-  $('all').textContent = find.value ? '検索結果を全選択' : '全選択'; $('clear').textContent = find.value ? '検索結果をクリア' : 'クリア'; summary()
+  $('all').textContent = keyword ? '検索結果を全選択' : '全選択'; $('clear').textContent = keyword ? '検索結果をクリア' : 'クリア'; summary()
 }
 const headerButtons = new Map()
 let panelTrigger; let panelAbove
@@ -1635,12 +1610,14 @@ function reflectSelection () {
   $('remove-filter').hidden = !state.has(current)
 }
 /**
- * 検索で非表示の候補とスクロール位置を保ち、一度だけ一覧を更新する。
- * @param {boolean} isChecked - 表示中の候補を選択するか
+ * 表示中の候補を一括操作し、一度だけ一覧を更新する。
+ * @param {string} action - 表示中の候補だけを選び直す、追加する、または解除する
  */
-function selectVisible (isChecked) {
+function selectVisible (action) {
   const boxes = $('list').querySelectorAll('input')
   if (boxes.length === 0) return
+  if (action === 'only')panelSelection.clear()
+  const isChecked = action !== 'clear'
   for (const box of boxes) {
     box.checked = isChecked
     if (isChecked) panelSelection.add(box.value)
@@ -1648,10 +1625,9 @@ function selectVisible (isChecked) {
   }
   reflectSelection()
 }
-$('all').addEventListener('click', () => selectVisible(true))
-$('clear').addEventListener('click', () => selectVisible(false))
+for (const action of ['only', 'all', 'clear'])$(action).addEventListener('click', () => selectVisible(action))
 $('panel-close').addEventListener('click', () => closePanel())
-$('reset').addEventListener('click', () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility() })
+$('reset').addEventListener('click', () => { closePanel(false); state.clear(); compareFilm.value = ''; updateCompatibility() })
 /**
  * 上映方式に合わせて表示する列とフィルターを切り替える。
  * @param {string} mode - 表示する上映方式の区分
@@ -1669,7 +1645,7 @@ function setView (mode) {
   viewGrid.scrollLeft = 0; viewGrid.scrollTop = 0; update()
 }
 document.querySelectorAll('[data-view]').forEach(b => { b.addEventListener('click', () => setView(b.dataset.view)) })
-q.addEventListener('input', updateResults); find.addEventListener('input', () => { render(); $('list').scrollTop = 0; position() })
+find.addEventListener('input', () => { render(); $('list').scrollTop = 0; position() })
 document.addEventListener('keydown', e => {
   if (current === undefined || e.key !== 'Escape' || e.isComposing) {
     return

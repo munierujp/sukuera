@@ -30,14 +30,24 @@ async function readResults (page, layout, total) {
 }
 
 /**
+ * 指定したフィルターの選択を検索結果で置き換える。
+ * @param {import('puppeteer-core').Page} page - 一覧のページ
+ * @param {string} field - フィルターを開くボタンのセレクター
+ * @param {string} value - 候補の検索語
+ */
+export async function selectOnly (page, field, value) {
+  await page.click(field)
+  await page.type('#find', value)
+  await page.click('#only')
+  await page.click('#panel-close')
+}
+
+/**
  * 表示件数の境界をまたぐ再検索と並べ替えを検査する。
  * @param {import('puppeteer-core').Page} page - 一覧のページ
  */
 export async function checkResults (page) {
-  const search = value => page.$eval('#q', (input, text) => {
-    input.value = text
-    input.dispatchEvent(new Event('input', { bubbles: true }))
-  }, value)
+  const prefecture = '#field-filters .filter:nth-child(3)'
   const count = () => page.$eval('#count', el => el.textContent)
   for (const layout of ['cards', 'table']) {
     assert.equal(await count(), initialCount)
@@ -47,23 +57,24 @@ export async function checkResults (page) {
   const original = entries.filter(({ row }) => row.都道府県 === '東京都').map(entry => screen(entry))
   const total = original.length
   const resultCount = new Set(original.map(([name]) => name)).size + '館・' + total + 'スクリーン'
-  await search('東京都')
+  await selectOnly(page, 'thead th:nth-child(3) .column-filter', '東京都')
   assert.equal(await count(), resultCount)
   assert.deepEqual(await readResults(page, 'table', total), original)
   assert.deepEqual(await readResults(page, 'cards', total), original)
 
-  // 同じ結果になる追加入力では、残るカードを外して挿し直さない。
+  // 同じ候補の再選択では、残るカードを外して挿し直さない。
+  await page.click(prefecture)
+  await page.type('#find', '東京都')
   const mutations = await page.$eval('#cards', cards => {
     const observer = new globalThis.MutationObserver(() => {})
     observer.observe(cards, { childList: true })
-    const input = document.querySelector('#q')
-    input.value += ' '
-    input.dispatchEvent(new Event('input', { bubbles: true }))
+    document.querySelector('#only').click()
     const changes = observer.takeRecords().length
     observer.disconnect()
     return changes
   })
   assert.equal(mutations, 0)
+  await page.click('#panel-close')
   await page.select('#compareFilm', '2.39')
   await page.click('#closestFirst')
   const sorted = await readResults(page, 'cards', total)
@@ -71,20 +82,21 @@ export async function checkResults (page) {
   assert.deepEqual(sorted.toSorted(byName), original.toSorted(byName))
   assert.deepEqual(await readResults(page, 'table', total), sorted)
   assert.equal(await count(), resultCount)
-  assert.equal(await page.$eval('#q', input => input.value), '東京都 ')
   assert.ok(await page.$('#closestFirst:checked'))
 
-  await search('該当なしの検索語')
+  await page.click('thead th:nth-child(3) .column-filter')
+  await page.click('#clear')
+  await page.click('#panel-close')
   assert.equal(await count(), '0館・0スクリーン')
   assert.ok(await page.$('#empty:not([hidden])'))
   assert.deepEqual(await readResults(page, 'cards', 0), [])
-  await search('東京都')
+  await selectOnly(page, prefecture, '東京都')
   assert.deepEqual(await readResults(page, 'cards', total), sorted)
   await page.click('#reset')
   assert.equal(await count(), initialCount)
   assert.deepEqual(await readResults(page, 'cards', screens.length), screens)
 
-  await page.click('#field-filters .filter:nth-child(3)')
+  await page.click(prefecture)
   await page.click('#clear')
   assert.equal(await count(), '0館・0スクリーン')
   await page.click('#list input[value="東京都"]')
@@ -96,7 +108,7 @@ export async function checkResults (page) {
   await page.keyboard.press('Escape')
   assert.ok(await page.$('#panel[hidden]'))
   assert.equal(await count(), combined)
-  await search('ｉｍａｘ')
+  await selectOnly(page, '#field-filters .filter:nth-child(4)', 'ｉｍａｘ')
   const imax = entries.filter(({ row }) => ['東京都', '神奈川県'].includes(row.都道府県) && row.上映方式 === 'IMAX')
     .map(entry => screen(entry))
   for (const layout of ['cards', 'table']) {

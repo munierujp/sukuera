@@ -5,7 +5,7 @@ import test from 'node:test'
 import { once } from 'node:events'
 import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
-import { checkResults } from './results.mjs'
+import { checkResults, selectOnly } from './results.mjs'
 import { PUBLIC_BASE, shareImage, description as siteDescription } from '../src/metadata.mjs'
 
 test('公開用ライセンスにクライアントの各バージョンと許諾文、アイコンの表記が揃う', () => {
@@ -278,7 +278,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.click('#layout-switch [data-layout="cards"]')
       await checkProofIcons('#cards')
       await page.click('button[data-view="sx"]')
-      await page.type('#q', 'USシネマつくば')
+      await selectOnly(page, '#field-filters .filter:first-child', 'USシネマつくば')
       await page.click('#layout-switch [data-layout="table"]')
       const rows = '#grid tbody tr:not([hidden])'
       assert.equal(await page.$$eval(rows, items => items.length), 1)
@@ -315,9 +315,9 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.match(await page.$eval('#fitResult', el => el.textContent), /22\.6%/)
       assert.match(await page.$eval('#fillResult', el => el.textContent), /22\.6%/)
       await page.click('nav a[href="/"]')
-      await page.waitForSelector('#q')
+      await page.waitForSelector('#cards .card-theater')
       await checkUrl('')
-      assert.equal(await page.$eval('#q', el => el.value), 'USシネマつくば')
+      assert.equal(await page.$eval('#cards .card-theater', el => el.textContent), 'USシネマつくば')
       await page.goto(origin + '/aspect-ratio/', { waitUntil: 'networkidle2' })
       await page.waitForSelector('#sxLandscape[href]')
       await checkUrl('aspect-ratio/')

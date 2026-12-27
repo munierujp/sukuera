@@ -28,6 +28,7 @@ THEME_JS</script>
 <svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <image id="sxLandscape" href="data:image/jpeg;base64,STILLDATA" x="-300" y="0" width="600" height="200"/>
+<image id="user-film" y="0" height="200"/>
 <pattern id="cutStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="16" height="16" fill="#bd390c" opacity=".23"/><rect width="2" height="16" fill="#ffb56f" opacity=".75"/></pattern>
 </defs></svg>
@@ -49,7 +50,7 @@ PREVIEW_SIDES
 <summary>見え方シミュレーター</summary>
 <div class="ratio-layout">
 <div class="ratio-controls">
-<label for="filmRatio">作品の比率</label><select id="filmRatio" aria-describedby="film-help"></select>
+<label for="filmRatio">作品の比率<span id="film-source" hidden>画像に合わせて自動設定</span></label><select id="filmRatio" aria-describedby="film-help"></select>
 <button type="button" id="swap-ratios" aria-label="作品と正面スクリーンの比率を入れ替える" title="作品と正面スクリーンの比率を入れ替える">
 <svg class="swap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>
 </button>
@@ -59,12 +60,34 @@ PREVIEW_SIDES
 <svg class="film-info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9h.01"/></svg>
 <span>作品の比率は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</span>
 </p>
+<div class="image-picker">
+<div id="film-images" role="group" aria-label="シミュレーターで使う画像">
+<button type="button" class="film-thumb" id="landscape-image" aria-pressed="true" aria-label="風景画像">
+<svg viewBox="-300 0 600 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sxLandscape"/></svg>
+</button>
+<button type="button" id="choose-image" title="画像を選ぶか、ここにドロップ" aria-describedby="image-help"><span aria-hidden="true">＋</span>画像を追加</button>
+</div>
+<input type="file" id="image-file" accept="image/*" multiple hidden>
+<p id="image-help">画像はこのブラウザに保存されます。外部には送信されません。</p>
+<p id="image-status" role="status"></p>
+<dialog id="remove-dialog" aria-labelledby="remove-title" aria-describedby="remove-name remove-help" closedby="any">
+<h2 id="remove-title">この画像を削除しますか？</h2>
+<div id="remove-preview" aria-hidden="true"></div>
+<p id="remove-name"></p>
+<p id="remove-help">端末の元のファイルは削除されません。</p>
+<form method="dialog">
+<button type="submit" value="cancel" autofocus>キャンセル</button>
+<button type="submit" value="delete" id="confirm-remove">削除する</button>
+</form>
+</dialog>
+</div>
 FRONT_FIGURES
 <section id="wings" aria-labelledby="wing-title">
 <h2 id="wing-title">ScreenX・ULTRA 4DXでの見え方</h2>
 <figure class="sx-original"><figcaption>元の映像</figcaption>
 <svg viewBox="-300 0 600 200" aria-hidden="true"><use href="#sxLandscape"/></svg>
 </figure>
+<p id="wing-help" hidden>薄いグレーの部分が左右のスクリーンです。</p>
 SIDE_FIGURES
 <p>実際の見え方は作品や劇場によって異なります。</p>
 </section>

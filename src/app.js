@@ -250,7 +250,7 @@ const definitions = {
     ['その他の比率', '数値は高さを1としたときの幅です。'],
     ['1.43:1', 'IMAXレーザー／GTテクノロジーで上映できる最大の画角です。対応作品では1.90:1より上下に映像が広がります。', screenDiagram(1.43)],
     ['1.90:1', 'IMAXレーザーとIMAXデジタルシアターで上映できる最大の画角です。GTでも上映できます。', screenDiagram(1.9)]
-  ], '「作品との相性」を選ぶと、作品全体を映した場合の映像を青、黒帯を黒で示します。'],
+  ], '「作品の比率」を指定すると、作品全体を映した場合の映像を青、黒帯を黒で示します。'],
   7: ['正面のスクリーンを幅 × 高さの順にメートルで表示しています。左右の投影面は含みません。「約」は概算です。', [
     ['幅 × 高さ', '例えば 16.0×8.6 は幅16.0 m、高さ8.6 mです。作品によって実際に映像が出る範囲は変わります。']
   ]],
@@ -1166,7 +1166,6 @@ function applyLayout (isInitial = false) {
   const layout = savedLayout || (compactScreen.matches ? 'cards' : 'table')
   if (!isInitial && viewGrid.dataset.layout === layout) return
   closePanel(false); viewGrid.dataset.layout = layout
-  order.hidden = layout === 'table'
   $('quick-filters').hidden = layout !== 'cards'
   viewGrid.tabIndex = layout === 'table' ? 0 : -1
   for (const b of document.querySelectorAll('#layout-switch button')) {
@@ -1340,47 +1339,20 @@ const compareFilm = $('compareFilm'); const order = $('screen-order')
 const fitHead = document.createElement('th')
 fitHead.className = 'fit-col'
 fitHead.scope = 'col'
+fitHead.innerHTML = '<span class="fit-score-heading">相性</span><span class="fit-heading">見え方</span>'
+headerCells[6].after(fitHead)
 const sortColumns = [
-  [headerCells[5], '座席数', 'many', 'few'],
-  [headerCells[6], '正面スクリーン比率', 'wide', 'tall'],
-  [fitHead, '相性', 'best'],
+  [headerCells[5], 'many', 'few'],
+  [fitHead, 'best'],
 ]
-/** 並べ替え対象と方向を見出しに反映し、次の操作を読み上げ可能にする。 */
+/** 選択した並び順を読み上げ用の列見出しに反映する。 */
 function updateSortHeaders () {
-  for (const [th, label, desc, asc] of sortColumns) {
-    const control = th.querySelector('.sort-column')
-    const isDown = order.value === desc
-    const isUp = order.value === asc
+  for (const [th, desc, asc] of sortColumns) {
     th.removeAttribute('aria-sort')
-    if (isDown || isUp)th.setAttribute('aria-sort', isDown ? 'descending' : 'ascending')
-    const first = isUp ? 'default' : desc
-    const next = isDown ? (asc ?? 'default') : first
-    control.value = next
-    control.title = order.querySelector('[value="' + next + '"]').textContent
-    control.setAttribute('aria-label', label + '、' + control.title)
+    if (order.value === desc || order.value === asc) {
+      th.setAttribute('aria-sort', order.value === desc ? 'descending' : 'ascending')
+    }
   }
-}
-/** 絞り込みボタンのある比率列には独立した並べ替えボタンを置く。 */
-function setupSorting () {
-  headerCells[6].after(fitHead)
-  for (const [th, label] of sortColumns) {
-    const filter = th.querySelector('.column-filter')
-    const control = button(filter ? '' : label, () => {
-      order.value = control.value
-      applyOrder()
-    })
-    control.className = 'sort-column'
-    if (filter)filter.after(control)
-    else if (th === fitHead) {
-      const heading = document.createElement('span')
-      heading.className = 'fit-heading'
-      heading.textContent = '見え方'
-      th.append(control, heading)
-    } else th.firstChild.replaceWith(control)
-  }
-  order.value = 'default'
-  order.querySelector('[value="best"]').hidden = true
-  updateSortHeaders()
 }
 const fitDialog = $('fit-dialog')
 const fitFilm = $('fit-film')
@@ -1449,9 +1421,8 @@ function updateCompatibility () {
   viewGrid.classList.toggle('show-film', !!f)
   if (f)viewGrid.style.setProperty('--film', f)
   else viewGrid.style.removeProperty('--film')
-  compareFilm.options[0].textContent = f ? '相性を表示しない' : '作品の比率を選択'
   if (!f && order.value === 'best')order.value = 'default'
-  order.querySelector('[value="best"]').hidden = !f
+  order.querySelector('[value="best"]').disabled = !f
   prepareCompatibility(f)
   applyOrder()
 }
@@ -1482,11 +1453,8 @@ function prepareCompatibility (f) {
  */
 function sortValue (row) {
   if (order.value === 'best') return row.difference
-  const isSeats = order.value === 'many' || order.value === 'few'
-  if (!isSeats)row.ratioOrder ??= Math.max(0, ...row.cells[6].split('／').map(value => screenRatio(value)).filter(Boolean))
-  const value = isSeats ? row.seats : row.ratioOrder
-  if (!value) return Infinity
-  return order.value === 'many' || order.value === 'wide' ? -value : value
+  if (!row.seats) return Infinity
+  return order.value === 'many' ? -row.seats : row.seats
 }
 /** 同率なら元の順序を保ち、絞り込み・ページ分割前の全行を並べ替える。 */
 function applyOrder () {
@@ -1747,6 +1715,6 @@ panel.addEventListener('focusout', e => {
 })
 document.addEventListener('click', e => { if (!panel.contains(e.target) && !e.target.closest('.filter'))closePanel(false) }, { signal: lifetime.signal })
 window.addEventListener('resize', position, { signal: lifetime.signal })
-setupSorting()
+order.value = 'default'
 prepareCompatibility(0)
 applyLayout(true); setView('base')

@@ -344,7 +344,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(await page.$eval('#screenRatio', el => el.value), '1.85')
       await page.goto(origin + '/simulator/', { waitUntil: 'networkidle2' })
       await page.waitForSelector('#sxLandscape[href$="/landscape.jpg"]')
-      assert.equal(await page.$('#sample-images, input[name="sample"]'), null)
+      assert.equal(await page.$$eval('#sample-images, input[name="sample"]', items => items.length), 0)
       assert.equal(await page.$eval('.sx-original svg', svg => svg.getAttribute('viewBox')), '-300 0 600 200')
       assert.equal(await page.$eval('.sx-original use', use => use.getAttribute('href')), '#sxLandscape')
       assert.equal(await page.$eval('#filmRatio', el => el.value), '1.85')

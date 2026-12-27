@@ -137,6 +137,11 @@ function mountReports () {
   enableBackdropClose(box)
   el('report-close').addEventListener('click', () => box.close())
   el('guide-report').addEventListener('click', openReport)
+  el('request-restore').addEventListener('click', () => {
+    document.documentElement.toggleAttribute('data-contribute-hidden', false)
+    try { localStorage.removeItem('screenx-contribute-hidden') } catch {}
+    el('guide-report').focus()
+  })
 }
 
 /** 各ページで共通のヘルプを開く。 */
@@ -970,6 +975,10 @@ function addProofButton (parts) {
   b.addEventListener('click', () => showProof(r, i))
   fact.append(value, b); cell.append(fact)
 }
+$('request-close').addEventListener('click', () => {
+  document.documentElement.toggleAttribute('data-contribute-hidden', true)
+  try { localStorage.setItem('screenx-contribute-hidden', '1') } catch {}
+})
 $('request-post').addEventListener('click', () => {
   closePanel(false)
   openReport()

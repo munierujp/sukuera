@@ -290,7 +290,10 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #unknown-ratio{margin:3px 0 6px;padding:6px 10px;font-size:13px}
 
 @media print{#unknown-ratio{display:none}}
-#contribute{--accent:var(--control-ink);--line:var(--control-border);background:var(--subtle-bg);border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:8px 14px}
+:where([data-contribute-hidden]) #contribute,:where(:root:not([data-contribute-hidden])) #request-restore{display:none}
+#contribute #request-close{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:36px;height:36px;background:transparent;color:inherit;border:none;padding:0}
+#contribute #request-close:is(:hover,:focus-visible){background:color-mix(in srgb,currentcolor 10%,transparent)}
+#contribute{position:relative;--accent:var(--control-ink);--line:var(--control-border);background:var(--subtle-bg);border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:8px 48px 8px 14px}
 .request-bar,.request-bar h2,.request-actions{display:flex;align-items:center;gap:4px 15px;flex-wrap:wrap}
 .request-bar h2{color:var(--accent);font-size:15px;gap:8px;margin:0}
 #proof-box h2{font-size:19px;margin:8px 0 3px}
@@ -304,7 +307,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #contribute #request-post{display:inline-flex;align-items:center;gap:5px;color:var(--accent);background:transparent;border:none;padding:6px 0;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 #contribute #request-post:hover{text-decoration-thickness:2px}
 
-@media(width <=960px){.request-bar{display:grid;gap:4px}.request-actions{margin-left:0}}
+@media(width <=960px){#contribute{padding-right:14px}.request-bar{display:grid;gap:4px}.request-bar h2{padding-right:36px;min-height:28px}.request-actions{margin-left:0}}
 
 @media(width <=480px){#contribute{padding:10px 12px 6px}.request-actions{gap:4px 12px}}
 
@@ -322,6 +325,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #report-options span{font-size:13px;color:var(--secondary-ink)}
 #report-options a:where(:hover,:focus-visible){background:var(--hover-bg)}
 #guide-report{font-weight:600}
+#request-restore{margin-top:4px}
 :root[data-theme="dark"] #report-box{background:#242424;border-color:#555;--subtle-bg:#333;--control-border:#595959;--hover-bg:#353535;--secondary-ink:#ccc}
 
 @media(width <=480px){#report-box{padding:14px}}

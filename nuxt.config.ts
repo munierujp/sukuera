@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { writeSiteLicenses } from './scripts/licenses.mjs'
 import { description, icons, tags, siteName, PUBLIC_BASE } from './src/metadata.mjs'
 
@@ -37,6 +38,7 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'ja' },
       title: siteName,
+      script: [{ innerHTML: readFileSync(new URL('./src/banner.js', import.meta.url), 'utf8') }],
       link: [
         { rel: 'canonical', href: PUBLIC_BASE },
         ...icons.map(([rel, type, sizes, file]) => ({ rel, type, sizes, href: '/' + file })),

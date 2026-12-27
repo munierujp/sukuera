@@ -111,7 +111,10 @@ export async function checkResults (page) {
   assert.deepEqual(await readResults(page, 'cards', 0), [])
   await selectOnly(page, prefecture, '東京都')
   assert.deepEqual(await readResults(page, 'cards', total), sorted)
-  await page.click('#reset')
+  await page.select('#screen-order', 'default')
+  await page.select('#compareFilm', '')
+  await page.click(prefecture)
+  await page.click('#remove-filter')
   assert.equal(await count(), initialCount)
   assert.deepEqual(await readResults(page, 'cards', screens.length), screens)
 

@@ -50,7 +50,7 @@
 | `sideType`、`sideShape`、`sideAngle` | ScreenXとULTRA 4DXの側面の方式、形状、角度。判定理由は各項目の `description` |
 | `effects` | 4Dの演出名ごとの値。`あり`、`なし`、`未確認`、`共通`、`休止情報` のいずれか |
 | `audio`、`projection` | 音響と映像方式。映像方式はIMAXとDolbyの各方式で使用 |
-| `notes` | 備考。3D上映時に座席数が変わる場合や映像の見切れなど、そのスクリーン固有の注意点のみ。省略時は `-`、`null` なら `—` |
+| `notes` | 備考。3D上映時に座席数が変わる場合や映像の見切れなど、そのスクリーン固有の注意点のみ。省略時は「対象外」、`null` なら「特記事項なし」と表示。CSVではそれぞれ `-`、`—` |
 | `facility`、`seatMap`、`schedule`、`cinefav` | 公式施設案内、公式座席表、公式上映スケジュール、シネファボのURL |
 | `references` | スクリーン全体の参考資料。個別項目で表示する出典は各項目の `sources` で指定 |
 | `excludedSources` | MX4Dが方式として対応していない演出に共通する資料 |

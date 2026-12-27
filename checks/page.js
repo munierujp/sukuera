@@ -40,7 +40,7 @@ const checkEffectNames = columns => {
 }
 
 const checkProof = (row, columns) => {
-  check(row.cells[columns.indexOf('備考')].textContent === '—', '個別項目の補足を備考に表示しない')
+  check(row.cells[columns.indexOf('備考')].textContent === '特記事項なし', '個別項目の補足を備考に表示しない')
   row.cells[columns.indexOf('正面スクリーンサイズ')].querySelector('.proof').click()
   check(get('#proofContext').textContent.includes('16.0×8.6 m'), '画型別の寸法はサイズの補足に表示')
   check(!get('#proofContext').textContent.includes('車いす'), '異なる項目の説明を表示しない')
@@ -205,6 +205,7 @@ const checkPreview = (statsFor, screen) => {
     check(Boolean(get('#preview-sxFill .cutMask')) === Boolean(get('#preview-crop-film .cutMask')), '側面図でもカット部分に斜線を表示')
     get('#fit-dialog button').click()
   }
+  check(get('tbody .compat-item.unknown').textContent === '未確認', '比率が不明なときは相性に未確認と表示')
   check(!get('tbody .compat-item.unknown button'), '未確認は選択できない')
   const cell = statsFor('シネスコ').parentElement
   const saved = [...cell.childNodes]

@@ -867,7 +867,7 @@ const deferred = $('deferred-rows')
 const rowElements = [...body.rows, ...(deferred?.content.querySelectorAll('tr') ?? [])]
 const rows = rowElements.map(el => {
   const dataCells = Array.from(el.cells)
-  const cells = dataCells.map((cell, i) => i === 3 ? cell.querySelector('.room-name').textContent : cell.textContent)
+  const cells = dataCells.map((cell, i) => i === 3 ? cell.querySelector('.room-name').textContent : cell.dataset.value ?? cell.textContent)
   for (const [i] of effectColumns) {
     if (cells[i] !== '-' || !isExcludedByFormat(cells[4], i)) continue
     cells[i] = 'なし'
@@ -1745,7 +1745,7 @@ let displayRows = rows
  * @returns {string} 相性欄のHTML
  */
 function projectionStats (screen, film) {
-  if (screen.length === 0) return '<div class="compat-item unknown">—</div>'
+  if (screen.length === 0) return '<div class="compat-item unknown">未確認</div>'
   return screen.map(s => {
     const label = screen.length > 1 ? '<span class="ratio-name">' + s.toFixed(2) + ':1 の場合</span>' : ''
     const score = film

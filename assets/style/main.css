@@ -27,7 +27,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
   min-height: 44px;
   margin-bottom: -1px;
   padding: 0 14px;
@@ -48,11 +47,6 @@
   background: #0000000d;
 }
 
-.page-tabs svg {
-  width: 18px;
-  height: 18px;
-}
-
 :root[data-theme="dark"] .page-tabs {
   border-color: #444;
 }
@@ -66,7 +60,11 @@
 }
 
 .comparison-page #ratios {
-  padding: 10px 16px 16px;
+  padding: 10px 0 16px;
+}
+
+.comparison-page #ratios > .ratio-layout {
+  margin-top: 4px;
 }
 
 @media (width <= 520px) {
@@ -77,24 +75,12 @@
 
   .page-tabs a {
     flex: 1 0 auto;
-    gap: 5px;
     padding: 0 4px;
     font-size: 13px;
   }
 
-  .page-tabs svg {
-    width: 16px;
-    height: 16px;
-  }
-
   .comparison-page #ratios {
-    padding: 6px 10px 12px;
-  }
-}
-
-@media (width < 340px) {
-  .page-tabs svg {
-    display: none;
+    padding: 6px 0 12px;
   }
 }
 

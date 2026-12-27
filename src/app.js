@@ -34,17 +34,18 @@ function addRatioOptions (select) {
  * 正面と側面の比較図を初期化する。
  * @param {string} [initialFilm] - 作品の比率
  * @param {string} [initialScreen] - スクリーンの比率
- * @returns {{film: globalThis.HTMLSelectElement, screen: globalThis.HTMLSelectElement}} 比率の選択欄
+ * @param {(film: string, screen: string) => void} [onChange] - 選択した比率を保存する処理
  */
-function mountRatios (initialFilm = '1.85', initialScreen = '2.39') {
+function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange) {
   const film = el('filmRatio'); const screen = el('screenRatio')
+  const swap = el('swap-ratios')
   addRatioOptions(film)
   addRatioOptions(screen)
   film.value = initialFilm; screen.value = initialScreen
-  const original = el('sx-original')
   /** 作品と正面スクリーンの選択に合わせて比較図を描き直す。 */
   function draw () {
     const f = Number(film.value); const s = Number(screen.value)
+    swap.disabled = f === s
     const pct = ratioPercent
     /**
      * 比較図の枠の寸法を親要素に対する割合で指定する。
@@ -64,52 +65,51 @@ function mountRatios (initialFilm = '1.85', initialScreen = '2.39') {
     box('crop-screen', Math.min(1, s / f), Math.min(1, f / s))
     const fw = 100 * f; const cw = Math.min(fw, 100 * s); const ch = Math.min(100, 100 * f / s)
     const mask = `<path class="cutMask" fill="url(#cutStripes)" fill-rule="evenodd" d="M${-fw} 0H${fw}V200H${-fw}Z M${-cw} ${100 - ch}H${cw}V${100 + ch}H${-cw}Z"/>`
-    const still = (marked) => `<svg class="still" viewBox="${-fw} 0 ${2 * fw} 200"><use href="#sxLandscape"/>${marked && f !== s ? mask : ''}</svg>`
+    const frame = marked => `<use href="#sxLandscape"/>${marked && f !== s ? mask : ''}`
+    const still = marked => `<svg class="still" viewBox="${-fw} 0 ${2 * fw} 200">${frame(marked)}</svg>`
     el('originalFilm').innerHTML = el('fitFilm').innerHTML = still(false)
     el('crop-film').querySelector('svg')?.remove()
     el('crop-film').insertAdjacentHTML('afterbegin', still(true))
-    original.style.aspectRatio = f
-    original.innerHTML = still(false)
 
     const difference = unusedArea(s, f); const half = pct(difference / 2)
-    const metric = (label, value) => `<div><dt>${label}</dt><dd class="${value === 0 ? 'zero' : ''}">${pct(value)}</dd></div>`
     for (const mode of ['Fit', 'Fill']) {
       const isFill = mode === 'Fill'; const root = el('sx' + mode)
-      const cropAxis = f < s ? '上下' : '左右'
-      const barAxis = f < s ? '左右' : '上下'
-      let detail = '余白・カットなし'
-      if (f !== s) {
-        detail = isFill ? cropAxis + 'を各 ' + half + ' カット' : barAxis + 'に各 ' + half + ' の余白'
-      }
-      const result = `<dl>${metric('余白率', isFill ? 0 : difference)}${metric('カット率', isFill ? difference : 0)}</dl><div>${detail}</div>`
+      const isHorizontal = isFill ? f > s : f < s
+      const axis = isHorizontal ? '左右' : '上下'
+      const label = axis + (isFill ? 'をカット' : 'に黒帯')
+      const marker = isFill ? 'cut' : 'bars'
+      const result = f === s
+        ? '黒帯・カットなし'
+        : `<span class="${marker}">${label} ${pct(difference)}</span><small>${axis}各 ${half}</small>`
       el(isFill ? 'fillResult' : 'fitResult').innerHTML = result
       el('sx' + mode + 'Text').innerHTML = result
       const zoom = isFill ? Math.max(1, s / f) : Math.min(1, s / f)
       const edge = 100 * s; const band = edge * 0.8
-      const x = Math.min(edge, 100 * f * zoom); const y = Math.min(100, 100 * zoom)
-      const art = (scale = zoom) => '<use href="#sxLandscape" transform="translate(' + 0 + ' ' + (100 - 100 * scale) + ') scale(' + scale + ')"/>'
       const sideZoom = Math.max(1, zoom); const sideWidth = (300 - fw) * sideZoom
-      const clip = 'sxClip' + mode
+      const side = `<use href="#sxLandscape" transform="translate(0 ${100 * (1 - sideZoom)}) scale(${sideZoom})"/>`
       const height = Math.max(300, 200 * s / f)
-      const mx = fw * zoom; const my = 100 * zoom
-      const spill = isFill && f !== s
-        ? `<defs><clipPath id="spill">
-    <path clip-rule="evenodd" d="M${-mx} ${100 - my}H${mx}V${100 + my}H${-mx}Z M${-edge} 0H${edge}V200H${-edge}Z"/>
-    </clipPath></defs><g clip-path="url(#spill)"><rect x="${-mx}" y="${100 - my}" width="${2 * mx}" height="${2 * my}" fill="#10121a"/><g opacity=".47">${art()}</g></g>`
-        : ''
-      const front = `<defs><clipPath id="${clip}"><rect x="${-x}" y="${100 - y}" width="${2 * x}" height="${2 * y}"/></clipPath></defs>
-    <g clip-path="url(#${clip})">${art()}</g>${spill}`
+      // 正面の元映像だけを切り出し、通常の比較図と同じ斜線を重ねてから拡大する。
+      const front = `<svg x="${-fw * zoom}" y="${100 * (1 - zoom)}" width="${2 * fw * zoom}" height="${200 * zoom}" viewBox="${-fw} 0 ${2 * fw} 200" overflow="hidden">${frame(isFill)}</svg>`
       root.innerHTML = `<div class="sx-scene" style="aspect-ratio:${2 * (edge + band)} / ${height};--panel-height:${20000 / height}%">
-    ${screenPanel('wing left', -300 * sideZoom, sideWidth, art(sideZoom))}
+    ${screenPanel('wing left', -300 * sideZoom, sideWidth, side)}
     ${screenPanel('front', -edge, 2 * edge, front)}
-    ${screenPanel('wing right', fw * sideZoom, sideWidth, art(sideZoom))}
-    </div><div class="sx-labels"><span>左側面</span><span>正面スクリーン</span><span>右側面</span></div>`
+    ${screenPanel('wing right', fw * sideZoom, sideWidth, side)}
+    </div>`
     }
   }
-  film.addEventListener('change', draw)
-  screen.addEventListener('change', draw)
+  const updateRatios = () => {
+    draw()
+    onChange?.(film.value, screen.value)
+  }
+  film.addEventListener('change', updateRatios)
+  screen.addEventListener('change', updateRatios)
+  swap.addEventListener('click', () => {
+    const previousFilm = film.value
+    film.value = screen.value
+    screen.value = previousFilm
+    updateRatios()
+  })
   draw()
-  return { film, screen }
 }
 
 /**
@@ -1472,28 +1472,8 @@ function applyOrder () {
   update()
   viewGrid.scrollTop = 0
 }
-compareFilm.addEventListener('change', () => {
-  if (compareFilm.value && $('filmRatio')) {
-    $('filmRatio').value = compareFilm.value
-    $('filmRatio').dispatchEvent(new Event('change'))
-  }
-  updateCompatibility()
-})
+compareFilm.addEventListener('change', updateCompatibility)
 order.addEventListener('change', applyOrder)
-$('filmRatio')?.addEventListener('change', () => {
-  if (!compareFilm.value || compareFilm.value === $('filmRatio').value) {
-    return
-  }
-
-  compareFilm.value = $('filmRatio').value
-  updateCompatibility()
-})
-$('compare-list')?.addEventListener('click', () => {
-  compareFilm.value = $('filmRatio').value
-  updateCompatibility()
-  compareFilm.focus({ preventScroll: true })
-  $('result-bar').scrollIntoView({ block: 'start' })
-})
 // 一括選択の候補はビスタ（1.85）とシネスコ（2.39）の2種類。
 /**
  * ビスタとシネスコのうち余白が少ない側を判定し、同率なら両方に含める。

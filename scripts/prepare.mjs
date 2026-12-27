@@ -37,9 +37,7 @@ function section (start, end) {
 
 const footer = section('<footer class="site-footer"', '</html>')
 const ratios = section('<details id="ratios">', '<div id="views"')
-write('ratios.html', section('</summary>', '</details>')
-  .replace('</summary>', '')
-  .replace('<h3>アスペクト比を図で比較</h3>', '')
+write('ratios.html', ratios.slice(ratios.indexOf('</summary>') + '</summary>'.length, ratios.lastIndexOf('</details>'))
   .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg'))
 const guide = section('<dialog id="guide"', '<dialog id="glossary"')
 const license = '<!-- ライセンス /comparison/LICENSE.txt -->\n'

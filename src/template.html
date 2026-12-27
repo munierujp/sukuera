@@ -27,57 +27,62 @@ THEME_JS</script>
 <main id="content" aria-label="スクリーン比較">
 <dialog id="fit-dialog" aria-labelledby="fit-title" closedby="any"><h2 id="fit-title">作品との相性</h2><p id="fit-description"></p><div id="fit-body"></div><p class="fit-note">黒帯率は作品全体を映したときの余白の割合、カット率は正面いっぱいに映したときに映像が切れる割合です。実際の上映方法は作品や劇場によって異なります。</p><form method="dialog"><button>閉じる</button></form></dialog>
 <details id="ratios">
-<summary>アスペクト比について</summary>
-<p>作品のアスペクト比は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</p>
-<p class="film-examples"><span>16:9（約1.78:1）<a href="https://www.imdb.com/title/tt38872297/technical/" target="_blank" rel="noopener noreferrer">『超かぐや姫！』</a>（2026年）</span><span>ビスタ（FLAT） 1.85:1　<a href="https://www.imdb.com/title/tt29355505/technical/" target="_blank" rel="noopener noreferrer">『トイ・ストーリー５』</a>（2026年）</span><span>シネスコ（2.39:1）<a href="https://www.imdb.com/title/tt26443597/technical/" target="_blank" rel="noopener noreferrer">『ズートピア２』</a>（2025年）</span></p>
-<h3>アスペクト比を図で比較</h3>
+<summary>見え方シミュレーター</summary>
 <div class="ratio-layout">
 <div class="ratio-controls">
-<label for="filmRatio">作品の比率</label><select id="filmRatio"></select>
+<label for="filmRatio">作品の比率</label><select id="filmRatio" aria-describedby="film-help"></select>
+<button type="button" id="swap-ratios" aria-label="作品と正面スクリーンの比率を入れ替える" title="作品と正面スクリーンの比率を入れ替える">
+<svg class="swap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>
+</button>
 <label for="screenRatio">正面スクリーンの比率</label><select id="screenRatio"></select>
 </div>
-<figure class="projection"><figcaption>元映像</figcaption>
-<div class="ratio-stage" aria-hidden="true"><div id="originalFilm"></div></div></figure>
-<figure class="projection"><figcaption>作品全体を映す</figcaption>
+<p id="film-help">
+<svg class="film-info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9h.01"/></svg>
+<span>作品の比率は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</span>
+</p>
+<div class="ratio-pair">
+<figure class="ratio-original"><figcaption>元の映像</figcaption>
+<div class="ratio-stage" aria-hidden="true"><div id="originalFilm"></div></div>
+</figure>
+<figure class="projection"><figcaption>映像全体を映す</figcaption>
 <div class="ratio-stage" aria-hidden="true"><div id="fit-screen"><div id="fitFilm"></div></div></div>
-<div>灰色の斜線は余白</div>
 <div class="ratio-result" id="fitResult" aria-live="polite" aria-atomic="true"></div></figure>
-<figure class="projection"><figcaption>スクリーンいっぱいに映す</figcaption>
+<figure class="projection"><figcaption>正面スクリーン<span>全体に映す</span></figcaption>
 <div class="ratio-stage" aria-hidden="true"><div id="crop-film"><div id="crop-screen"></div></div></div>
-<div>オレンジの斜線はカット部分</div>
 <div class="ratio-result" id="fillResult" aria-live="polite" aria-atomic="true"></div></figure>
 </div>
-<button type="button" id="compare-list">この作品比率で一覧を比較</button>
-<p><strong>余白率</strong>は正面スクリーンのうち余白（黒帯）が占める割合、<strong>カット率</strong>は元映像のうち画面に収まらない割合です。どちらも左右または上下の合計です。</p>
-<p>比較用に生成した架空の場面を、縦横比を保って中央に映した例です。実際の上映方法は劇場や作品によって異なります。</p>
-<section id="wings" aria-labelledby="wingTitle">
-<h3 id="wingTitle">ScreenX・ULTRA 4DX での見え方</h3>
 <svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <image id="sxLandscape" x="-300" y="0" width="600" height="200" href="data:image/jpeg;base64,STILLDATA"/>
-<pattern id="cutStripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-<rect width="12" height="12" fill="#bd390c" opacity=".38"/><rect width="3" height="12" fill="#ffb56f" opacity=".85"/></pattern>
+<pattern id="cutStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="16" height="16" fill="#bd390c" opacity=".23"/><rect width="2" height="16" fill="#ffb56f" opacity=".75"/></pattern>
 </defs></svg>
-<div class="sx-pair">
-<figure><figcaption>元映像（正面）</figcaption><div id="sx-original" aria-hidden="true"></div>
-</figure>
-<figure><figcaption>作品全体を映す</figcaption><div class="sx-stage" id="sxFit" aria-hidden="true"></div><div class="ratio-result" id="sxFitText"></div></figure>
-<figure><figcaption>正面いっぱいに映す</figcaption><div class="sx-stage" id="sxFill" aria-hidden="true"></div><div class="ratio-result" id="sxFillText"></div></figure>
+<section id="wings" aria-labelledby="wing-title">
+<h2 id="wing-title">ScreenX・ULTRA 4DXでの見え方</h2>
+<div class="ratio-pair sx-pair">
+<figure><figcaption>映像全体を映す</figcaption><div class="sx-stage" id="sxFit" aria-hidden="true"></div><div class="ratio-result" id="sxFitText"></div></figure>
+<figure><figcaption>正面スクリーン<span>全体に映す</span></figcaption><div class="sx-stage" id="sxFill" aria-hidden="true"></div><div class="ratio-result" id="sxFillText"></div></figure>
 </div>
-<p>「正面いっぱいに映す」で枠の外に薄く見える部分は、実際には正面スクリーンに映りません。余白率とカット率は、上の図と同じく正面の映像とスクリーンだけで計算しています。側面の角度や幅、映像のつながりは模式的なもので、実際の上映は作品や劇場によって異なります。</p>
-<aside class="sx-note" aria-labelledby="sxNoteTitle">
-<h4 id="sxNoteTitle">なぜ左右に黒帯が出る？　『トイ・ストーリー５』の上映例</h4>
-<p>ScreenX・ULTRA 4DXでは、側面に映像が出ている場面でも、正面の映像と左右の映像の間に黒い隙間が見えることがあります。『トイ・ストーリー５』では、<a href="https://www.tohotheater.jp/distributor/006/toy5-screenx.html" target="_blank" rel="noopener noreferrer">TOHOシネマズ</a>と<a href="https://109cinemas.net/news/9796.html" target="_blank" rel="noopener noreferrer">109シネマズ</a>が、通常より広い隙間が生じると案内しました。</p>
-<p>両社がいう「全世界共通のフォーマット」は、この作品の上映用映像の比率は各国で共通でも、映す先のスクリーンの形は劇場によって異なる、という説明だと考えられます。実際に、109シネマズの案内を一覧の正面スクリーン比率と照らし合わせると、次のように分かれます。</p>
-<dl>
-<dt>隙間が通常より広い（シネスコ）</dt><dd>富谷、グランベリーパーク、名古屋、明和、箕面、広島</dd>
-<dt>隙間なし（ビスタ／FLAT）</dt><dd>プレミアム新宿、川崎、ゆめが丘</dd>
-</dl>
-<p>たとえば、正面映像が<a href="https://www.kinenote.com/sp/public/cinema/detail.aspx?cinema_id=102261" target="_blank" rel="noopener noreferrer">本作のビスタ比率（1.85:1）</a>のままなら、高さを1としたときの映像の幅は1.85、シネスコのスクリーンの幅は2.39です。映像全体を中央に収めると、左右にそれぞれ<strong>正面スクリーン幅の約11.3％</strong>の余白ができます。側面映像はその外側から始まるため、両端の余白が黒帯に見えます。ビスタのスクリーンなら幅が一致します。</p>
-<p>この数値は比率から計算した例です。両社の告知には、専用版の正面映像の正確な比率や、各館での黒帯の実測値は記載されていません。</p>
-<p>一方、『超かぐや姫！』をグランドシネマサンシャイン池袋（シネスコ）で鑑賞したときは、上の図の「正面いっぱいに映す」と同じように、<strong>正面映像の上下がトリミングされ、左右に黒帯はありませんでした。</strong>同じ作品をT・ジョイ蘇我（ビスタ）で観たときは、上下の見切れはほとんど感じませんでした。</p>
-</aside>
+<p>実際の見え方は作品や劇場によって異なります。</p>
 </section>
+<section id="screening-examples" aria-labelledby="examples-title">
+<h2 id="examples-title">実際の上映例</h2>
+<div>
+<h3>ビスタ（1.85:1）の作品</h3>
+<p><a href="https://www.imdb.com/title/tt29355505/technical/" target="_blank" rel="noopener noreferrer">『トイ・ストーリー５』</a>の上映案内によると、正面スクリーンがシネスコ（2.39:1）の109シネマズ名古屋では、正面と側面の映像の間に通常より広い隙間ができます。一方、作品と同じビスタ（1.85:1）の109シネマズ川崎では、隙間はできません。</p>
+<p class="example-sources"><span>出典（映画館の公式案内）</span>
+<a href="https://109cinemas.net/news/9796.html" target="_blank" rel="noopener noreferrer">109シネマズ（ScreenX・ULTRA 4DX）</a>
+<a href="https://www.tohotheater.jp/distributor/006/toy5-screenx.html" target="_blank" rel="noopener noreferrer">TOHOシネマズ（ScreenX）</a></p>
+</div>
+<div>
+<h3>16:9（約1.78:1）の作品</h3>
+<p><a href="https://www.imdb.com/title/tt38872297/technical/" target="_blank" rel="noopener noreferrer">『超かぐや姫！』</a>を鑑賞したムニエルによると、グランドシネマサンシャイン池袋（シネスコ、2.39:1）では、正面映像の上下が切れ、左右に黒帯はなかったそうです。一方、作品の比率に近いビスタ（1.85:1）のT・ジョイ蘇我では、上下の見切れをほとんど感じなかったといいます。</p>
+<p class="example-sources"><span>出典（@munieru_jpのX投稿）</span>
+<a href="https://x.com/munieru_jp/status/2101322927887307236" target="_blank" rel="noopener noreferrer">グランドシネマサンシャイン池袋（ULTRA 4DX）</a>
+<a href="https://x.com/munieru_jp/status/2106264055778521192" target="_blank" rel="noopener noreferrer">T・ジョイ蘇我（ScreenX）</a></p>
+</div>
+</section>
+</div>
 
 </details>
 
@@ -155,7 +160,7 @@ FORMAT_TOTALS
 <ul><li><strong>相性</strong>　作品全体を映したときに映像が占める正面スクリーンの面積の割合です。作品とスクリーンの比率が同じなら100%です。</li>
 <li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
 <li><strong>カット率</strong>　画面いっぱいに映したときに、元の映像のうち画面からはみ出す割合です。</li></ul>
-<p>相性は100%から黒帯率を引いた値です。例えばビスタ作品（1.85:1）をシネスコのスクリーン（2.39:1）に映すと、相性は77.4%です。作品全体を映すと左右の黒帯が合計22.6%、正面いっぱいに映すと上下のカットが合計22.6%になります。</p>
+<p>相性は100%から黒帯率を引いた値です。例えばビスタ作品（1.85:1）をシネスコのスクリーン（2.39:1）に映すと、相性は77.4%です。映像全体を映すと左右の黒帯が合計22.6%、正面スクリーン全体に映すと上下のカットが合計22.6%になります。</p>
 <p>リストでは「座席数」「正面スクリーン比率」の矢印を押すと、降順 → 昇順 → 通常順と切り替わります。「相性」は高い順と通常順を切り替えます。カードでは並べ替えメニューから選べます。</p>
 <p>複数の比率がある場合、横長順・縦長順では最も横長の比率を使います。「相性が高い順」を選ぶと、作品と比率が近いスクリーンから順に並びます。比率が未確認のスクリーンは相性を計算せず、末尾に残します。IMAXは設備の最大上映比率を使います。側面映像は含みません。</p>
 </div>

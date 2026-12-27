@@ -3,6 +3,7 @@ import site from '../generated/site.html?raw'
 import { mountGuide } from '../generated/shared.mjs'
 import '../generated/comparison.css'
 
+const route = useRoute()
 onMounted(mountGuide)
 </script>
 
@@ -10,6 +11,10 @@ onMounted(mountGuide)
   <UApp>
     <NuxtRouteAnnouncer />
     <div class="comparison-page">
+      <a
+        class="skip-link"
+        :href="route.path === '/' ? '#grid' : '#ratios'"
+      >{{ route.path === '/' ? 'スクリーン一覧へスキップ' : '本文へスキップ' }}</a>
       <header>
         <h1>スクエラ</h1>
         <div class="header-actions">

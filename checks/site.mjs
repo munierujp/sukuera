@@ -51,6 +51,86 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
   const browser = await launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' })
   t.after(() => browser.close())
 
+  await t.test('スキップリンク、絞り込み、出典をキーボードで操作して元の位置に戻る', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    page.setDefaultTimeout(4000)
+    const key = async (name, target) => {
+      if (name === 'Shift+Tab') await page.keyboard.down('Shift')
+      await page.keyboard.press(name === 'Shift+Tab' ? 'Tab' : name)
+      if (name === 'Shift+Tab') await page.keyboard.up('Shift')
+      await page.waitForSelector(target + ':focus')
+    }
+    await page.goto(origin, { waitUntil: 'networkidle2' })
+    await key('Tab', '.skip-link')
+    await key('Enter', '#grid')
+    await page.click('#layout-switch [data-layout="table"]')
+    const trigger = 'thead th:first-child .column-filter'
+    await page.focus(trigger)
+    await key('Enter', '#find')
+    await key('Tab', '#all')
+    await key('Shift+Tab', '#find')
+    await key('Shift+Tab', '#apply')
+    await key('Tab', '#find')
+    await key('Escape', trigger)
+    assert.ok(await page.$('#panel[hidden]'))
+    await key('Enter', '#find')
+    await key('Shift+Tab', '#apply')
+    await key('Enter', trigger)
+
+    const proof = '#grid tbody .proof.needs-info'
+    await page.focus(proof)
+    await key('Enter', '#proof-close')
+    await key('Tab', '#proof-reports a')
+    await key('Shift+Tab', '#proof-close')
+    await key('Escape', proof)
+    assert.ok(await page.$eval(proof, button => button === document.activeElement))
+
+    await page.goto(origin + '/aspect-ratio/', { waitUntil: 'networkidle2' })
+    await key('Tab', '.skip-link')
+    await key('Enter', '#ratios')
+  })
+
+  await t.test('タッチ端末の一覧とカードで隣り合うリンクと出典を押し分けられる', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
+    await page.goto(origin, { waitUntil: 'networkidle2' })
+    const checkSize = async selector => {
+      const sizes = await page.$$eval(selector, buttons => buttons
+        .map(button => button.getBoundingClientRect())
+        .filter(rect => rect.width && rect.height)
+        .map(rect => Math.min(rect.width, rect.height)))
+      assert.ok(sizes.length > 0 && Math.min(...sizes) >= 40, selector)
+    }
+    for (const layout of ['table', 'cards']) {
+      await page.tap('#layout-switch [data-layout="' + layout + '"]')
+      const root = layout === 'table' ? '#grid table' : '#cards'
+      for (const control of ['.venue-actions a', '.screen-link', '.seatmap', '.review-link', '.proof', '.hint-key']) {
+        await checkSize(root + ' ' + control)
+      }
+      for (const group of ['.venue-actions', '.room-links']) {
+        const gaps = await page.$$eval(root + ' ' + group, groups => groups.flatMap(el => {
+          const links = Array.from(el.querySelectorAll('a'), link => link.getBoundingClientRect()).filter(rect => rect.width)
+          return links.slice(1).map((rect, i) => Math.max(rect.left - links[i].right, rect.top - links[i].bottom))
+        }))
+        assert.ok(gaps.length > 0 && Math.min(...gaps) >= 4, group)
+      }
+    }
+    await page.tap('#cards .proof.needs-info')
+    await checkSize('#proof-box[open] #proof-information')
+    await checkSize('#proof-close')
+    await page.tap('#proof-close')
+
+    await page.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true })
+    await page.tap('button[data-view="fx"]')
+    const effects = '#cards .effects-grid'
+    await checkSize(effects + ' .proof')
+    await checkSize(effects + ' .hint-key')
+    const columns = await page.$eval(effects, grid => globalThis.getComputedStyle(grid).gridTemplateColumns)
+    assert.equal(columns.split(' ').length, 2, '375px幅で4D演出を2列に表示')
+  })
+
   for (const width of [390, 1440]) {
     await t.test(width + 'px', async context => {
       const page = await browser.newPage()

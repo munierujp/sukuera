@@ -40,6 +40,7 @@ onMounted(() => {
   <main
     v-once
     id="ratios"
+    tabindex="-1"
     aria-label="アスペクト比を図で比較"
     v-html="ratios"
   />

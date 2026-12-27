@@ -1890,7 +1890,7 @@ function render () {
 }
 const headerButtons = new Map()
 let panelTrigger; let panelAbove
-const funnelIcon = '<svg class="funnel" width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2.4 4h15.2L12 10.6v4.7l-4 1.9v-6.6Z"/></svg>'
+const funnelIcon = icons.querySelector('.funnel')
 /**
  * 列見出しとカード用の両方に絞り込み操作を登録する。
  * @param {number} i - 列番号
@@ -1908,7 +1908,7 @@ function addFilters (i, name) {
   header.className = 'filter column-filter'
   if (hint)hint.remove()
   header.append(...th.childNodes)
-  header.insertAdjacentHTML('beforeend', funnelIcon)
+  header.append(funnelIcon.cloneNode(true))
   headerButtons.set(i, header); group.append(header)
   if (hint)group.append(hint)
   th.append(group)

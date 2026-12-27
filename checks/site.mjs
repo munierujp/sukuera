@@ -72,7 +72,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
   const browser = await launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' })
   t.after(() => browser.close())
 
-  await t.test('初期表示でURLを正規化し、旧ページからもクエリとハッシュを引き継ぐ', async context => {
+  await t.test('初期表示でクエリとハッシュを保ってURLを正規化する', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())
     const errors = []
@@ -81,7 +81,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       if (/hydration|mismatch/i.test(message.text())) errors.push(message.text())
     })
     const suffix = '?format=imax&test=a%2Fb#content'
-    for (const path of ['/index.html', '/simulator', '/simulator/index.html', '/aspect-ratio/', '/aspect-ratio/index.html']) {
+    for (const path of ['/index.html', '/simulator', '/simulator/index.html']) {
       const target = path === '/index.html' ? '/' : '/simulator/'
       const requests = []
       const record = request => {
@@ -97,15 +97,14 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.deepEqual([...actual.searchParams], [...expected.searchParams], path)
       assert.equal(actual.hash, expected.hash, path)
       assert.equal(await page.$eval('.skip-link', link => link.hash), target === '/' ? '#grid' : '#ratios')
-      assert.deepEqual(requests, path.startsWith('/aspect-ratio/') ? [path, target] : [path])
+      assert.deepEqual(requests, [path])
       assert.ok(await page.$(target === '/' ? '#grid' : '#filmRatio option'))
       assert.deepEqual(errors, [])
     }
     await page.setJavaScriptEnabled(false)
     await page.goto(origin + '/index.html')
     assert.ok(await page.$('#grid'))
-    await page.goto(origin + '/aspect-ratio/', { waitUntil: 'networkidle0' })
-    assert.equal(page.url(), origin + '/simulator/')
+    await page.goto(origin + '/simulator/index.html')
     assert.ok(await page.$('#ratios'))
   })
 

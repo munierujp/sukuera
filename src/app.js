@@ -316,9 +316,11 @@ function setupCrop (f, s, signal) {
   const still = film.querySelector('.still')
   const masks = document.querySelectorAll('#crop-film .cutMask, #sxFill .cutMask')
   const wings = el('sxFill').querySelectorAll(':scope .wing use')
+  const resets = [el('center-crop'), el('sx-center-crop')]
   let position = 0
   const move = value => {
     position = Math.max(-1, Math.min(1, value))
+    for (const reset of resets) reset.disabled = Math.abs(position) < 1e-12
     const x = (fw - cw) * position
     const y = (100 - ch) * position
     still.style.translate = `${50 * x / fw}% ${y / 2}%`
@@ -339,7 +341,6 @@ function setupCrop (f, s, signal) {
   }
   const bindCrop = stage => {
     const isSideView = stage === el('sxFill')
-    el(isSideView ? 'sx-center-crop' : 'center-crop').addEventListener('click', () => move(0), { signal })
     const target = isSideView ? stage : film
     const frame = isSideView ? stage.querySelector('.front') : el('crop-screen')
     stage.removeAttribute('aria-hidden')
@@ -375,6 +376,7 @@ function setupCrop (f, s, signal) {
       if (target.hasPointerCapture(event.pointerId)) move((coordinate(event) - start) / limit)
     }, { signal })
   }
+  for (const reset of resets) reset.addEventListener('click', () => move(0), { signal })
   for (const stage of stages) bindCrop(stage)
   move(0)
 }

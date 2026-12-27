@@ -33,7 +33,9 @@ THEME_JS</script>
 </defs></svg>
 <dialog id="fit-dialog" aria-labelledby="fit-title" closedby="any">
 <header><h2 id="fit-title">作品との相性</h2><form method="dialog"><button>閉じる</button></form></header>
-<p id="fit-description"></p>
+<label for="fit-film">作品の比率<select id="fit-film"><option value="">作品の比率を選択</option></select></label>
+<p id="fit-description" aria-live="polite"></p>
+<div id="fit-preview" hidden>
 <div class="ratio-layout">PREVIEW_FRONT</div>
 <section id="fit-sides" hidden>
 <h3>左右のスクリーンを含む模式図</h3>
@@ -41,6 +43,7 @@ PREVIEW_SIDES
 <p>側面の角度や幅、映像のつながりは劇場や作品によって異なります。</p>
 </section>
 <p class="fit-note">黒帯とカットの割合は正面スクリーンのみで計算しています。実際の上映方法は作品や劇場によって異なります。</p>
+</div>
 </dialog>
 <details id="ratios">
 <summary>見え方シミュレーター</summary>
@@ -153,7 +156,8 @@ FORMAT_TOTALS
 <p>シネファボのアイコンはスクリーン別のページがある場合に表示します。改装前の口コミも含まれることがあります。</p>
 </div>
 <h3>作品との相性・黒帯率とカット率</h3><div class="help-body">
-<p>「作品との相性」で作品の比率を選ぶと、一覧に相性が表示されます。相性の数値を押すと、元の映像と見比べながら、黒帯やカットの位置と割合を確認できます。</p>
+<p>「作品との相性」で作品の比率を選ぶと、一覧に相性が表示されます。「見え方」を押すと、元の映像と見比べながら、黒帯やカットの位置と割合を確認できます。</p>
+<p>一覧で作品の比率を選んでいなくても、「見え方」を開いて比率を選べます。ここで比率を変えても、一覧や見え方シミュレーターの選択は変わりません。</p>
 <ul><li><strong>相性</strong>　作品全体を映したときに映像が占める正面スクリーンの面積の割合です。作品とスクリーンの比率が同じなら100%です。</li>
 <li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
 <li><strong>カット率</strong>　画面いっぱいに映したときに、元の映像のうち画面からはみ出す割合です。</li></ul>

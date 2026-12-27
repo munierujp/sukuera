@@ -973,7 +973,7 @@ function prepareRow (r) {
   }
   r.fitCell = el.insertCell(7)
   r.fitCell.className = 'fit-col'
-  if (r.compatibility)renderCompatibility(r)
+  renderCompatibility(r)
   const ratio = el.cells[6].querySelector('.cell-value')
   if (ratio)ratio.replaceChildren(ratioFigures(cells[6]))
   if (cells[3].length > 7)el.cells[3].querySelector('.screen-link').classList.add('long-room')
@@ -1066,9 +1066,7 @@ function makeCard (r) {
   for (const link of roomLinks)room.append(link.cloneNode(true))
   field(meta, 5, '座席数')
   field(card, 6, '正面スクリーン比率')
-  const compat = r.fitCell.querySelector('.compat')
-  if (compat) card.append(compat.cloneNode(true))
-  else part(card, 'div', 'compat')
+  card.append(r.fitCell.querySelector('.compat').cloneNode(true))
   field(card, 7, '正面スクリーンサイズ')
   if (r.cells[sideTypeIndex] !== '-') for (const i of sideColumns)field(card, i, headers[i], 'card-side')
   field(card, audioIndex, '音響')
@@ -1365,28 +1363,45 @@ function setupSorting () {
     })
     control.className = 'sort-column'
     if (filter)filter.after(control)
-    else if (th === fitHead)th.append(control)
-    else th.firstChild.replaceWith(control)
+    else if (th === fitHead) {
+      const heading = document.createElement('span')
+      heading.className = 'fit-heading'
+      heading.textContent = '見え方'
+      th.append(control, heading)
+    } else th.firstChild.replaceWith(control)
   }
   order.value = 'default'
   order.querySelector('[value="best"]').hidden = true
   updateSortHeaders()
 }
-enableBackdropClose($('fit-dialog'))
+const fitDialog = $('fit-dialog')
+const fitFilm = $('fit-film')
+addRatioOptions(fitFilm)
+enableBackdropClose(fitDialog)
+/** 一覧の選択は変更せず、開いているスクリーンの上映イメージだけを更新する。 */
+function renderPreview () {
+  const screen = Number(fitDialog.dataset.screen)
+  const film = Number(fitFilm.value)
+  $('fit-preview').hidden = !film
+  const label = '正面 ' + screen.toFixed(2) + ':1'
+  $('fit-description').textContent = film ? label + ' ／ 相性 ' + ratioPercent(unusedArea(screen, film), true) : label
+  if (film)drawRatios(film, screen, 'preview-', !$('fit-sides').hidden)
+}
+fitFilm.addEventListener('change', renderPreview)
 viewGrid.addEventListener('click', event => {
-  const score = event.target.closest('.compat-score')
-  if (!score) return
-  const row = score.closest('tr,article')
+  const trigger = event.target.closest('.fit-open')
+  if (!trigger) return
+  const row = trigger.closest('tr,article')
   $('fit-title').textContent = row.querySelector('.theater,.card-theater').textContent + ' ／ ' + row.querySelector('.room-name').textContent
-  const screen = Number(score.value)
   const format = rows.find(r => r.el === row || r.card === row).cells[formatIndex]
-  const shouldShowSides = hasSides(format)
-  $('fit-description').textContent = '作品 ' + compareFilm.selectedOptions[0].textContent + ' ／ 正面 ' + screen.toFixed(2) + ':1 ／ 相性 ' + score.querySelector('.compat-value').textContent
-  $('fit-sides').hidden = !shouldShowSides
-  drawRatios(Number(compareFilm.value), screen, 'preview-', shouldShowSides)
-  score.focus({ preventScroll: true })
-  $('fit-dialog').showModal()
-  $('fit-dialog').scrollTop = 0
+  $('fit-sides').hidden = !hasSides(format)
+  fitDialog.dataset.screen = trigger.value
+  fitFilm.value = compareFilm.value
+  renderPreview()
+  trigger.focus({ preventScroll: true })
+  fitDialog.showModal()
+  fitDialog.scrollTop = 0
+  if (!fitFilm.value)fitFilm.focus()
 })
 addRatioOptions(compareFilm)
 compareFilm.value = ''
@@ -1398,14 +1413,14 @@ let displayRows = rows
  * @returns {string} 相性欄のHTML
  */
 function projectionStats (screen, film) {
-  if (!film) return ''
   if (screen.length === 0) return '<div class="compat-item unknown">—</div>'
   return screen.map(s => {
     const label = screen.length > 1 ? '<span class="ratio-name">' + s.toFixed(2) + ':1 の場合</span>' : ''
-    const diff = unusedArea(s, film)
-    const match = ratioPercent(diff, true)
-    const score = `<button type="button" aria-haspopup="dialog" value="${s}" class="compat-score"><span class="fit-label">相性</span><span class="compat-value">${match}</span></button>`
-    return '<div class="compat-item' + (diff ? '' : ' exact') + '">' + label + score + '</div>'
+    const score = film
+      ? `<span class="compat-score"><span class="fit-label">相性</span><span class="compat-value">${ratioPercent(unusedArea(s, film), true)}</span></span>`
+      : '<span class="fit-label">上映イメージ</span>'
+    const open = `<button type="button" class="fit-open" aria-haspopup="dialog" aria-controls="fit-dialog" value="${s}" aria-label="見え方（正面 ${s.toFixed(2)}:1）"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M6 4v15M18 4v15"/></svg>見え方</button>`
+    return '<div class="compat-item' + (film === s ? ' exact' : '') + '">' + label + score + open + '</div>'
   }).join('')
 }
 /**
@@ -1429,6 +1444,14 @@ function updateCompatibility () {
   compareFilm.options[0].textContent = f ? '相性を表示しない' : '作品の比率を選択'
   if (!f && order.value === 'best')order.value = 'default'
   order.querySelector('[value="best"]').hidden = !f
+  prepareCompatibility(f)
+  applyOrder()
+}
+/**
+ * 未選択時も正面比率が分かるスクリーンには見え方ボタンを用意する。
+ * @param {number} f - 作品の比率。未選択は0
+ */
+function prepareCompatibility (f) {
   const resultByRatio = new Map()
   for (const r of rows) {
     const key = r.cells[6]
@@ -1443,7 +1466,6 @@ function updateCompatibility () {
     r.compatibility = result.markup
     if (r.prepared)renderCompatibility(r)
   }
-  applyOrder()
 }
 /**
  * 未確認を末尾に置くため、並べ替え方向にかかわらず小さい値を先にする。
@@ -1718,4 +1740,5 @@ panel.addEventListener('focusout', e => {
 document.addEventListener('click', e => { if (!panel.contains(e.target) && !e.target.closest('.filter'))closePanel(false) }, { signal: lifetime.signal })
 window.addEventListener('resize', position, { signal: lifetime.signal })
 setupSorting()
+prepareCompatibility(0)
 applyLayout(true); setView('base')

@@ -94,6 +94,31 @@ export async function selectOnly (page, field, value) {
  * @param {import('puppeteer-core').Page} page - 一覧のページ
  */
 export async function checkResults (page) {
+  await page.click('button[data-view="fx"]')
+  await page.click('#layout-switch [data-layout="cards"]')
+  const storm = '#fx-filters .filter:nth-child(2)'
+  await page.click(storm)
+  const rows = entries.filter(({ row }) => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(row.上映方式))
+  const unknown = rows.filter(({ row }) => ['未確認', '共通', '休止情報'].includes(row.嵐))
+  const counts = await page.$$eval('#list label', labels => labels.map(label => [
+    label.querySelector('input').value, Number(label.querySelector('span').textContent.replace('スクリーン', '')),
+  ]))
+  assert.deepEqual(counts, [
+    ['対応', rows.filter(({ row }) => row.嵐 === 'あり').length],
+    ['非対応', rows.filter(({ row }) => ['なし', '-'].includes(row.嵐)).length],
+    ['未確認', unknown.length],
+  ])
+  await page.type('#find', '対応')
+  assert.deepEqual(await page.$$eval('#list input', items => items.map(item => item.value)), ['対応'])
+  await page.click('#panel-close')
+  await selectOnly(page, storm, '未確認')
+  for (const layout of ['table', 'cards']) {
+    assert.deepEqual(await readResults(page, layout, unknown.length), unknown.map(entry => screen(entry)))
+  }
+  await page.click(storm)
+  await page.click('#remove-filter')
+  await page.click('button[data-view="base"]')
+
   const prefecture = '#field-filters .filter:nth-child(3)'
   const count = () => page.$eval('#count', el => el.textContent)
   for (const layout of ['cards', 'table']) {

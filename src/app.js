@@ -306,11 +306,16 @@ export function mountComparison () {
   function addHeaderHints () {
     for (const [i, th] of headerCells.entries()) {
       if (!Object.hasOwn(definitions, i)) continue
-      if (sideColumns.includes(i))th.innerHTML = '<span class="head-term"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
       if (isEffect(i))th.replaceChildren(effectHeading(i))
       if (isExcludedByFormat('MX4D', i))th.dataset.excluded = ''
       th.append(hintKey(i))
     }
+  }
+  for (const i of [6, 7, ...sideColumns]) {
+    const prefix = document.createElement('span')
+    prefix.className = 'visually-hidden'
+    prefix.textContent = headers[i].slice(0, 7)
+    headerCells[i].replaceChildren(prefix, headers[i].slice(7))
   }
   addHeaderHints()
 
@@ -950,14 +955,20 @@ export function mountComparison () {
     const roomLinks = r.el.cells[3].querySelectorAll('.seatmap,.review-link')
     for (const link of roomLinks)room.append(link.cloneNode(true))
     field(meta, 5, '座席数')
-    field(card, 6, '正面スクリーン比率')
-    card.append(r.fitCell.querySelector('.compat').cloneNode(true))
-    field(card, 7, '正面スクリーンサイズ')
-    if (r.cells[sideTypeIndex] !== '-') for (const i of sideColumns)field(card, i, headers[i], 'card-side')
+    const front = part(card, 'section', 'card-group')
+    part(front, 'h3', '', '正面スクリーン')
+    field(front, 6, '比率')
+    front.append(r.fitCell.querySelector('.compat').cloneNode(true))
+    field(front, 7, 'サイズ')
+    if (r.cells[sideTypeIndex] !== '-') {
+      const side = part(card, 'section', 'card-group card-sides')
+      part(side, 'h3', '', '側面スクリーン')
+      for (const i of sideColumns)field(side, i, headers[i].slice(7), 'card-side')
+    }
     field(card, audioIndex, '音響')
     if (isDolby(r.cells[4]) || r.cells[4] === 'IMAX')field(card, videoIndex, headers[videoIndex], 'card-dolby')
     if (is4D(r.cells[4])) {
-      const effects = part(card, 'div', 'card-effects')
+      const effects = part(card, 'section', 'card-group card-effects')
       part(effects, 'h3', '', r.cells[4] + 'の演出')
       const list = part(effects, 'div', 'effects-grid')
       for (const [i, name] of effectColumns) if (r.cells[i] !== '-')field(list, i, name)
@@ -1191,6 +1202,7 @@ export function mountComparison () {
   /** フィルターや上映方式を変更したときに検索結果と操作部品を更新する。 */
   function update () {
     if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
+    updateColumnGroups()
     updateResults()
     updateConditions()
     for (const [i, name] of fields) {
@@ -1259,6 +1271,31 @@ export function mountComparison () {
   fitHead.scope = 'col'
   fitHead.innerHTML = '<span class="fit-score-heading">相性</span><span class="fit-heading">見え方</span>'
   headerCells[6].after(fitHead)
+  const groupRow = document.querySelector('thead').insertRow(0)
+  groupRow.className = 'column-groups'
+  /** 上映方式ごとに表示される列数に合わせて上段の見出しを作る。 */
+  function updateColumnGroups () {
+    const { mode, family } = viewGrid.dataset
+    const groups = [['基本情報', 6], ['正面スクリーン', mode === 'fx' ? 2 : 3]]
+    const starts = new Set([6, mode === 'dolby' ? notesIndex : audioIndex])
+    if (mode === 'sx') {
+      starts.add(sideTypeIndex)
+      groups.push(['側面スクリーン', sideColumns.length])
+    } else if (mode === 'fx') {
+      const effects = effectColumns.filter(([i]) => family !== 'mx' || !isExcludedByFormat('MX4D', i))
+      starts.add(effects[0][0])
+      groups.push(['4Dの演出', effects.length])
+    }
+    const otherColumns = 1 + Number(mode !== 'dolby') + Number(mode === 'imax') // 備考・音響・映像方式
+    groups.push(['その他', otherColumns])
+    for (const [i, cell] of headerCells.entries())cell.classList.toggle('group-start', starts.has(i))
+    groupRow.replaceChildren()
+    for (const [label, count] of groups) {
+      const th = part(groupRow, 'th', '', label)
+      th.scope = 'colgroup'
+      th.colSpan = count
+    }
+  }
   const sortColumns = [
     [headerCells[5], 'many', 'few'],
     [fitHead, 'best'],
@@ -1541,7 +1578,7 @@ export function mountComparison () {
   viewGrid.addEventListener('scroll', () => {
     if (current === undefined || !panelTrigger.classList.contains('column-filter')) return
     const r = panelTrigger.getBoundingClientRect(); const box = viewGrid.getBoundingClientRect()
-    const start = current > venueIndex ? document.querySelector('thead tr').cells[venueIndex].getBoundingClientRect().right : box.left
+    const start = current > venueIndex ? headerCells[venueIndex].getBoundingClientRect().right : box.left
     if (r.right <= start || r.left >= box.right)closePanel(false); else position()
   }, { passive: true })
   window.addEventListener('scroll', () => {

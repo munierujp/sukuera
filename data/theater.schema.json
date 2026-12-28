@@ -428,8 +428,18 @@
             {
               "properties": {
                 "value": {
-                  "type": "string",
-                  "minLength": 1
+                  "oneOf": [
+                    {"type": "string", "minLength": 1},
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "properties": {
+                        "resolution": {"enum": ["2K", "4K"]},
+                        "lightSource": {"enum": ["キセノン", "レーザー", "RGBレーザー"]}
+                      }
+                    }
+                  ]
                 }
               }
             }

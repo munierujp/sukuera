@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/tomiya/",
   "eiga": "https://eiga.com/theater/4/40501/2030/",
   "sources": {
+    "映写機の施設情報": "https://www.livewalker.com/web/detail/26787",
     "公式": "https://109cinemas.net/news/7732.html",
     "座席": "https://109cinemas.net/tomiya/establishment.html",
     "側面スクリーンの導入発表": "https://prtimes.jp/main/html/rd/p/000000515.000001956.html",
@@ -79,6 +80,13 @@
         "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
+      },
+      "projection": {
+        "value": {"resolution": "4K"},
+        "sources": ["映写機の施設情報"],
+        "description": "LiveWalkerでは全シアターがソニーの4K上映システムに対応と記載されています。光源は未確認です。",
+        "checkedAt": "2026-12-28",
+        "method": "施設情報サイトの記載"
       },
       "audio": {
         "value": "5.1ch",
@@ -237,6 +245,13 @@
           "checkedAt": "2026-12-27",
           "method": "公式導入資料"
         }
+      },
+      "projection": {
+        "value": {"resolution": "4K"},
+        "sources": ["映写機の施設情報"],
+        "description": "LiveWalkerでは全シアターがソニーの4K上映システムに対応と記載されています。光源は未確認です。",
+        "checkedAt": "2026-12-28",
+        "method": "施設情報サイトの記載"
       },
       "audio": {
         "value": "5.1ch",

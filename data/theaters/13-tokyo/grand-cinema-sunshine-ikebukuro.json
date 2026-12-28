@@ -6,6 +6,7 @@
   "url": "https://www.cinemasunshine.co.jp/theater/gdcs/",
   "eiga": "https://eiga.com/theater/13/130501/3291/",
   "sources": {
+    "映写機の更新": "https://www.cinemasunshine.co.jp/theater/gdcs/news/3350/",
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
     "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "Martの体験記事": "https://mart-magazine.com/spot/travel-leisure/316791/",
@@ -187,6 +188,13 @@
           "researchedAt": "2026-12-27",
           "method": "体験取材"
         }
+      },
+      "projection": {
+        "value": {"resolution": "4K", "lightSource": "RGBレーザー"},
+        "sources": ["映写機の更新"],
+        "description": "シアター4の正面用映写機です。側面用の機器は含みません。",
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式"
       },
       "audio": {
         "value": "7.1ch",

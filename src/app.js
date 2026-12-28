@@ -40,7 +40,7 @@ export function mountComparison () {
   const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find')
   const viewGrid = $('grid')
   const lifetime = new AbortController()
-  // 相性列を挿入しても元のデータと同じ列番号で見出しとセルを参照する。
+  // 相性列の挿入と基本情報の並べ替え後も元のデータと同じ列番号で見出しとセルを参照する。
   const headerCells = Array.from(document.querySelector('thead tr').cells)
   const headers = headerCells.map(th => th.textContent)
   const venueIndex = headers.indexOf('劇場'); const prefIndex = headers.indexOf('都道府県')
@@ -55,7 +55,7 @@ export function mountComparison () {
   const firstEffect = headers.indexOf('雨')
   const isEffect = i => i >= firstEffect && i < audioIndex
   const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
-  const fields = [venueIndex, groupIndex, prefIndex, 4, 6, ...sideColumns, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
+  const fields = [venueIndex, groupIndex, prefIndex, formatIndex, videoIndex, audioIndex, 6, ...sideColumns].map(i => [i, headers[i]]).concat(effectColumns)
   const mxNames = { 風: 'ウインド', 煙: 'フォグ', 水: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への風: 'エアーブラスト', 座面への刺激: 'シートポッパー', 振動: 'ランブラー', 耳・首元への風: 'ネックティクラー', 足元への刺激: 'レッグティクラー', 背中への刺激: 'バックポーカー' }
   // Keep format exclusions distinct from venue records, even though both filter as なし.
   const isExcludedByFormat = (format, i) => format === 'MX4D' && isEffect(i) && !Object.hasOwn(mxNames, headers[i])
@@ -130,7 +130,9 @@ export function mountComparison () {
       ['鈍角', '90°より大きく、客席後方ほど左右のスクリーンの間隔が広がります。', 'M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57'],
       ['未確認', '公開資料から正面と側面の角度を判別できません。']
     ], '公式座席図や鑑賞記をもとに分類しています。「270度」は視界の広がりを示す表現で、設置角度の実測値ではありません。'],
-    [videoIndex]: ['IMAXとDolbyの映像方式を示します。', [
+    [videoIndex]: ['正面用の映写機の仕様です。実際の上映素材の解像度は作品や上映回によって異なります。', [
+      ['2K・4K', '映写機の解像度です。4K対応の設備でも2Kの素材を上映することがあります。'],
+      ['キセノン・レーザー・RGBレーザー', '映写機の光源です。RGBレーザーは赤・緑・青のレーザーを使います。'],
       ['IMAXレーザー／GTテクノロジー', '2台の4Kレーザー映写機を使い、最大1.43:1に対応します。'],
       ['IMAXレーザー', '4Kレーザー映写機を使い、最大1.90:1に対応します。'],
       ['IMAXデジタルシアター', '2Kのデジタル映写機を使い、最大1.90:1に対応します。'],
@@ -242,7 +244,8 @@ export function mountComparison () {
     if (isEffect(i)) return headers[i] + '\u{3000}' + v + '。' + effects[headers[i]]
     if (v === '未確認') return headers[i] + 'は未確認です。情報アイコンから調査内容の確認や情報提供ができます。'
     if (i === audioIndex && v === 'SAION -SR EDITION-') return '109シネマズプレミアム新宿の音響システムです。'
-    const def = definitions[i][1].find(([label]) => label === v || label.split('・').includes(v))
+    const term = i === videoIndex ? v.split('（', 1)[0] : v
+    const def = definitions[i][1].find(([label]) => label === term || label.split('・').includes(term))
     if (def && i === sideAngleIndex) return definitions[i][0] + ' ' + def[1]
     if (def) return def[1]
     if (i === 6) return definitions[6][1][2][1]
@@ -377,7 +380,7 @@ export function mountComparison () {
     else if (isEffect(i)) style = effectStyles[key]
     if (i === videoIndex && value.includes('／GT')) {
       const label = document.createElement('span')
-      label.style.textWrap = 'balance'; label.append('IMAXレーザー／', document.createElement('wbr'), 'GTテクノロジー')
+      label.style.textWrap = 'balance'; label.append('IMAXレーザー／', document.createElement('wbr'), value.split('／', 2)[1])
       return label
     }
     if (!style) return document.createTextNode(value)
@@ -503,6 +506,7 @@ export function mountComparison () {
     'dolby.com': 'Dolby',
     '109cinemas.net': '109シネマズ',
     'tjoy.jp': 'T・ジョイ',
+    'tjoy.co.jp': 'T・ジョイ',
     'earthcinemas.co.jp': 'アースシネマズ',
     'unitedcinemas.jp': 'ユナイテッド・シネマ',
     'img.unitedcinemas.jp': 'ユナイテッド・シネマ',
@@ -833,7 +837,7 @@ export function mountComparison () {
    * @returns {boolean} 情報提供の対象なら真
    */
   function isIncomplete (index, value) {
-    return index >= 6 && index <= audioIndex && requestStatuses.has(value)
+    return index === videoIndex ? value.includes('未確認') : index >= 6 && index <= audioIndex && requestStatuses.has(value)
   }
   const sourceIcon = icons.querySelector('.source-icon')
   /**
@@ -866,6 +870,7 @@ export function mountComparison () {
     renderCompatibility(r)
     const ratio = el.cells[6].querySelector('.cell-value')
     if (ratio)ratio.replaceChildren(ratioFigures(cells[6]))
+    r.dataCells[5].after(r.dataCells[formatIndex], r.dataCells[videoIndex], r.dataCells[audioIndex])
     if (cells[3].length > 7)el.cells[3].querySelector('.screen-link').classList.add('long-room')
     if (!el.dataset.cinefav) return
     const a = document.createElement('a')
@@ -955,6 +960,8 @@ export function mountComparison () {
     const roomLinks = r.el.cells[3].querySelectorAll('.seatmap,.review-link')
     for (const link of roomLinks)room.append(link.cloneNode(true))
     field(meta, 5, '座席数')
+    field(card, videoIndex, headers[videoIndex], 'card-video')
+    field(card, audioIndex, '音響', 'card-audio')
     const front = part(card, 'section', 'card-group')
     part(front, 'h3', '', '正面スクリーン')
     field(front, 6, '比率')
@@ -965,8 +972,6 @@ export function mountComparison () {
       part(side, 'h3', '', '側面スクリーン')
       for (const i of sideColumns)field(side, i, headers[i].slice(7), 'card-side')
     }
-    field(card, audioIndex, '音響')
-    if (isDolby(r.cells[4]) || r.cells[4] === 'IMAX')field(card, videoIndex, headers[videoIndex], 'card-dolby')
     if (is4D(r.cells[4])) {
       const effects = part(card, 'section', 'card-group card-effects')
       part(effects, 'h3', '', r.cells[4] + 'の演出')
@@ -1271,23 +1276,24 @@ export function mountComparison () {
   fitHead.scope = 'col'
   fitHead.innerHTML = '<span class="fit-score-heading">相性</span><span class="fit-heading">見え方</span>'
   headerCells[6].after(fitHead)
+  headerCells[5].after(headerCells[formatIndex], headerCells[videoIndex], headerCells[audioIndex])
   const groupRow = document.querySelector('thead').insertRow(0)
   groupRow.className = 'column-groups'
   /** 上映方式ごとに表示される列数に合わせて上段の見出しを作る。 */
   function updateColumnGroups () {
     const { mode, family } = viewGrid.dataset
-    const groups = [['基本情報', 6], ['正面スクリーン', mode === 'fx' ? 2 : 3]]
-    const starts = new Set([6, mode === 'dolby' ? notesIndex : audioIndex])
-    if (mode === 'sx') {
+    const groups = [['基本情報', 8], ['正面スクリーン', 3]]
+    const starts = new Set([6, notesIndex])
+    if (mode === 'base' || mode === 'sx') {
       starts.add(sideTypeIndex)
       groups.push(['側面スクリーン', sideColumns.length])
-    } else if (mode === 'fx') {
-      const effects = effectColumns.filter(([i]) => family !== 'mx' || !isExcludedByFormat('MX4D', i))
+    }
+    if (mode === 'base' || mode === 'fx') {
+      const effects = mode === 'base' ? effectColumns : effectColumns.filter(([i]) => family !== 'mx' || !isExcludedByFormat('MX4D', i))
       starts.add(effects[0][0])
       groups.push(['4Dの演出', effects.length])
     }
-    const otherColumns = 1 + Number(mode !== 'dolby') + Number(mode === 'imax') // 備考・音響・映像方式
-    groups.push(['その他', otherColumns])
+    groups.push(['補足情報', 1])
     for (const [i, cell] of headerCells.entries())cell.classList.toggle('group-start', starts.has(i))
     groupRow.replaceChildren()
     for (const [label, count] of groups) {
@@ -1552,6 +1558,10 @@ export function mountComparison () {
     filmShape = undefined
     panel.classList.toggle('ratio-menu', i === 6)
     $('film-choices').hidden = i !== 6
+    $('projection-choices').hidden = i !== videoIndex
+    if (i === videoIndex) {
+      for (const item of $('projection-choices').children)item.hidden = panelOptions.every(v => !v.includes(item.textContent))
+    }
     $('panel-count').textContent = $('count').textContent
     $('remove-filter').hidden = !state.has(i)
     $('ratio-help').textContent = '作品の比率に合わせて一括選択できます。' + (panelOptions.includes('2.10:1') ? '中間の比率は余白が少ないほうに含めます。未確認は手動で追加できます。' : 'ビスタは1.85:1、シネスコは2.39:1が目安です。')
@@ -1566,8 +1576,7 @@ export function mountComparison () {
       const opts = isEffect(i) ? Object.keys(effectStyles).filter(v => values.has(v)) : [...values]
       if (i === venueIndex || i === groupIndex)opts.sort((a, b) => a.localeCompare(b, 'ja'))
       if (i === videoIndex) {
-        const order = definitions[videoIndex][1].map(([label]) => label).concat('-')
-        opts.sort((a, b) => order.indexOf(a) - order.indexOf(b))
+        opts.sort((a, b) => a.localeCompare(b, 'ja'))
       }
       if (hasUnknown)opts.push('未確認')
       options.set(i, opts); addFilters(i, name)
@@ -1616,6 +1625,13 @@ export function mountComparison () {
     reflectSelection()
   }
   for (const action of ['only', 'all', 'clear'])$(action).addEventListener('click', () => selectVisible(action))
+  for (const item of $('projection-choices').children) {
+    item.addEventListener('click', () => {
+      find.value = ''
+      panelSelection = new Set(panelOptions.filter(v => v.includes(item.textContent)))
+      render(); reflectSelection(); position()
+    })
+  }
   $('panel-close').addEventListener('click', () => closePanel())
   /**
    * 上映方式に合わせて表示する列とフィルターを切り替える。
@@ -1623,14 +1639,15 @@ export function mountComparison () {
    */
   function setView (mode) {
     closePanel(false); viewGrid.dataset.mode = mode
-    buttons.get(videoIndex).hidden = mode !== 'imax'
-    $('fx-filters').hidden = mode !== 'fx'
+    $('fx-filters').hidden = mode !== 'base' && mode !== 'fx'
+    if (mode === 'base') {
+      for (const [i] of effectColumns)buttons.get(i).hidden = false
+    }
     for (const btn of document.querySelectorAll('[data-view]')) {
       const isOn = btn.dataset.view === mode; btn.classList.toggle('active', isOn); btn.setAttribute('aria-pressed', String(isOn))
     }
 
-    buttons.get(audioIndex).hidden = mode === 'dolby'
-    for (const i of sideColumns)buttons.get(i).hidden = mode !== 'sx'
+    for (const i of sideColumns)buttons.get(i).hidden = mode !== 'base' && mode !== 'sx'
     viewGrid.scrollLeft = 0; viewGrid.scrollTop = 0; update()
     if (state.size > 0 && !$('empty').hidden)filterDetails.open = true
   }
@@ -1646,7 +1663,7 @@ export function mountComparison () {
   // パネルは一覧の後ろにあるため、先頭から逆方向に移動すると最後の劇場へ飛んでしまう。
   panel.addEventListener('keydown', e => {
     if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return
-    const first = $('film-choices').hidden ? find : $('film-choices').querySelector('button')
+    const first = panel.querySelector(':scope #projection-choices:not([hidden]) button:not([hidden]), :scope #film-choices:not([hidden]) button') || find
     const last = $('panel-close')
     if (e.shiftKey ? (e.target !== first && e.target !== panel) : e.target !== last) return
     e.preventDefault()

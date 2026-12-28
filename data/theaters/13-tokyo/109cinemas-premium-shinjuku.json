@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/premiumshinjuku/",
   "eiga": "https://eiga.com/theater/13/130201/3318/",
   "sources": {
+    "4K映写機の導入状況比較": "https://note.com/hutyakusita/n/nb9664624d088",
     "座席・音響": "https://109cinemas.net/premiumshinjuku/theaters.html",
     "鑑賞記": "https://note.com/leach_mrs/n/ndfcd8bf03788",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
@@ -68,6 +69,13 @@
         "description": "他館と比べて角度が急との鑑賞記があります。配置までは特定できません。",
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
+      },
+      "projection": {
+        "value": {"resolution": "4K"},
+        "sources": ["4K映写機の導入状況比較"],
+        "description": "シアター6の正面の解像度です。光源は未確認です。",
+        "checkedAt": "2026-12-28",
+        "method": "劇場への問い合わせをまとめた記事"
       },
       "audio": {
         "value": "SAION -SR EDITION-",

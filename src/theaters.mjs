@@ -91,7 +91,6 @@ function validateFact (key, fact) {
  */
 function isApplicable (key, format) {
   if (side.has(key)) return ['ScreenX', 'ULTRA 4DX'].includes(format)
-  if (key === 'projection') return ['IMAX', 'Dolby Cinema', 'Dolby Vision+Atmos'].includes(format)
   if (effects.includes(key)) return format === 'MX4D' ? !mxExcluded.has(key) : ['4DX', 'ULTRA 4DX'].includes(format)
   return true
 }
@@ -179,6 +178,45 @@ function addEvidence (entry) {
 }
 
 /**
+ * 正面の映写設備を1列にまとめる。固有方式は共通仕様を併記する。
+ * @param {string} format - 上映方式
+ * @param {object} fact - 映写設備の記録
+ * @returns {string} 表示・絞り込み・CSVに使う値
+ */
+function projectionLabel (format, fact) {
+  const { value } = fact
+  if (typeof value === 'string') {
+    if (value === 'IMAXデジタルシアター') return value + '（2K）'
+    if (value === 'IMAXレーザー' || value === 'IMAXレーザー／GTテクノロジー') return value + '（4K）'
+    if (value === 'Dolby Vision' && format === 'Dolby Cinema') return value + '（4Kレーザー）'
+    return value
+  }
+  checkKeys(value, ['resolution', 'lightSource'])
+  const { resolution, lightSource } = value
+  assert.ok(resolution || lightSource, '映像方式に解像度か光源を指定してください')
+  if (resolution !== undefined)assert.ok(['2K', '4K'].includes(resolution), '解像度が不正です')
+  if (lightSource !== undefined)assert.ok(['キセノン', 'レーザー', 'RGBレーザー'].includes(lightSource), '光源が不正です')
+  if (!resolution) return lightSource + '（解像度未確認）'
+  if (!lightSource) return resolution + '（光源未確認）'
+  return resolution + ' ' + lightSource
+}
+
+/**
+ * 固有方式の記録は従来どおり必須とし、他の方式では未調査と対象外を区別する。
+ * @param {object} screen - スクリーンデータ
+ * @returns {object|undefined} 表示名に変換した映像方式
+ */
+function projectionFact (screen) {
+  const { projection, format } = screen
+  if (projection === undefined) {
+    assert.ok(!['IMAX', 'Dolby Cinema', 'Dolby Vision+Atmos'].includes(format.value), '映像方式がありません')
+    return
+  }
+  assert.ok(projection && typeof projection === 'object', '映像方式が不正です')
+  return { ...projection, value: projectionLabel(format.value, projection) }
+}
+
+/**
  * 各項目を検証し、一覧の行と日付の記録に振り分ける。
  * @param {object} screen - スクリーンデータ
  * @param {object} row - 掲載行
@@ -188,12 +226,17 @@ function addEvidence (entry) {
  */
 function collectFacts (screen, row, meta, register) {
   const format = screen.format.value
+  const fields = { ...screen, ...screen.effects, projection: projectionFact(screen) }
   const stamps = {}
   const dates = []
   for (const [key, label] of Object.entries(labels)) {
-    const fact = effects.includes(key) ? screen.effects?.[key] : screen[key]
+    const fact = fields[key]
+    if (key === 'projection' && fact === undefined) {
+      row[label] = '未確認'
+      continue
+    }
     const index = headers.indexOf(label)
-    if (!isApplicable(key, format) || (key === 'notes' && (fact === undefined || fact === null))) {
+    if (!isApplicable(key, format) || (key === 'notes' && !fact)) {
       assert.ok(fact === undefined || (key === 'notes' && fact === null), `${format} に対象外の項目があります ${label}`)
       row[label] = fact === null ? '—' : '-'
       if (format === 'MX4D' && mxExcluded.has(key)) meta.citations[index] = screen.excludedSources.map(id => register(id))

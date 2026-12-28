@@ -69,6 +69,13 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "projection": {
+        "value": {"lightSource": "レーザー"},
+        "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "description": "全スクリーンへのレーザー映写機導入を確認しました。正面の解像度は未確認です。",
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式"
+      },
       "audio": {
         "value": "Dolby Atmos",
         "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],

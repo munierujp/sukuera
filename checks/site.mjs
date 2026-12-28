@@ -603,7 +603,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.match(await page.$eval(rows, row => row.textContent), /ADMIX/)
       assert.equal(await page.$eval(rows + ' td:first-child .theater', link => link.textContent), 'USシネマつくば')
       assert.equal(await page.$eval(rows + ' td:nth-child(2)', cell => cell.textContent), 'USシネマ')
-      await page.click(rows + ' td:nth-child(7) .proof')
+      await page.click(rows + ' td:nth-child(9) .proof')
       await page.waitForSelector('#proof-box[open] #proof-date time')
       await page.click('#proof-close')
       await page.click('#layout-switch [data-layout="cards"]')

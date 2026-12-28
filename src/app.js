@@ -876,7 +876,7 @@ export function mountComparison () {
   try { savedLayout = localStorage.getItem('screenx-layout') } catch {}
   if (!['table', 'cards'].includes(savedLayout))savedLayout = undefined
   /**
-   * リストの値やリンクを利用してカードを組み立てる。
+   * テーブルの値やリンクを利用してカードを組み立てる。
    * @param {object} r - 表示するスクリーンの行
    * @returns {globalThis.HTMLElement} 1スクリーンのカード
    */
@@ -884,7 +884,7 @@ export function mountComparison () {
     const card = document.createElement('article')
     // Reuse the table's links, status symbols, and source information.
     /**
-     * リストのリンクや出典ボタンをカードの項目に引き継ぐ。
+     * テーブルのリンクや出典ボタンをカードの項目に引き継ぐ。
      * @param {globalThis.HTMLElement} parent - 追加先
      * @param {number} i - 列番号
      * @param {string} label - 表示名
@@ -1015,7 +1015,7 @@ export function mountComparison () {
     if (paging.matches.length > paging.limit)observeEnd()
   }
   /**
-   * 画面幅とユーザーの選択からリストとカードを切り替える。
+   * 画面幅とユーザーの選択からテーブルとカードを切り替える。
    * @param {boolean} [isInitial] - 初回表示か
    */
   function applyLayout (isInitial = false) {
@@ -1252,7 +1252,7 @@ export function mountComparison () {
     if (r.card)r.card.querySelector('.compat').innerHTML = r.compatibility
   }
 
-  /** 選択した作品との相性を計算し、一覧とカードの順序を更新する。 */
+  /** 選択した作品との相性を計算し、テーブルとカードの順序を更新する。 */
   function updateCompatibility () {
     const f = Number(compareFilm.value)
     viewGrid.classList.toggle('show-film', !!f)

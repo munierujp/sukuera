@@ -57,7 +57,7 @@ async function checkPreview (page, selector) {
 /**
  * 実際に末尾までスクロールし、追加表示された分も含めて順序を取得する。
  * @param {import('puppeteer-core').Page} page - 一覧のページ
- * @param {string} layout - リストまたはカード
+ * @param {string} layout - テーブルまたはカード
  * @param {number} total - 表示されるスクリーン数
  * @returns {Promise<string[][]>} 劇場とスクリーンの組み合わせ
  */

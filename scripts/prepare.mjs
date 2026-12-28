@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { effectIcon } from './effect-icons.mjs'
 import { helpChapters } from './help.mjs'
 import { sharedNotices } from './licenses.mjs'
 import { helpIntroduction } from '../src/metadata.mjs'
@@ -44,7 +45,9 @@ const rows = entries.map(({ row, meta, stamps }) => {
 
 const front = source('front.html')
 const sides = source('sides.html')
-const help = source('help.html')
+const effectNames = comparisonEffects.map(name => effectLabels.get(name) ?? name)
+const help = source('help.html').replaceAll(/EFFECT_ICON\(([^)]+)\)/g, (_, name) =>
+  `<span class="help-effect">${effectIcon(name)}${escapeHtml(name)}</span>`)
 const articles = help.slice(help.indexOf('</nav>'))
 const values = {
   HELP_CHAPTERS: helpChapters(articles),
@@ -62,7 +65,8 @@ const values = {
   REPORT_CORRECTION_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform',
   HELP_INTRODUCTION: helpIntroduction.map(text => `<p>${escapeHtml(text)}</p>`).join('\n'),
   SEAT_OFFICIAL_ICON: seatIcon,
-  FXHEAD: comparisonEffects.map(name => `<th>${escapeHtml(effectLabels.get(name) ?? name)}</th>`).join(''),
+  EFFECT_ICONS: effectNames.map(name => effectIcon(name)).join(''),
+  FXHEAD: effectNames.map(name => `<th>${escapeHtml(name)}</th>`).join(''),
   PAGE_SIZE: pageSize,
   DEFERRED_ROWS: rows.slice(pageSize).join('\n'),
   ROWSHERE: rows.slice(0, pageSize).join('\n'),

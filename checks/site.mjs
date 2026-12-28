@@ -410,6 +410,12 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.goto(origin + '/help/', { waitUntil: 'networkidle2' })
       const tables = await page.$$eval('.help-effects tbody', items => items.map(table =>
         Array.from(table.rows, row => Array.from(row.cells, cell => cell.textContent))))
+      const icons = await page.$$eval('.help-effects tbody th', cells => cells.map(cell => {
+        const icon = cell.querySelector('.effect-icon[aria-hidden="true"]')
+        return [icon.dataset.effect, icon.querySelector('path').getAttribute('d')]
+      }))
+      assert.deepEqual(icons.map(([name]) => name), tables.flat().map(row => row[0]))
+      assert.equal(new Set(icons.map(([, path]) => path)).size, 16)
       const summary = await page.$eval('.coverage-summary', el => el.textContent)
       assert.match(summary, /最終確認日/)
       const screens = await page.$$eval('.coverage dd', items => items.reduce((total, item) => total + Number(item.textContent), 0))
@@ -419,6 +425,9 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.ok(!await page.$eval('header', (header, text) => header.textContent.includes(text), count))
       assert.ok(summary.includes(count))
       assert.ok(count.endsWith('・' + screens + 'スクリーン'))
+      const filters = await page.$$eval('#fx-filters .effect-icon', items => items.map(icon =>
+        [icon.dataset.effect, icon.querySelector('path').getAttribute('d')]))
+      assert.deepEqual(filters, icons.slice(0, 12), '一覧とヘルプに同じ演出アイコンを表示')
       await page.evaluate(checkList, tables)
     })
 

@@ -1,4 +1,3 @@
-import { effectIcon } from './effect-icons.js'
 import { addRatioOptions, enableBackdropClose, drawRatios, ratioPercent, unusedArea } from './shared.js'
 
 const norm = x => x.normalize('NFKC').replaceAll('✅', '対応').replaceAll('❌', '非対応').toLowerCase().trim()
@@ -171,6 +170,8 @@ export function mountComparison () {
     definitions[i] = [effects[headers[i]], effectDefinitions, '演出の有無や強さは作品や設備の稼働状況によって異なります。']
   }
   const icons = $('list-icons').content
+  const effectIcons = new Map(Array.from(icons.querySelectorAll('.effect-icon'), icon => [icon.dataset.effect, icon]))
+  const effectIcon = name => effectIcons.get(name).cloneNode(true)
   const hintIcon = icons.querySelector('.hint-icon')
   /**
    * 列の用語説明を開くボタンを作る。

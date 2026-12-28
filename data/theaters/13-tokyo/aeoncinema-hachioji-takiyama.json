@@ -6,6 +6,7 @@
   "url": "https://www.aeoncinema.com/hachiojitakiyama/",
   "eiga": "https://eiga.com/theater/13/130810/3335/",
   "sources": {
+    "IMAXの公式座席図": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1100/09.gif",
     "施設案内・座席数": "https://www.aeoncinema.com/hachiojitakiyama/facility/",
     "映像方式・音響": "https://www.aeoncinema.com/facility/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8"
@@ -14,9 +15,10 @@
     {
       "name": {
         "value": "IMAX",
-        "sources": ["施設案内・座席数"],
-        "checkedAt": "2026-12-25",
-        "method": "劇場公式"
+        "sources": ["施設案内・座席数", "IMAXの公式座席図"],
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式",
+        "description": "公式の室名は「IMAXレーザー」です。施設案内で番号のないこの室の座席図は「09.gif」で、他の室の番号と照らすと9番に相当します。"
       },
       "format": {
         "value": "IMAX",

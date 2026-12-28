@@ -7,6 +7,7 @@ import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
 import { sharedNotices } from '../scripts/licenses.mjs'
 import { checkList } from './list.js'
+import { checkCombinedFilters } from './filters.mjs'
 import { checkHiddenFilters, checkResults, checkTypography, selectOnly } from './results.mjs'
 import { PUBLIC_BASE, shareImage, description as siteDescription, helpIntroduction } from '../src/metadata.mjs'
 
@@ -575,6 +576,15 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         [icon.dataset.effect, icon.querySelector('path').getAttribute('d')]))
       assert.deepEqual(filters, icons.slice(0, 12), '一覧とヘルプに同じ演出アイコンを表示')
       await page.evaluate(checkList, tables)
+    })
+
+    await t.test(width + 'pxで複数条件と比率の一括選択、並べ替え、開いた画面のアクセシビリティを確認する', async context => {
+      const session = await browser.createBrowserContext()
+      context.after(() => session.close())
+      const page = await session.newPage()
+      await page.setViewport({ width, height: 820, hasTouch: width === 390 })
+      await page.goto(origin, { waitUntil: 'networkidle2' })
+      await checkCombinedFilters(page)
     })
 
     await t.test(width + 'pxでテーブル・カードの非表示の絞り込み条件を個別・一括解除する', async context => {

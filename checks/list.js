@@ -85,11 +85,36 @@ export function checkList (tables) {
     get('#proof-close').click()
   }
 
+  const checkEffectStatus = root => {
+    const proof = (theater, name) => get(root + ' .proof[aria-label^="' + theater + '"][aria-label*="）' + name + 'の"]')
+    for (const [theater, name, raw, reason] of [
+      ['シネプレックス旭川', '足元への刺激', '共通', '上映方式や系列'],
+      ['USシネマつくば', '熱風', '休止情報', '再開'],
+    ]) {
+      const button = proof(theater, name)
+      const value = button.closest('.fact').querySelector('.cell-value')
+      check(value.textContent === '未確認' && button.classList.contains('needs-info'), name + 'を未確認として表示')
+      check(document.getElementById(value.dataset.brief).textContent.includes('未確認'), name + 'のヒント')
+      button.click()
+      check(get('#proofTitle').textContent === name + '\u{3000}未確認' && get('#proofContext').textContent.includes(reason), name + 'の未確認の理由')
+      check(get('#proofLinks a') && get('#proof-date time'), name + 'の出典と日付')
+      check(get('#proof-information') && get('#proof-correction'), '情報提供と訂正の両方を表示')
+      check(new URL(get('#proof-correction').href).searchParams.get('entry.192872499') === raw, '訂正前の調査値を保持')
+      get('#proof-close').click()
+    }
+    for (const [theater, status] of [['シネプレックス旭川', '対応'], ['USシネマつくば', '非対応'], ['ムービーオンやまがた', '非対応']]) {
+      const value = proof(theater, '嵐').closest('.fact').querySelector('.cell-value')
+      check(value.querySelector('.symbol').getAttribute('aria-label') === status, theater + 'の嵐の読み上げ')
+      check(document.getElementById(value.dataset.brief).textContent.startsWith('嵐\u{3000}' + status + '。'), theater + 'の嵐のヒント')
+    }
+  }
+
   const checkEffectNames = columns => {
     const row = get('tbody tr')
     for (const [effect, expected] of [['水', 'ミスト・ウォーターブラスト'], ['足元への刺激', 'レッグティックラー・レッグティクラー'], ['熱風', '熱風・該当なし']]) {
       const index = columns.indexOf(effect)
       get('thead tr').cells[index].querySelector('.hint-key').click()
+      check(Array.from(document.querySelectorAll('#explain dt'), el => el.textContent).join(' ') === '✅ 対応 ❌ 非対応 未確認', '用語説明の3区分')
       check(effectNames('#glossary') === expected, effect + 'の説明に方式別の呼び名を表示')
       get('#glossary form button').click()
       row.cells[index].querySelector('.proof').click()
@@ -257,12 +282,7 @@ export function checkList (tables) {
   check(hasColumn('熱風') && hasColumn('背中への刺激'), '4D演出の列')
   checkEffectNames(columns)
   checkEffectSources(get('tbody tr').cells[columns.indexOf('雨')].querySelector('.proof'))
-  const partial = Array.from(document.querySelectorAll('tbody .proof.needs-info')).find(button => button.closest('td').textContent.includes('共通'))
-  check(partial, '共通演出の出典を確認')
-  partial.click()
-  check(get('#proof-information') && get('#proof-correction'), '一部確認済みの項目は情報提供と訂正の両方を表示')
-  check(new URL(get('#proof-correction').href).searchParams.get('entry.192872499') === '共通', '共通演出の訂正前の値')
-  get('#proof-close').click()
+  checkEffectStatus('tbody')
   const [comparison] = tables
   const [comparisonNames, commonNames] = tables.map(table => table.map(row => row[0]).join(' '))
   check(comparisonNames === effects, 'ヘルプの比較表と一覧の演出名が一致')
@@ -275,6 +295,7 @@ export function checkList (tables) {
   check(document.querySelectorAll('thead .seat-term br').length === 3, '座席演出の見出しは2行で表示')
   layout('cards')
   checkEffectSources(get('#cards .effects-grid .proof'))
+  checkEffectStatus('#cards')
   const seatTerms = Array.from(get('#cards .effects-grid').querySelectorAll('.seat-term'), term => term.textContent)
   check(seatTerms.join(' ') === '耳・首元への風 足元への刺激 背中への刺激', 'カードでも部位と刺激の種類を表示')
   layout('table')

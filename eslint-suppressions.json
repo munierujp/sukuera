@@ -1,7 +1,7 @@
 {
   "src/app.js": {
     "sonarjs/cognitive-complexity": {
-      "count": 5
+      "count": 4
     },
     "unicorn/prefer-observer-apis": {
       "count": 3

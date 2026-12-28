@@ -1,6 +1,6 @@
 import { addRatioOptions, enableBackdropClose, drawRatios, ratioPercent, unusedArea } from './shared.js'
 
-const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim()
+const norm = x => x.normalize('NFKC').replaceAll('✅', '対応').replaceAll('❌', '非対応').toLowerCase().trim()
 const hasSides = format => format === 'ScreenX' || format === 'ULTRA 4DX'
 const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format)
 
@@ -142,9 +142,20 @@ export function mountComparison () {
     香り: '場面に合わせて香りを放ちます。',
     バブル: '客席にシャボン玉を飛ばします。'
   }
-  const meanings = { あり: '対応', なし: '非対応', 未確認: 'この館での対応は未確認です。', 休止情報: '休止の報告があり、再開を確認できていません。', 共通: '方式または系列の案内に掲載されていますが、館別の対応は未確認です。' }
+  const effectStatuses = { あり: '対応', なし: '非対応', 未確認: '未確認', 共通: '未確認', 休止情報: '未確認' }
+  const effectSymbols = { 対応: '✅', 非対応: '❌' }
+  const effectReasons = {
+    共通: '上映方式や系列の案内には記載がありますが、この劇場での対応は確認できていません。',
+    休止情報: '過去に休止の報告があり、その後の再開を確認できていません。',
+    未確認: 'この劇場での対応は確認できていません。',
+  }
+  const effectDefinitions = [
+    ['✅ 対応', 'この劇場にある演出です。'],
+    ['❌ 非対応', '上映方式自体にない演出も含みます。'],
+    ['未確認', 'この劇場での対応を確認できていません。出典アイコンから理由を確認できます。'],
+  ]
   for (let i = firstEffect; i < audioIndex; i++) {
-    definitions[i] = [effects[headers[i]], [['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。']
+    definitions[i] = [effects[headers[i]], effectDefinitions, '演出の有無や強さは作品や設備の稼働状況によって異なります。']
   }
   const icons = $('list-icons').content
   const hintIcon = icons.querySelector('.hint-icon')
@@ -213,7 +224,7 @@ export function mountComparison () {
    * @returns {string} 読み上げとヒントに使う説明
    */
   function brief (i, v) {
-    if (isEffect(i)) return headers[i] + '\u{3000}' + (['あり', 'なし'].includes(v) ? meanings[v] + '。' : meanings[v] || v) + ' ' + effects[headers[i]]
+    if (isEffect(i)) return headers[i] + '\u{3000}' + v + '。' + effects[headers[i]]
     if (v === '未確認') return headers[i] + 'は未確認です。情報アイコンから調査内容の確認や情報提供ができます。'
     if (i === audioIndex && v === 'SAION -SR EDITION-') return '109シネマズプレミアム新宿の音響システムです。'
     const def = definitions[i][1].find(([label]) => label === v || label.split('・').includes(v))
@@ -288,17 +299,6 @@ export function mountComparison () {
   }
   addHeaderHints()
 
-  /**
-   * 4D演出の対応状況を記号に変換する。
-   * @param {number} i - 列番号
-   * @param {string} v - 候補の値
-   * @returns {string} 表示する記号または元の値
-   */
-  function effectLabel (i, v) {
-    if (!isEffect(i)) return v
-    if (v === 'あり') return '✅'
-    return v === 'なし' ? '❌' : v
-  }
   // 県旗や土地をイメージした配色。値は色相と背景の濃さの補正値。
   const prefColors = new Map([
     ['北海道', [195, 2]], // 雪と氷
@@ -354,14 +354,14 @@ export function mountComparison () {
     const key = value
     let style
     if (i === sideTypeIndex) style = ({ 新型: 'positive', 旧型: 'negative', 未確認: 'neutral' })[key]
-    else if (isEffect(i)) style = ({ 共通: 'neutral', あり: 'positive', なし: 'negative', 休止情報: 'caution', 終了報告: 'negative', 未確認: 'neutral' })[key]
+    else if (isEffect(i)) style = ({ 対応: 'positive', 非対応: 'negative', 未確認: 'neutral' })[key]
     if (i === videoIndex && value.includes('／GT')) {
       const label = document.createElement('span')
       label.style.textWrap = 'balance'; label.append('IMAXレーザー／', document.createElement('wbr'), 'GTテクノロジー')
       return label
     }
     if (!style) return document.createTextNode(value)
-    const tag = document.createElement('i'); tag.className = 'status ' + style; tag.textContent = effectLabel(i, value)
+    const tag = document.createElement('i'); tag.className = 'status ' + style; tag.textContent = isEffect(i) ? effectSymbols[value] ?? value : value
     if (tag.textContent !== value) {
       tag.classList.add('symbol'); tag.title = value; tag.setAttribute('role', 'img'); tag.setAttribute('aria-label', value)
     }
@@ -375,10 +375,17 @@ export function mountComparison () {
     const dataCells = Array.from(el.cells)
     const cells = dataCells.map((cell, i) => i === 3 ? cell.querySelector('.room-name').textContent : cell.dataset.value ?? cell.textContent)
     for (const [i] of effectColumns) {
-      if (cells[i] !== '-' || !isExcludedByFormat(cells[4], i)) continue
-      cells[i] = 'なし'
-      el.cells[i].classList.remove('na')
-      el.cells[i].dataset.excluded = ''
+      const cell = dataCells[i]
+      if (cells[i] === '-') {
+        if (!isExcludedByFormat(cells[formatIndex], i)) continue
+        cell.classList.remove('na')
+        cell.dataset.excluded = ''
+        cells[i] = '非対応'
+      } else {
+        // 調査区分は出典と訂正フォームに残し、表示と絞り込みには同じ3区分を使う。
+        cell.dataset.evidence = cells[i]
+        cells[i] = effectStatuses[cells[i]]
+      }
     }
     const format = cells[formatIndex]
     if (!formatBadges.has(format))formatBadges.set(format, el.cells[formatIndex].querySelector('strong'))
@@ -414,9 +421,9 @@ export function mountComparison () {
    * 出典からは報告先を選び直さず、該当するフォームを直接開く。
    * @param {string[]} cells - スクリーンの掲載情報
    * @param {number} index - 列番号
+   * @param {string} value - 訂正前の調査値
    */
-  function showProofReports (cells, index) {
-    const value = cells[index]
+  function showProofReports (cells, index, value) {
     let current = value
     if (index === 5)current += '席'
     if (index === 7 && value.includes('×'))current += ' m'
@@ -440,7 +447,7 @@ export function mountComparison () {
       link.setAttribute('aria-label', label + '（Googleフォームを新しいタブで開く）')
       links.append(link)
     }
-    if (value === '未確認' || isIncomplete(index, value))add('information', '情報提供')
+    if (cells[index] === '未確認' || isIncomplete(index, cells[index]))add('information', '情報提供')
     if (value !== '未確認')add('correction', '誤りを報告')
   }
   $('proof-close').addEventListener('click', () => proof.close())
@@ -721,8 +728,9 @@ export function mountComparison () {
     if (!data) return
     for (const effect of JSON.parse(data)) {
       const section = part(list, 'section')
-      part(section, 'h3', '', effect.label + '\u{3000}' + effect.value)
-      if (effect.description) part(section, 'p', '', effect.description)
+      part(section, 'h3', '', effect.label + '\u{3000}' + effectStatuses[effect.value])
+      const detail = effect.description || effectReasons[effect.value]
+      if (detail) part(section, 'p', '', detail)
       showFieldDate(part(section, 'p', 'field-date'), effect.stamp)
       part(section, 'div', 'refs').append(...effect.citations.map(index => sourceLink(refs[index])))
     }
@@ -737,8 +745,9 @@ export function mountComparison () {
     const v = r.cells[i]; const col = i === 5 ? '座席数' : headers[i]
     const room = r.cells[3]; const place = r.cells[venueIndex] + ' ／ ' + (/^\d+$/.test(room) ? 'スクリーン' + room : room)
     const cell = r.dataCells[i]
-    const isMissing = v === '未確認'
-    showProofReports(r.cells, i)
+    const evidence = cell.dataset.evidence ?? v
+    const isMissing = evidence === '未確認'
+    showProofReports(r.cells, i, evidence)
     $('proofPlace').textContent = place
     $('proofTitle').textContent = col + '\u{3000}' + v + (i === 7 && v.includes('×') ? ' m' : '')
     if (Object.hasOwn(cell.dataset, 'excluded')) $('proof-date').textContent = '上映方式による判定'
@@ -763,15 +772,13 @@ export function mountComparison () {
     }
     if (i === 6 && !isMissing && isDolby(r.cells[4]))context += r.cells[7] === '未確認' ? '劇場別の比較記事に基づく分類です。' : '。公式の寸法から比率を計算しています。'
     if (i === audioIndex)context = '設備の対応状況です。実際の音響は作品や上映回によって異なります。'
-    if (isEffect(i))context = v === '共通' ? '方式または系列の共通案内に記載があります。この館での対応は未確認です。' : '実際の演出は作品や設備の状態によって変わります。'
-    if (Object.hasOwn(cell.dataset, 'excluded'))context = 'MX4Dの演出一覧に「' + headers[i] + '」は含まれていないため、この表では「なし」としています。'
-    else if (isSeatEffect(i)) {
+    if (Object.hasOwn(cell.dataset, 'excluded'))context = 'MX4Dの演出一覧に「' + headers[i] + '」がないため、非対応としています。'
+    else if (isEffect(i)) {
       const seat = seatEffects[headers[i]]
-      const desc = r.cells[4] === 'MX4D' ? seat.mx : seat.cj
-      const stateText = ({ なし: 'この館では非対応との報告があります。', 未確認: 'この館の対応を確認できませんでした。', 共通: meanings['共通'] })[v] ?? 'この館での対応を示す資料があります。実際の演出は作品や上映回によって異なります。'
-      context = desc + ' ' + stateText
-    } else if (r.cells[4] === 'MX4D' && isEffect(i))context = effects[headers[i]] + ' 実際に使われる演出は作品や設備の状態で変わります。'
-    else if (v === '未確認')context = 'この項目は確認できていません。以下はスクリーン全体の参考資料です。'
+      const detail = seat?.[r.cells[4] === 'MX4D' ? 'mx' : 'cj'] ?? effects[headers[i]]
+      const reason = effectReasons[evidence] ?? (v === '非対応' ? 'この劇場では非対応です。' : '実際の演出は作品や設備の状態によって変わります。')
+      context = detail + ' ' + reason
+    } else if (v === '未確認')context = 'この項目は確認できていません。以下はスクリーン全体の参考資料です。'
     const conflict = JSON.parse(r.el.dataset.conflicts || '[]').includes(i)
     if (conflict)context = '資料によって判定が分かれています。'
     if (i === 4 && r.cells[4] === visionFormat)context = 'Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。'
@@ -792,7 +799,7 @@ export function mountComparison () {
     if (conflict) heading = '記載が異なる資料'
     else if (isMissing && (isSurvey || chosen.length > 0)) heading = '調査した資料'
     else if (chosen.length === 0) heading = 'スクリーンの参考資料'
-    else if (v === '共通') heading = '方式・系列の共通案内'
+    else if (evidence === '共通') heading = '方式・系列の共通案内'
     $('proofHeading').textContent = heading
     $('proofLinks').replaceChildren(...(chosen.length > 0 ? chosen : official).map(value => sourceLink(value)))
     showShape(i === sideTypeIndex ? r.el.dataset.shape : undefined, refs)
@@ -801,7 +808,7 @@ export function mountComparison () {
     $('moreLinks').replaceChildren(...rest.map(value => sourceLink(value)))
     proof.showModal(); proof.scrollTop = 0
   }
-  const requestStatuses = new Set(['未確認', '共通', '休止情報', 'デジタル（詳細不明）'])
+  const requestStatuses = new Set(['未確認', 'デジタル（詳細不明）'])
   /**
    * 追加情報を募る項目か判定する。
    * @param {number} index - 列番号
@@ -1352,7 +1359,7 @@ export function mountComparison () {
       }
     }
     const keyword = norm(find.value)
-    const matches = panelOptions.filter(value => norm(value).includes(keyword))
+    const matches = panelOptions.filter(value => keyword === '対応' && isEffect(current) ? value === keyword : norm(value).includes(keyword))
     $('only').hidden = !keyword
     $('only').disabled = matches.length === 0
     for (const v of matches) {
@@ -1365,7 +1372,14 @@ export function mountComparison () {
         else panelSelection.delete(v)
         reflectSelection()
       })
-      num.textContent = (counts.get(v)?.size || 0) + 'スクリーン'; l.append(box, statusLabel(current, v), num)
+      num.textContent = (counts.get(v)?.size || 0) + 'スクリーン'
+      const label = statusLabel(current, v)
+      l.append(box, label)
+      if (isEffect(current) && Object.hasOwn(effectSymbols, v)) {
+        label.setAttribute('aria-hidden', 'true')
+        l.append(v)
+      }
+      l.append(num)
       if (current === 6 && ratioNote(v)) { const desc = document.createElement('small'); desc.textContent = ratioNote(v); l.append(desc) }
       list.append(l)
     }
@@ -1460,8 +1474,7 @@ export function mountComparison () {
     for (const [i, name] of fields) {
       const values = new Set(rows.flatMap(r => choices(r, i)))
       const hasUnknown = values.delete('未確認')
-      if (isEffect(i) && values.delete('-'))values.add('-')
-      const opts = [...values]
+      const opts = isEffect(i) ? Object.keys(effectSymbols).filter(v => values.has(v)) : [...values]
       if (i === venueIndex || i === groupIndex)opts.sort((a, b) => a.localeCompare(b, 'ja'))
       if (i === videoIndex) {
         const order = definitions[videoIndex][1].map(([label]) => label).concat('-')

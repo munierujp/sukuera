@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import nodePath from 'node:path'
 import test from 'node:test'
 import { loadTheaters, screenRecord, headers } from '../src/theaters.mjs'
-import { packageNotices, sharedNotices } from '../scripts/licenses.mjs'
-import { build } from '../build.mjs'
+import { packageNotices } from '../scripts/licenses.mjs'
+import { projectionStats } from '../src/app.js'
+import { exportCsv } from '../scripts/export.mjs'
 import { description, shortDescription } from '../src/metadata.mjs'
 import { encodeCsv, host, parseCsv } from '../src/data.mjs'
 import { escapeHtml, inlineJson, renderRow } from '../src/render.mjs'
@@ -108,35 +109,25 @@ test('パッケージと README の説明がサイトの短文・長文と一致
   assert.ok(readme.includes(description))
 })
 
-test('単体 HTML と CSV を劇場データと照合する', t => {
+test('CSVのみを出力し、全件を劇場データと照合する', t => {
   const dir = mkdtempSync(nodePath.join(tmpdir(), 'sukuera-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
-  build(dir)
+  exportCsv(dir)
+  assert.deepEqual(new Set(readdirSync(dir)), new Set(['dates.csv', 'screens.csv']))
   const read = name => readFileSync(nodePath.join(dir, name))
-  const preview = read('screenx.html').toString()
-  const license = readFileSync(nodePath.join(import.meta.dirname, '../LICENSE'), 'utf8').trim()
-  const notices = preview.match(/<!--\n(スクエラ\n\n[\s\S]*?)-->/)?.[1]
-  assert.ok(notices?.includes(license))
-  assert.ok(notices.includes(sharedNotices))
-  for (const host of ['eiga.com', 'cinefav.com', 'about.x.com', 'brand.github.com']) {
-    assert.ok(notices.includes('https://' + host + '/'), host)
-  }
-  assert.ok(notices.includes('Simple Icons v13'))
-  assert.ok(!preview.includes('/comparison/LICENSE.txt'))
-  assert.ok(preview.includes('id="help-top"'))
-  assert.match(preview, /<title>スクエラ<\/title>/)
-  assert.match(preview, /<meta property="og:title" content="スクエラ">/)
-  assert.match(preview, /<meta name="twitter:title" content="スクエラ">/)
-  assert.match(preview, /<meta property="og:site_name" content="スクエラ">/)
   const entries = loadTheaters(nodePath.join(import.meta.dirname, '../data/theaters'))
   const screens = parseCsv(read('screens.csv').toString())
   assert.deepEqual(screens, entries.map(item => item.row))
   assert.deepEqual(parseCsv(read('dates.csv').toString()), entries.flatMap(item => item.dates))
-  assert.equal(preview.match(/<tr data-refs=/g).length, screens.length)
-  assert.match(preview, /href="data:image\/x-icon;base64,/)
 })
 
 test('ライセンス一覧や許諾文が欠けていると生成を中止する', () => {
   assert.throws(() => packageNotices([]), /一覧が空/)
   assert.throws(() => packageNotices([{ name: 'example', version: '1.0.0', text: ' ' }]), /example@1\.0\.0/)
+})
+
+test('正面の比率が複数あるとき、各比率の相性と見え方ボタンを表示する', () => {
+  const html = projectionStats([1.85, 2.39], 1.85)
+  assert.deepEqual(Array.from(html.matchAll(/class="compat-value">([^<]+)/g), match => match[1]), ['100%', '77.4%'])
+  assert.deepEqual(Array.from(html.matchAll(/value="([\d.]+)"/g), match => match[1]), ['1.85', '2.39'])
 })

@@ -37,7 +37,7 @@ Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映�
 
 ## 開発・参加方法
 
-- [開発ガイド](docs/development.md) — ローカルでの起動、ビルド、テスト、公開
+- [開発ガイド](docs/development.md) — ローカルでの起動、ビルド、CSV 出力、テスト、公開
 - [劇場データの編集方法](data/README.md) · [都道府県別の劇場ファイル](data/theaters)
 - [プルリクエストの手順](CONTRIBUTING.md)
 
@@ -45,6 +45,6 @@ Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映�
 
 [MIT License](LICENSE)
 
-第三者の著作物、商標等に関する権利は、それぞれの権利者に帰属します。公開サイトでは `comparison/LICENSE.txt` に表記を収録し、HTML コメントに参照先を記載しています。単体 HTML では HTML コメントに該当するライセンスの本文を収録しています。
+第三者の著作物、商標等に関する権利は、それぞれの権利者に帰属します。公開サイトでは `comparison/LICENSE.txt` に表記を収録し、HTML コメントに参照先を記載しています。
 
 映画.comとシネファボのファビコン、XとGitHubのロゴは、リンク先を示すために使用しています。スクエラの MIT ライセンスはこれらのアイコンの利用を許諾するものではありません。素材を再利用するときは [映画.comの利用規約](https://eiga.com/info/kiyaku/)、[シネファボの利用規約](https://cinefav.com/terms)、[Xのブランドガイド](https://about.x.com/en/who-we-are/brand-toolkit)、[GitHubのロゴガイド](https://brand.github.com/foundations/logo) を確認してください。

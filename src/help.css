@@ -1,9 +1,7 @@
-/* 独立ページと単体版のダイアログで同じ本文を使う。 */
 #help{max-width:1024px;margin:24px auto}
 #help>h2{font-size:24px;margin:0 0 18px}
 .help-layout{--ink:#16588e;--tint:#edf4fa;--muted:var(--secondary-ink);overflow-wrap:anywhere;line-height:1.8;font-size:15px}
 :root[data-theme="dark"] .help-layout{--ink:#9bcaff;--tint:#233342;--muted:#ccc;--divider:#454545}
-#guide .help-layout{padding:12px 16px}
 .help-layout a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .help-layout :is(h3,h4,h5){line-height:1.5;margin:0;font-weight:700}
 .help-toc{background:var(--tint);padding:14px 18px;border-radius:12px}

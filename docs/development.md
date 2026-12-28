@@ -11,9 +11,9 @@ npm ci
 npm run dev
 ```
 
-ターミナルに表示された URL を開きます。一覧は `/`、見え方シミュレーターは `/simulator/`、ヘルプは `/help/` です。ヘッダーの「？」からヘルプを開けます。シミュレーターやヘルプから一覧に戻ると、絞り込み条件が維持されます。単体 HTML では同じページで比較できます。
+ターミナルに表示された URL を開きます。一覧は `/`、見え方シミュレーターは `/simulator/`、ヘルプは `/help/` です。ヘッダーの「？」からヘルプを開けます。シミュレーターやヘルプから一覧に戻ると、絞り込み条件が維持されます。
 
-開発サーバーの起動時に [scripts/prepare.mjs](../scripts/prepare.mjs) が劇場データ、比較画面の HTML、CSS、JavaScript と画像を準備します。`src/`、`data/` や `assets/` を変更したときは開発サーバーを再起動してください。`generated/` と `public/comparison/` は自動生成されます。
+開発サーバーの起動時に [scripts/prepare.mjs](../scripts/prepare.mjs) が劇場データから各ページの HTML を生成し、画像とライセンス表記を準備します。HTML テンプレート、劇場データや画像を変更したときは開発サーバーを再起動してください。`generated/` と `public/comparison/` は自動生成されます。
 
 ## ビルドと配布
 
@@ -27,11 +27,10 @@ npm run preview
 | 生成物 | 用途 |
 | --- | --- |
 | `.output/public/` | Nuxt が静的生成した公開用ファイル一式 |
-| `build/screenx.html` | ブラウザーで直接開ける単体 HTML |
 | `build/screens.csv` | 一覧を表計算ソフトで開くための CSV |
 | `build/dates.csv` | 項目ごとの掲載内容・確認日・調査日の CSV |
 
-公開用ファイルだけなら `npm run generate`、単体 HTML と CSV だけなら `npm run export` を使います。後者は Node.js の標準モジュールだけで動き、`node build.mjs` でも実行できます。
+`npm run build` は `npm run generate` と同じく、公開サイトだけを生成します。CSV が必要なときは `npm run export` を実行してください。Node.js の標準モジュールだけで動作し、サイトのビルドは不要です。
 
 ### GitHub Pages への公開
 
@@ -39,7 +38,7 @@ npm run preview
 
 1. `npm ci` と `npm run generate` を実行します。
 2. `node --test checks/site.mjs` で生成したサイトをスマホ幅と PC 幅で検査します。
-3. 検査が通ったら `.output/public/` だけを GitHub Pages に配信します。ソースや CSV、単体 HTML を含む `build/` は配信対象外です。
+3. 検査が通ったら `.output/public/` だけを GitHub Pages に配信します。CSV の出力先 `build/` は配信対象外です。
 
 Settings → Pages では GitHub Actions を選び、独自ドメイン `sukuera.munieru.app` と Enforce HTTPS を維持します。公開ジョブはリポジトリIDとブランチで制限しています。再公開する場合は Actions → GitHub Pages に公開 → Run workflow で `main` を選択します。
 
@@ -49,13 +48,13 @@ Settings → Pages では GitHub Actions を選び、独自ドメイン `sukuera
 
 1. リリース前に `npm version <バージョン> --no-git-tag-version` を実行します。たとえば `npm version 0.6.0 --no-git-tag-version` で、コミットやタグを作らずに `package.json` と `package-lock.json` を更新できます。
 2. 両ファイルの変更を同じ PR に含めてマージし、リリース対象の `main` のコミットで CI と公開が成功したことを確認します。
-3. そのコミットのバージョンに `v` を付けた文字列（例 `v0.6.0`）をタグ名とリリースタイトルに使います。同じコミットから生成した `build/screenx.html` だけを添付します。
+3. そのコミットのバージョンに `v` を付けた文字列（例 `v0.6.0`）をタグ名とリリースタイトルに使います。生成物は添付しません。公開サイトは GitHub Pages で配信します。
 
 ## テスト
 
-`npm test` で劇場データ、出典リンク、CSV、単体 HTML の検査を実行します。
+`npm test` で劇場データ、出典リンク、CSV、相性表示の検査を実行します。
 
-`npm run test:e2e` はビルド後、Nuxt の静的サイトと単体 HTML を Chrome で開き、スマホ幅と PC 幅で候補検索と絞り込み、カード表示、出典、ヘルプ、テーマと見え方シミュレーターを検査します。Chrome または Chromium の実行ファイルは環境変数 `CHROME_BIN` で指定できます。
+`npm run test:e2e` はビルド後、Nuxt の静的サイトを Chrome で開き、スマホ幅と PC 幅で候補検索と絞り込み、カード表示、4D 演出、出典、掲載数、相性、ヘルプ、テーマと見え方シミュレーターを検査します。Chrome または Chromium の実行ファイルは環境変数 `CHROME_BIN` で指定できます。
 
 ## 開発用の検査
 
@@ -115,8 +114,8 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 ## 画面と公開設定
 
 - [app/](../app) にページと Vue コンポーネント、[nuxt.config.ts](../nuxt.config.ts) に静的生成と画面の共通設定があります。
-- ヘルプは[本文と図](../src/help.html)・[スタイル](../src/help.css)を共有し、公開サイトでは独立ページ、単体 HTML ではダイアログに表示します。
-- 比較機能は単体 HTML と [テンプレート](../src/template.html)、[スタイル](../src/style.css)、[操作処理](../src/app.js) を共有します。公開サイトの初期表示はリストが24件、カードが8件です。末尾に近づくと24件ずつ追加します。絞り込みは初めから全件が対象です。
+- ヘルプの[本文と図](../src/help.html)と[スタイル](../src/help.css)は `/help/` で確認できます。
+- [一覧のテンプレート](../src/template.html)と[操作処理](../src/app.js)、[シミュレーターのテンプレート](../src/ratios.html)、[比較図などの共通処理](../src/shared.js)、[スタイル](../src/style.css)は `src/` にあります。公開サイトの初期表示はリストが24件、カードが8件です。末尾に近づくと24件ずつ追加します。絞り込みは初めから全件が対象です。
 - [public/](../public) にファビコンと共有用画像があります。[画像の再生成手順](ogp.md)を参照してください。正規 URL と共有画像の URL は [src/metadata.mjs](../src/metadata.mjs) の `PUBLIC_BASE` を参照します。
 - `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧・見え方シミュレーター・ヘルプの正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
 
@@ -126,4 +125,4 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 ## ライセンス表記の更新
 
-公開用ビルドでは Vite がクライアントに含まれるパッケージのバージョンと許諾文を収集します。アイコンは別途 [scripts/licenses.mjs](../scripts/licenses.mjs) で補っています。Lucide の更新時は [収録した原文](https://github.com/lucide-icons/lucide/blob/d12716834ef2abe45c351e72f023ab69b6738fe2/LICENSE) と更新先を比較し、変更があれば [licenses/Lucide.txt](../licenses/Lucide.txt) と参照先を更新してください。素材を追加したときは単体 HTML にも含まれるか確認し、該当する表記を追加して `npm run test:e2e` を実行します。
+公開用ビルドでは Vite がクライアントに含まれるパッケージのバージョンと許諾文を収集します。アイコンは別途 [scripts/licenses.mjs](../scripts/licenses.mjs) で補っています。Lucide の更新時は [収録した原文](https://github.com/lucide-icons/lucide/blob/d12716834ef2abe45c351e72f023ab69b6738fe2/LICENSE) と更新先を比較し、変更があれば [licenses/Lucide.txt](../licenses/Lucide.txt) と参照先を更新してください。素材を追加したときは該当する表記を追加して `npm run test:e2e` を実行します。

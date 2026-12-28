@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { checkCompatibility } from './list.js'
 import { loadTheaters } from '../src/theaters.mjs'
 
 const entries = loadTheaters('data/theaters')
@@ -101,6 +102,7 @@ export async function checkResults (page) {
     await checkWithoutFilm(page, layout)
   }
 
+  await page.evaluate(checkCompatibility)
   const bestOption = '#screen-order option[value="best"]:not([hidden])'
   assert.deepEqual(await page.$$eval('#screen-order option', options => options.map(option => option.value)), ['default', 'many', 'few', 'best'])
   assert.ok(await page.$(bestOption + ':disabled'))

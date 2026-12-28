@@ -6,6 +6,7 @@ import { once } from 'node:events'
 import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
 import { sharedNotices } from '../scripts/licenses.mjs'
+import { checkList } from './list.js'
 import { checkResults, selectOnly } from './results.mjs'
 import { PUBLIC_BASE, shareImage, description as siteDescription, helpIntroduction } from '../src/metadata.mjs'
 
@@ -17,6 +18,10 @@ test('公開用ライセンスにクライアントの各バージョンと許�
   }
   const text = readFileSync('.output/public/comparison/LICENSE.txt', 'utf8')
   assert.ok(text.includes(sharedNotices))
+  for (const host of ['eiga.com', 'cinefav.com', 'about.x.com', 'brand.github.com']) {
+    assert.ok(text.includes('https://' + host + '/'), host)
+  }
+  assert.ok(text.includes('Simple Icons v13'))
   for (const name of ['nuxt', '@nuxt/ui', '@vue/runtime-dom', 'tailwindcss']) {
     const dir = 'node_modules/' + name + '/'
     const { version } = JSON.parse(readFileSync(dir + 'package.json', 'utf8'))
@@ -34,7 +39,9 @@ test('公開用ライセンスにクライアントの各バージョンと許�
   assert.doesNotMatch(text, /eslint@|markuplint@|puppeteer-core@/)
 })
 
-test('公開用マニフェストの起動先と各アイコンの寸法が一致する', () => {
+test('共有画像の寸法と公開用マニフェストの起動先・アイコンを確認する', () => {
+  const image = readFileSync('.output/public/' + shareImage)
+  assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630])
   const manifest = JSON.parse(readFileSync('.output/public/site.webmanifest', 'utf8'))
   assert.equal(manifest.name, 'スクエラ')
   assert.equal(manifest.short_name, manifest.name)
@@ -357,6 +364,26 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       }
     })
 
+    await t.test(width + 'pxで一覧の絞り込み・4D演出・出典とヘルプの掲載数を照合する', async context => {
+      const session = await browser.createBrowserContext()
+      context.after(() => session.close())
+      const page = await session.newPage()
+      await page.setViewport({ width, height: 820 })
+      await page.goto(origin + '/help/', { waitUntil: 'networkidle2' })
+      const tables = await page.$$eval('.help-effects tbody', items => items.map(table =>
+        Array.from(table.rows, row => Array.from(row.cells, cell => cell.textContent))))
+      const summary = await page.$eval('.coverage-summary', el => el.textContent)
+      assert.match(summary, /最終確認日/)
+      const screens = await page.$$eval('#coverage dd', items => items.reduce((total, item) => total + Number(item.textContent), 0))
+      await page.goto(origin, { waitUntil: 'networkidle2' })
+      await page.waitForSelector('#count', { visible: true })
+      const count = await page.$eval('#count', el => el.textContent)
+      assert.ok(!await page.$eval('header', (header, text) => header.textContent.includes(text), count))
+      assert.ok(summary.includes(count))
+      assert.ok(count.endsWith('・' + screens + 'スクリーン'))
+      await page.evaluate(checkList, tables)
+    })
+
     await t.test(width + 'pxで全件の追加表示・再検索・相性順をリストとカードで照合する', async context => {
       const session = await browser.createBrowserContext()
       context.after(() => session.close())
@@ -624,6 +651,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         items.map(item => globalThis.getComputedStyle(item).backgroundColor)), Array.from({ length: 4 }, () => 'rgb(226, 229, 234)'))
       await page.select('#screenRatio', String(16 / 9))
       assert.equal(await page.$eval('#sxFillText', el => el.textContent), '黒帯・カットなし')
+      assert.equal(await page.$eval('#fillResult', el => el.textContent), '黒帯・カットなし')
       assert.equal(await page.$eval('#fitResult', el => el.textContent), '黒帯・カットなし')
       await picker.uploadFile('README.md')
       await page.waitForFunction(() => document.getElementById('image-status').textContent.includes('読み込めません'))

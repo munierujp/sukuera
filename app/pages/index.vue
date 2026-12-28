@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mountComparison } from '../../generated/comparison.mjs'
+import { mountComparison } from '../../src/app.js'
 
 defineOptions({ name: 'ScreenList' })
 definePageMeta({
@@ -34,7 +34,7 @@ onActivated(() => {
 onBeforeUnmount(() => list?.dispose())
 </script>
 
-<!-- 劇場名やリンクを単体HTMLと同じ処理で検証・エスケープしたビルド時のHTMLだけを使用する。 -->
+<!-- 劇場名やリンクを検証・エスケープしたビルド時のHTMLだけを使用する。 -->
 <!-- eslint-disable vue/no-v-html -->
 <template>
   <div

@@ -1,37 +1,5 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!--SITE_METADATA-->
-<meta name="theme-color" content="#f8f8f8">
-<!--
-CODE_LICENSE
--->
-<style>
-SITE_CSS</style>
-<script>
-THEME_JS</script>
-<a class="skip-link" href="#grid">スクリーン一覧へスキップ</a>
-<header>
-<h1><img src="data:image/svg+xml;base64,BRAND_ICON" alt="" width="32" height="32">スクエラ</h1>
-<div class="header-actions">
-<button id="help-button" type="button" aria-label="ヘルプ" title="ヘルプ" aria-haspopup="dialog" aria-controls="guide">
-<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.25 9a2.8 2.8 0 1 1 4.32 2.34C12.45 12.08 12 12.46 12 13.8M12 17h.01"/></svg>
-</button>
-<div id="theme">
-<button type="button" id="theme-toggle" aria-label="表示テーマを変更" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"></button>
-<div id="theme-menu" role="menu" aria-label="表示テーマ" hidden>
-<button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>ライト</button>
-<button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.2A9 9 0 0 1 10.8 3.2a9 9 0 1 0 10 10Z"/></svg>ダーク</button>
-<button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>端末に合わせる</button>
-</div>
-</div></div></header>
-
 <main id="content" aria-label="スクリーン比較">
-<svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<image id="sxLandscape" href="data:image/jpeg;base64,STILLDATA" x="-300" y="0" width="600" height="200"/>
-<image id="user-film" y="0" height="200"/>
-<pattern id="cutStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-<rect width="16" height="16" fill="#bd390c" opacity=".23"/><rect width="2" height="16" fill="#ffb56f" opacity=".75"/></pattern>
-</defs></svg>
+DEFINITIONS
 <template id="list-icons">SOURCE_ICON REVIEW_ICON FILTER_ICON HINT_ICON</template>
 <dialog id="fit-dialog" aria-labelledby="fit-title" closedby="any">
 <header><h2 id="fit-title">作品との相性</h2><form method="dialog"><button>閉じる</button></form></header>
@@ -47,88 +15,6 @@ PREVIEW_SIDES
 <p class="fit-note">黒帯とカットの割合は正面スクリーンのみで計算しています。実際の上映方法は作品や劇場によって異なります。</p>
 </div>
 </dialog>
-<details id="ratios">
-<summary>見え方シミュレーター</summary>
-<div class="ratio-layout">
-<div class="ratio-controls">
-<label for="filmRatio">作品の比率<span id="film-source" hidden>画像に合わせて自動設定</span></label><select id="filmRatio" aria-describedby="film-help"></select>
-<button type="button" id="swap-ratios" aria-label="作品と正面スクリーンの比率を入れ替える" title="作品と正面スクリーンの比率を入れ替える">
-SWAP_ICON
-</button>
-<label for="screenRatio">正面スクリーンの比率</label><select id="screenRatio"></select>
-</div>
-<p id="film-help">
-<svg class="film-info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9h.01"/></svg>
-<span>作品の比率は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</span>
-</p>
-<div class="image-picker">
-<div id="film-images" role="group" aria-label="シミュレーターで使う画像">
-<button type="button" class="film-thumb" id="landscape-image" aria-pressed="true" aria-label="サンプル画像">
-<svg viewBox="-300 0 600 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sxLandscape"/></svg>
-</button>
-<button type="button" id="choose-image" title="画像を選ぶか、ここにドロップ" aria-describedby="image-help"><span aria-hidden="true">＋</span>画像を追加</button>
-</div>
-<input type="file" id="image-file" accept="image/*" multiple hidden>
-<p id="image-help">画像はこのブラウザに保存されます。外部には送信されません。</p>
-<p id="image-status" role="status"></p>
-<dialog id="remove-dialog" aria-labelledby="remove-title" aria-describedby="remove-name remove-help" closedby="any">
-<h2 id="remove-title">この画像を削除しますか？</h2>
-<div id="remove-preview" aria-hidden="true"></div>
-<p id="remove-name"></p>
-<p id="remove-help">端末の元のファイルは削除されません。</p>
-<form method="dialog">
-<button type="submit" value="cancel" autofocus>キャンセル</button>
-<button type="submit" value="delete" id="confirm-remove">削除する</button>
-</form>
-</dialog>
-</div>
-FRONT_FIGURES
-<div class="crop-controls" id="crop-controls" hidden>
-<span id="crop-help"></span>
-<button type="button" id="center-crop">リセット</button>
-</div>
-<section id="wings" aria-labelledby="wing-title">
-<h2 id="wing-title">ScreenX・ULTRA 4DXでの見え方</h2>
-<figure class="sx-original"><figcaption>元の映像</figcaption>
-<svg viewBox="-300 0 600 200" aria-hidden="true"><use href="#sxLandscape"/></svg>
-</figure>
-<p id="wing-help" hidden>薄いグレーの部分が左右のスクリーンです。</p>
-SIDE_FIGURES
-<div class="crop-controls" id="sx-crop-controls" hidden>
-<span id="sx-crop-help"></span>
-<button type="button" id="sx-center-crop">リセット</button>
-</div>
-<p>実際の見え方は作品や劇場によって異なります。</p>
-</section>
-<section id="screening-examples" aria-labelledby="examples-title">
-<h2 id="examples-title" tabindex="-1">実際の上映例</h2>
-<div>
-<h3>ビスタ（1.85:1）の作品</h3>
-<p><a href="https://www.imdb.com/title/tt29355505/technical/" target="_blank" rel="noopener noreferrer">『トイ・ストーリー５』</a>の上映案内によると、正面スクリーンがシネスコ（2.39:1）の109シネマズ名古屋では、正面と側面の映像の間に通常より広い隙間ができます。一方、作品と同じビスタ（1.85:1）の109シネマズ川崎では、隙間はできません。</p>
-<p class="example-sources"><span>出典（映画館の公式案内）</span>
-<a href="https://109cinemas.net/news/9796.html" target="_blank" rel="noopener noreferrer">109シネマズ（ScreenX・ULTRA 4DX）</a>
-<a href="https://www.tohotheater.jp/distributor/006/toy5-screenx.html" target="_blank" rel="noopener noreferrer">TOHOシネマズ（ScreenX）</a></p>
-</div>
-<div>
-<h3>16:9（約1.78:1）の作品</h3>
-<p><a href="https://www.imdb.com/title/tt38872297/technical/" target="_blank" rel="noopener noreferrer">『超かぐや姫！』</a>を鑑賞した@munieru_jpによると、グランドシネマサンシャイン池袋（シネスコ、2.39:1）では、正面映像の上下が切れ、左右に黒帯はなかったそうです。一方、作品の比率に近いビスタ（1.85:1）のT・ジョイ蘇我では、上下の見切れをほとんど感じなかったといいます。</p>
-<p class="example-sources"><span>出典（@munieru_jpのX投稿）</span>
-<a href="https://x.com/munieru_jp/status/2101322927887307236" target="_blank" rel="noopener noreferrer">グランドシネマサンシャイン池袋（ULTRA 4DX）</a>
-<a href="https://x.com/munieru_jp/status/2106264055778521192" target="_blank" rel="noopener noreferrer">T・ジョイ蘇我（ScreenX）</a></p>
-</div>
-<div>
-<h3>シーンによって上下の切り取り方が異なる例</h3>
-<p>映像の上下をカットして上映する場合、上下を均等に切って中央を映すとは限りません。シーンによって切り取り位置が変わることがあります。</p>
-<p>例えば、@spe_cpkは、シネスコの正面スクリーンで『超かぐや姫！』（16:9）のScreenX上映を鑑賞し、シーンごとの見え方を比較しています。ヤチヨが涙を流すシーンでは下側が多く切れ、瞳は画面に残るものの、顎の涙は見えなかったそうです。一方、シネマシティの青い自販機が映るシーンでは、上下ほぼ均等で、上側がわずかに多く切れているように見えたといいます。</p>
-<p class="example-sources"><span>出典（@spe_cpkのX投稿）</span>
-<a href="https://x.com/spe_cpk/status/2103168656402522502" target="_blank" rel="noopener noreferrer">ヤチヨの瞳と顎の涙</a>
-<a href="https://x.com/spe_cpk/status/2103174641430954007" target="_blank" rel="noopener noreferrer">シネマシティの青い自販機</a></p>
-</div>
-</section>
-</div>
-
-</details>
-
 <div id="views" role="group" aria-label="比較する上映方式">
 <button data-view="base" aria-pressed="true" class="active">すべて</button>
 <button data-view="sx" aria-pressed="false">ScreenX</button>
@@ -151,7 +37,7 @@ SIDE_FIGURES
 </div>
 <div id="quick-filters" hidden><div id="field-filters"></div><div id="fx-filters" hidden></div></div>
 <button id="unknown-ratio" hidden type="button" aria-controls="grid"></button>
-<div id="grid" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>劇場</th><th>グループ</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
+<div id="grid" data-page-size="PAGE_SIZE" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>劇場</th><th>グループ</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
 </main>
 <section id="panel" tabindex="-1" role="dialog" aria-labelledby="title" hidden>
 <h2 id="title">絞り込み</h2><div id="film-choices" hidden>
@@ -160,10 +46,6 @@ SIDE_FIGURES
 <div class="filter-search"><input type="search" id="find" placeholder="候補を検索" aria-label="候補を検索"><button type="button" id="only" hidden>検索結果のみ選択</button></div>
 <div class="bar"><button id="all">全選択</button><button id="clear">クリア</button><small id="selected"></small></div>
 <div id="list"></div><footer><span id="panel-count"></span><button type="button" id="remove-filter" hidden>絞り込み解除</button><button type="button" id="panel-close">閉じる</button></footer></section>
-<dialog id="guide" aria-labelledby="helpTitle" closedby="any">
-<form method="dialog"><h2 id="helpTitle">ヘルプ</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
-HELP_BODY
-</dialog>
 <dialog id="glossary" aria-labelledby="glossTitle" closedby="any">
 <form method="dialog"><h2 id="glossTitle">用語の説明</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
 <dl class="effect-names" aria-label="方式別の呼び名" hidden><dt>4DX・ULTRA 4DX</dt><dd></dd><dt>MX4D</dt><dd></dd></dl>
@@ -186,11 +68,4 @@ HELP_BODY
 <details id="proof-extra" hidden><summary>風・顔への風・座面への刺激・振動の出典</summary><div></div></details>
 <details id="proofMore"><summary>この劇場のその他の公式資料</summary><div class="refs" id="moreLinks"></div></details>
 </dialog>
-<script>
-APP_JS</script>
-<footer class="site-footer">
-<!-- Simple Icons v13 -->
-<nav aria-label="関連リンク"><a href="https://x.com/munieru_jp" target="_blank" rel="noopener noreferrer" title="X（@munieru_jp）" aria-label="X（@munieru_jp）（新しいタブで開く）"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-<a href="https://github.com/munierujp/sukuera" target="_blank" rel="noopener noreferrer" title="GitHub（スクエラ）" aria-label="GitHub（スクエラ）（新しいタブで開く）"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></nav>
-© ムニエル</footer>
-</html>
+<template id="deferred-rows"><table><tbody>DEFERRED_ROWS</tbody></table></template>

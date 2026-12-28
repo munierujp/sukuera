@@ -4,7 +4,6 @@ import nodePath from 'node:path'
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8').trim()
 
-// 単体HTMLは npm ci を実行していない環境でも生成できるようにする。
 export const sharedNotices = [
   'スクエラ',
   read('LICENSE'),

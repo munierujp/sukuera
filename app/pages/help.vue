@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PUBLIC_BASE, siteName } from '../../src/metadata.mjs'
 import help from '../../generated/help.html?raw'
-import { mountHelpToc } from '../../generated/shared.mjs'
+import { mountHelpToc } from '../../src/shared.js'
 
 definePageMeta({ path: '/help/' })
 onMounted(mountHelpToc)
@@ -33,7 +33,7 @@ function openSimulator(event: MouseEvent) {
     @click.left.exact="openSimulator"
   >
     <h2>ヘルプ</h2>
-    <!-- 単体版と共有するビルド時生成の本文のみ。 -->
+    <!-- ビルド時生成の本文のみ。 -->
     <!-- eslint-disable-next-line vue/no-v-html -->
     <div v-html="help" />
   </main>

@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { host } from './data.mjs'
-import { icons, PUBLIC_BASE, shareImage, siteName, tags } from './metadata.mjs'
 
 const mapIcon = readFileSync(new URL('map.svg', import.meta.url), 'utf8').trim()
 export const seatIcon = readFileSync(new URL('seat.svg', import.meta.url), 'utf8').trim()
@@ -115,34 +114,4 @@ export function renderRow (row, meta, stamps, headers) {
     return start + value + '</td>'
   })
   return `<tr ${data}>${cells.join('')}</tr>`
-}
-
-/**
- * 単体HTMLにアイコンと共有用のメタデータを埋め込む。
- * @param {string} page - データを埋め込んだHTML
- * @param {(name: string) => Buffer} asset - 素材を読み込む関数
- * @returns {Buffer} 単体表示用のHTML
- */
-export function standalonePage (page, asset) {
-  const marker = '<!--SITE_METADATA-->'
-  assert.equal(page.split(marker).length, 2)
-  assert.ok(PUBLIC_BASE.endsWith('/') && host(PUBLIC_BASE))
-  const pic = asset(shareImage)
-  assert.equal(pic.readUInt32BE(16), 1200)
-  assert.equal(pic.readUInt32BE(20), 630)
-  const head = Object.entries(tags).map(([key, value]) => {
-    const attr = key.startsWith('og:') ? 'property' : 'name'
-    return `<meta ${attr}="${key}" content="${escapeHtml(value)}">`
-  })
-  head.unshift(`<title>${escapeHtml(siteName)}</title>`)
-  for (const [rel, mime, sizes, name] of icons) {
-    const href = `data:${mime};base64,${asset(name).toString('base64')}`
-    head.push(`<link rel="${rel}" type="${mime}" sizes="${sizes}" href="${href}">`)
-  }
-  const result = page.replace(marker, () => head.join('\n'))
-  for (const domain of ['www.tripadvisor.jp', 'map.yahoo.co.jp', 'press.moviewalker.jp']) {
-    assert.ok(!result.includes(domain), domain)
-  }
-  assert.doesNotMatch(result, /\b(?:fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket)|(?:src|poster|data-src)="https?:\/\/|<link[^>]*rel="(?:preconnect|prefetch|prerender)/i)
-  return Buffer.from(result)
 }

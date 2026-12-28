@@ -6,6 +6,7 @@
   "url": "https://www.unitedcinemas.jp/odaiba/",
   "eiga": "https://eiga.com/theater/13/130702/3273/",
   "sources": {
+    "導入時の取材・左右の壁と投影機": "https://av.watch.impress.co.jp/docs/news/1068225.html",
     "公式・音響": "https://www.unitedcinemas.jp/odaiba/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://av.watch.impress.co.jp/docs/news/1068225.html",
@@ -56,10 +57,10 @@
       },
       "sideType": {
         "value": "旧型",
-        "sources": ["全国比較"],
-        "description": "全国比較をもとに判定しました。",
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["導入時の取材・左右の壁と投影機", "全国比較"],
+        "description": "導入時の取材によると、発色を考慮した壁に、反対側に設置した各4台の投影機から直接映像を投影します。",
+        "checkedAt": "2026-12-28",
+        "method": "導入時の報道"
       },
       "sideShape": {
         "value": "未確認",

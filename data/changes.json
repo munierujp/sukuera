@@ -2,6 +2,134 @@
   {
     "date": "2026-12-28",
     "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ札幌",
+    "screen": "6",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「新型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "USシネマつくば",
+    "screen": "ADMIX",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「新型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "T・ジョイ蘇我",
+    "screen": "6",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「新型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "ユナイテッド・シネマ テラスモール松戸",
+    "screen": "5",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "109シネマズグランベリーパーク",
+    "screen": "8",
+    "format": "ULTRA 4DX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "109シネマズプレミアム新宿",
+    "screen": "6",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "グランドシネマサンシャイン池袋",
+    "screen": "4",
+    "format": "ULTRA 4DX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "TOHOシネマズ池袋",
+    "screen": "10",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「新型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "シネマサンシャインららぽーと沼津",
+    "screen": "4",
+    "format": "ULTRA 4DX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "109シネマズ明和",
+    "screen": "7",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "T・ジョイ京都",
+    "screen": "9",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「新型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "アースシネマズ姫路",
+    "screen": "4",
+    "format": "ULTRA 4DX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "シネマサンシャイン下関",
+    "screen": "7",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "ユナイテッド・シネマ福岡ももち",
+    "screen": "7",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "TOHOシネマズ熊本サクラマチ",
+    "screen": "9",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ PARCO CITY 浦添",
+    "screen": "7",
+    "format": "ScreenX",
+    "description": "側面の設備を裏付ける資料が不足しているため、側面スクリーン方式を「旧型」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "correction",
     "theater": "グランドシネマサンシャイン池袋",
     "screen": "12",
     "format": "IMAX",

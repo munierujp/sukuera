@@ -6,8 +6,8 @@
   "url": "https://www.cinemasunshine.co.jp/theater/masaki/",
   "eiga": "https://eiga.com/theater/38/380601/6066/",
   "sources": {
+    "導入時の報道・側面の設備": "https://weekend-cinema.com/66656/",
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
-    "報道": "https://emifulunlun.blogspot.com/2024/07/",
     "側面の形状・現地の記録": "https://s-imanani.com/blog/?p=64864",
     "側面の角度・現地の記録": "https://s-imanani.com/blog/?p=64864",
     "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
@@ -34,7 +34,7 @@
       },
       "facility": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
       "schedule": "https://www.cinemasunshine.co.jp/theater/masaki/#schedule",
-      "references": ["館別設備・音響・公式寸法", "報道"],
+      "references": ["館別設備・音響・公式寸法", "導入時の報道・側面の設備"],
       "seats": {
         "value": 338,
         "sources": ["館別設備・音響・公式寸法"],
@@ -56,10 +56,10 @@
       },
       "sideType": {
         "value": "新型",
-        "sources": ["報道"],
-        "description": "地元のラジオ局が導入時の最新仕様と紹介しています。",
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "sources": ["導入時の報道・側面の設備"],
+        "description": "導入時の報道によると、左右に正面と同様のスクリーンを設置し、高性能の投影機で側面の映像を明るくしています。",
+        "checkedAt": "2026-12-28",
+        "method": "導入時の報道"
       },
       "sideShape": {
         "value": "台形",

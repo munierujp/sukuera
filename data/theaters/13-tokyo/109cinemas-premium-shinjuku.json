@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/premiumshinjuku/",
   "eiga": "https://eiga.com/theater/13/130201/3318/",
   "sources": {
+    "シアター6の設備案内": "https://109cinemas.net/premiumshinjuku/theaters.html",
     "4K映写機の導入状況比較": "https://note.com/hutyakusita/n/nb9664624d088",
     "座席・音響": "https://109cinemas.net/premiumshinjuku/theaters.html",
     "鑑賞記": "https://note.com/leach_mrs/n/ndfcd8bf03788",
@@ -51,10 +52,11 @@
         "method": "掲載記録のみ"
       },
       "sideType": {
-        "value": "旧型",
-        "sources": ["全国比較"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "value": "未確認",
+        "sources": ["シアター6の設備案内", "全国比較"],
+        "description": "シアター6の設備案内には左右の壁面に投影するとありますが、投影面の素材と側面用投影機の仕様は不明です。",
+        "researchedAt": "2026-12-28",
+        "method": "公式資料と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "未確認",

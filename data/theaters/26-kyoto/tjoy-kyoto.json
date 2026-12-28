@@ -6,6 +6,7 @@
   "url": "https://tjoy.jp/t-joy_kyoto/",
   "eiga": "https://eiga.com/theater/26/260101/5222/",
   "sources": {
+    "劇場担当者への取材・側面の素材": "https://lp.p.pia.jp/article/news/373750/index.html",
     "座席・音響": "https://tjoy.jp/t-joy_kyoto/facilities",
     "公式": "https://tjoy.jp/cp/screenx/",
     "鑑賞記": "https://note.com/aksara/n/n7ac19faa53c0",
@@ -52,11 +53,11 @@
         "method": "掲載記録のみ"
       },
       "sideType": {
-        "value": "新型",
-        "sources": ["全国比較"],
-        "description": "全国比較で新型とされています。",
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "value": "未確認",
+        "sources": ["劇場担当者への取材・側面の素材", "全国比較"],
+        "description": "劇場担当者によると、背面にスピーカーを置けるよう側面には新素材を採用しています。正面と同等の素材か、側面用投影機を改良したかは確認できません。",
+        "researchedAt": "2026-12-28",
+        "method": "取材記事と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "長方形",

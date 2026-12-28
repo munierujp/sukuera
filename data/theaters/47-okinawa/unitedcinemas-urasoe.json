@@ -6,6 +6,7 @@
   "url": "https://www.unitedcinemas.jp/urasoe/",
   "eiga": "https://eiga.com/theater/47/471001/7098/",
   "sources": {
+    "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000002.000043178.html",
     "公式": "https://www.unitedcinemas.jp/urasoe/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・参考の座席図": "https://www.unitedcinemas.jp/urasoe/seat/07.html",
@@ -57,10 +58,11 @@
         "method": "掲載記録のみ"
       },
       "sideType": {
-        "value": "旧型",
-        "sources": ["全国比較"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "value": "未確認",
+        "sources": ["ScreenXの導入発表", "全国比較"],
+        "description": "開業発表には左右のスクリーンとありますが、素材や側面用投影機の仕様が分からず、壁への直接投影か判断できません。",
+        "researchedAt": "2026-12-28",
+        "method": "公式資料と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "未確認",

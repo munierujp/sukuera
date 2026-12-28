@@ -6,6 +6,7 @@
   "url": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/",
   "eiga": "https://eiga.com/theater/11/110313/3327/",
   "sources": {
+    "ScreenXの公式案内": "https://help.tjoy.jp/faq/show/185?category_id=21&site_domain=default",
     "公式導入資料・映写機": "https://tjoy.co.jp/files/_up/corp_news/1713408742_%E3%80%8C%EF%BC%B4%E3%83%BB%E3%82%B8%E3%83%A7%E3%82%A4%20%E3%82%A8%E3%83%9F%E3%83%86%E3%83%A9%E3%82%B9%E6%89%80%E6%B2%A2%E3%80%8D%202024%E5%B9%B49%E6%9C%88%E9%96%8B%E6%A5%AD.pdf",
     "座席": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
@@ -56,11 +57,11 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["全国比較", "関東比較"],
+        "sources": ["ScreenXの公式案内", "全国比較", "関東比較"],
         "conflicting": true,
-        "description": "全国比較では新型、関東比較では旧型とされており、判定が分かれています。",
-        "researchedAt": "2026-12-25",
-        "method": "項目別の調査記録"
+        "description": "全国比較は新型、関東比較は旧型と判定しています。公式案内には壁面への投影とありますが、素材と側面用投影機の仕様は不明です。",
+        "researchedAt": "2026-12-28",
+        "method": "公式資料と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "台形",

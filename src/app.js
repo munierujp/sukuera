@@ -511,10 +511,15 @@ export function mountComparison () {
     if (value !== '未確認')add('correction', '誤りを報告')
   }
   $('proof-close').addEventListener('click', () => proof.close())
-  proof.addEventListener('click', e => {
-    const r = proof.getBoundingClientRect()
-    if (e.target === proof && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))proof.close()
-  })
+  const details = $('screen-details')
+  // closedby="any" に対応していないブラウザーでも背景クリックで閉じる。
+  for (const dialog of [proof, details]) {
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return
+      const r = dialog.getBoundingClientRect()
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)dialog.close()
+    })
+  }
   const dateLabels = { checked: '最終確認日', research: '最終調査日', record: '掲載記録日' }
   /**
    * 出典ダイアログに確認日、調査日、記録日のいずれかを表示する。
@@ -732,6 +737,32 @@ export function mountComparison () {
   function isIncomplete (index, value) {
     return index === videoIndex ? value.includes('未確認') : index >= 6 && index <= audioIndex && requestStatuses.has(value)
   }
+  details.addEventListener('close', () => {
+    if (!details.open)details.querySelector('article')?.remove()
+  })
+  /**
+   * 行内のリンクやボタンの操作を妨げず、同じカードを一覧と詳細で共有する。
+   * @param {object} r - 表示するスクリーンの行
+   */
+  function addDetailsTrigger (r) {
+    const trigger = document.createElement('button')
+    trigger.type = 'button'
+    trigger.className = 'open-details'
+    trigger.textContent = '詳細'
+    trigger.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）の詳細')
+    trigger.setAttribute('aria-haspopup', 'dialog')
+    trigger.setAttribute('aria-controls', details.id)
+    r.el.cells[venueIndex].prepend(trigger)
+    r.el.addEventListener('click', event => {
+      if (event.target !== trigger && (event.target.closest('a,button') || !globalThis.getSelection().isCollapsed)) return
+      hideTip()
+      trigger.focus({ preventScroll: true })
+      r.card ??= makeCard(r)
+      details.append(r.card)
+      details.showModal()
+      details.scrollTop = 0
+    })
+  }
   const sourceIcon = icons.querySelector('.source-icon')
   /**
    * 出典や図形はその行を初めて表示するときに組み立てる。
@@ -741,6 +772,7 @@ export function mountComparison () {
     if (r.prepared) return
     r.prepared = true
     const { el, cells } = r
+    addDetailsTrigger(r)
     el.cells[prefIndex].replaceChildren(prefectureBadge(cells[prefIndex]))
     for (let i = sideTypeIndex; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i]))
     for (let i = 3; i < headers.length; i++) {
@@ -887,7 +919,7 @@ export function mountComparison () {
   /** レイアウトに合わせて末尾を監視し、次のまとまりを表示する。 */
   function observeEnd () {
     const isCards = viewGrid.dataset.layout === 'cards'
-    const last = (isCards ? $('cards') : body).lastElementChild
+    const last = (isCards ? $('card-list') : body).lastElementChild
     if (!last) return
     const next = new globalThis.IntersectionObserver(entries => {
       if (paging.observer !== next || entries.every(entry => !entry.isIntersecting)) return
@@ -935,7 +967,7 @@ export function mountComparison () {
     const visible = paging.matches.slice(start, paging.limit)
     for (const r of visible)prepareRow(r)
 
-    const parent = isCards ? $('cards') : body
+    const parent = isCards ? $('card-list') : body
     const elements = visible.map(r => {
       if (!isCards) return r.el
       r.card ??= makeCard(r)
@@ -956,6 +988,7 @@ export function mountComparison () {
       quickFilters.open = !compactScreen.matches
     }
     if (!isInitial && viewGrid.dataset.layout === layout) return
+    if (details.open)details.close()
     closePanel(false); viewGrid.dataset.layout = layout
     quickFilters.hidden = layout !== 'cards'
     viewGrid.tabIndex = layout === 'table' ? 0 : -1
@@ -963,7 +996,7 @@ export function mountComparison () {
       const isOn = b.dataset.layout === layout
       b.classList.toggle('active', isOn); b.setAttribute('aria-pressed', String(isOn))
     }
-    if (layout === 'table')$('cards').replaceChildren()
+    if (layout === 'table')$('card-list').replaceChildren()
     else body.replaceChildren()
     if (!isInitial)syncRows()
   }

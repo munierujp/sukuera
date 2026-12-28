@@ -241,6 +241,63 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await checkDestination(page, '#ratios')
   })
 
+  await t.test('行の詳細から出典と見え方を開き、元の行とスクロール位置に戻る', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    page.setDefaultTimeout(5000)
+    await page.setViewport({ width: 1280, height: 760 })
+    await page.goto(origin, { waitUntil: 'networkidle2' })
+    await page.click('#layout-switch [data-layout="table"]')
+    await page.click('#views [data-view="imax"]')
+    await page.select('#screen-order', 'many')
+    const row = 'tbody tr:nth-child(10)'
+    const trigger = row + ' .open-details'
+    const modal = '#screen-details[open]'
+    const position = () => page.$eval('#grid', grid => [grid.scrollLeft, grid.scrollTop, globalThis.scrollY])
+    await page.$eval(row + ' strong', el => el.scrollIntoView({ block: 'center', inline: 'center' }))
+    await page.$eval('#grid', grid => { grid.scrollLeft = 180 })
+    const before = await position()
+    assert.ok(before[0] > 0 && before[1] > 0)
+    const identity = selector => page.$eval(selector, el => [
+      el.querySelector('.theater,.card-theater').textContent, el.querySelector('.room-name').textContent,
+    ])
+    const screen = await identity(row)
+    await page.click(row + ' strong')
+    assert.deepEqual(await identity(modal), screen)
+    await page.waitForSelector('#details-close:focus')
+    for (const [control, dialog] of [['.proof', '#proof-box'], ['.fit-open', '#fit-dialog']]) {
+      await page.click(modal + ' ' + control)
+      await page.waitForSelector(dialog + '[open]')
+      await page.keyboard.press('Escape')
+      await page.waitForSelector(modal + ' ' + control + ':focus')
+    }
+    await page.click('#details-close')
+    await page.waitForSelector(trigger + ':focus')
+    assert.deepEqual(await position(), before)
+    await page.keyboard.press('Enter')
+    assert.deepEqual(await identity(modal), screen)
+    await page.keyboard.press('Escape')
+    await page.waitForSelector(trigger + ':focus')
+    await page.keyboard.press('Space')
+    await page.waitForSelector(modal)
+    await page.mouse.click(4, 4)
+    await page.waitForSelector(trigger + ':focus')
+    assert.deepEqual(await position(), before)
+    assert.equal(await page.$eval('#screen-order', select => select.value), 'many')
+    assert.ok(await page.$('#views [data-view="imax"][aria-pressed="true"]'))
+    await page.click(row + ' .proof')
+    assert.ok(await page.$('#proof-box[open]'))
+    assert.ok(!await page.$(modal))
+    await page.keyboard.press('Escape')
+    await page.$eval(row + ' .theater', a => {
+      a.addEventListener('click', event => event.preventDefault(), { once: true })
+      a.click()
+    })
+    assert.ok(!await page.$(modal))
+    await page.click('#layout-switch [data-layout="cards"]')
+    assert.ok(await page.$('#card-list article'))
+  })
+
   await t.test('白枠を固定して映像を上下・左右に移動できる', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())
@@ -359,6 +416,13 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     assert.ok(!await page.$eval('#fx-filters .filter', item => item.checkVisibility()))
     for (const layout of ['table', 'cards']) {
       await page.tap('#layout-switch [data-layout="' + layout + '"]')
+      if (layout === 'table') {
+        await page.tap('tbody tr:first-child td:nth-child(2)')
+        await page.waitForSelector('#screen-details[open]')
+        await checkSize('#details-close')
+        assert.ok(await page.$eval('#screen-details', dialog => dialog.scrollWidth <= dialog.clientWidth))
+        await page.tap('#details-close')
+      }
       const root = layout === 'table' ? '#grid table' : '#cards'
       for (const control of ['.venue-actions a', '.screen-link', '.seatmap', '.review-link', '.proof', '.hint-key', '.fit-open']) {
         await checkSize(root + ' ' + control)

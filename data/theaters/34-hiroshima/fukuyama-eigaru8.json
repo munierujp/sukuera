@@ -6,6 +6,7 @@
   "url": "https://www.furec.jp/",
   "eiga": "https://eiga.com/theater/34/340201/6030/",
   "sources": {
+    "エーガル8シネマズの公式館内図": "https://www.furec.jp/_asset2019/img/theater/map2025-7.jpg",
     "施設案内": "https://www.furec.jp/theater/",
     "座席数・国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
     "映像方式": "https://imax.furec.jp/",
@@ -16,9 +17,10 @@
     {
       "name": {
         "value": "IMAX",
-        "sources": ["施設案内"],
-        "checkedAt": "2026-12-25",
-        "method": "劇場公式"
+        "sources": ["施設案内", "エーガル8シネマズの公式館内図"],
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式",
+        "description": "公式の館内図ではシネマ1〜8と「IMAXデジタルシアター」を区別し、IMAXには番号を付けていません。"
       },
       "format": {
         "value": "IMAX",

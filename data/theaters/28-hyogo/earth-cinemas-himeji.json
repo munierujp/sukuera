@@ -24,9 +24,10 @@
     {
       "name": {
         "value": "4",
-        "sources": ["スクリーン番号"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
+        "sources": ["公式・音響", "スクリーン番号"],
+        "researchedAt": "2026-12-28",
+        "method": "劇場公式と掲載記録を照合",
+        "description": "公式の施設案内ではスクリーン3の次に「4DX スクリーン（4Fフロア）」が掲載されています。4番は掲載記録に基づく番号で、公式の室名に番号はありません。"
       },
       "format": {
         "value": "ULTRA 4DX",
@@ -196,8 +197,9 @@
       "name": {
         "value": "IMAX",
         "sources": ["施設案内・座席数・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "劇場公式"
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式",
+        "description": "公式の劇場案内では「IMAX®スクリーン（6Fフロア）」と表記され、現在の室名に番号はありません。"
       },
       "format": {
         "value": "IMAX",

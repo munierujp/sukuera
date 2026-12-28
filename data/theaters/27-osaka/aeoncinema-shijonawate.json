@@ -6,6 +6,7 @@
   "url": "https://www.aeoncinema.com/shijonawate/",
   "eiga": "https://eiga.com/theater/27/271501/5075/",
   "sources": {
+    "IMAXの公式座席図": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1077/10.gif",
     "公式4DX機能　イオンシネマ 四條畷「4DX」": "https://www.aeoncinema.com/shijonawate/facility/4dx/",
     "座席　イオンシネマ 四條畷「施設案内」": "https://www.aeoncinema.com/shijonawate/facility/",
     "共通演出案内　イオンシネマ「4DX」": "https://www.aeoncinema.com/facility/4dx/",
@@ -181,9 +182,10 @@
     {
       "name": {
         "value": "IMAX",
-        "sources": ["施設案内・座席数"],
-        "checkedAt": "2026-12-25",
-        "method": "劇場公式"
+        "sources": ["施設案内・座席数", "IMAXの公式座席図"],
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式",
+        "description": "公式の室名は「IMAXレーザー」です。施設案内で番号のないこの室の座席図は「10.gif」で、他の室の番号と照らすと10番に相当します。"
       },
       "format": {
         "value": "IMAX",

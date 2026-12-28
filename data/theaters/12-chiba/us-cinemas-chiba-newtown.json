@@ -6,6 +6,7 @@
   "url": "https://uscinemas.jp/category/chiban/",
   "eiga": "https://eiga.com/theater/12/120202/3167/",
   "sources": {
+    "4DXの公式座席図": "https://uscinemas.jp/wp-content/themes/cinemax_bootstrap/images/cinema4.pdf",
     "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/chiban/",
     "共通演出案内": "https://uscinemas.jp/4dx/",
     "スクリーン番号": "https://freetherock.com/service/cinemaad/theater/uscinemas_chiban/",
@@ -17,9 +18,10 @@
     {
       "name": {
         "value": "4",
-        "sources": ["スクリーン番号"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
+        "sources": ["劇場トップから「劇場案内」を選択", "スクリーン番号", "4DXの公式座席図"],
+        "researchedAt": "2026-12-28",
+        "method": "劇場公式と掲載記録を照合",
+        "description": "公式の劇場案内ではシネマ3と5の間に「4DX」があり、座席図のファイル名は「cinema4.pdf」です。図中に番号の表記はありません。"
       },
       "format": {
         "value": "4DX",

@@ -6,6 +6,7 @@
   "url": "https://uscinemas.jp/category/tsukuba/",
   "eiga": "https://eiga.com/theater/8/80401/3253/",
   "sources": {
+    "上映スケジュールの「Theater」欄": "https://uscinemas.jp/category/tsukuba/",
     "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/tsukuba/",
     "公式": "https://uscinemas.jp/admixscreenx/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
@@ -13,7 +14,6 @@
     "側面の角度・公式施設案内": "https://uscinemas.jp/admixscreenx/",
     "公式効果表": "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-2/",
     "熱風の導入発表（2017年）": "https://prtimes.jp/main/html/rd/p/000000005.000023468.html",
-    "館別座席": "https://www.livewalker.com/web/detail/26886",
     "熱風の休止報告": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
     "座席タイプの比較・実地記録": "https://funtadelei4dx.exblog.jp/30631956/"
@@ -22,9 +22,10 @@
     {
       "name": {
         "value": "ADMIX",
-        "sources": ["劇場トップから「劇場案内」を選択"],
-        "checkedAt": "2026-12-27",
-        "method": "劇場公式"
+        "sources": ["劇場トップから「劇場案内」を選択", "上映スケジュールの「Theater」欄"],
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式",
+        "description": "公式の劇場案内と上映スケジュールでは、室名を「ADMIX」と表示しています。"
       },
       "format": {
         "value": "ScreenX",
@@ -87,9 +88,10 @@
     {
       "name": {
         "value": "4",
-        "sources": ["館別座席"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
+        "sources": ["上映スケジュールの「Theater」欄"],
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式",
+        "description": "公式上映スケジュールでは4DX作品の上映室を「04」と表示しています。"
       },
       "format": {
         "value": "4DX",
@@ -99,7 +101,7 @@
       },
       "facility": "https://uscinemas.jp/category/tsukuba/",
       "seatMap": "https://uscinemas.jp/wp-content/uploads/2014/04/%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC4DX%E3%81%A4%E3%81%8F%E3%81%B0.png",
-      "references": ["劇場トップから「劇場案内」を選択", "公式効果表", "熱風の導入発表（2017年）", "館別座席", "熱風の休止報告"],
+      "references": ["劇場トップから「劇場案内」を選択", "公式効果表", "熱風の導入発表（2017年）", "熱風の休止報告"],
       "seats": {
         "value": 96,
         "sources": ["劇場トップから「劇場案内」を選択"],

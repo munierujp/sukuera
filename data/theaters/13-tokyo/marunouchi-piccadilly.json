@@ -6,6 +6,7 @@
   "url": "https://www.smt-cinema.com/site/marunouchi/",
   "eiga": "https://eiga.com/theater/13/130102/3011/",
   "sources": {
+    "ドルビーシネマの公式座席図": "https://www.smt-cinema.com/site/marunouchi/theater/images/marunouchi_dolby_sheet_layout_1.jpg",
     "施設案内・座席数": "https://www.smt-cinema.com/site/marunouchi/facility.html",
     "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
   },
@@ -13,9 +14,10 @@
     {
       "name": {
         "value": "Dolby Cinema",
-        "sources": ["施設案内・座席数"],
-        "checkedAt": "2026-12-25",
-        "method": "劇場公式"
+        "sources": ["施設案内・座席数", "ドルビーシネマの公式座席図"],
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式",
+        "description": "公式の施設案内では「丸の内ピカデリー1」「丸の内ピカデリー2」と「DOLBY CINEMA」を区別し、ドルビーシネマには番号を付けていません。"
       },
       "format": {
         "value": "Dolby Cinema",

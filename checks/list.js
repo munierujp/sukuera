@@ -268,10 +268,10 @@ export function checkList (tables) {
     const groups = Array.from(get('thead .column-groups').cells)
     check(groups.map(cell => cell.textContent).join(' ') === expected, '列グループ ' + expected)
     const visible = Array.from(get('thead tr:last-child').cells).filter(cell => cell.getClientRects().length)
-    const basic = visible.slice(0, groups[0].colSpan).map(cell => cell.textContent)
-    const names = ['劇場', 'グループ', '都道府県', 'スクリーン', '座席数', '上映方式', '映像方式', '音響']
-    check(basic.join(' ') === names.join(' '), 'すべての上映方式で基本情報の8列を同じ順に表示')
-    check(groups[1].colSpan === 3, '正面スクリーンの3列を常に表示')
+    const names = visible.map(cell => cell.textContent)
+    check(groups[0].colSpan === 3 && names.slice(0, 3).join(' ') === '劇場 グループ 都道府県', '劇場情報の3列と列順')
+    check(groups[1].colSpan === 5 && names.slice(3, 8).join(' ') === 'スクリーン 座席数 上映方式 映像方式 音響', 'スクリーン情報の5列と列順')
+    check(groups[2].colSpan === 3, '正面スクリーンの3列を常に表示')
     check(groups.at(-1).colSpan === 1 && visible.at(-1).textContent === '備考', '補足情報の直下は備考のみ')
     const starts = visible.filter(cell => globalThis.getComputedStyle(cell).borderLeftWidth === '1px')
     check(starts.length === groups.length - 1 && starts.every((cell, i) =>
@@ -292,7 +292,7 @@ export function checkList (tables) {
     get('#remove-filter').click()
   }
   checkProjection()
-  const allGroups = '基本情報 正面スクリーン 側面スクリーン 4Dの演出 補足情報'
+  const allGroups = '劇場情報 スクリーン情報 正面スクリーン 側面スクリーン 4Dの演出 補足情報'
   checkGroups(allGroups)
   check(hasColumn('映像方式') && hasColumn('音響'), 'すべてで音響と映像方式を表示')
   check(hasColumn('備考') && hasColumn('熱風') && hasColumn('側面スクリーン方式'), 'すべてで側面と演出を初期表示')
@@ -313,15 +313,15 @@ export function checkList (tables) {
   get('#panel-close').click()
   get('button[data-view="fx"]').click()
   checkFixedColumn()
-  checkGroups('基本情報 正面スクリーン 4Dの演出 補足情報')
+  checkGroups('劇場情報 スクリーン情報 正面スクリーン 4Dの演出 補足情報')
   get('thead th:nth-child(6) .column-filter').click()
   get('#clear').click()
   get('#list input[value="MX4D"]').click()
   check(!hasColumn('雨'), 'MX4Dでは対象外の演出列を非表示')
-  checkGroups('基本情報 正面スクリーン 4Dの演出 補足情報')
+  checkGroups('劇場情報 スクリーン情報 正面スクリーン 4Dの演出 補足情報')
   get('#remove-filter').click()
   check(hasColumn('雨'), '絞り込み解除で演出列を再表示')
-  checkGroups('基本情報 正面スクリーン 4Dの演出 補足情報')
+  checkGroups('劇場情報 スクリーン情報 正面スクリーン 4Dの演出 補足情報')
   const effects = '雨 嵐 煙 雪 水 熱風 フラッシュ 香り バブル 耳・首元への風 足元への刺激 背中への刺激'
   const columns = Array.from(get('thead tr:last-child').cells, cell => cell.textContent)
   check(columns.slice(columns.indexOf('雨'), columns.indexOf('備考')).join(' ') === effects, '4D演出の12列')
@@ -359,7 +359,7 @@ export function checkList (tables) {
   check(seatTerms.join(' ') === '耳・首元への風 足元への刺激 背中への刺激', 'カードでも部位と刺激の種類を表示')
   layout('table')
   get('button[data-view="dolby"]').click()
-  checkGroups('基本情報 正面スクリーン 補足情報')
+  checkGroups('劇場情報 スクリーン情報 正面スクリーン 補足情報')
   layout('cards')
   for (const selector of ['.card-audio', '.card-video']) {
     check(get('#cards ' + selector).getClientRects().length, 'Dolbyのカードでも音響と映像方式を表示')
@@ -369,10 +369,10 @@ export function checkList (tables) {
   }
   layout('table')
   get('button[data-view="imax"]').click()
-  checkGroups('基本情報 正面スクリーン 補足情報')
+  checkGroups('劇場情報 スクリーン情報 正面スクリーン 補足情報')
   check(hasColumn('音響') && hasColumn('映像方式'), 'IMAXの音響と映像方式')
   get('button[data-view="sx"]').click()
-  checkGroups('基本情報 正面スクリーン 側面スクリーン 補足情報')
+  checkGroups('劇場情報 スクリーン情報 正面スクリーン 側面スクリーン 補足情報')
   check(hasColumn('側面スクリーン方式') && hasColumn('側面スクリーン角度') && !columns.includes('側面スクリーン形状'), '側面の比較項目は方式と角度のみ')
   selectTheater('USシネマつくば')
   const rows = document.querySelectorAll('#grid tbody tr')

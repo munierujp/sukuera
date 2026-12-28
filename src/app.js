@@ -40,7 +40,7 @@ export function mountComparison () {
   const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find')
   const viewGrid = $('grid')
   const lifetime = new AbortController()
-  // 相性列の挿入と基本情報の並べ替え後も元のデータと同じ列番号で見出しとセルを参照する。
+  // 相性列の挿入と列の並べ替え後も元のデータと同じ列番号で見出しとセルを参照する。
   const headerCells = Array.from(document.querySelector('thead tr').cells)
   const headers = headerCells.map(th => th.textContent)
   const venueIndex = headers.indexOf('劇場'); const prefIndex = headers.indexOf('都道府県')
@@ -1282,8 +1282,8 @@ export function mountComparison () {
   /** 上映方式ごとに表示される列数に合わせて上段の見出しを作る。 */
   function updateColumnGroups () {
     const { mode, family } = viewGrid.dataset
-    const groups = [['基本情報', 8], ['正面スクリーン', 3]]
-    const starts = new Set([6, notesIndex])
+    const groups = [['劇場情報', 3], ['スクリーン情報', 5], ['正面スクリーン', 3]]
+    const starts = new Set([3, 6, notesIndex])
     if (mode === 'base' || mode === 'sx') {
       starts.add(sideTypeIndex)
       groups.push(['側面スクリーン', sideColumns.length])

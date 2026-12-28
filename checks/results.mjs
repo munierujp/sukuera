@@ -6,7 +6,8 @@ const entries = loadTheaters('data/theaters')
 const byName = (a, b) => a.join('/').localeCompare(b.join('/'), 'ja')
 const screen = ({ row }) => [row.劇場, row.スクリーン]
 const screens = entries.map(entry => screen(entry))
-const initialCount = new Set(screens.map(([name]) => name)).size + '館・' + screens.length + 'スクリーン'
+const expectedCount = items => new Set(items.map(({ row }) => row.劇場)).size + '館・' + items.length + 'スクリーン'
+const initialCount = expectedCount(entries)
 
 /**
  * 一覧で作品を選ぶ前に、ダイアログだけで上映イメージを試す。
@@ -87,6 +88,49 @@ export async function selectOnly (page, field, value) {
   await page.type('#find', value)
   await page.click('#only')
   await page.click('#panel-close')
+}
+
+/**
+ * 上映方式を切り替えて非表示になった条件を、結果が0件でも解除できることを確認する。
+ * @param {import('puppeteer-core').Page} page - 一覧のページ
+ */
+export async function checkHiddenFilters (page) {
+  const imax = entries.filter(({ row }) => row.上映方式 === 'IMAX')
+  const tokyo = imax.filter(({ row }) => row.都道府県 === '東京都')
+  const count = () => page.$eval('#count', el => el.textContent)
+  const imaxButton = '#views [data-view="imax"]'
+  const screenX = '#views [data-view="sx"]'
+  for (const layout of ['table', 'cards']) {
+    const isCards = layout === 'cards'
+    const prefecture = isCards ? '#field-filters .filter:nth-child(3)' : 'thead .column-filter[aria-label^="都道府県で"]'
+    const angle = isCards ? '#field-filters .filter:nth-child(7)' : 'thead .column-filter[aria-label^="側面スクリーン角度で"]'
+    await page.click('#layout-switch [data-layout="' + layout + '"]')
+    await page.click(screenX)
+    assert.ok(await page.$('#active-filters[hidden]'))
+    await selectOnly(page, prefecture, '東京都')
+    await selectOnly(page, angle, '直角')
+    assert.ok(await page.$('#filter-details:not([open])'))
+    await page.click(imaxButton)
+    assert.equal(await count(), '0館・0スクリーン')
+    assert.ok(await page.$('#filter-details[open]'))
+    assert.equal(await page.$eval('#filter-summary', el => el.textContent), '絞り込み条件（2項目）')
+    assert.deepEqual(await page.$$eval('#filter-conditions li', items => items.map(item =>
+      [item.querySelector('strong').textContent, item.querySelector('span').textContent]
+    )), [['都道府県', '東京都'], ['側面スクリーン角度', '直角']])
+    await page.click('#filter-conditions button[aria-label^="側面スクリーン角度"]')
+    assert.ok(await page.$('#filter-summary:focus'))
+    assert.equal(await count(), expectedCount(tokyo))
+    assert.deepEqual(await readResults(page, layout, tokyo.length), tokyo.map(entry => screen(entry)))
+    await page.click(screenX)
+    await selectOnly(page, angle, '直角')
+    await page.click(imaxButton)
+    await page.click('#filter-summary')
+    await page.click('#reset-filters')
+    assert.ok(await page.$(imaxButton + '[aria-pressed="true"]:focus'))
+    assert.ok(await page.$('#active-filters[hidden]'))
+    assert.equal(await count(), expectedCount(imax))
+    assert.ok(await page.$(isCards ? '#cards article' : '#grid tbody tr'))
+  }
 }
 
 /**
@@ -191,6 +235,7 @@ export async function checkResults (page) {
   await page.click('#panel-close')
   assert.equal(await count(), '0館・0スクリーン')
   assert.ok(await page.$('#empty:not([hidden])'))
+  assert.equal(await page.$eval('#filter-conditions span', el => el.textContent), '選択なし（0件）')
   assert.deepEqual(await readResults(page, 'cards', 0), [])
   await selectOnly(page, prefecture, '東京都')
   assert.deepEqual(await readResults(page, 'cards', total), sorted)

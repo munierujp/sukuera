@@ -46,6 +46,8 @@ Settings → Pages では GitHub Actions を選び、独自ドメイン `sukuera
 
 ### GitHub でのリリース
 
+リリース用の PR では、[ヘルプ](../src/help.html) の「更新履歴」の先頭に、バージョン、公開日（日本時間）、利用者向けの主な変更を追記します。説明の末尾に、そのバージョンの GitHub リリースへのリンクを添えます。
+
 1. リリース前に `npm version <バージョン> --no-git-tag-version` を実行します。たとえば `npm version 0.6.0 --no-git-tag-version` で、コミットやタグを作らずに `package.json` と `package-lock.json` を更新できます。
 2. 両ファイルの変更を同じ PR に含めてマージし、リリース対象の `main` のコミットで CI と公開が成功したことを確認します。
 3. そのコミットのバージョンに `v` を付けた文字列（例 `v0.6.0`）をタグ名とリリースタイトルに使います。生成物は添付しません。公開サイトは GitHub Pages で配信します。

@@ -468,6 +468,17 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       const targets = await page.$$eval('.help-toc > ul > li', groups => groups.map(group =>
         Array.from(group.querySelectorAll('a'), link => [link.hash.slice(1), link.textContent])))
       assert.deepEqual(targets, chapters)
+      assert.ok(await page.$('.help-toc a[href="#changelog"]'))
+      assert.equal(await page.$eval('#changelog ~ dl dt', el => el.firstChild.textContent), 'v' + siteVersion)
+      assert.ok(!await page.$('#changelog ~ dl dt a'))
+      const releases = await page.$$eval('#changelog ~ dl dt', rows => rows.map(row => {
+        const link = row.nextElementSibling.querySelector('a')
+        return [row.firstChild.textContent, link.href, link.target]
+      }))
+      for (const [version, href, target] of releases) {
+        assert.equal(href, 'https://github.com/munierujp/sukuera/releases/tag/' + version)
+        assert.equal(target, '_blank')
+      }
       for (const [id] of targets.flat()) {
         const link = '.help-toc a[href="#' + id + '"]'
         if (width === 390) {

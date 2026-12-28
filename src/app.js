@@ -979,8 +979,8 @@ export function mountComparison () {
       for (const [i, name] of effectColumns) if (r.cells[i] !== '-')field(list, i, name)
     }
     if (!['-', '—', ''].includes(r.cells[notesIndex])) {
-      const note = part(card, 'details')
-      part(note, 'summary', '', '備考')
+      const note = part(card, 'section', 'card-group card-notes')
+      part(note, 'h3', '', '備考')
       field(note, notesIndex)
     }
     return card

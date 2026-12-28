@@ -387,8 +387,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 :root[data-theme="dark"] #grid .venue-links :is(.theater,.card-theater){color:#dedede}
 #grid .venue-links :is(.theater,.card-theater):is(:hover,:focus-visible){text-decoration-thickness:2px}
 #cards h3{font-size:13px;margin:4px 0}
-#cards details{border-top:1px solid var(--rule);margin:5px 0 0;font-size:13px}
-#cards details summary{padding:8px 0 4px}
 #fit-dialog{width:min(900px,96vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:0 clamp(12px,2vw,20px) clamp(12px,2vw,20px);background:var(--paper);color:inherit;border:1px solid var(--stroke);border-radius:12px;margin:auto}
 #fit-dialog::backdrop{background:#1118}
 #fit-dialog header{position:sticky;top:0;z-index:2;background:var(--paper);padding-block:clamp(12px,2vw,20px) 6px}
@@ -464,9 +462,9 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
  #panel .ratio-line{gap:3px}
 }
 #grid .proof,.source-legend{color:#666}
-#cards details .fact{width:100%;justify-content:space-between;align-items:flex-start;gap:2px}
+#cards .card-notes .fact{width:100%;justify-content:space-between;align-items:flex-start;gap:2px}
 #cards .card-value .fact{max-width:100%}
-#cards details .proof{margin-top:-5px}
+#cards .card-notes .proof{margin-top:-5px}
 #grid .proof:is(:hover,:focus-visible){background:var(--hover,#00000014);color:var(--accent,var(--control-ink));outline:1px solid currentcolor;outline-offset:-2px}
 #grid .proof:active{transform:scale(.95)}
 #proof-box .proof-meta{display:flex;gap:0 10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -499,7 +497,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards .card-field:focus-visible{outline:2px solid currentcolor;outline-offset:1px}
 #cards .card-field .card-label{flex-shrink:0}
 #cards .card-value{justify-content:flex-end;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;min-width:0}
-#cards details .card-value{text-align:left;font-weight:400;line-height:1.7;width:100%}
+#cards .card-notes .card-value{text-align:left;font-weight:400;line-height:1.7;width:100%}
 #proof-box .refs a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:10px 0;border-top:1px solid #8b99a344;text-decoration:none}
 
 @media(width <=400px){

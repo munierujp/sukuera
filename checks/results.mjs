@@ -203,6 +203,15 @@ export async function checkResults (page) {
   for (const layout of ['cards', 'table']) {
     assert.equal(await count(), initialCount)
     assert.deepEqual(await readResults(page, layout, screens.length), screens)
+    const root = layout === 'cards' ? '#cards' : 'tbody'
+    for (const [screenName, expected] of [
+      ['TOHOシネマズ仙台（6）', '17.0×9.2 m'],
+      ['グランドシネマサンシャイン池袋（12）', '25.8×18.9 m'],
+      ['TOHOシネマズ日本橋（7）', '未確認'],
+    ]) {
+      const proof = root + ' .proof[aria-label^="' + screenName + '正面スクリーンサイズの"]'
+      assert.equal(await page.$eval(proof, button => button.closest('.fact').querySelector('.cell-value').textContent), expected)
+    }
     await checkWithoutFilm(page, layout)
   }
 

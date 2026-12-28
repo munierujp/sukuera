@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "USシネマちはら台",
+    "screen": "4",
+    "format": "4DX",
+    "description": "音響に5.1chを追加"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "109シネマズグランベリーパーク",
+    "screen": "8",
+    "format": "ULTRA 4DX",
+    "description": "音響に7.1chを追加"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "イオンシネマ シアタス調布",
+    "screen": "6",
+    "format": "4DX",
+    "description": "音響に7.1chを追加"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "安城コロナシネマワールド",
+    "screen": "2",
+    "format": "4DX",
+    "description": "音響に5.1chを追加"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "109シネマズ四日市",
+    "screen": "9",
+    "format": "4DX",
+    "description": "音響に5.1chを追加"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "イオンシネマ 四條畷",
+    "screen": "1",
+    "format": "4DX",
+    "description": "音響に5.1ch／7.1chを追加"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "広島バルト11",
+    "screen": "6",
+    "format": "MX4D",
+    "description": "音響に7.1chを追加"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "イオンシネマ 徳島",
+    "screen": "2",
+    "format": "MX4D",
+    "description": "音響に5.1chを追加"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "ローソン・ユナイテッドシネマ PARCO CITY 浦添",
+    "screen": "9",
+    "format": "4DX",
+    "description": "音響に7.1chを追加"
+  },
+  {
     "date": "2026-12-28",
     "type": "correction",
     "theater": "ローソン・ユナイテッドシネマ札幌",

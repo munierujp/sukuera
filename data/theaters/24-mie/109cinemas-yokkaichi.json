@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/yokkaichi/",
   "eiga": "https://eiga.com/theater/24/240201/4146/",
   "sources": {
+    "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th610/",
     "公式": "https://109cinemas.net/yokkaichi/establishment.html",
     "共通演出案内": "https://109cinemas.net/4dx/",
     "公式導入資料": "https://prtimes.jp/main/html/rd/p/000000237.000001956.html",
@@ -163,11 +164,10 @@
         }
       },
       "audio": {
-        "value": "未確認",
-        "sources": ["音響"],
-        "description": "「映画の時間」には館全体の情報として5.1chと記載されています。このスクリーン単独の仕様は未確認です。",
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
+        "value": "5.1ch",
+        "sources": ["MOVIE WALKER PRESS・スクリーン別音響"],
+        "checkedAt": "2026-12-29",
+        "method": "映画情報サイトの設備情報"
       },
       "notes": null
     }

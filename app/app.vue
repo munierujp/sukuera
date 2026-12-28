@@ -47,15 +47,7 @@ useHead(() => ({
             >
             スクエラ
           </h1>
-          <a
-            class="site-version"
-            href="https://github.com/munierujp/sukuera/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>v{{ version }}</span>
-            <span class="visually-hidden">のリリース情報（GitHubを新しいタブで開く）</span>
-          </a>
+          <span class="site-version">v{{ version }}</span>
         </div>
         <div class="header-actions">
           <NuxtLink

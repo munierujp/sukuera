@@ -16,8 +16,8 @@ const siteVersion = JSON.parse(readFileSync('package.json', 'utf8')).version
  * @param {import('puppeteer-core').Page} page - 標準文字サイズのページ
  */
 async function checkHeaderVersion (page) {
-  const link = await page.$eval('.site-header .site-version', el => [el.firstElementChild.textContent, el.href])
-  assert.deepEqual(link, ['v' + siteVersion, 'https://github.com/munierujp/sukuera/releases'])
+  assert.equal(await page.$eval('.site-header .site-version', el => el.textContent.trim()), 'v' + siteVersion)
+  assert.ok(!await page.$('.site-brand a'))
   const boxes = await page.$$eval('.site-header :is(h1, .site-version, #help-button, #theme-toggle)', items =>
     items.map(item => item.getBoundingClientRect().toJSON()))
   assert.equal(boxes.length, 4)

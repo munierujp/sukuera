@@ -103,7 +103,7 @@ function confirmImageRemoval (thumbnail) {
 /**
  * 端末の画像全体を正面の映像として使う。
  * @param {globalThis.HTMLSelectElement} film - 作品の比率
- * @param {() => void} update - 比較図を更新する処理
+ * @param {(imageId: number | 'sample' | undefined, isRestoring: boolean) => void} update - 比較図を更新する処理
  */
 function mountImagePicker (film, update) {
   const image = el('user-film')
@@ -120,8 +120,9 @@ function mountImagePicker (film, update) {
    * 選択した画像と作品比率を比較図に反映する。
    * @param {globalThis.HTMLButtonElement} button - 選んだサムネイル
    * @param {{width: number, height: number, url: string, id?: number}} [photo] - 端末から追加した画像
+   * @param {boolean} [isRestoring] - 前回の選択を復元しているか
    */
-  function select (button, photo) {
+  function select (button, photo, isRestoring = false) {
     if (active === button) return
     active.setAttribute('aria-pressed', 'false')
     active = button
@@ -153,7 +154,7 @@ function mountImagePicker (film, update) {
     } catch {}
     el('film-source').hidden = !photo
     el('wing-help').hidden = !photo
-    update()
+    update(photo ? photo.id : 'sample', isRestoring)
   }
 
   /**
@@ -211,7 +212,7 @@ function mountImagePicker (film, update) {
       try { selected = localStorage.getItem(selectionKey) } catch {}
       for (const photo of photos) {
         const button = appendImage(photo.name, photo)
-        if (String(photo.id) === selected) select(button, photo)
+        if (String(photo.id) === selected) select(button, photo, true)
       }
     } catch {
       status.textContent = 'このブラウザでは保存した画像を読み込めません。'
@@ -295,8 +296,9 @@ function cutPath (fw, cw, ch, x, y) {
  * @param {number} f - 作品の比率
  * @param {number} s - 正面スクリーンの比率
  * @param {globalThis.AbortSignal} signal - 図の再描画時に操作を解除するシグナル
+ * @param {{position: number}} crop - 画面を移動しても維持する切り出し位置
  */
-function setupCrop (f, s, signal) {
+function setupCrop (f, s, signal, crop) {
   const film = el('crop-film')
   const stages = [film.parentElement, el('sxFill')]
   const isHorizontal = f > s
@@ -317,9 +319,9 @@ function setupCrop (f, s, signal) {
   const masks = document.querySelectorAll('#crop-film .cutMask, #sxFill .cutMask')
   const wings = el('sxFill').querySelectorAll(':scope .wing use')
   const resets = [el('center-crop'), el('sx-center-crop')]
-  let position = 0
   const move = value => {
-    position = Math.max(-1, Math.min(1, value))
+    const position = Math.max(-1, Math.min(1, value))
+    crop.position = position
     for (const reset of resets) reset.disabled = Math.abs(position) < 1e-12
     const x = (fw - cw) * position
     const y = (100 - ch) * position
@@ -359,7 +361,7 @@ function setupCrop (f, s, signal) {
       const step = keys.indexOf(event.key)
       if (step === -1) return
       event.preventDefault()
-      move(position + (step === 0 ? -0.02 : 0.02))
+      move(crop.position + (step === 0 ? -0.02 : 0.02))
     }, { signal })
     const coordinate = event => isHorizontal ? event.clientX : event.clientY
     let start = 0
@@ -369,7 +371,7 @@ function setupCrop (f, s, signal) {
       const rect = frame.getBoundingClientRect()
       // 白枠の寸法から、各図の縮尺に応じた片側のはみ出し量を求める。
       limit = (isHorizontal ? rect.width : rect.height) * difference / (1 - difference) / 2
-      start = coordinate(event) - position * limit
+      start = coordinate(event) - crop.position * limit
       target.setPointerCapture(event.pointerId)
     }, { signal })
     target.addEventListener('pointermove', event => {
@@ -378,7 +380,7 @@ function setupCrop (f, s, signal) {
   }
   for (const reset of resets) reset.addEventListener('click', () => move(0), { signal })
   for (const stage of stages) bindCrop(stage)
-  move(0)
+  move(crop.position)
 }
 
 /**
@@ -386,8 +388,10 @@ function setupCrop (f, s, signal) {
  * @param {string} [initialFilm] - 作品の比率
  * @param {string} [initialScreen] - スクリーンの比率
  * @param {(film: string, screen: string) => void} [onChange] - 選択した比率を保存する処理
+ * @param {{imageId: number | 'sample' | undefined, position: number}} [crop] - 選択画像と切り出し位置
  */
-function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange) {
+function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange, crop) {
+  crop ??= { imageId: 'sample', position: 0 }
   const film = el('filmRatio'); const screen = el('screenRatio')
   const swap = el('swap-ratios')
   addRatioOptions(film)
@@ -406,13 +410,26 @@ function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange) {
     drawRatios(f, s, '', true, source)
     cropEvents?.abort()
     cropEvents = new AbortController()
-    setupCrop(f, s, cropEvents.signal)
+    setupCrop(f, s, cropEvents.signal, crop)
   }
   const updateRatios = () => {
+    crop.position = 0
     draw()
     onChange?.(film.dataset.previousFilm ?? film.value, screen.value)
   }
-  mountImagePicker(film, updateRatios)
+  // 保存画像を非同期に読み込む間は、サンプル画像にその位置を適用しない。
+  const saved = { ...crop }
+  if (saved.imageId !== 'sample') crop.position = 0
+  crop.imageId = 'sample'
+  mountImagePicker(film, (imageId, isRestoring) => {
+    crop.imageId = imageId
+    if (isRestoring && imageId === saved.imageId) {
+      crop.position = saved.position
+      draw()
+    } else {
+      updateRatios()
+    }
+  })
   film.addEventListener('change', updateRatios)
   screen.addEventListener('change', updateRatios)
   swap.addEventListener('click', () => {

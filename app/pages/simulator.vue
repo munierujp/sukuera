@@ -22,12 +22,13 @@ useHead({
 })
 const filmRatio = useState('film-ratio', () => '1.85')
 const screenRatio = useState('screen-ratio', () => '2.39')
+const crop = useState<{ imageId: number | 'sample' | undefined, position: number }>('simulator-crop', () => ({ imageId: 'sample', position: 0 }))
 
 onMounted(() => {
   mountRatios(filmRatio.value, screenRatio.value, (film, screen) => {
     filmRatio.value = film
     screenRatio.value = screen
-  })
+  }, crop.value)
 })
 </script>
 

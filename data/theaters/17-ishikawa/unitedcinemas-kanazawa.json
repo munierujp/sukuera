@@ -6,7 +6,6 @@
   "url": "https://www.unitedcinemas.jp/kanazawa/",
   "eiga": "https://eiga.com/theater/17/170101/4019/",
   "sources": {
-    "寸法の比較（概算）": "https://note.com/sakurakee/n/nc5415f53efed",
     "施設案内・座席数": "https://www.unitedcinemas.jp/kanazawa/about_facilities.html",
     "映像方式": "https://www.unitedcinemas.jp/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -43,11 +42,10 @@
         "method": "方式別の最大上映比率"
       },
       "size": {
-        "value": "約17×8〜9",
-        "sources": ["寸法の比較（概算）"],
-        "researchedAt": "2026-12-29",
-        "method": "比較記事の推定",
-        "description": "比較記事での高さの推定範囲は8m以上9m未満です。"
+        "value": "未確認",
+        "sources": ["施設案内・座席数"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
       },
       "audio": {
         "value": "IMAX 12ch",

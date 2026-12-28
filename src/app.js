@@ -683,7 +683,7 @@ export function mountComparison () {
         else context = r.cells[6] === '1.43:1' ? '劇場の公表値です。幅 × 高さをメートルで示しています。' : '比較資料に基づく参考値です。改装などにより現状と異なる場合があります。'
       }
     }
-    if (i === 6 && !isMissing && isDolby(r.cells[4]))context = /^(未確認|約)/.test(r.cells[7]) ? '劇場別の比較記事に基づく分類です。' : context + '。公式の寸法から比率を計算しています。'
+    if (i === 6 && !isMissing && isDolby(r.cells[4]))context += r.cells[7] === '未確認' ? '劇場別の比較記事に基づく分類です。' : '。公式の寸法から比率を計算しています。'
     if (i === audioIndex)context = '設備の対応状況です。実際の音響は作品や上映回によって異なります。'
     if (Object.hasOwn(cell.dataset, 'excluded'))context = 'MX4Dの演出一覧に「' + headers[i] + '」がないため、非対応としています。'
     else if (isEffect(i)) {
@@ -695,7 +695,7 @@ export function mountComparison () {
     const conflict = JSON.parse(r.el.dataset.conflicts || '[]').includes(i)
     if (conflict)context = '資料によって判定が分かれています。'
     if (i === 4 && r.cells[4] === visionFormat)context = 'Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。'
-    if (description && context && !isMissing && (i === 6 || i === 7)) context = context.replace(/。?$/, '。') + description
+    if (description && context && !isMissing && (i === 6 || i === 7)) context += '。' + description
     else if (description) context = description
     $('proofContext').textContent = context
     const refs = JSON.parse(r.el.dataset.refs).map(value => sourceInfo(value))

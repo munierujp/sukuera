@@ -72,38 +72,6 @@
     "description": "音響に7.1chを追加"
   },
   {
-    "date": "2026-12-29",
-    "type": "addition",
-    "theater": "新宿バルト9",
-    "screen": "6",
-    "format": "Dolby Cinema",
-    "description": "正面スクリーンサイズに取材記事の目測による参考値（約14〜16×6〜7m）を追加"
-  },
-  {
-    "date": "2026-12-29",
-    "type": "addition",
-    "theater": "イオンシネマ 新潟亀田インター",
-    "screen": "IMAX",
-    "format": "IMAX",
-    "description": "正面スクリーンサイズに比較記事の推定による参考値（約15〜16×8m）を追加"
-  },
-  {
-    "date": "2026-12-29",
-    "type": "addition",
-    "theater": "ユナイテッド・シネマ金沢",
-    "screen": "5",
-    "format": "IMAX",
-    "description": "正面スクリーンサイズに比較記事の推定による参考値（幅約17m、高さ8m以上9m未満）を追加"
-  },
-  {
-    "date": "2026-12-29",
-    "type": "addition",
-    "theater": "T・ジョイ梅田",
-    "screen": "1",
-    "format": "Dolby Cinema",
-    "description": "正面スクリーンサイズに取材記事の目測による参考値（約15×8m）を追加"
-  },
-  {
     "date": "2026-12-28",
     "type": "correction",
     "theater": "ローソン・ユナイテッドシネマ札幌",

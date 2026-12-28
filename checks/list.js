@@ -43,13 +43,6 @@ export function checkCompatibility () {
   compare.value = '2.08'
   compare.dispatchEvent(new Event('change'))
   const table = get('tbody')
-  const wald = Array.from(table.rows).find(row => row.textContent.includes('新宿バルト9') && row.textContent.includes('Dolby Cinema'))
-  wald.querySelector('.proof[aria-label*="正面スクリーン比率"]').click()
-  check(get('#proofContext').textContent.includes('比較記事'), '目測の寸法と比率の根拠を区別する')
-  get('#proof-close').click()
-  wald.querySelector('.proof[aria-label*="正面スクリーンサイズ"]').click()
-  check(get('#proofContext').textContent.includes('目測') && get('#proofLinks a').href.includes('eiga.com/extra/'), '目測の説明と取材記事を表示')
-  get('#proof-close').click()
   const statsFor = ratio => Array.from(table.querySelectorAll('.ratio-line')).find(line => line.textContent === ratio).closest('tr').querySelector(':scope .fit-col .compat-item')
   const stats = statsFor('1.43:1')
   stats.querySelector('button').click()

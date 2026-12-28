@@ -116,6 +116,40 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
   const browser = await launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' })
   t.after(() => browser.close())
 
+  for (const mobile of [false, true]) {
+    await t.test((mobile ? 'タッチ' : 'キーボード') + 'で深い階層の404ページから一覧へ戻れる', async context => {
+      const page = await browser.newPage()
+      context.after(() => page.close())
+      await page.setViewport({ width: mobile ? 320 : 1280, height: 760, isMobile: mobile, hasTouch: mobile })
+      const url = origin + '/old/theater/missing/'
+      for (const navigate of [() => page.goto(url), () => page.reload()]) {
+        const response = await navigate()
+        assert.equal(response.status(), 404)
+        assert.equal(page.url(), url)
+        assert.match(await page.$eval('meta[name="robots"]', el => el.content), /\bnoindex\b/)
+        await checkHeaderVersion(page)
+        assert.ok(!await page.$('.page-tabs [aria-current="page"]'))
+        assert.ok(await page.$('.site-footer'))
+        assert.equal(await page.$eval('main [data-slot="statusCode"]', el => el.textContent.trim()), '404エラー')
+        assert.equal(await page.$eval('main h2', el => el.textContent.trim()), 'ページが見つかりません')
+        assert.equal(await page.$eval('main a', el => el.textContent.trim()), 'ホームに戻る')
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth))
+      }
+      if (!mobile) {
+        await page.focus('.page-tabs a:last-child')
+        await page.keyboard.press('Tab')
+        assert.ok(await page.$('main a:focus'))
+      }
+      const [response] = await Promise.all([
+        page.waitForNavigation(),
+        mobile ? page.tap('main a') : page.keyboard.press('Enter'),
+      ])
+      assert.equal(response.status(), 200)
+      assert.equal(page.url(), origin + '/')
+      assert.ok(await page.$('#grid'))
+    })
+  }
+
   await t.test('初期表示でクエリとハッシュを保ってURLを正規化する', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())

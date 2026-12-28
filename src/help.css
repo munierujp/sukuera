@@ -1,0 +1,83 @@
+/* 独立ページと単体版のダイアログで同じ本文を使う。 */
+#help{max-width:1024px;margin:24px auto}
+#help>h2{font-size:24px;margin:0 0 18px}
+.help-layout{--ink:#16588e;--tint:#edf4fa;--muted:var(--secondary-ink);overflow-wrap:anywhere;line-height:1.8;font-size:15px}
+:root[data-theme="dark"] .help-layout{--ink:#9bcaff;--tint:#233342;--muted:#ccc;--divider:#454545}
+#guide .help-layout{padding:12px 16px}
+.help-layout a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.help-layout :is(h3,h4,h5){line-height:1.5;margin:0;font-weight:700}
+.help-toc{background:var(--tint);padding:14px 18px;border-radius:12px}
+.help-toc h3{font-size:17px;margin-bottom:8px}
+.help-toc-toggle{display:none}
+.help-toc ul{list-style:none;padding:0;margin:0}
+.help-toc>ul{display:grid;gap:10px}
+.help-toc a{display:flex;align-items:center;min-height:32px;font-size:14px;text-wrap:balance}
+.help-articles{min-width:0}
+.help-articles h3{font-size:21px;border-bottom:2px solid var(--ink);padding:0 0 8px;color:var(--ink);margin-top:24px}
+.help-articles h4{font-size:18px;margin:24px 0 10px}
+.help-articles h5{font-size:16px;margin:16px 0 6px}
+.help-articles p,.help-articles ul,.help-articles ol{margin:10px 0}
+.help-articles ul,.help-articles ol{padding-left:1.55em}
+.help-articles li+li{margin-top:6px}
+.help-articles :is(.funnel,.hint-icon,.source-icon,.swap-icon){display:inline-block;width:17px;height:17px;vertical-align:middle;margin-inline:2px}
+.help-articles ol li::marker{color:var(--ink);font-weight:700}
+.help-articles .help-example{border-left:3px solid var(--ink);padding:8px 12px;background:var(--tint)}
+.help-rows{display:grid;grid-template-columns:fit-content(36%) 1fr;gap:0 12px;margin:14px 0;font-size:14px}
+.help-rows dt,.help-rows dd{margin:0;padding:9px 0;border-top:1px solid var(--divider)}
+.help-rows dt{font-weight:650}
+.help-table{table-layout:fixed;margin:14px 0;font-size:14px;line-height:1.5}
+.help-table caption{text-align:left;font-weight:650;padding-bottom:6px}
+.help-layout .help-table :is(th,td){position:static;min-width:0;max-width:none;width:auto;white-space:normal;padding:8px;color:inherit;background:transparent;text-wrap:balance}
+.help-layout .help-table thead th{background:var(--tint);color:var(--ink)}
+.help-table td:has(wbr){word-break:keep-all}
+.help-layout .help-effects thead th:first-child{width:28%}
+.help-figure{margin:16px 0;padding:14px;border-radius:12px;background:var(--tint);text-align:center;font-size:14px}
+.help-figure figcaption{font-weight:600;text-wrap:balance}
+.help-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.help-pair svg{display:block;width:100%;max-width:230px;margin:8px auto;color:var(--ink)}
+.help-pair.angles svg{max-width:132px}
+.help-pair b{display:block}
+.help-pair+figcaption{margin-top:10px}
+.help-layout :is([id],h4){scroll-margin-top:12px}
+.help-layout :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.help-layout .mapnote{list-style:none;padding:0}
+.help-layout .mapnote li{display:grid;grid-template-columns:24px 1fr;gap:6px;align-items:start}
+.help-layout .mapnote li>:first-child{display:grid;place-items:center;height:24px;margin:0;justify-self:center}
+.help-layout .mapnote :is(.source-icon,.seat-icon){width:18px;height:18px}
+
+.help-toc>ul>li>a{font-weight:700}
+.help-toc ul ul{border-inline-start:2px solid var(--divider);padding-inline-start:12px;margin-inline-start:4px}
+.help-layout a:hover{text-decoration-thickness:2px}
+
+@media(width < 850px) and (scripting:enabled){
+ .help-layout .help-toc{padding:0}
+ .help-toc h3,.help-toc-toggle[aria-expanded="false"]+#help-chapters{display:none}
+ .help-toc .help-toc-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:10px 16px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:16px;font-weight:700}
+ .help-toc-toggle::after{content:"";width:9px;height:9px;border:solid currentcolor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+ .help-toc-toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+ .help-toc>ul{padding:0 16px 12px}
+}
+
+@media(width >= 850px){
+ #help .help-layout{display:grid;grid-template-columns:254px minmax(0,1fr);gap:clamp(28px,4vw,60px)}
+ #help .help-toc{align-self:start;position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}
+ #help .help-intro{margin-top:0}
+}
+
+@media(width < 520px){
+ .help-layout{font-size:14px}
+ .help-table{font-size:13px}
+ .help-layout .help-table :is(th,td){padding:7px 4px}
+ .help-toc{padding:12px}
+ .help-toc>ul{gap:8px}
+ .help-toc ul ul{padding-inline-start:8px;margin-inline-start:2px}
+ .help-toc a{min-height:40px;font-size:13px;line-height:1.45}
+ .help-figure{padding:10px;font-size:13px}
+ .help-pair{gap:8px}
+ .help-articles h3{font-size:19px}
+ .help-articles h4{font-size:16px}
+}
+
+@media(pointer:coarse){
+ .help-toc a{min-height:44px}
+}

@@ -7,10 +7,10 @@ import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
 import { sharedNotices } from '../scripts/licenses.mjs'
 import { checkResults, selectOnly } from './results.mjs'
-import { PUBLIC_BASE, shareImage, description as siteDescription } from '../src/metadata.mjs'
+import { PUBLIC_BASE, shareImage, description as siteDescription, helpIntroduction } from '../src/metadata.mjs'
 
 test('公開用ライセンスにクライアントの各バージョンと許諾文、アイコンの表記が揃う', () => {
-  for (const page of ['index.html', 'simulator/index.html']) {
+  for (const page of ['index.html', 'simulator/index.html', 'help/index.html']) {
     const html = readFileSync('.output/public/' + page, 'utf8')
     assert.ok(html.includes('<!-- ライセンス /comparison/LICENSE.txt -->'), page)
     assert.ok(!html.includes('href="/comparison/LICENSE.txt"'), page)
@@ -48,13 +48,14 @@ test('公開用マニフェストの起動先と各アイコンの寸法が一�
   }
 })
 
-test('検索向けの案内に公開する2ページの正規URLだけを含める', () => {
+test('検索向けの案内に公開する3ページの正規URLだけを含める', () => {
   const robots = readFileSync('.output/public/robots.txt', 'utf8')
   assert.ok(robots.includes('Sitemap: ' + PUBLIC_BASE + 'sitemap.xml'))
   assert.doesNotMatch(robots, /^Disallow:[ \t]*\//im)
   const sitemap = readFileSync('.output/public/sitemap.xml', 'utf8')
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1])
-  assert.equal(urls.length, 2)
+  assert.equal(urls.length, 3)
+  assert.ok(urls.includes(PUBLIC_BASE + 'help/'))
   assert.ok(urls.includes(PUBLIC_BASE))
   assert.ok(urls.includes(PUBLIC_BASE + 'simulator/'))
 })
@@ -122,6 +123,16 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await key('Tab', '.skip-link')
     await key('Enter', '#grid')
     await page.click('#layout-switch [data-layout="table"]')
+    const gridPosition = () => page.$eval('#grid', grid => [grid.scrollLeft, grid.scrollTop])
+    await page.$eval('#grid', grid => grid.scrollTo(110, 300))
+    assert.deepEqual(await gridPosition(), [110, 300])
+    await page.click('#help-button')
+    await page.waitForSelector('#help')
+    await page.goBack()
+    await page.waitForSelector('#grid tbody .proof')
+    assert.equal(new URL(page.url()).hash, '#grid')
+    assert.deepEqual(await gridPosition(), [110, 300])
+    await page.$eval('#grid', grid => grid.scrollTo(0, 0))
     const trigger = 'thead th:first-child .column-filter'
     await page.focus(trigger)
     await key('Enter', '#find')
@@ -274,7 +285,78 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     assert.equal(columns.split(' ').length, 2, '375px幅で4D演出を2列に表示')
   })
 
+  await t.test('ヘルプの目次は本文の上でも左側でも1列に並ぶ', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    await page.setViewport({ width: 390, height: 820, hasTouch: true })
+    await page.goto(origin + '/help/', { waitUntil: 'networkidle2' })
+    for (const width of [390, 768, 849, 850, 1440]) {
+      await page.setViewport({ width, height: 820, hasTouch: true })
+      const isCompact = width < 850
+      assert.equal(await page.$eval('.help-toc-toggle', el => el.offsetHeight >= 44), isCompact)
+      assert.equal(await page.$eval('#help-chapters', el => el.offsetHeight === 0), isCompact)
+      if (isCompact) {
+        await page.focus('.help-toc-toggle')
+        await page.keyboard.press('Enter')
+      }
+      const columns = await page.$eval('.help-toc > ul', ul => globalThis.getComputedStyle(ul).gridTemplateColumns)
+      assert.equal(columns.split(' ').length, 1, width + 'px幅で目次を1列に表示')
+      assert.ok(await page.$$eval('.help-toc a', links => links.every(link => link.offsetHeight >= 44)))
+      if (!isCompact) {
+        continue
+      }
+
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Escape')
+      assert.ok(await page.$('.help-toc-toggle[aria-expanded="false"]:focus'))
+    }
+  })
+
   for (const width of [390, 1440]) {
+    await t.test(width + 'pxでヘルプの見出しに直接移動し、目次から各章を開く', async context => {
+      const page = await browser.newPage()
+      context.after(() => page.close())
+      await page.setViewport({ width, height: 820, hasTouch: width === 390 })
+      page.setDefaultTimeout(5000)
+      await page.goto(origin + '/help/#screenx', { waitUntil: 'networkidle2' })
+      assert.deepEqual(await page.$$eval('.help-intro ~ p', paragraphs => paragraphs.map(p => p.textContent)), helpIntroduction)
+      await page.waitForSelector('#screenx', { visible: true })
+      assert.ok(await page.$eval('#screenx', el => el.getBoundingClientRect().top < 100))
+      for (const theme of ['light', 'dark']) {
+        await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme }])
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth))
+        assert.ok(await page.$$eval('.help-pair svg', icons => icons.length === 8 && icons.every(icon => icon.getBoundingClientRect().width > 0)))
+      }
+      const chapters = await page.$$eval('.help-articles section', sections => sections.map(section =>
+        Array.from(section.querySelectorAll('h3, h4'), heading => heading.id || heading.parentElement.id)))
+      const targets = await page.$$eval('.help-toc > ul > li', groups => groups.map(group =>
+        Array.from(group.querySelectorAll('a'), link => link.hash.slice(1))))
+      assert.deepEqual(targets, chapters)
+      for (const id of targets.flat()) {
+        const link = '.help-toc a[href="#' + id + '"]'
+        if (width === 390) {
+          await page.tap('.help-toc-toggle')
+          await page.waitForSelector('.help-toc-toggle[aria-expanded="true"]')
+          await page.tap(link)
+        } else {
+          await page.focus(link)
+          await page.keyboard.press('Enter')
+        }
+        await page.waitForSelector('#' + id + ':focus')
+        assert.equal(await page.$eval('#help-chapters', el => el.offsetHeight === 0), width === 390)
+        assert.equal(new URL(page.url()).hash, '#' + id)
+      }
+      for (const hash of ['', '#examples-title']) {
+        const href = '/simulator/' + hash
+        await page.click('#help a[href="' + href + '"]')
+        await page.waitForSelector('#ratios', { visible: true })
+        assert.equal(page.url(), origin + href)
+        if (hash) await page.waitForFunction(() => document.querySelector('#examples-title').getBoundingClientRect().top < globalThis.innerHeight)
+        await page.goBack()
+        await page.waitForSelector('#help')
+      }
+    })
+
     await t.test(width + 'pxで全件の追加表示・再検索・相性順をリストとカードで照合する', async context => {
       const session = await browser.createBrowserContext()
       context.after(() => session.close())
@@ -305,15 +387,19 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       page.setDefaultTimeout(6000)
       await page.goto(origin, { waitUntil: 'networkidle2' })
       const checkUrl = async path => {
+        assert.deepEqual(await page.$$eval('.page-tabs a', links => links.map(link => link.pathname)), ['/', '/simulator/'])
+        assert.deepEqual(await page.$$eval('header a[aria-current="page"], .page-tabs [aria-current="page"]', links => links.map(link => link.pathname)), ['/' + path])
         assert.equal(new URL(page.url()).pathname, '/' + path)
         const expected = new URL(path, PUBLIC_BASE).href
         await page.waitForSelector(`link[rel="canonical"][href="${expected}"]`)
         assert.deepEqual(await page.$$eval('link[rel="canonical"]', links => links.map(el => el.href)), [expected])
         const title = await page.title()
         const description = await page.$eval('meta[name="description"]', el => el.content)
-        assert.equal(title, path ? '見え方シミュレーター｜スクエラ' : 'スクエラ')
+        const titles = { '': 'スクエラ', 'simulator/': '見え方シミュレーター｜スクエラ', 'help/': 'ヘルプ｜スクエラ' }
+        assert.equal(title, titles[path])
         assert.equal(await page.$eval('header h1', el => el.textContent.trim()), 'スクエラ')
-        assert.match(description, path ? /黒帯/ : /IMAX.*PLF/)
+        const descriptions = { '': /IMAX.*PLF/, 'simulator/': /黒帯/, 'help/': /絞り込み/ }
+        assert.match(description, descriptions[path])
         const checkMeta = async (selector, value) => {
           assert.deepEqual(await page.$$eval(selector, els => els.map(el => el.content)), [value])
         }
@@ -370,24 +456,30 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await checkTheme('#151515')
       const reportUrl = async kind => new URL(await page.$eval('#report-' + kind, link => link.href))
       await page.click('#layout-switch [data-layout="table"]')
-      await page.click('#help-button')
-      await page.click('#guide-report')
-      await page.waitForSelector('#report-box[open]')
+      await page.$eval('#grid', grid => grid.scrollTo(100, 180))
+      await page.click('header a[href="/help/"]')
+      await page.waitForSelector('#help #report-information')
+      await checkUrl('help/')
       const blankInfo = await reportUrl('information')
       const blankCorrection = await reportUrl('correction')
       assert.equal(blankInfo.href, 'https://docs.google.com/forms/d/e/1FAIpQLSfp_zPQS3mape5NCdTwFqzhL86SXEn2PjX44R8wSpbNOzTpHg/viewform')
       assert.equal(blankCorrection.href, 'https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform')
+      const bugReport = await reportUrl('bug')
+      assert.equal(bugReport.href, 'https://docs.google.com/forms/d/e/1FAIpQLScX5puNfoSlEt_ayt93AHjQW8ysrpYBRibG74xHWah4QfjUBg/viewform')
+      const linksFor = id => page.$$eval('#help #' + id + ' ~ ul a', links =>
+        links.map(link => [link.href, link.target, link.relList.contains('noreferrer')]))
       const checkReportOptions = async () => {
-        const options = await page.$$eval('#report-box[open] #report-options a', links =>
-          links.map(link => [link.href, link.target, link.relList.contains('noreferrer')]))
-        assert.deepEqual(options, [[blankInfo.href, '_blank', true], [blankCorrection.href, '_blank', true]])
+        assert.deepEqual(await linksFor('report'), [[blankInfo.href, '_blank', true], [blankCorrection.href, '_blank', true]])
+        assert.deepEqual(await linksFor('bug-report'), [[bugReport.href, '_blank', true]])
       }
       await checkReportOptions()
-      await page.click('#report-close')
-      await page.keyboard.press('Escape')
+      await page.goBack()
+      await page.waitForSelector('#grid tbody .proof')
+      assert.equal(await page.$eval('#grid', grid => grid.scrollTop), 180)
+      await page.$eval('#grid', grid => grid.scrollTo(0, 0))
       const checkProofIcons = async selector => {
         assert.ok(await page.$$eval(selector + ' .proof', buttons => {
-          const icon = document.querySelector('.source-legend svg')
+          const icon = document.querySelector('#list-icons').content.querySelector('.source-icon')
           return buttons.some(button => button.classList.contains('needs-info')) &&
             buttons.every(button => icon.isEqualNode(button.querySelector('svg')))
         }))
@@ -395,7 +487,6 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await checkProofIcons('#grid tbody')
       await page.click('#grid tbody .proof.needs-info')
       const directReport = async kind => {
-        assert.equal(await page.$eval('#report-box', box => box.open), false)
         return new URL(await page.$eval('#proof-' + kind + '[target="_blank"][rel~="noreferrer"]', link => link.href))
       }
       const infoLink = await directReport('information')
@@ -433,14 +524,13 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(correction.get('entry.1484164672'), '座席数')
       assert.match(correction.get('entry.192872499'), /^\d+席$/)
       await page.click('#proof-close')
-      await page.click('#help-button')
-      await page.click('#guide-report')
+      await page.click('header a[href="/help/"]')
+      await page.waitForSelector('#help #report-information')
+      await checkUrl('help/')
       await checkReportOptions()
-      await page.click('#report-close')
-      await page.waitForSelector('#guide[open]')
-      const summary = await page.$eval('meta[name="description"]', el => el.content)
-      assert.equal(await page.$eval('#guide section:first-of-type p', el => el.textContent), summary)
-      await page.keyboard.press('Escape')
+      await page.click('.page-tabs a[href="/"]')
+      await page.waitForSelector('#cards .card-theater')
+      assert.equal(await page.$eval('#cards .card-theater', el => el.textContent), 'USシネマつくば')
       await page.select('#compareFilm', '2.08')
       await page.click('nav a[href="/simulator/"]')
       await page.waitForSelector('#filmRatio option')
@@ -490,9 +580,18 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.focus('#ratios .ratio-stage[role="slider"]')
       await page.keyboard.press('ArrowUp')
       assert.equal(await page.$eval('#sxFillText small', el => el.textContent), '上 29.7%・下 28.5%')
+      await page.click('#help-button')
+      await page.waitForSelector('#help')
+      await page.goBack()
+      await page.waitForSelector('#user-film[href^="data:image/jpeg"]')
+      assert.equal(await page.$eval('#fillResult small', el => el.textContent), '上 29.7%・下 28.5%')
+      assert.equal(await page.$eval('#sxFillText small', el => el.textContent), '上 29.7%・下 28.5%')
+      await page.focus('#ratios .ratio-stage[role="slider"]')
       await page.keyboard.press('ArrowDown')
       assert.equal(await page.$eval('#sxFillText small', el => el.textContent), '上 29.1%・下 29.1%')
+      await page.keyboard.press('ArrowUp')
       await page.click('#center-crop')
+      assert.equal(await page.$eval('#fillResult small', el => el.textContent), '上 29.1%・下 29.1%')
       const picker = await page.$('#image-file')
       const drop = await page.$eval('#choose-image', async button => {
         const canvas = document.createElement('canvas')
@@ -576,11 +675,10 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.click('#confirm-remove')
       await page.waitForSelector('.remove-image', { hidden: true })
       await checkUrl('simulator/')
-      await page.click('#help-button')
-      await page.click('#guide-report')
+      await page.click('header a[href="/help/"]')
+      await page.waitForSelector('#help #report-information')
+      await checkUrl('help/')
       await checkReportOptions()
-      await page.keyboard.press('Escape')
-      assert.equal(await page.$eval('#guide', dialog => dialog.open), true)
       assert.deepEqual(errors, [])
     })
   }

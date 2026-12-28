@@ -1,0 +1,324 @@
+<div class="help-layout">
+<nav class="help-toc" aria-label="ヘルプの目次" id="help-top" tabindex="-1">
+<h3>目次</h3>
+<button type="button" class="help-toc-toggle" aria-expanded="false" aria-controls="help-chapters">目次</button>
+<ul id="help-chapters">
+<li><a href="#about">スクエラとは</a></li>
+<li><a href="#information">掲載情報について</a>
+<ul>
+<li><a href="#coverage">上映方式別のスクリーン数</a></li>
+<li><a href="#sources">出典と日付</a></li>
+<li><a href="#counting">分類と数え方</a></li>
+</ul>
+</li>
+<li><a href="#cinemas">スクリーンを探す</a>
+<ul>
+<li><a href="#filters">絞り込み・並べ替え</a></li>
+<li><a href="#links">リンクと座席表</a></li>
+</ul>
+</li>
+<li><a href="#comparison">見え方を比較する</a>
+<ul>
+<li><a href="#compatibility">作品との相性</a></li>
+<li><a href="#simulation">見え方シミュレーター</a></li>
+</ul>
+</li>
+<li><a href="#equipment">設備の違いを知る</a>
+<ul>
+<li><a href="#dimensions">比率とサイズ</a></li>
+<li><a href="#screenx">ScreenXの新型・旧型</a></li>
+<li><a href="#side-angle">ScreenXの側面スクリーンの角度</a></li>
+<li><a href="#effects">4Dの演出</a></li>
+<li><a href="#projection">IMAXの映像方式と上映比率</a></li>
+<li><a href="#dolby">Dolby CinemaとDolby Vision+Atmosの違い</a></li>
+<li><a href="#audio">音響の表記</a></li>
+</ul>
+</li>
+<li><a href="#report">情報提供・訂正</a></li>
+<li><a href="#bug-report">不具合報告</a></li>
+</ul>
+</nav>
+<div class="help-articles">
+<section>
+<h3 id="about" class="help-intro" tabindex="-1">スクエラとは</h3>
+HELP_INTRODUCTION
+</section>
+<section>
+<h3 id="information" tabindex="-1">掲載情報について</h3>
+<div id="coverage" tabindex="-1">
+<h4>上映方式別のスクリーン数</h4>
+<div class="coverage-summary"><b>掲載数　VENUECOUNT館・SCREENCOUNTスクリーン</b><time datetime="LASTCHECKISO">最終確認日　LASTCHECKDATE</time></div>
+<dl>
+FORMAT_TOTALS
+</dl>
+<p>最終確認日は、掲載項目のうち最も新しい確認日です。</p>
+</div>
+<h4 id="sources" tabindex="-1">出典と日付</h4>
+<p>劇場・運営会社・メーカーの公式資料を優先し、不足分や休止情報は記事、鑑賞記、Xも参照します。出典アイコンSOURCE_ICONで判定理由と発信元（不明ならドメイン）を確認できます。</p>
+<dl class="help-rows">
+<dt>最終確認日</dt><dd>資料と照合した日。保存資料も使うため、当日の稼働を保証しません。</dd>
+<dt>最終調査日</dt><dd>確認日の記録がない場合に、個別に調べた日。未確認の項目も含みます。</dd>
+<dt>掲載記録日</dt><dd>両方とも不明なとき、過去の一覧に記録がある日。</dd>
+</dl>
+<p>「未確認」は、判断に必要な情報が足りない項目です。備考には3D上映時の座席数や映像の見切れなどを記載します。</p>
+<h4 id="counting" tabindex="-1">分類と数え方</h4>
+<dl class="help-rows">
+<dt>スクリーン数</dt><dd>リスト表示では1行、カード表示では1枚が1スクリーンに対応します。ULTRA 4DXで通常の4DXを上映しても重複して数えません。</dd>
+<dt>グループ</dt><dd>公式サイトの系列で分類。ローソン・ユナイテッドシネマとシネプレックスは「ユナイテッド・シネマ」、横浜ブルク13は「T・ジョイ」に含めます。</dd>
+<dt>座席数</dt><dd>特別席を含み、別掲の車いすスペースは除きます。内訳がない場合は公表収容人数を使います。IMAXは2D上映時の座席数を優先します。</dd>
+</dl>
+</section>
+<section>
+<h3 id="cinemas" tabindex="-1">スクリーンを探す</h3>
+<p>一覧上部の「リスト」「カード」で表示形式を切り替えられます。選んだ表示形式はこのブラウザに保存されます。</p>
+<h4 id="filters" tabindex="-1">絞り込み・並べ替え</h4>
+<ol>
+<li>一覧上部で上映方式を選ぶと、専用の比較項目が表示されます。例えば「4D」では雨や雪などの演出を比較できます。</li>
+<li>リスト表示では列名かフィルターアイコンFILTER_ICONを、カード表示では一覧上部のフィルターを押します。</li>
+<li>候補は選ぶとすぐに反映され、表示を切り替えても残ります。</li>
+</ol>
+<p>同じ項目の候補は「または」、別の項目は「かつ」で絞り込みます。</p>
+<p class="help-example">例　東京都と千葉県を選び、一覧上部で「ScreenX」を選ぶと、両都県のScreenXとULTRA 4DXが残ります。</p>
+<h5>上映方式の絞り込み対象</h5>
+<table class="help-table">
+<thead><tr><th scope="col">一覧上部のボタン</th><th scope="col">表示する上映方式</th></tr></thead>
+<tbody>
+<tr><th scope="row">すべて</th><td>全上映方式</td></tr>
+<tr><th scope="row">ScreenX</th><td>ScreenX・ULTRA 4DX</td></tr>
+<tr><th scope="row">4D</th><td>4DX・ULTRA 4DX・MX4D</td></tr>
+<tr><th scope="row">Dolby Cinema</th><td>Dolby Cinema・Dolby Vision+Atmos</td></tr>
+<tr><th scope="row">IMAX</th><td>IMAX</td></tr>
+</tbody>
+</table>
+<h5>候補の検索</h5>
+<p>フィルターの「候補を検索」に入力すると、候補だけが絞り込まれます。入力しただけでは、スクリーン一覧は変わりません。</p>
+<table class="help-table">
+<caption>例　東京都と大阪府を選択中に「府」を検索</caption>
+<thead><tr><th scope="col">ボタン</th><th scope="col">操作後の選択</th></tr></thead>
+<tbody>
+<tr><th scope="row">検索結果のみ選択</th><td>京都府・大阪府</td></tr>
+<tr><th scope="row">検索結果を全選択</th><td>東京都・<wbr>京都府・<wbr>大阪府</td></tr>
+<tr><th scope="row">検索結果をクリア</th><td>東京都</td></tr>
+</tbody>
+</table>
+<h5>絞り込みの解除</h5>
+<p>一覧上部で「すべて」に戻しても、都道府県などの絞り込み条件は残ります。</p>
+<p>条件を外したい項目のフィルターを開き、「絞り込み解除」を押します。ほかの項目の条件は残ります。</p>
+<p>「クリア」は候補の選択をすべて外すため、一覧の表示が0件になります。</p>
+<h5>並べ替え</h5>
+<p>一覧上部でスクリーンの表示順を選べます。「通常順」では都道府県順に、同じ都道府県内では劇場名順に並びます。</p>
+<p>「座席数が多い順」「座席数が少ない順」のほか、作品の比率を選ぶと「相性が良い順」も選べます。</p>
+<h4 id="links" tabindex="-1">リンクと座席表</h4>
+<p>劇場名から公式サイト、スクリーン名・番号から施設案内を開けます。項目名の横にある用語説明アイコンHINT_ICONを押すと、用語の意味を確認できます。</p>
+<ul class="mapnote">
+<li><svg class="map-pin" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 1.8a8.6 8.6 0 0 0-8.6 8.6c0 5.3 6.1 10.4 7.9 11.8a1.15 1.15 0 0 0 1.4 0c1.8-1.4 7.9-6.5 7.9-11.8A8.6 8.6 0 0 0 12 1.8Zm0 5.1a3.45 3.45 0 1 0 0 6.9 3.45 3.45 0 0 0 0-6.9Z"/></svg><span>Google マップで劇場を表示</span></li>
+<li><span class="eiga-mark" aria-hidden="true"></span><span>映画.comで上映スケジュールを確認</span></li>
+<li><span class="seat-official">SEAT_OFFICIAL_ICON</span><span>劇場公式の座席表を表示</span></li>
+<li><span>REVIEW_ICON</span><span>シネファボで座席の口コミを確認</span></li>
+<li><span class="source-legend">SOURCE_ICON</span><span>出典・確認日の表示、情報提供・誤りの報告</span></li>
+</ul>
+<p>USシネマでは、劇場名を押して公式サイトを開き、同じブラウザで「劇場案内」を選んでください。劇場を選択する前は、別の劇場の座席表が表示される場合があります。</p>
+<p>シネファボは個別ページがある場合のみ表示します。改装前の口コミも含みます。</p>
+</section>
+<section>
+<h3 id="comparison" tabindex="-1">見え方を比較する</h3>
+<h4 id="compatibility" tabindex="-1">作品との相性</h4>
+<p>相性は、映像をカットせずに映すときに正面スクリーンの何％を使えるかを示します。黒帯が少ないほど相性は高く、比率が同じなら100%です。スクリーンの大きさや画質・音質は評価に含みません。</p>
+<figure class="help-figure">
+<figcaption>作品がビスタ（1.85:1）、正面がシネスコ（2.39:1）の例</figcaption>
+<div class="help-pair">
+<div>
+<svg viewBox="0 0 239 130" aria-hidden="true">
+<defs><g id="help-scene"><rect width="185" height="100" fill="#b4dcf0"/><circle cx="139" cy="17" r="12" fill="#fff4ad"/><path d="M0 74L48 16 96 72 119 43 185 80V100H0Z" fill="#547c90"/><path d="M0 83Q49 53 95 75T185 64V100H0Z" fill="#2e615a"/><path d="M100 100L89 78H94L121 100" fill="#efcc99"/></g></defs>
+<rect y="15" width="239" height="100" fill="#111"/><use href="#help-scene" x="27" y="15"/>
+</svg>
+<b>映像全体を映す</b>左右に黒帯 22.6%</div>
+<div>
+<svg viewBox="0 0 239 130" aria-hidden="true">
+<defs><pattern id="help-hatch" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#b94b28" opacity=".6"/><path d="M0 9L9 0" stroke="#ffdaab" stroke-width="2"/></pattern></defs>
+<use href="#help-scene" transform="translate(0 .4) scale(1.292)"/><path d="M0 0H239V15H0ZM0 115H239V130H0Z" fill="url(#help-hatch)"/><rect x="1" y="15" width="237" height="100" fill="none" stroke="white" stroke-width="2"/>
+</svg>
+<b>画面いっぱいに映す</b>上下をカット 22.6%</div>
+</div>
+</figure>
+<p>黒帯率はスクリーンの余白、カット率は元の映像が白枠からはみ出す割合です。この例の相性は100% − 22.6% ＝ <b>77.4%</b>です。</p>
+<h5>作品の比率の調べ方</h5>
+<p>作品の比率は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</p>
+<h5>一覧での比較・並べ替え</h5>
+<p>一覧上部の「作品の比率」を選ぶと、各スクリーンとの相性が表示されます。これだけでは一覧は絞り込まれません。</p>
+<p>「相性が良い順」は黒帯の割合が小さい順で、未確認は末尾です。側面は計算に含めず、IMAXは最大上映比率を使います。</p>
+<p>一覧の「見え方」を押すと、そのスクリーンでの黒帯や映像がカットされる範囲を確認できます。ここで選んだ作品の比率は、この画面だけに反映されます。</p>
+<h5>正面スクリーン比率での絞り込み</h5>
+<p>スクリーンの形で絞り込むには「正面スクリーン比率」を使います。「ビスタ作品向け」「シネスコ作品向け」では、中間の比率を黒帯が少ないほうに含めます。</p>
+<p>どちらを選んでも、比率が未確認のスクリーンは一覧から外れます。「正面比率が未確認の○件も表示」を押すと追加できます。</p>
+<h4 id="simulation" tabindex="-1">見え方シミュレーター</h4>
+<p><a href="/simulator/">見え方シミュレーター</a>の図はアスペクト比に基づく目安です。実際に映る範囲や切り出し位置は、作品・劇場・シーンによって異なります。<a href="/simulator/#examples-title">実際の上映例</a>もご覧ください。</p>
+<h5>サンプル画像で試す</h5>
+<p>作品と正面スクリーンの比率をそれぞれ選びます。入れ替えボタンSWAP_ICONを押すと、2つの比率が入れ替わります。</p>
+<h5>自分の画像で試す</h5>
+<p>作品の比率は画像全体の縦横比に固定されます。画像に黒帯がある場合は、先に黒帯を切り取ると映像本来の比率で比較できます。</p>
+<ol>
+<li>「画像を追加」で選ぶか、画像をドロップします（複数可）。</li>
+<li>正面スクリーンの比率を選びます。左右の側面は薄いグレーで表示されます。</li>
+</ol>
+<p>作品の比率を手動で選ぶには、サンプル画像に戻します。</p>
+<h5>切り出し位置の調整</h5>
+<p>サンプル画像でも自分の画像でも、映像が切れるときは白枠内をドラッグして位置を調整できます。キーボードでは、図にフォーカスを移して矢印キーを押します。</p>
+<p>「リセット」を押すか、画像や比率を変更すると、切り出し位置は中央に戻ります。</p>
+<figure class="help-figure">
+<div class="help-pair">
+<div><svg viewBox="0 0 185 100" aria-hidden="true"><use href="#help-scene"/><path d="M0 0H185V11H0ZM0 89H185V100H0Z" fill="url(#help-hatch)"/><rect x="1" y="11" width="183" height="78" fill="none" stroke="white" stroke-width="2"/></svg>中央で切り出す</div>
+<div><svg viewBox="0 0 185 100" aria-hidden="true"><use href="#help-scene" y="11"/><path d="M0 89H185V100H0Z" fill="url(#help-hatch)"/><rect x="1" y="11" width="183" height="78" fill="none" stroke="white" stroke-width="2"/><path d="M90 23V63M78 51L90 63 102 51" fill="none" stroke="#17273b" stroke-width="5"/></svg>映像を下へ動かす</div>
+</div>
+<figcaption>上の太陽を白枠に入れるには、映像を下へ動かします。</figcaption>
+</figure>
+<h5>画像の保存と削除</h5>
+<p>追加した画像はこのブラウザに保存され、外部には送信されません。スクエラのサイトデータを消すと、保存した画像も消えます。</p>
+<p>1枚ずつ削除するには、サムネイルの「×」を押し、「削除する」を選びます。端末の元ファイルは残ります。</p>
+</section>
+<section>
+<h3 id="equipment" tabindex="-1">設備の違いを知る</h3>
+<h4 id="dimensions" tabindex="-1">正面スクリーンの比率とサイズ</h4>
+<p>アスペクト比とは、映像やスクリーンの横と縦の長さの比率です。例えば1.85:1は、横の長さが縦の1.85倍であることを示します。</p>
+<figure class="help-figure">
+<div class="help-pair">
+<div><svg viewBox="0 0 245 106" aria-hidden="true"><rect x="30" y="3" width="185" height="100" rx="3" fill="currentColor"/></svg>ビスタ 1.85:1</div>
+<div><svg viewBox="0 0 245 106" aria-hidden="true"><rect x="3" y="3" width="239" height="100" rx="3" fill="currentColor"/></svg>シネスコ 2.39:1</div>
+</div>
+<figcaption>同じ高さなら、シネスコのほうが横長です。</figcaption>
+</figure>
+<p>ビスタはアメリカンビスタを指します。デジタル上映の FLAT も同じ比率ですが、枠内の映像に黒帯が入る場合があります。</p>
+<p>参考</p>
+<ul>
+<li><a href="https://www.isdcf.com/registry/projectoraspectratios/" target="_blank" rel="noopener noreferrer">Projector Aspect Ratios and Resolutions｜ISDCF</a></li>
+</ul>
+<p>サイズは幅 × 高さ（m）。ビスタとシネスコの両方が分かればシネスコのサイズを掲載します。IMAXのサイズに付く「約」は記事による概算です。上映寸法は実寸と異なる場合があり、非公式の参考値も含みます。</p>
+<p>寸法や正面写真で比率を判定する場合もあります。写真を使った場合は出典アイコンSOURCE_ICONから確認できます。写真から実寸は推定しません。</p>
+<table class="help-table">
+<caption>4DX・MX4Dの正面スクリーン比率の判定基準</caption>
+<thead><tr><th scope="col">幅 ÷ 高さの目安</th><th scope="col">一覧での表示</th></tr></thead>
+<tbody>
+<tr><td>1.75〜1.95</td><td>ビスタ（FLAT）</td></tr>
+<tr><td>2.24〜2.54</td><td>シネスコ</td></tr>
+<tr><td>上記の範囲外</td><td>数値で表示</td></tr>
+</tbody>
+</table>
+<p>通常の4DXで比率を数値で表示する場合は、小数第2位に丸めます。投影範囲は作品やマスク設定で変わります。</p>
+<p>ScreenX・ULTRA 4DXの正面スクリーンの比率は公式寸法を優先し、不明なら比較資料や鑑賞記を参照します。</p>
+<h4 id="screenx" tabindex="-1">ScreenX・ULTRA 4DXの新型と旧型</h4>
+<p>「新型」「旧型」はスクエラ独自の分類です。2022年に韓国で発表された「ScreenX PLF」と、2023年に109シネマズ箕面で国内初導入となった「最新スペック版」の仕様を参考にしています。</p>
+<dl class="help-rows">
+<dt>新型</dt><dd>左右の壁面にも正面と同様のスクリーン素材を使い、側面用の投影機も改良しています。映像がより明るくなり、3面の一体感が増します。</dd>
+<dt>旧型</dt><dd>左右の壁面に直接映像を投影します。</dd>
+</dl>
+<p>導入年だけでは判定できません。T・ジョイ エミテラス所沢と横浜ブルク13は資料によって判定が分かれるため「未確認」です。</p>
+<p>参考</p>
+<ul>
+<li><a href="https://cjnews.cj.net/cgv-plfpremium-large-format%EB%A1%9C-%EC%8A%A4%ED%81%AC%EB%A6%B0x-2-0-%EC%8B%9C%EB%8C%80-%EC%97%B0%EB%8B%A4/" lang="ko" hreflang="ko" target="_blank" rel="noopener noreferrer">CGV, PLF(Premium Large Format)로 스크린X 2.0 시대 연다 – CJ 뉴스룸</a>（韓国語）</li>
+<li><a href="https://109cinemas.net/news/7436.html" target="_blank" rel="noopener noreferrer">3面ワイドビューシアター「ScreenX」最新スペック版を7月21日(金)より１０９シネマズ箕面に導入決定！｜１０９シネマズ</a></li>
+</ul>
+<h4 id="side-angle" tabindex="-1">ScreenX・ULTRA 4DXの側面スクリーンの角度</h4>
+<figure class="help-figure">
+<figcaption>劇場を上から見た図。上が正面、下が客席後方です。</figcaption>
+<div class="help-pair angles">
+<div><svg viewBox="0 0 112 66" aria-hidden="true"><path d="M24 55V11H88V55 M40 11A16 16 0 0 1 24 27 M72 11A16 16 0 0 0 88 27" fill="none" stroke="currentColor" stroke-width="3"/></svg><b>直角</b>ほぼ一定</div>
+<div><svg viewBox="0 0 112 66" aria-hidden="true"><path d="M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57" fill="none" stroke="currentColor" stroke-width="3"/></svg><b>鈍角</b>後ろほど広い</div>
+</div>
+</figure>
+<p>座席図・場内写真・鑑賞記に基づく独自の分類です。写真の遠近感だけでは決めず、判別できない場合は「未確認」とします。</p>
+<h4 id="effects" tabindex="-1">4Dの演出</h4>
+<p>一覧では12種類の演出を比較できます。MX4Dだけに絞ると、該当する7種類を表示します。</p>
+<dl class="help-rows">
+<dt>✅ 対応　❌ 非対応</dt><dd>非対応には方式自体にない演出も含みます。</dd>
+<dt><i class="status neutral">共通</i></dt><dd>方式・系列の案内のみで、劇場ごとの対応は未確認です。</dd>
+<dt><i class="status caution">休止情報</i></dt><dd>休止の報告後、再開を確認できていません。</dd>
+</dl>
+<p>館別の案内や導入資料、記事、鑑賞記が食い違う場合は「未確認」です。ユナイテッド・シネマの雪とバブルは公式の例外一覧を反映しています。</p>
+<p>劇場が対応している演出でも、作品によっては使われないことがあります。現在の稼働状況は劇場にご確認ください。</p>
+<h5>方式別の呼び名</h5>
+<p>4DXにはULTRA 4DXも含みます。「-」はその方式にない演出です。</p>
+<table class="help-table help-effects">
+<caption>一覧で比較できる演出</caption>
+<thead><tr><th scope="col">スクエラ</th><th scope="col">4DX</th><th scope="col">MX4D</th></tr></thead>
+<tbody>
+<tr><th scope="row">雨</th><td>雨</td><td>-</td></tr>
+<tr><th scope="row">嵐</th><td>嵐</td><td>-</td></tr>
+<tr><th scope="row">煙</th><td>煙</td><td>フォグ</td></tr>
+<tr><th scope="row">雪</th><td>雪</td><td>-</td></tr>
+<tr><th scope="row">水</th><td>ミスト</td><td>ウォーターブラスト</td></tr>
+<tr><th scope="row">熱風</th><td>熱風</td><td>-</td></tr>
+<tr><th scope="row">フラッシュ</th><td>フラッシュ</td><td>ストロボ</td></tr>
+<tr><th scope="row">香り</th><td>香り</td><td>セント</td></tr>
+<tr><th scope="row">バブル</th><td>バブル</td><td>-</td></tr>
+<tr><th scope="row">耳・首元への風</th><td>サイドエアー（エアーショット）</td><td>ネックティクラー</td></tr>
+<tr><th scope="row">足元への刺激</th><td>レッグティックラー</td><td>レッグティクラー</td></tr>
+<tr><th scope="row">背中への刺激</th><td>バックシェイカー／バックティックラー</td><td>バックポーカー</td></tr>
+</tbody>
+</table>
+<p>4DXの「雨」は上から降る水滴、「水」は顔や体にかかるミストです。「嵐」は風と水を組み合わせた演出で、「バブル」はシャボン玉です。</p>
+<p>一覧では、劇場や上映方式によって対応が分かれる演出に絞っています。次の4種類は両方式で案内されており、掲載劇場で非対応と確認できた例はありません。</p>
+<table class="help-table help-effects">
+<caption>4DX・MX4Dの両方にある演出</caption>
+<thead><tr><th scope="col">スクエラ</th><th scope="col">4DX</th><th scope="col">MX4D</th></tr></thead>
+<tbody>
+<tr><th scope="row">風</th><td>風</td><td>ウインド</td></tr>
+<tr><th scope="row">顔への風</th><td>フェイスエアー</td><td>エアーブラスト</td></tr>
+<tr><th scope="row">座面への刺激</th><td>ボトムシェイカーなど</td><td>シートポッパー</td></tr>
+<tr><th scope="row">振動</th><td>シェイカー</td><td>ランブラー</td></tr>
+</tbody>
+</table>
+<p>劇場によって装置や強さは異なります。各演出の出典アイコンSOURCE_ICONから、劇場ごとの対応状況と出典を確認できます。</p>
+<p>演出名は各劇場の案内を参考にしています。環境演出はCJ 4DPLEXの公式ページの掲載順に並べています。</p>
+<p>参考</p>
+<ul>
+<li><a href="https://109cinemas.net/4dx/" target="_blank" rel="noopener noreferrer">4DX・SCREENX・ULTRA 4DXとは？体感型シアター紹介｜１０９シネマズ</a></li>
+<li><a href="https://cinema.korona.co.jp/pages/4dx/about.html" target="_blank" rel="noopener noreferrer">4DXとは？｜コロナワールド</a></li>
+<li><a href="https://www.tohotheater.jp/service/mx4d/" target="_blank" rel="noopener noreferrer">MX4D™｜TOHOシネマズ</a></li>
+<li><a href="https://www.aeoncinema.com/facility/mx4d/" target="_blank" rel="noopener noreferrer">MX4D｜施設案内｜イオンシネマ</a></li>
+<li><a href="https://cj4dplex.com/4dx" target="_blank" rel="noopener noreferrer">CJ 4DX｜CJ4DPLEX</a></li>
+</ul>
+<h4 id="projection" tabindex="-1">IMAXの映像方式と上映比率</h4>
+<p>一覧の「映像方式」で次の3種類に絞り込めます。実際の上映比率は作品や場面によって変わります。</p>
+<table class="help-table">
+<thead><tr><th scope="col">映像方式</th><th scope="col">映写機</th><th scope="col">最大上映比率</th></tr></thead>
+<tbody>
+<tr><th scope="row">レーザー／<wbr>GTテクノロジー</th><td>4Kレーザー2台</td><td>1.43:1</td></tr>
+<tr><th scope="row">レーザー</th><td>4Kレーザー</td><td>1.90:1</td></tr>
+<tr><th scope="row">デジタルシアター</th><td>2Kデジタル</td><td>1.90:1</td></tr>
+</tbody>
+</table>
+<p>掲載中のIMAXで1.43:1に対応するのは、グランドシネマサンシャイン池袋（幅25.8 m × 高さ18.9 m）と109シネマズ大阪エキスポシティです。</p>
+<p>CoLaとXTは「レーザー」にまとめています。</p>
+<p>参考</p>
+<ul>
+<li><a href="https://note.com/owlcat291/n/n1ae79dc816e8" target="_blank" rel="noopener noreferrer">【IMAX】【Dolby】プレミアム・ラージ・フォーマット総まとめ【4DX】【MX4D】｜OwlCat</a></li>
+</ul>
+<h4 id="dolby" tabindex="-1">Dolby CinemaとDolby Vision+Atmosの違い</h4>
+<p>どちらもDolby VisionとDolby Atmosを採用しています。Dolby Cinemaは劇場設計にもドルビーの仕様があり、Dolby Vision+Atmosは劇場側が客席や内装を設計します。件数は別々に集計します。</p>
+<p>参考</p>
+<ul>
+<li><a href="https://www.phileweb.com/sp/review/column/202610/09/3200.html" target="_blank" rel="noopener noreferrer">映画の感動と興奮を、最高の環境で。日本初導入「BESTIA IN Dolby Vision+Atmos」を体験してきた - PHILE WEB</a></li>
+<li><a href="https://www.dolby.com/ja/experience/cinema/" target="_blank" rel="noopener noreferrer">ドルビーシネマで、物語を“感じる”体験を｜Dolby</a></li>
+<li><a href="https://www.cinemasunshine.co.jp/pages/bestia_dolbyvision_atmos/" target="_blank" rel="noopener noreferrer">BESTIA IN Dolby Vision+Atmos｜シネマサンシャイン</a></li>
+</ul>
+<h4 id="audio" tabindex="-1">音響の表記</h4>
+<p>公式案内を優先し、映画情報サイトも参照します。「／」は複数の設備や方式の区切りです。6chは出典の表記です。SR・SRD・SRD-EX・DTSは音声方式で、現在のチャンネル数を示しません。Dolby Atmosなどの利用は上映回によります。</p>
+</section>
+<section>
+<h3 id="report" tabindex="-1">情報提供・訂正</h3>
+<p>一覧で値の横にある出典アイコンSOURCE_ICONを押すと、項目を指定して報告できます。誤りは「誤りを報告」、未確認の項目は「情報提供」を選びます。</p>
+<ul>
+<li><a id="report-information" href="REPORT_INFORMATION_URL" target="_blank" rel="noopener noreferrer">スクエラ｜情報提供</a></li>
+<li><a id="report-correction" href="REPORT_CORRECTION_URL" target="_blank" rel="noopener noreferrer">スクエラ｜掲載情報の訂正</a></li>
+</ul>
+</section>
+<section>
+<h3 id="bug-report" tabindex="-1">不具合報告</h3>
+<p>表示や操作に問題があった場合は、次のフォームから問題が起きたページと操作手順をお知らせください。</p>
+<ul>
+<li><a id="report-bug" href="https://docs.google.com/forms/d/e/1FAIpQLScX5puNfoSlEt_ayt93AHjQW8ysrpYBRibG74xHWah4QfjUBg/viewform" target="_blank" rel="noopener noreferrer">スクエラ｜不具合報告</a></li>
+</ul>
+<p>各フォームは新しいタブで開きます。氏名や予約番号などの個人情報は入力しないでください。</p>
+</section>
+</div>
+</div>

@@ -103,7 +103,7 @@ function confirmImageRemoval (thumbnail) {
 /**
  * 端末の画像全体を正面の映像として使う。
  * @param {globalThis.HTMLSelectElement} film - 作品の比率
- * @param {() => void} update - 比較図を更新する処理
+ * @param {(imageId: number | 'sample' | undefined, isRestoring: boolean) => void} update - 比較図を更新する処理
  */
 function mountImagePicker (film, update) {
   const image = el('user-film')
@@ -120,8 +120,9 @@ function mountImagePicker (film, update) {
    * 選択した画像と作品比率を比較図に反映する。
    * @param {globalThis.HTMLButtonElement} button - 選んだサムネイル
    * @param {{width: number, height: number, url: string, id?: number}} [photo] - 端末から追加した画像
+   * @param {boolean} [isRestoring] - 前回の選択を復元しているか
    */
-  function select (button, photo) {
+  function select (button, photo, isRestoring = false) {
     if (active === button) return
     active.setAttribute('aria-pressed', 'false')
     active = button
@@ -153,7 +154,7 @@ function mountImagePicker (film, update) {
     } catch {}
     el('film-source').hidden = !photo
     el('wing-help').hidden = !photo
-    update()
+    update(photo ? photo.id : 'sample', isRestoring)
   }
 
   /**
@@ -211,7 +212,7 @@ function mountImagePicker (film, update) {
       try { selected = localStorage.getItem(selectionKey) } catch {}
       for (const photo of photos) {
         const button = appendImage(photo.name, photo)
-        if (String(photo.id) === selected) select(button, photo)
+        if (String(photo.id) === selected) select(button, photo, true)
       }
     } catch {
       status.textContent = 'このブラウザでは保存した画像を読み込めません。'
@@ -295,8 +296,9 @@ function cutPath (fw, cw, ch, x, y) {
  * @param {number} f - 作品の比率
  * @param {number} s - 正面スクリーンの比率
  * @param {globalThis.AbortSignal} signal - 図の再描画時に操作を解除するシグナル
+ * @param {{position: number}} crop - 画面を移動しても維持する切り出し位置
  */
-function setupCrop (f, s, signal) {
+function setupCrop (f, s, signal, crop) {
   const film = el('crop-film')
   const stages = [film.parentElement, el('sxFill')]
   const isHorizontal = f > s
@@ -317,9 +319,9 @@ function setupCrop (f, s, signal) {
   const masks = document.querySelectorAll('#crop-film .cutMask, #sxFill .cutMask')
   const wings = el('sxFill').querySelectorAll(':scope .wing use')
   const resets = [el('center-crop'), el('sx-center-crop')]
-  let position = 0
   const move = value => {
-    position = Math.max(-1, Math.min(1, value))
+    const position = Math.max(-1, Math.min(1, value))
+    crop.position = position
     for (const reset of resets) reset.disabled = Math.abs(position) < 1e-12
     const x = (fw - cw) * position
     const y = (100 - ch) * position
@@ -359,7 +361,7 @@ function setupCrop (f, s, signal) {
       const step = keys.indexOf(event.key)
       if (step === -1) return
       event.preventDefault()
-      move(position + (step === 0 ? -0.02 : 0.02))
+      move(crop.position + (step === 0 ? -0.02 : 0.02))
     }, { signal })
     const coordinate = event => isHorizontal ? event.clientX : event.clientY
     let start = 0
@@ -369,7 +371,7 @@ function setupCrop (f, s, signal) {
       const rect = frame.getBoundingClientRect()
       // 白枠の寸法から、各図の縮尺に応じた片側のはみ出し量を求める。
       limit = (isHorizontal ? rect.width : rect.height) * difference / (1 - difference) / 2
-      start = coordinate(event) - position * limit
+      start = coordinate(event) - crop.position * limit
       target.setPointerCapture(event.pointerId)
     }, { signal })
     target.addEventListener('pointermove', event => {
@@ -378,7 +380,7 @@ function setupCrop (f, s, signal) {
   }
   for (const reset of resets) reset.addEventListener('click', () => move(0), { signal })
   for (const stage of stages) bindCrop(stage)
-  move(0)
+  move(crop.position)
 }
 
 /**
@@ -386,8 +388,10 @@ function setupCrop (f, s, signal) {
  * @param {string} [initialFilm] - 作品の比率
  * @param {string} [initialScreen] - スクリーンの比率
  * @param {(film: string, screen: string) => void} [onChange] - 選択した比率を保存する処理
+ * @param {{imageId: number | 'sample' | undefined, position: number}} [crop] - 選択画像と切り出し位置
  */
-function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange) {
+function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange, crop) {
+  crop ??= { imageId: 'sample', position: 0 }
   const film = el('filmRatio'); const screen = el('screenRatio')
   const swap = el('swap-ratios')
   addRatioOptions(film)
@@ -406,13 +410,26 @@ function mountRatios (initialFilm = '1.85', initialScreen = '2.39', onChange) {
     drawRatios(f, s, '', true, source)
     cropEvents?.abort()
     cropEvents = new AbortController()
-    setupCrop(f, s, cropEvents.signal)
+    setupCrop(f, s, cropEvents.signal, crop)
   }
   const updateRatios = () => {
+    crop.position = 0
     draw()
     onChange?.(film.dataset.previousFilm ?? film.value, screen.value)
   }
-  mountImagePicker(film, updateRatios)
+  // 保存画像を非同期に読み込む間は、サンプル画像にその位置を適用しない。
+  const saved = { ...crop }
+  if (saved.imageId !== 'sample') crop.position = 0
+  crop.imageId = 'sample'
+  mountImagePicker(film, (imageId, isRestoring) => {
+    crop.imageId = imageId
+    if (isRestoring && imageId === saved.imageId) {
+      crop.position = saved.position
+      draw()
+    } else {
+      updateRatios()
+    }
+  })
   film.addEventListener('change', updateRatios)
   screen.addEventListener('change', updateRatios)
   swap.addEventListener('click', () => {
@@ -501,22 +518,47 @@ function enableBackdropClose (dialog) {
   })
 }
 
-/** ヘルプから情報提供・訂正フォームを選べるようにする。 */
-function mountReports () {
-  const box = el('report-box')
-  enableBackdropClose(box)
-  el('report-close').addEventListener('click', () => box.close())
-  el('guide-report').addEventListener('click', () => {
-    box.showModal()
-    box.scrollTop = 0
+/** 目次を先に閉じ、移動先の位置が確定してからブラウザにリンクを処理させる。 */
+function mountHelpToc () {
+  const toc = el('help-top')
+  const toggle = toc.querySelector('.help-toc-toggle')
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true'
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())))
+  toc.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    if (event.target.closest('a[href^="#"]')) toggle.setAttribute('aria-expanded', 'false')
+  })
+  toc.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !isOpen() || !toggle.offsetWidth) return
+    event.preventDefault()
+    toggle.setAttribute('aria-expanded', 'false')
+    toggle.focus()
   })
 }
 
-/** 各ページで共通のヘルプを開く。 */
+/** 単体版ではページを移動せずにヘルプを開く。 */
 function mountGuide () {
+  mountHelpToc()
   const guide = el('guide')
   enableBackdropClose(guide)
-  mountReports()
+  guide.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]')
+    if (!link) return
+    event.preventDefault()
+    // 単体版のシミュレーターと上映例はヘルプの外にある。
+    if (link.hash === '#ratios' || link.hash === '#examples-title') {
+      guide.close()
+      const ratios = el('ratios')
+      ratios.open = true
+      const target = link.hash === '#ratios' ? ratios.querySelector('summary') : el('examples-title')
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'start' })
+      return
+    }
+    const heading = guide.querySelector(link.hash)
+    heading.focus({ preventScroll: true })
+    heading.scrollIntoView({ block: 'start' })
+  })
   el('help-button').addEventListener('click', () => {
     guide.showModal()
     guide.scrollTop = 0
@@ -609,15 +651,14 @@ const definitions = {
   7: ['正面のスクリーンを幅 × 高さの順にメートルで表示しています。左右の投影面は含みません。「約」は概算です。', [
     ['幅 × 高さ', '例えば 16.0×8.6 は幅16.0 m、高さ8.6 mです。作品によって実際に映像が出る範囲は変わります。']
   ]],
-  [sideTypeIndex]: ['側面の素材と投影機による、スクエラ独自の分類です。', [
-    ['旧型', '左右の壁面に映像を投影する従来の方式です。'],
-    ['新型', '左右にも正面と同様のスクリーン素材を使い、側面用の投影機も改良した方式です。'],
+  [sideTypeIndex]: ['韓国の「ScreenX PLF」と109シネマズ箕面の「最新スペック版」を参考に、側面の素材と投影機で分けたスクエラ独自の分類です。', [
+    ['新型', '左右の壁面にも正面と同様のスクリーン素材を使い、側面用の投影機も改良した方式です。'],
+    ['旧型', '左右の壁面に直接映像を投影する方式です。'],
     ['未確認', '仕様が公表されていないか、資料によって判定が分かれています。']
   ], '導入年だけでは判定できません。投影面の形状については、各館の方式の情報アイコンから確認できます。'],
   [sideAngleIndex]: ['正面と側面のスクリーンが客席側につくる角度の目安です。劇場を上から見た図で、上が正面、円弧が角度を示します。', [
     ['直角', '約90°。左右のスクリーンの間隔は客席後方までほぼ一定です。', 'M24 55V11H88V55 M40 11A16 16 0 0 1 24 27 M72 11A16 16 0 0 0 88 27'],
     ['鈍角', '90°より大きく、客席後方ほど左右のスクリーンの間隔が広がります。', 'M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57'],
-    ['鋭角', '90°より小さく、客席後方ほど左右のスクリーンの間隔が狭まります。', 'M30 55L10 11H102L82 55 M26 11A16 16 0 0 1 16.62 25.57 M86 11A16 16 0 0 0 95.38 25.57'],
     ['未確認', '公開資料から正面と側面の角度を判別できません。']
   ], '公式座席図や鑑賞記をもとに分類しています。「270度」は視界の広がりを示す表現で、設置角度の実測値ではありません。'],
   [videoIndex]: ['IMAXとDolbyの映像方式を示します。', [
@@ -648,6 +689,8 @@ const meanings = { あり: '対応', なし: '非対応', 未確認: 'この館�
 for (let i = firstEffect; i < audioIndex; i++) {
   definitions[i] = [effects[headers[i]], [['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。']
 }
+const icons = $('list-icons').content
+const hintIcon = icons.querySelector('.hint-icon')
 /**
  * 列の用語説明を開くボタンを作る。
  * @param {number} i - 列番号
@@ -656,7 +699,7 @@ for (let i = firstEffect; i < audioIndex; i++) {
 function hintKey (i) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'hint-key'
   b.setAttribute('aria-label', headers[i] + 'の説明'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-controls', 'glossary')
-  b.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>'
+  b.append(hintIcon.cloneNode(true))
   b.addEventListener('click', () => openDefinition(i)); return b
 }
 /**
@@ -870,7 +913,7 @@ const deferred = $('deferred-rows')
 const rowElements = [...body.rows, ...(deferred?.content.querySelectorAll('tr') ?? [])]
 const rows = rowElements.map(el => {
   const dataCells = Array.from(el.cells)
-  const cells = dataCells.map((cell, i) => i === 3 ? cell.querySelector('.room-name').textContent : cell.textContent)
+  const cells = dataCells.map((cell, i) => i === 3 ? cell.querySelector('.room-name').textContent : cell.dataset.value ?? cell.textContent)
   for (const [i] of effectColumns) {
     if (cells[i] !== '-' || !isExcludedByFormat(cells[4], i)) continue
     cells[i] = 'なし'
@@ -897,7 +940,7 @@ const reportEntries = {
  * @returns {string} Googleフォームの回答用URL
  */
 function reportUrl (kind, values) {
-  const url = new URL($('report-' + kind).href)
+  const url = new URL($('proof-reports').dataset[kind])
   url.search = 'usp=pp_url'
   const entries = Object.entries(reportEntries[kind])
   for (const [key, id] of entries) {
@@ -1308,7 +1351,7 @@ const requestStatuses = new Set(['未確認', '共通', '休止情報', 'デジ�
 function isIncomplete (index, value) {
   return index >= 6 && index <= audioIndex && requestStatuses.has(value)
 }
-const sourceIcon = document.querySelector('.source-legend svg')
+const sourceIcon = icons.querySelector('.source-icon')
 /**
  * 出典や図形はその行を初めて表示するときに組み立てる。
  * @param {object} r - スクリーンの行
@@ -1345,7 +1388,7 @@ function prepareRow (r) {
   a.href = el.dataset.cinefav; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'review-link'
   a.title = 'シネファボで' + cells[venueIndex] + '（' + cells[3] + '）の座席口コミページを開く（別タブ）'
   a.setAttribute('aria-label', a.title)
-  const icon = document.querySelector('.review-legend .review-mark').cloneNode(true)
+  const icon = icons.querySelector('.review-mark').cloneNode(true)
   icon.alt = 'シネファボ'
   a.append(icon)
   el.cells[3].querySelector('.room-links').append(a)
@@ -1748,7 +1791,7 @@ let displayRows = rows
  * @returns {string} 相性欄のHTML
  */
 function projectionStats (screen, film) {
-  if (screen.length === 0) return '<div class="compat-item unknown">—</div>'
+  if (screen.length === 0) return '<div class="compat-item unknown">未確認</div>'
   return screen.map(s => {
     const label = screen.length > 1 ? '<span class="ratio-name">' + s.toFixed(2) + ':1 の場合</span>' : ''
     const score = film
@@ -1893,7 +1936,7 @@ function render () {
 }
 const headerButtons = new Map()
 let panelTrigger; let panelAbove
-const funnelIcon = '<svg class="funnel" width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2.4 4h15.2L12 10.6v4.7l-4 1.9v-6.6Z"/></svg>'
+const funnelIcon = icons.querySelector('.funnel')
 /**
  * 列見出しとカード用の両方に絞り込み操作を登録する。
  * @param {number} i - 列番号
@@ -1911,7 +1954,7 @@ function addFilters (i, name) {
   header.className = 'filter column-filter'
   if (hint)hint.remove()
   header.append(...th.childNodes)
-  header.insertAdjacentHTML('beforeend', funnelIcon)
+  header.append(funnelIcon.cloneNode(true))
   headerButtons.set(i, header); group.append(header)
   if (hint)group.append(hint)
   th.append(group)

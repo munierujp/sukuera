@@ -18,21 +18,22 @@ IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF（プレミ�
 
 Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映方式で絞り込めるほか、作品の縦横比を指定すると、正面スクリーンに映したときの黒帯とカットの割合を試算できます。
 
-[スクリーン一覧](https://sukuera.munieru.app/) · [見え方シミュレーター](https://sukuera.munieru.app/simulator/)
+[スクリーン一覧](https://sukuera.munieru.app/) · [見え方シミュレーター](https://sukuera.munieru.app/simulator/) · [ヘルプ](https://sukuera.munieru.app/help/)
 
 ## ScreenXで絞り込んだ例
 
 <img src="docs/screenshots/list.png" width="660" alt="PCのリスト表示で複数の劇場の正面スクリーン比率や側面スクリーン方式を比較する画面">
 <img src="docs/screenshots/cards.png" width="200" alt="スマホのカード表示で劇場ごとに座席数や正面スクリーン比率を確認する画面">
 
-## 情報提供・訂正
+## 情報提供・訂正・不具合報告
 
-劇場やスクリーンに関する情報提供と掲載内容の訂正を、次の Google フォームで受け付けています。ログインは不要です。回答は非公開で、メールアドレスは収集しません。氏名や予約番号などの個人情報は入力しないでください。
+劇場やスクリーンに関する情報提供、掲載内容の訂正、サイトの不具合報告を、次の Google フォームで受け付けています。ログインは不要です。回答は非公開で、メールアドレスは収集しません。氏名や予約番号などの個人情報は入力しないでください。
 
 - [情報提供](https://docs.google.com/forms/d/e/1FAIpQLSfp_zPQS3mape5NCdTwFqzhL86SXEn2PjX44R8wSpbNOzTpHg/viewform) — 未確認の項目、新しい設備、未掲載の劇場・スクリーン
 - [掲載情報の訂正](https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform) — 座席数やスクリーン比率などの誤り
+- [不具合報告](https://docs.google.com/forms/d/e/1FAIpQLScX5puNfoSlEt_ayt93AHjQW8ysrpYBRibG74xHWah4QfjUBg/viewform) — スクエラの表示や操作に関する問題
 
-スクエラのヘルプにある「情報提供・訂正」からもフォームを選べます。各項目の出典では「情報提供」「誤りを報告」から該当するフォームが直接開きます。劇場名・スクリーン・上映方式・対象項目が入力され、訂正の場合は現在の掲載内容も入ります。
+スクエラのヘルプにある[「情報提供・訂正」](https://sukuera.munieru.app/help/#report)と[「不具合報告」](https://sukuera.munieru.app/help/#bug-report)からもフォームを選べます。各項目の出典では「情報提供」「誤りを報告」から該当するフォームが直接開きます。劇場名・スクリーン・上映方式・対象項目が入力され、訂正の場合は現在の掲載内容も入ります。
 
 ## 開発・参加方法
 

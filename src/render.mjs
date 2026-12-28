@@ -106,7 +106,11 @@ export function renderRow (row, meta, stamps, headers) {
   values[headers.indexOf('劇場')] = theaterLinks(row, meta.eiga)
   values[3] = screenLink(row, meta.facility)
   values[4] = `<strong class="f${formats.get(row.上映方式)}">${values[4]}</strong>`
-  const cells = values.map(value => {
+  const cells = values.map((value, i) => {
+    if (headers[i] === '備考' && (value === '-' || value === '—')) {
+      const label = value === '-' ? '対象外' : '特記事項なし'
+      return `<td class="na" data-value="${value}">${label}</td>`
+    }
     const start = ['-', '—', '未確認'].includes(value) ? '<td class="na">' : '<td>'
     return start + value + '</td>'
   })

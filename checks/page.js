@@ -40,7 +40,7 @@ const checkEffectNames = columns => {
 }
 
 const checkProof = (row, columns) => {
-  check(row.cells[columns.indexOf('備考')].textContent === '—', '個別項目の補足を備考に表示しない')
+  check(row.cells[columns.indexOf('備考')].textContent === '特記事項なし', '個別項目の補足を備考に表示しない')
   row.cells[columns.indexOf('正面スクリーンサイズ')].querySelector('.proof').click()
   check(get('#proofContext').textContent.includes('16.0×8.6 m'), '画型別の寸法はサイズの補足に表示')
   check(!get('#proofContext').textContent.includes('車いす'), '異なる項目の説明を表示しない')
@@ -78,10 +78,8 @@ const checkReport = row => {
   check(entries.get('entry.192872499') === row.cells[5].querySelector('.cell-value').textContent + '席', '訂正前の座席数')
   get('#proof-close').click()
   get('#help-button').click()
-  get('#guide-report').click()
   check(reportParams('information').size === 0 && reportParams('correction').size === 0, '別の報告に項目を残さない')
-  check(get('#report-box').open && get('#report-options').querySelectorAll('a').length === 2, '情報提供と掲載情報の訂正だけを表示')
-  get('#report-close').click()
+  check(get('#guide #report-bug') && reportParams('bug').size === 0, 'ヘルプから不具合報告フォームに直接案内')
   get('#guide form button').click()
 }
 
@@ -207,6 +205,7 @@ const checkPreview = (statsFor, screen) => {
     check(Boolean(get('#preview-sxFill .cutMask')) === Boolean(get('#preview-crop-film .cutMask')), '側面図でもカット部分に斜線を表示')
     get('#fit-dialog button').click()
   }
+  check(get('tbody .compat-item.unknown').textContent === '未確認', '比率が不明なときは相性に未確認と表示')
   check(!get('tbody .compat-item.unknown button'), '未確認は選択できない')
   const cell = statsFor('シネスコ').parentElement
   const saved = [...cell.childNodes]
@@ -312,8 +311,16 @@ document.addEventListener('DOMContentLoaded', () => {
     check(get('#proof-information') && get('#proof-correction'), '一部確認済みの項目は情報提供と訂正の両方を表示')
     check(new URL(get('#proof-correction').href).searchParams.get('entry.192872499') === '共通', '共通演出の訂正前の値')
     get('#proof-close').click()
-    const common = new Set(Array.from(document.querySelectorAll('#guide li b'), b => b.textContent))
-    check(common.has('顔への風') && common.has('座面への刺激'), '共通演出の名称に刺激の種類を表示')
+    const [comparison, common] = document.querySelectorAll('#guide .help-effects tbody')
+    const names = table => Array.from(table.rows, row => row.cells[0].textContent).join(' ')
+    check(names(comparison) === effects, 'ヘルプの比較表と一覧の演出名が一致')
+    check(names(common) === '風 顔への風 座面への刺激 振動', 'ヘルプに共通演出の4項目を表示')
+    for (const row of comparison.rows) {
+      const [name, cj, mx] = Array.from(row.cells, cell => cell.textContent)
+      get('thead tr').cells[columns.indexOf(name)].querySelector('.hint-key').click()
+      check(effectNames('#glossary').replace('該当なし', '-') === cj + '・' + mx, name + 'の方式別の呼び名がヘルプと一致')
+      get('#glossary form button').click()
+    }
     check(document.querySelectorAll('thead .seat-term br').length === 3, '座席演出の見出しは2行で表示')
     layout('cards')
     checkEffectSources(get('#cards .effects-grid .proof'))
@@ -325,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
     get('button[data-view="sx"]').click()
     check(hasColumn('側面スクリーン方式') && hasColumn('側面スクリーン角度') && !columns.includes('側面スクリーン形状'), '側面の比較項目は方式と角度のみ')
     selectTheater('USシネマつくば')
-    const rows = document.querySelectorAll('tbody tr:not([hidden])')
+    const rows = document.querySelectorAll('#grid tbody tr:not([hidden])')
     check(rows.length === 1 && rows[0].textContent.includes('ADMIX'), 'ScreenXでの劇場検索')
     check(get('#count').textContent === '1館・1スクリーン', '劇場検索後の件数')
     const room = rows[0].cells[3].querySelector('.screen-link')
@@ -346,7 +353,15 @@ document.addEventListener('DOMContentLoaded', () => {
     get('#help-button').click()
     check(get('#guide').open && get('#guide').textContent.includes('最終確認日'), 'ヘルプの本文')
     check(get('#guide').scrollWidth === get('#guide').clientWidth, 'ヘルプの横幅')
-    get('#guide form button').click()
+    get('#guide a[href="#screenx"]').click()
+    check(document.activeElement === get('#screenx'), '目次からScreenXの説明へ移動')
+    check(get('#guide').scrollTop > 0, 'ヘルプ内をスクロール')
+    get('#guide a[href="#examples-title"]').click()
+    check(get('#ratios').open, 'シミュレーターを展開')
+    check(document.activeElement === get('#examples-title'), 'ヘルプから上映例を開く')
+    get('#help-button').click()
+    get('#guide a[href="#ratios"]').click()
+    check(document.activeElement === get('#ratios summary'), 'ヘルプからシミュレーターを開く')
     check(!get('#guide').open && get('#cards .card-theater').textContent === 'USシネマつくば', '検索条件の維持')
     layout('table')
     get('button[data-view="fx"]').click()

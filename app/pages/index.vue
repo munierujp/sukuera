@@ -27,9 +27,9 @@ onBeforeRouteLeave((to) => {
 const router = useRouter()
 onActivated(() => {
   list?.resume()
-  if (router.currentRoute.value.hash) return
   if (position) document.getElementById('grid')?.scrollTo(position.left, position.top)
-  window.scrollTo(0, position?.page ?? 0)
+  // ハッシュ付きURLではページ自体の移動だけをルーターに任せる。
+  if (!router.currentRoute.value.hash) window.scrollTo(0, position?.page ?? 0)
 })
 onBeforeUnmount(() => list?.dispose())
 </script>

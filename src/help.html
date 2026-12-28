@@ -341,16 +341,16 @@ HELP_INTRODUCTION
 <h3 id="information" tabindex="-1">掲載情報について</h3>
 <div class="coverage">
 <h4 id="coverage" tabindex="-1">上映方式別のスクリーン数</h4>
-<div class="coverage-summary"><b>掲載数　VENUECOUNT館・SCREENCOUNTスクリーン</b><time datetime="LASTCHECKISO">最終確認日　LASTCHECKDATE</time></div>
+<div class="coverage-summary"><b>掲載数　VENUECOUNT館・SCREENCOUNTスクリーン</b>DATA_UPDATED<a href="#data-changelog">劇場データの更新履歴</a></div>
 <dl>
 FORMAT_TOTALS
 </dl>
-<p>最終確認日は、掲載項目のうち最も新しい確認日です。</p>
 </div>
 <h4 id="sources" tabindex="-1">出典と日付</h4>
 <p>劇場・運営会社・メーカーの公式資料を優先し、不足分や休止情報は記事、鑑賞記、Xも参照します。出典アイコンSOURCE_ICONで判定理由と発信元（不明ならドメイン）を確認できます。</p>
 <dl class="help-rows">
-<dt>最終確認日</dt><dd>資料と照合した日。保存資料も使うため、当日の稼働を保証しません。</dd>
+<dt>データ更新日</dt><dd>劇場や設備の掲載内容を最後に追加・変更・訂正・削除した日です。全項目をその日に確認したことを意味しません。</dd>
+<dt>最終確認日</dt><dd>項目ごとに資料と照合した日。保存資料も使うため、当日の稼働を保証しません。</dd>
 <dt>最終調査日</dt><dd>確認日の記録がない場合に、個別に調べた日。未確認の項目も含みます。</dd>
 <dt>掲載記録日</dt><dd>両方とも不明なとき、過去の一覧に記録がある日。</dd>
 </dl>
@@ -383,6 +383,11 @@ FORMAT_TOTALS
 </section>
 <section>
 <h3 id="changelog" tabindex="-1">更新履歴</h3>
+<h4 id="data-changelog" tabindex="-1">劇場データの更新履歴</h4>
+<p>日付はスクエラの掲載内容を更新した日です。「変更」は実際の設備や営業状況の変化を、「訂正」は掲載内容の修正を示します。一覧の出典アイコンSOURCE_ICONを押すと、各項目の出典や確認日・調査日などを確認できます。</p>
+DATA_CHANGES
+<h4 id="site-changelog" tabindex="-1">サイトの更新履歴</h4>
+<p>サイト名の横には、最新のリリースのバージョンを表示しています。劇場データは次のリリースを待たずに随時更新し、バージョンはそのままです。次のリリースノートには、その間の劇場データの更新もまとめて掲載します。</p>
 <dl class="help-rows">
 <dt>v0.8.0<br><time datetime="2026-12-28">2026/12/28</time></dt>
 <dd>スクロール中もヘッダーとタブが表示されるようにしました。スマートフォンでヘルプの目次を開けるようにし、更新履歴を追加しました。<br>詳しくは<a href="https://github.com/munierujp/sukuera/releases/tag/v0.8.0" target="_blank" rel="noopener noreferrer" aria-label="GitHubのリリースノート（v0.8.0、新しいタブで開く）">GitHubのリリースノート</a>をご覧ください。</dd>

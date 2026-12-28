@@ -76,7 +76,7 @@
 
 @media(width >= 850px){
  #help .help-layout{display:grid;grid-template-columns:254px minmax(0,1fr);gap:clamp(28px,4vw,60px)}
- #help .help-toc{align-self:start;position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}
+ #help .help-toc{align-self:start}
  #help .help-intro{margin-top:0}
 }
 
@@ -97,4 +97,20 @@
 
 @media(pointer:coarse){
  .help-toc a{min-height:44px}
+}
+
+@media screen and (height >= 480px) and (width >= 850px){
+ #help .help-toc{position:sticky;top:calc(var(--sticky-height) + 16px);max-height:calc(100dvh - var(--sticky-height) - 32px);overflow:auto}
+}
+
+@media screen and (height >= 480px) and (width < 850px) and (scripting:enabled){
+ html:has(#help){--toc-height:max(44px,1.5rem + 20px)}
+ #help .help-toc{position:sticky;top:var(--sticky-height);z-index:5;border-radius:0}
+ #help .help-toc-toggle{line-height:1.5}
+
+ #help-chapters{
+  position:absolute;inset:100% 0 auto;
+  max-height:min(60dvh,calc(100dvh - var(--sticky-height) - var(--toc-height) - 16px));
+  overflow:auto;background:var(--tint);border-radius:0 0 12px 12px;box-shadow:0 6px 12px #0002;
+ }
 }

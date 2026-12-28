@@ -485,7 +485,11 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid .proof:active{transform:scale(.95)}
 #proof-box .proof-meta{display:flex;gap:0 10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
 #proof-box .proof-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#proof-box .refs .kind{grid-area:1/1/3/2;justify-self:start;min-width:5em;text-align:center;font-size:var(--size-caption);font-weight:600;padding:3px 6px;border-radius:5px;color:var(--secondary-ink);background:var(--subtle-bg)}
+#proof-box .refs .kind{grid-area:1/1/3/2;justify-self:start}
+.source-kind{display:inline-block;text-align:center;min-width:5em;font-size:var(--size-caption);font-weight:600;line-height:1.5;padding:3px 6px;border-radius:5px;color:#414956;background:#edf0f3}
+.source-kind[data-category="official"]{color:#084b8a;background:#e1efff}
+.source-kind[data-category="media"]{color:#63369b;background:#f1e9ff}
+.source-kind[data-category="personal"]{color:#804400;background:#fff0cf}
 #proof-box .refs .publisher{grid-area:2/2;color:var(--secondary-ink);font-size:var(--size-caption);line-height:1.4;overflow-wrap:anywhere}
 #proof-box .refs .out{grid-area:1/3/3/4;font-size:var(--size-base)}
 :root[data-theme="dark"] #proof-box{background:#242424;border-color:#555;color:#eee}
@@ -664,7 +668,10 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #layout-switch button:focus-visible{z-index:1}
 #glossary form button:hover{background:var(--canvas)}
 :root[data-theme="dark"] #theme-menu button:is(:hover,:focus-visible),:root[data-theme="dark"] #theme-toggle[aria-expanded="true"]{background:#393939}
-:root[data-theme="dark"] #proof-box .kind{background:#393939;color:#efefef}
+:root[data-theme="dark"] .source-kind{background:#393939;color:#efefef}
+:root[data-theme="dark"] .source-kind[data-category="official"]{color:#c0e0ff;background:#153c61}
+:root[data-theme="dark"] .source-kind[data-category="media"]{color:#e4ceff;background:#442e60}
+:root[data-theme="dark"] .source-kind[data-category="personal"]{color:#ffdf9e;background:#503811}
 :root[data-theme="dark"] #proof-box .publisher{color:#bdbdbd}
 :root #grid th .hint-key:hover{background:#fff2}
 #help-button:focus-visible{outline:2px solid currentcolor;outline-offset:-2px}

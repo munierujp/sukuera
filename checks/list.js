@@ -87,6 +87,17 @@ export function checkList (tables) {
 
   const checkEffectStatus = root => {
     const proof = (theater, name) => get(root + ' .proof[aria-label^="' + theater + '"][aria-label*="）' + name + 'の"]')
+    for (const [effect, category, label] of [['雪', 'personal', '個人'], ['熱風', 'media', 'メディア']]) {
+      const button = proof('109シネマズ富谷', effect)
+      button.click()
+      check(get('#proofTitle').textContent.includes('未確認'), '公式資料があっても未確認のまま')
+      const official = get('#proofLinks [data-category="official"]')
+      const outside = get('#proofLinks [data-category="' + category + '"]')
+      check(official?.textContent === '公式' && outside?.textContent === label, '公式と第三者の資料に別々のラベルを表示')
+      check(!get('#proofLinks .source-kind svg'), '出典ラベルにはマークを付けない')
+      check(globalThis.getComputedStyle(official).backgroundColor !== globalThis.getComputedStyle(outside).backgroundColor, '発信元でラベルの背景色を分ける')
+      get('#proof-close').click()
+    }
     for (const [theater, name, raw, reason] of [
       ['シネプレックス旭川', '足元への刺激', '共通', '上映方式や系列'],
       ['USシネマつくば', '熱風', '休止情報', '再開'],

@@ -11,11 +11,13 @@ GitHub 上で対象ファイルを開いて鉛筆アイコンから直接編集�
 ## 手元でコードを変更する
 
 1. リポジトリをフォークし、手元にクローンします。最新の `main` から作業用ブランチを作ります。
-2. Node.js 26、npm 11.10.0 以上 13 未満、Google Chrome または Chromium を用意します。nvm を使う場合は次のコマンドを実行します。
+2. Node.js 26、npm 12.2.3 以上 13 未満、Google Chrome または Chromium を用意します。nvm を使う場合は次のコマンドを実行します。
 
 ```sh
 nvm install
 nvm use
+npm install --global corepack@0.37.0 --ignore-scripts
+corepack enable npm
 npm ci
 ```
 

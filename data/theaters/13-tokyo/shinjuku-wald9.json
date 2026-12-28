@@ -6,6 +6,7 @@
   "url": "https://tjoy.jp/shinjuku_wald9/",
   "eiga": "https://eiga.com/theater/13/130201/3016/",
   "sources": {
+    "映画.com・現地取材（目測）": "https://eiga.com/extra/tsujikiyoshi/16/",
     "施設案内・座席数": "https://tjoy.jp/shinjuku_wald9/facilities",
     "正面スクリーン比率の比較": "https://idomizu.dev/dolby-cinema-imax-laser-gt/",
     "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
@@ -41,10 +42,11 @@
         "method": "比較記事"
       },
       "size": {
-        "value": "未確認",
-        "sources": ["施設案内・座席数", "正面スクリーン比率の比較"],
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "value": "約14〜16×6〜7",
+        "sources": ["映画.com・現地取材（目測）"],
+        "researchedAt": "2026-12-29",
+        "method": "取材記事の目測",
+        "description": "映画.comの取材者が場内で目測した参考値です。"
       },
       "audio": {
         "value": "Dolby Atmos",

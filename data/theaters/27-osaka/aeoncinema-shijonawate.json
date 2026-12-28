@@ -6,6 +6,7 @@
   "url": "https://www.aeoncinema.com/shijonawate/",
   "eiga": "https://eiga.com/theater/27/271501/5075/",
   "sources": {
+    "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th712/",
     "IMAXの公式座席図": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1077/10.gif",
     "公式4DX機能　イオンシネマ 四條畷「4DX」": "https://www.aeoncinema.com/shijonawate/facility/4dx/",
     "座席　イオンシネマ 四條畷「施設案内」": "https://www.aeoncinema.com/shijonawate/facility/",
@@ -167,10 +168,10 @@
         }
       },
       "audio": {
-        "value": "未確認",
-        "sources": [],
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
+        "value": "5.1ch／7.1ch",
+        "sources": ["MOVIE WALKER PRESS・スクリーン別音響"],
+        "checkedAt": "2026-12-29",
+        "method": "映画情報サイトの設備情報"
       },
       "notes": {
         "value": "座席の振動が強いとの体験談があります。",

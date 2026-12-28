@@ -6,6 +6,7 @@
   "url": "https://www.aeoncinema.com/tokushima/",
   "eiga": "https://eiga.com/theater/36/360201/6052/",
   "sources": {
+    "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th725/",
     "施設案内・座席数": "https://www.aeoncinema.com/tokushima/facility/",
     "MX4Dの演出": "https://www.aeoncinema.com/tokushima/facility/mx4d/",
     "全国のスクリーン寸法の調査": "https://www.asd-ykmr.online/2173-2/"
@@ -117,10 +118,10 @@
         }
       },
       "audio": {
-        "value": "未確認",
-        "sources": ["施設案内・座席数"],
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "value": "5.1ch",
+        "sources": ["MOVIE WALKER PRESS・スクリーン別音響"],
+        "checkedAt": "2026-12-29",
+        "method": "映画情報サイトの設備情報"
       }
     }
   ]

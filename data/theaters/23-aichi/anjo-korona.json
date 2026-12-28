@@ -6,6 +6,7 @@
   "url": "https://cinema.korona.co.jp/theaters/anj",
   "eiga": "https://eiga.com/theater/23/230701/4128/",
   "sources": {
+    "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th278/",
     "公式施設案内・寸法": "https://cinema.korona.co.jp/theaters/anj/floor-guide/",
     "公式効果表": "https://cinema.korona.co.jp/pages/4dx/about.html",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
@@ -147,10 +148,10 @@
         }
       },
       "audio": {
-        "value": "未確認",
-        "sources": [],
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
+        "value": "5.1ch",
+        "sources": ["MOVIE WALKER PRESS・スクリーン別音響"],
+        "checkedAt": "2026-12-29",
+        "method": "映画情報サイトの設備情報"
       },
       "notes": null
     }

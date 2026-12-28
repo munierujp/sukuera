@@ -6,6 +6,7 @@
   "url": "https://www.aeoncinema.com/chofu/",
   "eiga": "https://eiga.com/theater/13/130811/3275/",
   "sources": {
+    "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th733/",
     "IMAXの公式座席図": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1084/10.gif",
     "公式4DX機能　イオンシネマ シアタス調布「4DX」": "https://www.aeoncinema.com/chofu/facility/4dx/",
     "座席　イオンシネマ シアタス調布「施設案内」": "https://www.aeoncinema.com/chofu/facility/",
@@ -170,10 +171,10 @@
         }
       },
       "audio": {
-        "value": "未確認",
-        "sources": [],
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
+        "value": "7.1ch",
+        "sources": ["MOVIE WALKER PRESS・スクリーン別音響"],
+        "checkedAt": "2026-12-29",
+        "method": "映画情報サイトの設備情報"
       },
       "notes": null
     },

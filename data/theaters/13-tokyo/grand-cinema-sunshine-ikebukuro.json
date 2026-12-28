@@ -6,6 +6,8 @@
   "url": "https://www.cinemasunshine.co.jp/theater/gdcs/",
   "eiga": "https://eiga.com/theater/13/130501/3291/",
   "sources": {
+    "劇場公式・シアター12の紹介": "https://www.cinemasunshine.co.jp/pages/gdcs/",
+    "開業時のシアター番号（佐々木興業）": "https://prtimes.jp/main/html/rd/p/000000004.000038695.html",
     "映写機の更新": "https://www.cinemasunshine.co.jp/theater/gdcs/news/3350/",
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
     "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
@@ -30,9 +32,10 @@
     {
       "name": {
         "value": "4",
-        "sources": ["館別設備・音響・公式寸法"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
+        "sources": ["館別設備・音響・公式寸法", "開業時のシアター番号（佐々木興業）"],
+        "checkedAt": "2026-12-28",
+        "method": "運営会社の発表と劇場公式を照合",
+        "description": "運営会社が開業時に「4DX with ScreenX」と発表したシアター4です。現在の施設案内では「ULTRA 4DX」と表記されています。"
       },
       "format": {
         "value": "ULTRA 4DX",
@@ -211,10 +214,11 @@
     },
     {
       "name": {
-        "value": "IMAX",
-        "sources": ["施設案内・座席数・音響・寸法"],
-        "checkedAt": "2026-12-25",
-        "method": "劇場公式"
+        "value": "12",
+        "sources": ["施設案内・座席数・音響・寸法", "劇場公式・シアター12の紹介", "開業時のシアター番号（佐々木興業）"],
+        "checkedAt": "2026-12-28",
+        "method": "運営会社の発表と劇場公式を照合",
+        "description": "劇場公式の紹介ページで、IMAXレーザー／GTテクノロジーの上映室をシアター12と案内しています。"
       },
       "format": {
         "value": "IMAX",

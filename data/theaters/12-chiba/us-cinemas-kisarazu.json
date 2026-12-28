@@ -6,6 +6,7 @@
   "url": "https://uscinemas.jp/category/kisarazu/",
   "eiga": "https://eiga.com/theater/12/120108/3260/",
   "sources": {
+    "上映スケジュールの「Theater」欄": "https://uscinemas.jp/category/kisarazu/",
     "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/kisarazu/",
     "公式効果表": "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%80%80%e6%b0%b4%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
     "全国一覧": "https://cinema.ne.jp/article/detail/45576",
@@ -15,9 +16,10 @@
     {
       "name": {
         "value": "4DX",
-        "sources": ["劇場トップから「劇場案内」を選択"],
-        "checkedAt": "2026-12-27",
-        "method": "劇場公式"
+        "sources": ["劇場トップから「劇場案内」を選択", "上映スケジュールの「Theater」欄"],
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式",
+        "description": "公式の劇場案内ではシネマ9の次に「4DX (3D)」があり、上映スケジュールでの室名は「4DX」です。"
       },
       "format": {
         "value": "4DX",

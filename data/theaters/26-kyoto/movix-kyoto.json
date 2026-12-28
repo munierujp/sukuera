@@ -6,6 +6,7 @@
   "url": "https://www.smt-cinema.com/site/kyoto/",
   "eiga": "https://eiga.com/theater/26/260103/5008/",
   "sources": {
+    "ドルビーシネマの公式座席図": "https://www.smt-cinema.com/site/kyoto/theater/images/kyt-dolby.jpg",
     "施設案内・座席数": "https://www.smt-cinema.com/site/kyoto/facility.html",
     "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
   },
@@ -13,9 +14,10 @@
     {
       "name": {
         "value": "Dolby Cinema",
-        "sources": ["施設案内・座席数"],
-        "checkedAt": "2026-12-25",
-        "method": "劇場公式"
+        "sources": ["施設案内・座席数", "ドルビーシネマの公式座席図"],
+        "checkedAt": "2026-12-28",
+        "method": "劇場公式",
+        "description": "公式の施設案内ではシアター9と11の間に「DOLBY CINEMA」と掲載され、座席図にも番号の表記はありません。"
       },
       "format": {
         "value": "Dolby Cinema",

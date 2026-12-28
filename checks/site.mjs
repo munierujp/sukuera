@@ -351,6 +351,12 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         .map(rect => Math.min(rect.width, rect.height)))
       assert.ok(sizes.length > 0 && Math.min(...sizes) >= 40, selector)
     }
+    await checkSize('#field-toggle')
+    assert.equal(await page.$eval('#field-toggle', item => item.textContent), 'フィルター')
+    assert.ok(await page.$('#field-toggle .funnel[aria-hidden="true"]'))
+    assert.ok(await page.$eval('#cards article', card => card.getBoundingClientRect().top < window.innerHeight), '初期表示で最初のカードが見える')
+    assert.ok(await page.$('#quick-filters:not([open])'))
+    assert.ok(!await page.$eval('#fx-filters .filter', item => item.checkVisibility()))
     for (const layout of ['table', 'cards']) {
       await page.tap('#layout-switch [data-layout="' + layout + '"]')
       const root = layout === 'table' ? '#grid table' : '#cards'
@@ -370,13 +376,22 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await checkSize('#proof-close')
     await page.tap('#proof-close')
 
-    await page.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true })
+    const resize = width => page.setViewport({ width, height: 812, isMobile: true, hasTouch: true })
+    await resize(701)
+    await page.waitForSelector('#quick-filters[open]', { visible: true })
+    await resize(700)
+    await page.waitForSelector('#quick-filters:not([open])')
+    await page.tap('#field-toggle')
+    await resize(701)
+    await resize(375)
+    assert.ok(await page.$('#quick-filters[open]'), '手動で開いたフィルターは画面幅を変えても維持')
     await page.tap('button[data-view="fx"]')
+    await checkSize('#field-filters .filter')
     const filters = '#fx-filters .filter'
     await checkSize(filters)
-    const positions = await page.$$eval(filters, items => items.map(item => item.offsetLeft))
+    const positions = await page.$$eval(filters, items => items.map(item => item.offsetTop))
     assert.equal(positions.length, 12)
-    assert.equal(new Set(positions).size, 2, '375px幅で演出の絞り込みを2列に表示')
+    assert.ok(new Set(positions).size < 6, '375px幅で4D演出の12項目を5行以内に収める')
     await page.tap('#fx-filters .filter:nth-child(10)')
     await page.tap('#list input')
     await page.tap('#panel-close')
@@ -388,6 +403,10 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       const icon = item.querySelector('.effect-icon').getBoundingClientRect()
       return icon.right < text.left && text.right < item.getBoundingClientRect().right && item.scrollWidth <= item.clientWidth
     })), '件数を含む項目名の左にアイコンを表示')
+    await page.tap('#field-toggle')
+    assert.ok(await page.$('#quick-filters:not([open])'))
+    assert.ok(await page.$('#active-filters:not([hidden])'))
+    await page.tap('#field-toggle')
     await page.tap('#fx-filters .active')
     await page.tap('#remove-filter')
     const effects = '#cards .effects-grid'
@@ -753,6 +772,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.click('#layout-switch [data-layout="cards"]')
       await checkProofIcons('#cards')
       await page.click('button[data-view="sx"]')
+      if (width <= 700) await page.click('#field-toggle')
       await selectOnly(page, '#field-filters .filter:first-child', 'USシネマつくば')
       await page.click('#layout-switch [data-layout="table"]')
       const rows = '#grid tbody tr:not([hidden])'

@@ -92,6 +92,18 @@ export function mountComparison () {
     term.append(label.slice(0, split), document.createElement('br'), label.slice(split))
     return term
   }
+  /**
+   * 列とカードで演出名とアイコンをまとめ、説明ボタンとは別に配置する。
+   * @param {number} i - 演出の列番号
+   * @returns {globalThis.HTMLSpanElement} アイコン付きの見出し
+   */
+  function effectHeading (i) {
+    const name = headers[i]
+    const label = document.createElement('span')
+    label.className = 'effect-heading'
+    label.append(effectIcon(name), isSeatEffect(i) ? seatTerm(name) : name)
+    return label
+  }
   const glossary = $('glossary'); const tip = $('brief-tip')
   const definitions = {
     [formatIndex]: ['「Dolby Cinema」では、Dolby Visionの映像とDolby Atmosの立体音響を組み合わせた2つの上映方式を比較できます。', [
@@ -158,6 +170,8 @@ export function mountComparison () {
     definitions[i] = [effects[headers[i]], effectDefinitions, '演出の有無や強さは作品や設備の稼働状況によって異なります。']
   }
   const icons = $('list-icons').content
+  const effectIcons = new Map(Array.from(icons.querySelectorAll('.effect-icon'), icon => [icon.dataset.effect, icon]))
+  const effectIcon = name => effectIcons.get(name).cloneNode(true)
   const hintIcon = icons.querySelector('.hint-icon')
   /**
    * 列の用語説明を開くボタンを作る。
@@ -292,7 +306,7 @@ export function mountComparison () {
     for (const [i, th] of headerCells.entries()) {
       if (!Object.hasOwn(definitions, i)) continue
       if (sideColumns.includes(i))th.innerHTML = '<span class="head-term"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
-      if (isSeatEffect(i))th.replaceChildren(seatTerm(headers[i]))
+      if (isEffect(i))th.replaceChildren(effectHeading(i))
       if (isExcludedByFormat('MX4D', i))th.dataset.excluded = ''
       th.append(hintKey(i))
     }
@@ -908,7 +922,7 @@ export function mountComparison () {
           item.classList.add('with-key')
           const term = hintKey(i)
           term.classList.add('card-label')
-          term.prepend(isSeatEffect(i) ? seatTerm(label) : label)
+          term.prepend(isEffect(i) ? effectHeading(i) : label)
           item.append(term)
         } else part(item, 'span', 'card-label', label)
       }
@@ -1139,7 +1153,9 @@ export function mountComparison () {
     if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
     updateResults()
     for (const [i, name] of fields) {
-      const b = buttons.get(i); const set = state.get(i); b.classList.toggle('active', !!set); b.textContent = name + (set ? ' (' + set.size + ')' : '')
+      const b = buttons.get(i); const set = state.get(i)
+      b.classList.toggle('active', !!set)
+      b.lastChild.textContent = name + (set ? ' (' + set.size + ')' : '')
       const head = headerButtons.get(i)
       head.classList.toggle('is-filtered', !!set)
       const description = name + 'で絞り込み' + (set ? '（' + set.size + '件選択中）' : '')
@@ -1397,6 +1413,7 @@ export function mountComparison () {
   function addFilters (i, name) {
     const toolbar = button(name, () => openPanel(i, name, toolbar))
     toolbar.className = 'filter'
+    if (isEffect(i))toolbar.prepend(effectIcon(name))
     buttons.set(i, toolbar)
     $(isEffect(i) ? 'fx-filters' : 'field-filters').append(toolbar)
     const th = headerCells[i]; const hint = th.querySelector('.hint-key')

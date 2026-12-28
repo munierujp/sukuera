@@ -279,6 +279,18 @@ export function checkList (tables) {
   const columns = Array.from(get('thead tr').cells, cell => cell.textContent)
   check(columns.slice(columns.indexOf('雨'), columns.indexOf('音響')).join(' ') === effects, '4D演出の12列')
   check(Array.from(get('#fx-filters').children, item => item.textContent).join(' ') === effects, '4D演出のフィルター')
+  const paths = new Set()
+  for (const filter of get('#fx-filters').children) {
+    const name = filter.textContent
+    const header = get('thead tr').cells[columns.indexOf(name)].querySelector('.column-filter')
+    const icon = filter.querySelector('.effect-icon')
+    const path = icon.querySelector('path').getAttribute('d')
+    check(path.startsWith('M') && !paths.has(path), name + 'に固有の線画')
+    paths.add(path)
+    check(icon.getAttribute('aria-hidden') === 'true' && !icon.textContent, name + 'の装飾を読み上げない')
+    check(icon.isEqualNode(header.querySelector('.effect-icon')), name + 'のフィルターと列のアイコンが一致')
+    check(header.getAttribute('aria-label') === name + 'で絞り込み', name + 'の読み上げに重複がない')
+  }
   check(hasColumn('熱風') && hasColumn('背中への刺激'), '4D演出の列')
   checkEffectNames(columns)
   checkEffectSources(get('tbody tr').cells[columns.indexOf('雨')].querySelector('.proof'))

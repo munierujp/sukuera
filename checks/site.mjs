@@ -285,11 +285,42 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
 
     await page.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true })
     await page.tap('button[data-view="fx"]')
+    const filters = '#fx-filters .filter'
+    await checkSize(filters)
+    const positions = await page.$$eval(filters, items => items.map(item => item.offsetLeft))
+    assert.equal(positions.length, 12)
+    assert.equal(new Set(positions).size, 2, '375px幅で演出の絞り込みを2列に表示')
+    await page.tap('#fx-filters .filter:nth-child(10)')
+    await page.tap('#list input')
+    await page.tap('#panel-close')
+    assert.ok(await page.$('#fx-filters .active .effect-icon'), '絞り込み後もアイコンを維持')
+    assert.ok(await page.$$eval(filters, items => items.every(item => {
+      const range = document.createRange()
+      range.selectNodeContents(item.lastChild)
+      const text = range.getBoundingClientRect()
+      const icon = item.querySelector('.effect-icon').getBoundingClientRect()
+      return icon.right < text.left && text.right < item.getBoundingClientRect().right && item.scrollWidth <= item.clientWidth
+    })), '件数を含む項目名の左にアイコンを表示')
+    await page.tap('#fx-filters .active')
+    await page.tap('#remove-filter')
     const effects = '#cards .effects-grid'
     await checkSize(effects + ' .proof')
     await checkSize(effects + ' .hint-key')
     const columns = await page.$eval(effects, grid => globalThis.getComputedStyle(grid).gridTemplateColumns)
     assert.equal(columns.split(' ').length, 2, '375px幅で4D演出を2列に表示')
+    assert.ok(await page.$$eval(effects + ' .card-field', items => items.every(item => {
+      const label = item.querySelector('.card-label').getBoundingClientRect()
+      const value = item.querySelector('.card-value').getBoundingClientRect()
+      return item.querySelector('.effect-icon') && label.right <= value.left
+    })), 'カードの演出名と対応状況を横並びに表示')
+    await page.tap('#layout-switch [data-layout="table"]')
+    assert.ok(await page.$$eval('thead .effect-heading', items => items.length === 12 && items.every(item => {
+      const range = document.createRange()
+      range.selectNodeContents(item.lastChild)
+      const icon = item.querySelector('.effect-icon').getBoundingClientRect()
+      const hint = item.closest('th').querySelector('.hint-key').getBoundingClientRect()
+      return icon.bottom <= range.getBoundingClientRect().top && icon.right < hint.left
+    })), '列名の上にアイコンを配置し、説明ボタンと重ならない')
   })
 
   await t.test('ヘルプの目次は本文の上でも左側でも1列に並ぶ', async context => {
@@ -379,6 +410,12 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.goto(origin + '/help/', { waitUntil: 'networkidle2' })
       const tables = await page.$$eval('.help-effects tbody', items => items.map(table =>
         Array.from(table.rows, row => Array.from(row.cells, cell => cell.textContent))))
+      const icons = await page.$$eval('.help-effects tbody th', cells => cells.map(cell => {
+        const icon = cell.querySelector('.effect-icon[aria-hidden="true"]')
+        return [icon.dataset.effect, icon.querySelector('path').getAttribute('d')]
+      }))
+      assert.deepEqual(icons.map(([name]) => name), tables.flat().map(row => row[0]))
+      assert.equal(new Set(icons.map(([, path]) => path)).size, 16)
       const summary = await page.$eval('.coverage-summary', el => el.textContent)
       assert.match(summary, /最終確認日/)
       const screens = await page.$$eval('.coverage dd', items => items.reduce((total, item) => total + Number(item.textContent), 0))
@@ -388,6 +425,9 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.ok(!await page.$eval('header', (header, text) => header.textContent.includes(text), count))
       assert.ok(summary.includes(count))
       assert.ok(count.endsWith('・' + screens + 'スクリーン'))
+      const filters = await page.$$eval('#fx-filters .effect-icon', items => items.map(icon =>
+        [icon.dataset.effect, icon.querySelector('path').getAttribute('d')]))
+      assert.deepEqual(filters, icons.slice(0, 12), '一覧とヘルプに同じ演出アイコンを表示')
       await page.evaluate(checkList, tables)
     })
 

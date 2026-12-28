@@ -25,6 +25,12 @@ useSeoMeta({ title: statusText + '｜スクエラ', robots: 'noindex' })
       }"
       class="min-h-0 flex-1 px-5 py-12"
     >
+      <template
+        v-if="status === 404"
+        #statusCode
+      >
+        404<span class="text-3xl sm:text-5xl">エラー</span>
+      </template>
       <template #links>
         <a
           href="/"

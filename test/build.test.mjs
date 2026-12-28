@@ -6,10 +6,26 @@ import test from 'node:test'
 import { loadTheaters, screenRecord, headers } from '../src/theaters.mjs'
 import { packageNotices } from '../scripts/licenses.mjs'
 import { projectionStats } from '../src/app.js'
+import { helpChapters } from '../scripts/help.mjs'
 import { exportCsv } from '../scripts/export.mjs'
 import { description, shortDescription } from '../src/metadata.mjs'
 import { encodeCsv, host, parseCsv } from '../src/data.mjs'
 import { escapeHtml, inlineJson, renderRow } from '../src/render.mjs'
+
+test('ヘルプの目次は章ごとに小見出しをまとめ、h5 は含めない', () => {
+  const chapter = '<h3 id="first">最初の章</h3>'
+  const articles = chapter + '<h4 id="item">項目</h4><h5>補足</h5><h3 id="next">次の章</h3>'
+  assert.equal(helpChapters(articles), [
+    '<li><a href="#first">最初の章</a>',
+    '<ul>',
+    '<li><a href="#item">項目</a></li>',
+    '</ul>',
+    '</li>',
+    '<li><a href="#next">次の章</a></li>',
+  ].join('\n'))
+  assert.throws(() => helpChapters(chapter + chapter), /重複/)
+  assert.throws(() => helpChapters(chapter + '<h4>項目</h4>'), /ID/)
+})
 
 test('CSV の BOM、改行、引用符、空欄を保持する', () => {
   const csv = '\u{FEFF}劇場,備考,区分\r\n"A,B","一行目\r\n""二行目""",X\r\nC,,'

@@ -6,6 +6,7 @@
   "url": "https://earthcinemas.co.jp/",
   "eiga": "https://eiga.com/theater/28/280401/5122/",
   "sources": {
+    "姫路のULTRA 4DX鑑賞記": "https://minkara.carview.co.jp/userid/3556810/blog/48540719/",
     "導入時の報道・4DX SCREEN": "https://kisspress.jp/articles/27469/",
     "公式・音響": "https://earthcinemas.co.jp/theaters/",
     "公式4DX機能": "https://earthcinemas.co.jp/4dx/",
@@ -61,10 +62,10 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["導入時の報道・4DX SCREEN", "全国比較"],
-        "description": "導入時の報道では4DXと壁面投影の組み合わせを紹介していますが、側面の素材と投影機の仕様は不明です。",
-        "researchedAt": "2026-12-28",
-        "method": "取材記事と既存の比較記録の照合"
+        "sources": ["導入時の報道・4DX SCREEN", "全国比較", "姫路のULTRA 4DX鑑賞記"],
+        "description": "導入報道とULTRA 4DXの鑑賞記で左右の壁への投影は確認できますが、投影面の形だけでは素材を特定できません。",
+        "researchedAt": "2026-12-29",
+        "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
         "value": "台形",

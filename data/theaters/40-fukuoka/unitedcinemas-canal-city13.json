@@ -6,6 +6,7 @@
   "url": "https://www.unitedcinemas.jp/canalcity/",
   "eiga": "https://eiga.com/theater/40/400101/7001/",
   "sources": {
+    "博多経済新聞・改装報道": "https://hakata.keizai.biz/headline/4922/",
     "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000748.000034304.html",
     "公式・音響": "https://www.unitedcinemas.jp/canalcity/about_facilities.html",
     "公式": "https://www.unitedcinemas.jp/img/release/2026/20261102181.pdf#page=1",
@@ -58,10 +59,10 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["ScreenXの導入発表", "公式・音響"],
-        "description": "リニューアル時の発表と施設案内では、左右の投影面の素材と側面用投影機の仕様を確認できません。",
-        "researchedAt": "2026-12-28",
-        "method": "導入発表と施設案内の照合"
+        "sources": ["ScreenXの導入発表", "公式・音響", "博多経済新聞・改装報道"],
+        "description": "改装報道ではスクリーン7のSCREENXと音響体感シートの組み合わせを確認できますが、左右の投影面の素材は不明です。",
+        "researchedAt": "2026-12-29",
+        "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
         "value": "未確認",

@@ -6,6 +6,7 @@
   "url": "https://www.tohotheater.jp/theater/083/institution.html",
   "eiga": "https://eiga.com/theater/43/430101/7099/",
   "sources": {
+    "AV Watch・熊本の開業報道": "https://av.watch.impress.co.jp/docs/news/1188706.html",
     "ScreenXの導入発表": "https://www.tohotheater.jp/news/kumamoto-release.html",
     "公式・音響　TOHOシネマズ熊本サクラマチ「施設紹介」": "https://www.tohotheater.jp/theater/083/institution.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
@@ -52,10 +53,10 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["ScreenXの導入発表", "全国比較"],
-        "description": "開業発表では270度の視野と壁面投影を説明していますが、投影面の素材と側面用投影機の仕様は確認できません。",
-        "researchedAt": "2026-12-28",
-        "method": "公式資料と既存の比較記録の照合"
+        "sources": ["ScreenXの導入発表", "全国比較", "AV Watch・熊本の開業報道"],
+        "description": "開業報道には左右の壁面への投影とありますが、スクリーン9の側面の素材や施工方法は不明です。",
+        "researchedAt": "2026-12-29",
+        "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
         "value": "未確認",

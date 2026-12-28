@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/premiumshinjuku/",
   "eiga": "https://eiga.com/theater/13/130201/3318/",
   "sources": {
+    "プレミアム新宿の鑑賞記": "https://note.com/mm1326/n/n202ca3a9022e",
     "シアター6の設備案内": "https://109cinemas.net/premiumshinjuku/theaters.html",
     "4K映写機の導入状況比較": "https://note.com/hutyakusita/n/nb9664624d088",
     "座席・音響": "https://109cinemas.net/premiumshinjuku/theaters.html",
@@ -53,10 +54,10 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["シアター6の設備案内", "全国比較"],
-        "description": "シアター6の設備案内には左右の壁面に投影するとありますが、投影面の素材と側面用投影機の仕様は不明です。",
-        "researchedAt": "2026-12-28",
-        "method": "公式資料と既存の比較記録の照合"
+        "sources": ["シアター6の設備案内", "全国比較", "プレミアム新宿の鑑賞記"],
+        "description": "シアター6の案内と鑑賞記で左右への映像の広がりを確認できますが、画面のつながり方だけでは素材を判別できません。",
+        "researchedAt": "2026-12-29",
+        "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
         "value": "未確認",

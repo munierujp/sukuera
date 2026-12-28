@@ -155,15 +155,15 @@ export function mountComparison () {
     バブル: '客席にシャボン玉を飛ばします。'
   }
   const effectStatuses = { あり: '対応', なし: '非対応', 未確認: '未確認', 共通: '未確認', 休止情報: '未確認' }
-  const effectSymbols = { 対応: '✅', 非対応: '❌' }
+  const effectStyles = { 対応: 'positive', 非対応: 'negative', 未確認: 'neutral' }
   const effectReasons = {
     共通: '上映方式や系列の案内には記載がありますが、この劇場での対応は確認できていません。',
     休止情報: '過去に休止の報告があり、その後の再開を確認できていません。',
     未確認: 'この劇場での対応は確認できていません。',
   }
   const effectDefinitions = [
-    ['✅ 対応', 'この劇場にある演出です。'],
-    ['❌ 非対応', '上映方式自体にない演出も含みます。'],
+    ['対応', 'この劇場にある演出です。'],
+    ['非対応', '上映方式自体にない演出も含みます。'],
     ['未確認', 'この劇場での対応を確認できていません。出典アイコンから理由を確認できます。'],
   ]
   for (let i = firstEffect; i < audioIndex; i++) {
@@ -224,7 +224,8 @@ export function mountComparison () {
     $('glossTitle').textContent = (isEffect(i) ? '4D演出\u{3000}' : '') + headers[i]
     const html = items.map(([name, desc, d]) => {
       const diagram = d ? diagramSvg(i, d) : ''
-      return '<div class="def' + (d ? ' illustrated' : '') + '"><dt>' + diagram + '<span>' + name + '</span></dt><dd>' + desc + '</dd></div>'
+      const term = isEffect(i) ? statusLabel(i, name).outerHTML : '<span>' + name + '</span>'
+      return '<div class="def' + (d ? ' illustrated' : '') + '"><dt>' + diagram + term + '</dt><dd>' + desc + '</dd></div>'
     }).join('')
     $('explain').innerHTML = '<p>' + lead + '</p><dl>' + html + '</dl>' + (foot ? '<p class="foot">' + foot + '</p>' : '')
     showEffectNames(glossary, i)
@@ -259,7 +260,7 @@ export function mountComparison () {
    */
   function describe (btn, i, v) {
     if (!Object.hasOwn(definitions, i)) return
-    btn.removeAttribute('title'); btn.querySelectorAll('.symbol[title]').forEach(el => el.removeAttribute('title'))
+    btn.removeAttribute('title')
     const msg = brief(i, v)
     if (!tips.has(msg)) {
       const el = document.createElement('span'); el.id = 'definition-' + tips.size; el.hidden = true; el.textContent = msg; el.setAttribute('role', 'tooltip')
@@ -368,17 +369,14 @@ export function mountComparison () {
     const key = value
     let style
     if (i === sideTypeIndex) style = ({ 新型: 'positive', 旧型: 'negative', 未確認: 'neutral' })[key]
-    else if (isEffect(i)) style = ({ 対応: 'positive', 非対応: 'negative', 未確認: 'neutral' })[key]
+    else if (isEffect(i)) style = effectStyles[key]
     if (i === videoIndex && value.includes('／GT')) {
       const label = document.createElement('span')
       label.style.textWrap = 'balance'; label.append('IMAXレーザー／', document.createElement('wbr'), 'GTテクノロジー')
       return label
     }
     if (!style) return document.createTextNode(value)
-    const tag = document.createElement('i'); tag.className = 'status ' + style; tag.textContent = isEffect(i) ? effectSymbols[value] ?? value : value
-    if (tag.textContent !== value) {
-      tag.classList.add('symbol'); tag.title = value; tag.setAttribute('role', 'img'); tag.setAttribute('aria-label', value)
-    }
+    const tag = document.createElement('i'); tag.className = 'status ' + style; tag.textContent = value
     return tag
   }
   const visionFormat = 'Dolby Vision+Atmos'
@@ -1389,13 +1387,7 @@ export function mountComparison () {
         reflectSelection()
       })
       num.textContent = (counts.get(v)?.size || 0) + 'スクリーン'
-      const label = statusLabel(current, v)
-      l.append(box, label)
-      if (isEffect(current) && Object.hasOwn(effectSymbols, v)) {
-        label.setAttribute('aria-hidden', 'true')
-        l.append(v)
-      }
-      l.append(num)
+      l.append(box, statusLabel(current, v), num)
       if (current === 6 && ratioNote(v)) { const desc = document.createElement('small'); desc.textContent = ratioNote(v); l.append(desc) }
       list.append(l)
     }
@@ -1491,7 +1483,7 @@ export function mountComparison () {
     for (const [i, name] of fields) {
       const values = new Set(rows.flatMap(r => choices(r, i)))
       const hasUnknown = values.delete('未確認')
-      const opts = isEffect(i) ? Object.keys(effectSymbols).filter(v => values.has(v)) : [...values]
+      const opts = isEffect(i) ? Object.keys(effectStyles).filter(v => values.has(v)) : [...values]
       if (i === venueIndex || i === groupIndex)opts.sort((a, b) => a.localeCompare(b, 'ja'))
       if (i === videoIndex) {
         const order = definitions[videoIndex][1].map(([label]) => label).concat('-')

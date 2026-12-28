@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { version } from '../package.json'
 import footer from '../src/footer.html?raw'
 import '../src/style.css'
 import '../src/help.css'
@@ -35,16 +36,27 @@ useHead(() => ({
         class="skip-link"
         :href="skipTarget"
       >{{ route.path === '/' ? 'スクリーン一覧へスキップ' : '本文へスキップ' }}</a>
-      <header>
-        <h1>
-          <img
-            src="/favicon.svg"
-            alt=""
-            width="32"
-            height="32"
+      <header class="site-header">
+        <div class="site-brand">
+          <h1>
+            <img
+              src="/favicon.svg"
+              alt=""
+              width="32"
+              height="32"
+            >
+            スクエラ
+          </h1>
+          <a
+            class="site-version"
+            href="https://github.com/munierujp/sukuera/releases"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-          スクエラ
-        </h1>
+            <span>v{{ version }}</span>
+            <span class="visually-hidden">のリリース情報（GitHubを新しいタブで開く）</span>
+          </a>
+        </div>
         <div class="header-actions">
           <NuxtLink
             id="help-button"

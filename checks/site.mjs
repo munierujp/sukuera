@@ -10,6 +10,24 @@ import { checkList } from './list.js'
 import { checkHiddenFilters, checkResults, checkTypography, selectOnly } from './results.mjs'
 import { PUBLIC_BASE, shareImage, description as siteDescription, helpIntroduction } from '../src/metadata.mjs'
 
+const siteVersion = JSON.parse(readFileSync('package.json', 'utf8')).version
+
+/**
+ * @param {import('puppeteer-core').Page} page - 標準文字サイズのページ
+ */
+async function checkHeaderVersion (page) {
+  const link = await page.$eval('.site-header .site-version', el => [el.firstElementChild.textContent, el.href])
+  assert.deepEqual(link, ['v' + siteVersion, 'https://github.com/munierujp/sukuera/releases'])
+  const boxes = await page.$$eval('.site-header :is(h1, .site-version, #help-button, #theme-toggle)', items =>
+    items.map(item => item.getBoundingClientRect().toJSON()))
+  assert.equal(boxes.length, 4)
+  for (const [index, box] of boxes.entries()) {
+    assert.ok(box.width > 0 && box.height > 0)
+    assert.ok(index === 0 || boxes[index - 1].right <= box.left, 'ヘッダーの項目が左から順に並ぶ')
+    assert.ok(box.top < boxes[0].bottom && box.bottom > boxes[0].top, 'サービス名と同じ行に収まる')
+  }
+}
+
 test('公開用ライセンスにクライアントの各バージョンと許諾文、アイコンの表記が揃う', () => {
   for (const page of ['index.html', 'simulator/index.html', 'help/index.html']) {
     const html = readFileSync('.output/public/' + page, 'utf8')
@@ -257,6 +275,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     context.after(() => page.close())
     await page.setViewport({ width: 320, height: 760, isMobile: true, hasTouch: true })
     await page.goto(origin, { waitUntil: 'networkidle2' })
+    await checkHeaderVersion(page)
     await checkTypography(page)
   })
 
@@ -501,6 +520,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         const titles = { '': 'スクエラ', 'simulator/': '見え方シミュレーター｜スクエラ', 'help/': 'ヘルプ｜スクエラ' }
         assert.equal(title, titles[path])
         assert.equal(await page.$eval('header h1', el => el.textContent.trim()), 'スクエラ')
+        await checkHeaderVersion(page)
         const descriptions = { '': /IMAX.*PLF/, 'simulator/': /黒帯/, 'help/': /絞り込み/ }
         assert.match(description, descriptions[path])
         const checkMeta = async (selector, value) => {

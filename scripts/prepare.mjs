@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { effectIcon } from './effect-icons.mjs'
+import { renderChanges } from './changes.mjs'
 import { helpChapters } from './help.mjs'
 import { sharedNotices } from './licenses.mjs'
 import { helpIntroduction } from '../src/metadata.mjs'
@@ -31,11 +32,8 @@ const effectLabels = new Map([
 const pageSize = 24
 const entries = loadTheaters(fileURLToPath(new URL('../data/theaters', import.meta.url)))
 const groups = JSON.parse(readFileSync(new URL('../data/groups.json', import.meta.url), 'utf8'))
-const dates = entries.flatMap(entry => entry.dates)
-let latest = ''
-for (const row of dates) if (row.最終確認日 > latest) latest = row.最終確認日
-assert.ok(latest, '最終確認日がありません')
-const [year, month, day] = latest.split('-').map(Number)
+const changeLog = JSON.parse(readFileSync(new URL('../data/changes.json', import.meta.url), 'utf8'))
+const changes = renderChanges(changeLog)
 const counts = new Map()
 const rows = entries.map(({ row, meta, stamps }) => {
   assert.ok(Object.hasOwn(groups, row.グループ), 'グループが未登録です ' + row.劇場)
@@ -74,8 +72,8 @@ const values = {
     .map(name => `<div><dt>${name}</dt><dd>${counts.get(name)}</dd></div>`).toArray().join('\n'),
   VENUECOUNT: new Set(entries.map(({ row }) => row.劇場)).size,
   SCREENCOUNT: rows.length,
-  LASTCHECKISO: latest,
-  LASTCHECKDATE: `${year}年${month}月${day}日`,
+  DATA_UPDATED: changes.summary,
+  DATA_CHANGES: changes.history,
 }
 
 // 劇場データ内の文字列は再解釈せず、各テンプレートを一度だけ展開する。

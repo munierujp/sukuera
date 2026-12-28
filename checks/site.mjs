@@ -469,9 +469,9 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         Array.from(group.querySelectorAll('a'), link => [link.hash.slice(1), link.textContent])))
       assert.deepEqual(targets, chapters)
       assert.ok(await page.$('.help-toc a[href="#changelog"]'))
-      assert.equal(await page.$eval('#changelog ~ dl dt', el => el.firstChild.textContent), 'v' + siteVersion)
-      assert.ok(!await page.$('#changelog ~ dl dt a'))
-      const releases = await page.$$eval('#changelog ~ dl dt', rows => rows.map(row => {
+      assert.equal(await page.$eval('#site-changelog ~ dl dt', el => el.firstChild.textContent), 'v' + siteVersion)
+      assert.ok(!await page.$('#site-changelog ~ dl dt a'))
+      const releases = await page.$$eval('#site-changelog ~ dl dt', rows => rows.map(row => {
         const link = row.nextElementSibling.querySelector('a')
         return [row.firstChild.textContent, link.href, link.target]
       }))
@@ -521,7 +521,13 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.deepEqual(icons.map(([name]) => name), tables.flat().map(row => row[0]))
       assert.equal(new Set(icons.map(([, path]) => path)).size, 16)
       const summary = await page.$eval('.coverage-summary', el => el.textContent)
-      assert.match(summary, /最終確認日/)
+      assert.doesNotMatch(summary, /最終確認日/)
+      assert.ok(await page.$('.coverage-summary a[href="#data-changelog"]'))
+      const changes = JSON.parse(readFileSync('data/changes.json', 'utf8'))
+      const latest = changes.map(change => change.date).toSorted((a, b) => b.localeCompare(a))[0]
+      assert.equal(await page.$eval('.coverage-summary', el => el.querySelector('time')?.dateTime), latest)
+      assert.equal(await page.$$eval('.data-changes li', items => items.length), changes.length)
+      if (!latest) assert.ok(await page.$eval('#data-changelog ~ p', el => el.parentElement.textContent.includes('記録開始以降の更新はありません。')))
       const screens = await page.$$eval('.coverage dd', items => items.reduce((total, item) => total + Number(item.textContent), 0))
       await page.goto(origin, { waitUntil: 'networkidle2' })
       await page.waitForSelector('#count', { visible: true })

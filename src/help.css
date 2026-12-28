@@ -50,7 +50,23 @@
 
 .coverage{margin-top:20px;font-variant-numeric:tabular-nums}
 .coverage-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:12px 0}
-.coverage-summary time{font-size:var(--size-caption);color:var(--muted)}
+.coverage-summary span{font-size:var(--size-caption);color:var(--muted)}
+.help-articles .data-changes{padding:0;list-style:none;font-size:var(--size-body)}
+.help-articles .data-changes li{display:grid;grid-template-columns:auto 2fr 3fr;align-items:start;gap:4px 12px;padding:8px 0;border-top:1px solid var(--divider)}
+.change-badge{border-radius:5px;padding:0 8px;font-weight:650;font-size:var(--size-label);color:#fff;background:#525966}
+.change-badge.addition{background:#166747}
+.change-badge.change{background:#16588e}
+.change-badge.correction{background:#984508}
+.change-day,.older-changes{border-top:1px solid var(--divider)}
+:is(.change-day,.older-changes)>summary{display:list-item;cursor:pointer;color:var(--ink);padding:10px 0;font-weight:650}
+.change-day time,.change-day summary .change-badge{display:inline-block}
+.change-day summary .change-badge{margin-inline-start:8px;white-space:nowrap}
+
+@media(width < 640px){
+ .help-articles .data-changes li{grid-template-columns:auto 1fr}
+ .data-changes li>span:last-child{grid-column:1/-1}
+}
+
 .coverage dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 24px;margin:0;font-size:var(--size-label)}
 .coverage dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0}
 .coverage dd{margin:0;font-weight:650}

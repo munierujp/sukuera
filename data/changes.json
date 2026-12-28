@@ -1,0 +1,394 @@
+[
+  {
+    "date": "2026-12-28",
+    "type": "correction",
+    "theater": "グランドシネマサンシャイン池袋",
+    "screen": "12",
+    "format": "IMAX",
+    "description": "スクリーン名の「IMAX」を劇場公式の番号「12」に訂正"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "addition",
+    "theater": "109シネマズ富谷",
+    "screen": "1",
+    "format": "ScreenX",
+    "description": "正面の映写機の解像度を掲載（4K）"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "addition",
+    "theater": "109シネマズ富谷",
+    "screen": "3",
+    "format": "4DX",
+    "description": "正面の映写機の解像度を掲載（4K）"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "addition",
+    "theater": "T・ジョイ エミテラス所沢",
+    "screen": "3",
+    "format": "ScreenX",
+    "description": "正面の映写機の解像度と光源を掲載（4K・レーザー）"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "addition",
+    "theater": "109シネマズプレミアム新宿",
+    "screen": "6",
+    "format": "ScreenX",
+    "description": "正面の映写機の解像度を掲載（4K）"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "addition",
+    "theater": "グランドシネマサンシャイン池袋",
+    "screen": "4",
+    "format": "ULTRA 4DX",
+    "description": "正面の映写機の解像度と光源を掲載（4K・RGBレーザー）"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "addition",
+    "theater": "TOHOシネマズ池袋",
+    "screen": "10",
+    "format": "ScreenX",
+    "description": "正面の映写機の光源を掲載（レーザー）"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "シネプレックス旭川",
+    "screen": "1",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ札幌",
+    "screen": "1",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "109シネマズ富谷",
+    "screen": "3",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "イオンシネマ 名取",
+    "screen": "3",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ユナイテッド・シネマ水戸",
+    "screen": "3",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "ユナイテッド・シネマ水戸",
+    "screen": "3",
+    "format": "4DX",
+    "description": "背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ前橋",
+    "screen": "1",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "109シネマズ菖蒲",
+    "screen": "3",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "イオンシネマ 越谷レイクタウン",
+    "screen": "1",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ入間",
+    "screen": "1",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "ローソン・ユナイテッドシネマ入間",
+    "screen": "1",
+    "format": "4DX",
+    "description": "背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ユナイテッドシネマ春日部",
+    "screen": "3",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ユナイテッド・シネマわかば",
+    "screen": "5",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "USシネマ木更津",
+    "screen": "4DX",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "109シネマズグランベリーパーク",
+    "screen": "8",
+    "format": "ULTRA 4DX",
+    "description": "雪、泡を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "イオンシネマ シアタス調布",
+    "screen": "6",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "イオンシネマ シアタス調布",
+    "screen": "6",
+    "format": "4DX",
+    "description": "顔への風は共通案内のみで、この劇場での対応を確認できないため「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "イオンシネマ シアタス調布",
+    "screen": "6",
+    "format": "4DX",
+    "description": "振動、背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "グランドシネマサンシャイン池袋",
+    "screen": "4",
+    "format": "ULTRA 4DX",
+    "description": "座面への刺激、背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "ユナイテッド・シネマ アクアシティお台場",
+    "screen": "8",
+    "format": "4DX",
+    "description": "顔への風、座面への刺激、振動、耳・首元への風、足元への刺激、背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "ユナイテッドシネマとしまえん",
+    "screen": "4",
+    "format": "4DX",
+    "description": "背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ豊洲",
+    "screen": "7",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "ローソン・ユナイテッドシネマ豊洲",
+    "screen": "7",
+    "format": "4DX",
+    "description": "背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ平塚",
+    "screen": "5",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ユナイテッドシネマ新潟",
+    "screen": "3",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "ユナイテッドシネマ新潟",
+    "screen": "3",
+    "format": "4DX",
+    "description": "背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "シネマサンシャインららぽーと沼津",
+    "screen": "4",
+    "format": "ULTRA 4DX",
+    "description": "雪は共通案内のみで、この劇場での対応を確認できないため「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "ユナイテッドシネマ豊橋18",
+    "screen": "4",
+    "format": "4DX",
+    "description": "顔への風、座面への刺激、振動、耳・首元への風、足元への刺激、背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "イオンシネマ 四條畷",
+    "screen": "1",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ岸和田",
+    "screen": "8",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "シネマサンシャイン大和郡山",
+    "screen": "6",
+    "format": "4DX",
+    "description": "顔への風、振動、耳・首元への風について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ユナイテッドシネマ橿原",
+    "screen": "3",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "ユナイテッドシネマ橿原",
+    "screen": "3",
+    "format": "4DX",
+    "description": "背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "シネマサンシャイン エミフルMASAKI",
+    "screen": "8",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "シネマサンシャイン エミフルMASAKI",
+    "screen": "8",
+    "format": "4DX",
+    "description": "振動について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "イオンシネマ 筑紫野",
+    "screen": "7",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "addition",
+    "theater": "ローソン・ユナイテッドシネマ キャナルシティ13",
+    "screen": "10",
+    "format": "4DX",
+    "description": "背中への刺激について、系列・方式の共通案内に加え、劇場ごとの対応情報を掲載"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "109シネマズ佐賀",
+    "screen": "2",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ長崎",
+    "screen": "1",
+    "format": "4DX",
+    "description": "熱風を「非対応」から「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ PARCO CITY 浦添",
+    "screen": "9",
+    "format": "4DX",
+    "description": "香りは共通案内のみで、この劇場での対応を確認できないため「未確認」に訂正"
+  },
+  {
+    "date": "2026-12-26",
+    "type": "correction",
+    "theater": "ユナイテッド・シネマ アクアシティお台場",
+    "screen": "13",
+    "format": "ScreenX",
+    "description": "側面スクリーンの形状を「未確認」に訂正。下辺の傾斜は確認できるものの、台形か三角形かは判別できません。"
+  },
+  {
+    "date": "2026-12-26",
+    "type": "addition",
+    "theater": "シネマサンシャインららぽーと沼津",
+    "screen": "4",
+    "format": "ULTRA 4DX",
+    "description": "座席を「簡略タイプ（普及型）」とする比較記事と、足元への刺激などが非対応との報告を備考に追加"
+  }
+]

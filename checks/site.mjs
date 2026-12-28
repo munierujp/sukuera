@@ -275,6 +275,19 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     assert.equal(columns.split(' ').length, 2, '375px幅で4D演出を2列に表示')
   })
 
+  await t.test('ヘルプの目次は本文の上でも左側でも1列に並ぶ', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    await page.setViewport({ width: 390, height: 820, hasTouch: true })
+    await page.goto(origin + '/help/', { waitUntil: 'networkidle2' })
+    for (const width of [390, 768, 849, 850, 1440]) {
+      await page.setViewport({ width, height: 820, hasTouch: true })
+      const columns = await page.$eval('.help-toc > ul', ul => globalThis.getComputedStyle(ul).gridTemplateColumns)
+      assert.equal(columns.split(' ').length, 1, width + 'px幅で目次を1列に表示')
+      assert.ok(await page.$$eval('.help-toc a', links => links.every(link => link.offsetHeight >= 44)))
+    }
+  })
+
   for (const width of [390, 1440]) {
     await t.test(width + 'pxでヘルプの見出しに直接移動し、目次から各章を開く', async context => {
       const page = await browser.newPage()

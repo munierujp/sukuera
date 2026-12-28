@@ -6,6 +6,7 @@
   "url": "https://www.cinemasunshine.co.jp/theater/shimonoseki/",
   "eiga": "https://eiga.com/theater/35/350201/7087/",
   "sources": {
+    "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000007.000024925.html",
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/shimonoseki/floor-guide/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・劇場案内": "https://www.cinemasunshine.co.jp/theater/shimonoseki/",
@@ -50,10 +51,11 @@
         "method": "公式資料の照合"
       },
       "sideType": {
-        "value": "旧型",
-        "sources": ["全国比較"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "value": "未確認",
+        "sources": ["ScreenXの導入発表", "全国比較"],
+        "description": "かほくと同時に導入が発表されましたが、下関で壁に直接投影するかは確認できません。側面用投影機の仕様も不明です。",
+        "researchedAt": "2026-12-28",
+        "method": "公式資料と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "未確認",

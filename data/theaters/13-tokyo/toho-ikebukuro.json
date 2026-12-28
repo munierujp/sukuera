@@ -6,6 +6,7 @@
   "url": "https://www.tohotheater.jp/theater/084/institution.html",
   "eiga": "https://eiga.com/theater/13/130501/3307/",
   "sources": {
+    "ScreenXの導入発表": "https://hlo.tohotheater.jp/pdf/ikebukuro-screenx.pdf#page=2",
     "公式・音響　TOHOシネマズ池袋「施設紹介」": "https://www.tohotheater.jp/theater/084/institution.html",
     "鑑賞記": "https://note.com/leach_mrs/n/ndfcd8bf03788",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
@@ -50,10 +51,11 @@
         "method": "保存資料の照合"
       },
       "sideType": {
-        "value": "新型",
-        "sources": ["全国比較"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "value": "未確認",
+        "sources": ["ScreenXの導入発表", "全国比較"],
+        "description": "導入発表では両側の壁面への投影を説明していますが、スクリーン素材の施工や側面用投影機の改良は確認できません。",
+        "researchedAt": "2026-12-28",
+        "method": "公式資料と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "未確認",

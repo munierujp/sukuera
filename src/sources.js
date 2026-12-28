@@ -9,6 +9,8 @@ const sourceSites = {
   'tohocinemas.co.jp': 'TOHOシネマズ',
   'dolby.com': 'Dolby',
   '109cinemas.net': '109シネマズ',
+  'help.tjoy.jp': 'T・ジョイ',
+  'hlo.tohotheater.jp': 'TOHOシネマズ',
   'tjoy.jp': 'T・ジョイ',
   'tjoy.co.jp': 'T・ジョイ',
   'earthcinemas.co.jp': 'アースシネマズ',
@@ -66,7 +68,10 @@ const outsideSites = {
   'ne.jp': ['other', '比較資料'],
   'nire.com': ['personal', '現地記録'],
   'trga.psumega.net': ['personal', '鑑賞記'],
-  'emifulunlun.blogspot.com': ['personal', 'ブログ'],
+  'weekend-cinema.com': ['media', '報道記事', 'WEEKEND CINEMA'],
+  'weekend-kanazawa.com': ['media', '取材記事', '週末、金沢。'],
+  'lp.p.pia.jp': ['media', '取材記事', 'ぴあ映画'],
+  'kisspress.jp': ['media', '報道記事', 'Kiss PRESS'],
   'tabetainjya.com': ['media', '取材記事'],
   's-imanani.com': ['media', '取材記事'],
   'tohto.ne.jp': ['media', '体験記事'],
@@ -85,6 +90,7 @@ const outsideSites = {
 const pressCompanies = {
   '000023468': 'CJ 4DPLEX',
   '000001956': '東急レクリエーション',
+  '000043178': 'ユナイテッド・シネマ',
   '000034304': 'ローソンエンタテインメント',
   '000024925': '佐々木興業',
   '000006849': '佐々木興業',
@@ -114,7 +120,7 @@ const personalAccounts = {
  */
 function officialKind (host, path, label) {
   if (host === 'dolby.com' || host === 'cj4dplex.com') return 'メーカー公式'
-  if (host === 'aeonentertainment.jp' || path.startsWith('/news/') || path.includes('/release/') || label.includes('公式導入資料')) return '公式発表'
+  if (host === 'aeonentertainment.jp' || path.startsWith('/news/') || path.includes('/release/') || /公式導入資料|ScreenXの導入発表/.test(label)) return '公式発表'
   if (/共通演出案内|公式演出一覧/.test(label)) return '系列公式'
   return '劇場公式'
 }

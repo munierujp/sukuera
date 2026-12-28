@@ -6,6 +6,7 @@
   "url": "https://earthcinemas.co.jp/",
   "eiga": "https://eiga.com/theater/28/280401/5122/",
   "sources": {
+    "導入時の報道・4DX SCREEN": "https://kisspress.jp/articles/27469/",
     "公式・音響": "https://earthcinemas.co.jp/theaters/",
     "公式4DX機能": "https://earthcinemas.co.jp/4dx/",
     "公式機能図": "https://earthcinemas.co.jp/wp-content/themes/rumble_tcd058/img/4dx/4dx2.png",
@@ -59,10 +60,11 @@
         "method": "掲載記録のみ"
       },
       "sideType": {
-        "value": "旧型",
-        "sources": ["全国比較"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "value": "未確認",
+        "sources": ["導入時の報道・4DX SCREEN", "全国比較"],
+        "description": "導入時の報道では4DXと壁面投影の組み合わせを紹介していますが、側面の素材と投影機の仕様は不明です。",
+        "researchedAt": "2026-12-28",
+        "method": "取材記事と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "台形",

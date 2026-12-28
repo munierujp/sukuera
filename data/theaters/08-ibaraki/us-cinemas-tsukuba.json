@@ -57,10 +57,11 @@
         "method": "劇場公式"
       },
       "sideType": {
-        "value": "新型",
-        "sources": ["全国比較"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "value": "未確認",
+        "sources": ["公式", "全国比較"],
+        "description": "ADMIXは音響の名称です。公式案内では左右の壁面に投影すると説明していますが、素材と側面用投影機の仕様は不明です。",
+        "researchedAt": "2026-12-28",
+        "method": "公式資料と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "未確認",

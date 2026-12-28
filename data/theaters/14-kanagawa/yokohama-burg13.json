@@ -6,6 +6,7 @@
   "url": "https://tjoy.jp/yokohama_burg13/",
   "eiga": "https://eiga.com/theater/14/140102/3242/",
   "sources": {
+    "ScreenXの導入発表": "https://tjoy.co.jp/files/_up/corp_news/1730816114_%E3%80%8CScreenX%20with%20Dolby%20Atmos%E3%80%8D12%E6%9C%8811%E6%97%A5%EF%BC%88%E6%B0%B4%EF%BC%89%E6%A8%AA%E6%B5%9C%E3%83%96%E3%83%AB%E3%82%AF%EF%BC%91%EF%BC%93%E3%81%AB%E8%AA%95%E7%94%9F%EF%BC%81%E4%B8%8A%E6%98%A0%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%A2%E3%83%83%E3%83%97%E3%82%82%E7%B6%9A%E3%80%85%E6%B1%BA%E5%AE%9A%EF%BC%81.pdf#page=2",
     "座席・音響": "https://tjoy.jp/yokohama_burg13/facilities",
     "公式": "https://tjoy.jp/cp/screenx/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
@@ -56,11 +57,11 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["全国比較", "関東比較"],
+        "sources": ["ScreenXの導入発表", "全国比較", "関東比較"],
         "conflicting": true,
-        "description": "全国比較では新型、関東比較では旧型とされており、判定が分かれています。",
-        "researchedAt": "2026-12-25",
-        "method": "項目別の調査記録"
+        "description": "全国比較は新型、関東比較は旧型と判定しています。導入発表ではDolby Atmosの採用を確認できますが、側面の素材と投影機の仕様は不明です。",
+        "researchedAt": "2026-12-28",
+        "method": "公式資料と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "未確認",

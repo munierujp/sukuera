@@ -6,6 +6,7 @@
   "url": "https://www.unitedcinemas.jp/sapporo/",
   "eiga": "https://eiga.com/theater/1/10101/1001/",
   "sources": {
+    "ScreenXの導入発表": "https://www.unitedcinemas.jp/img/release/2023/20231016150.pdf#page=1",
     "公式・音響": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・参考の座席図": "https://www.unitedcinemas.jp/sapporo/seat/06.html",
@@ -57,10 +58,11 @@
         "method": "掲載記録のみ"
       },
       "sideType": {
-        "value": "新型",
-        "sources": ["全国比較"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "value": "未確認",
+        "sources": ["ScreenXの導入発表", "全国比較"],
+        "description": "導入発表は左右の壁面への投影を説明していますが、投影面の素材と側面用投影機の仕様は確認できません。",
+        "researchedAt": "2026-12-28",
+        "method": "公式資料と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "未確認",

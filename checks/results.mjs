@@ -134,10 +134,45 @@ export async function checkHiddenFilters (page) {
 }
 
 /**
+ * 側面の方式で絞り込み、両表示の判定と出典を劇場データに照らす。
+ * @param {import('puppeteer-core').Page} page - 一覧のページ
+ */
+async function checkSideTypes (page) {
+  await page.click('button[data-view="sx"]')
+  await page.click('#layout-switch [data-layout="cards"]')
+  const field = '#field-filters .filter:nth-child(8)'
+  for (const value of ['新型', '旧型', '未確認']) {
+    const expected = entries.filter(({ row }) => row.側面スクリーン方式 === value)
+    await selectOnly(page, field, value)
+    for (const layout of ['table', 'cards']) {
+      assert.deepEqual(await readResults(page, layout, expected.length), expected.map(entry => screen(entry)))
+      const root = layout === 'cards' ? '#cards' : '#grid tbody'
+      const actual = await page.$$eval(root + ' .proof[aria-label*="側面スクリーン方式の"]', buttons => buttons.map(button => {
+        button.click()
+        const proof = [
+          button.closest('.fact').querySelector('.status').textContent,
+          document.querySelector('#proofContext').textContent,
+          document.querySelector('#proof-date time').dateTime,
+          Array.from(document.querySelectorAll('#proofLinks a'), a => a.href),
+        ]
+        document.querySelector('#proof-close').click()
+        return proof
+      }))
+      assert.deepEqual(actual, expected.map(({ meta, stamps }) => [
+        value, meta.descriptions[8], stamps[8][1], meta.citations[8].map(index => new URL(meta.refs[index][1]).href),
+      ]))
+    }
+    await page.click(field)
+    await page.click('#remove-filter')
+  }
+}
+
+/**
  * 表示件数の境界をまたぐ再検索と並べ替えを検査する。
  * @param {import('puppeteer-core').Page} page - 一覧のページ
  */
 export async function checkResults (page) {
+  await checkSideTypes(page)
   await page.click('button[data-view="fx"]')
   await page.click('#layout-switch [data-layout="cards"]')
   const storm = '#fx-filters .filter:nth-child(2)'

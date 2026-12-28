@@ -6,6 +6,7 @@
   "url": "https://www.unitedcinemas.jp/canalcity/",
   "eiga": "https://eiga.com/theater/40/400101/7001/",
   "sources": {
+    "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000748.000034304.html",
     "公式・音響": "https://www.unitedcinemas.jp/canalcity/about_facilities.html",
     "公式": "https://www.unitedcinemas.jp/img/release/2026/20261102181.pdf#page=1",
     "側面の形状・参考の座席図": "https://www.unitedcinemas.jp/canalcity/seat/07.html",
@@ -57,10 +58,10 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["公式・音響", "公式"],
-        "description": "導入発表と施設案内に側面の素材の記載がなく、全国比較の公開後に導入されたため、方式は未確認です。",
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
+        "sources": ["ScreenXの導入発表", "公式・音響"],
+        "description": "リニューアル時の発表と施設案内では、左右の投影面の素材と側面用投影機の仕様を確認できません。",
+        "researchedAt": "2026-12-28",
+        "method": "導入発表と施設案内の照合"
       },
       "sideShape": {
         "value": "未確認",

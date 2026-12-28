@@ -6,6 +6,7 @@
   "url": "https://www.cinemasunshine.co.jp/theater/gdcs/",
   "eiga": "https://eiga.com/theater/13/130501/3291/",
   "sources": {
+    "ULTRA 4DXの公式案内": "https://www.cinemasunshine.co.jp/pages/4dx-screen-about/",
     "劇場公式・シアター12の紹介": "https://www.cinemasunshine.co.jp/pages/gdcs/",
     "開業時のシアター番号（佐々木興業）": "https://prtimes.jp/main/html/rd/p/000000004.000038695.html",
     "映写機の更新": "https://www.cinemasunshine.co.jp/theater/gdcs/news/3350/",
@@ -66,10 +67,11 @@
         "method": "公式資料の照合"
       },
       "sideType": {
-        "value": "旧型",
-        "sources": ["全国比較"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "value": "未確認",
+        "sources": ["池袋・沼津の4DXScreenの公式紹介（2022年）", "ULTRA 4DXの公式案内", "全国比較"],
+        "description": "4DXScreenでの3D上映の発表とULTRA 4DXの案内では、側面の素材や投影機の仕様を確認できません。",
+        "researchedAt": "2026-12-28",
+        "method": "公式資料と既存の比較記録の照合"
       },
       "sideShape": {
         "value": "未確認",

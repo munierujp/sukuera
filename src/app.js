@@ -162,8 +162,8 @@ export function mountComparison () {
     [sideTypeIndex]: ['韓国の「ScreenX PLF」と109シネマズ箕面の「最新スペック版」を参考に、側面の素材と投影機で分けたスクエラ独自の分類です。', [
       ['新型', '左右の壁面にも正面と同様のスクリーン素材を使い、側面用の投影機も改良した方式です。'],
       ['旧型', '左右の壁面に直接映像を投影する方式です。'],
-      ['未確認', '仕様が公表されていないか、資料によって判定が分かれています。']
-    ], '導入年だけでは判定できません。投影面の形状については、各館の方式の情報アイコンから確認できます。'],
+      ['未確認', '側面の設備を特定できないか、資料によって判定が分かれています。']
+    ], '導入年や「PLF」という名称だけでは判定できません。投影面の形状については、各館の方式の情報アイコンから確認できます。'],
     [sideAngleIndex]: ['正面と側面のスクリーンが客席側につくる角度の目安です。劇場を上から見た図で、上が正面、円弧が角度を示します。', [
       ['直角', '約90°。左右のスクリーンの間隔は客席後方までほぼ一定です。', 'M24 55V11H88V55 M40 11A16 16 0 0 1 24 27 M72 11A16 16 0 0 0 88 27'],
       ['鈍角', '90°より大きく、客席後方ほど左右のスクリーンの間隔が広がります。', 'M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57'],
@@ -709,7 +709,7 @@ export function mountComparison () {
     const rest = chosen.length > 0 ? official.filter(s => chosen.every(c => c.href !== s.href)) : []
     const isSurvey = i === sideAngleIndex || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
     let heading = col + 'の出典'
-    if (conflict) heading = '記載が異なる資料'
+    if (conflict) heading = '調査した資料（判定の相違あり）'
     else if (isMissing && (isSurvey || chosen.length > 0)) heading = '調査した資料'
     else if (chosen.length === 0) heading = 'スクリーンの参考資料'
     else if (evidence === '共通') heading = '方式・系列の共通案内'

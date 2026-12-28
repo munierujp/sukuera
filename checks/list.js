@@ -221,6 +221,7 @@ export function checkList (tables) {
     const initial = total.textContent
     for (const display of ['cards', 'table']) {
       layout(display)
+      if (display === 'cards' && !get('#quick-filters').open) get('#field-toggle').click()
       const trigger = get(display === 'cards' ? '#field-filters .filter:nth-child(3)' : 'thead th:nth-child(3) .column-filter')
       trigger.click()
       get('#clear').click()
@@ -303,7 +304,7 @@ export function checkList (tables) {
     get('#remove-filter').click()
   }
   checkProjection()
-  const allGroups = '劇場情報 スクリーン情報 正面スクリーン 側面スクリーン 4Dの演出 補足情報'
+  const allGroups = '劇場情報 スクリーン情報 正面スクリーン 側面スクリーン 4D演出 補足情報'
   checkGroups(allGroups)
   check(hasColumn('映像方式') && hasColumn('音響'), 'すべてで音響と映像方式を表示')
   check(hasColumn('備考') && hasColumn('熱風') && hasColumn('側面スクリーン方式'), 'すべてで側面と演出を初期表示')
@@ -319,8 +320,8 @@ export function checkList (tables) {
   check(get('#proofTitle').textContent.includes('備考'), '備考の出典を開ける')
   get('#proof-close').click()
   const videoFilter = get('#field-filters .filter:nth-child(5)')
-  check(videoFilter.getClientRects().length > 0 && videoFilter.textContent === '映像方式' && !get('#fx-filters').hidden, 'すべてで映像方式と演出を絞り込める')
-  check(get('#cards .card-effects').getClientRects().length, 'すべてのカードで4Dの演出を表示')
+  check(videoFilter.getClientRects().length > 0 && videoFilter.textContent === '映像方式' && get('#fx-filters .filter').getClientRects().length > 0, 'すべてで映像方式と演出を絞り込める')
+  check(get('#cards .card-effects').getClientRects().length, 'すべてのカードで4D演出を表示')
   layout('table')
   check(get('thead tr:last-child th:first-child').textContent === '劇場', '先頭列は劇場')
   get('thead th:nth-child(2) .column-filter').click()
@@ -333,15 +334,15 @@ export function checkList (tables) {
   get('#panel-close').click()
   get('button[data-view="fx"]').click()
   checkFixedColumn()
-  checkGroups('劇場情報 スクリーン情報 正面スクリーン 4Dの演出 補足情報')
+  checkGroups('劇場情報 スクリーン情報 正面スクリーン 4D演出 補足情報')
   get('thead th:nth-child(6) .column-filter').click()
   get('#clear').click()
   get('#list input[value="MX4D"]').click()
   check(!hasColumn('雨'), 'MX4Dでは対象外の演出列を非表示')
-  checkGroups('劇場情報 スクリーン情報 正面スクリーン 4Dの演出 補足情報')
+  checkGroups('劇場情報 スクリーン情報 正面スクリーン 4D演出 補足情報')
   get('#remove-filter').click()
   check(hasColumn('雨'), '絞り込み解除で演出列を再表示')
-  checkGroups('劇場情報 スクリーン情報 正面スクリーン 4Dの演出 補足情報')
+  checkGroups('劇場情報 スクリーン情報 正面スクリーン 4D演出 補足情報')
   const effects = '雨 嵐 煙 雪 水 熱風 フラッシュ 香り バブル 耳・首元への風 足元への刺激 背中への刺激'
   const columns = Array.from(get('thead tr:last-child').cells, cell => cell.textContent)
   check(columns.slice(columns.indexOf('雨'), columns.indexOf('備考')).join(' ') === effects, '4D演出の12列')

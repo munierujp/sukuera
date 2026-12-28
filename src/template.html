@@ -42,7 +42,12 @@ PREVIEW_SIDES
 </details>
 <button id="reset-filters" type="button" aria-label="絞り込み条件をすべて解除" aria-controls="grid">すべて解除</button>
 </div>
-<div id="quick-filters" hidden><div id="field-filters"></div><div id="fx-filters" hidden></div></div>
+<details id="quick-filters" hidden>
+<summary id="field-toggle">FILTER_ICONフィルター</summary>
+<div id="field-filters">
+<div id="fx-filters" hidden></div>
+</div>
+</details>
 <button id="unknown-ratio" hidden type="button" aria-controls="grid"></button>
 <div id="grid" data-page-size="PAGE_SIZE" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>劇場</th><th>グループ</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
 </main>

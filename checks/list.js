@@ -113,7 +113,7 @@ export function checkList (tables) {
     const row = get('tbody tr')
     for (const [effect, expected] of [['水', 'ミスト・ウォーターブラスト'], ['足元への刺激', 'レッグティックラー・レッグティクラー'], ['熱風', '熱風・該当なし']]) {
       const index = columns.indexOf(effect)
-      get('thead tr').cells[index].querySelector('.hint-key').click()
+      get('thead tr:last-child').cells[index].querySelector('.hint-key').click()
       check(Array.from(document.querySelectorAll('#explain dt'), el => el.textContent).join(' ') === '✅ 対応 ❌ 非対応 未確認', '用語説明の3区分')
       check(effectNames('#glossary') === expected, effect + 'の説明に方式別の呼び名を表示')
       get('#glossary form button').click()
@@ -128,7 +128,7 @@ export function checkList (tables) {
       check(effectNames('#proof-box') === expected, effect + 'の出典に方式別の呼び名を表示')
       get('#proof-close').click()
     }
-    get('thead tr').cells[6].querySelector('.hint-key').click()
+    get('thead tr:last-child').cells[6].querySelector('.hint-key').click()
     check(!effectNames('#glossary'), '比率の説明に演出名を残さない')
     get('#glossary form button').click()
   }
@@ -158,7 +158,7 @@ export function checkList (tables) {
     const groupStart = group.getBoundingClientRect().left
     grid.scrollLeft = 80
     check(grid.scrollLeft > 0 && venue.getBoundingClientRect().left === start, '横スクロールしても劇場列を固定')
-    check(group.getBoundingClientRect().left < groupStart && group.getBoundingClientRect().left === get('thead th:nth-child(2)').getBoundingClientRect().left, 'グループ列は見出しと一緒にスクロール')
+    check(group.getBoundingClientRect().left < groupStart && group.getBoundingClientRect().left === get('thead tr:last-child th:nth-child(2)').getBoundingClientRect().left, 'グループ列は見出しと一緒にスクロール')
     grid.scrollLeft = 0
   }
 
@@ -261,10 +261,20 @@ export function checkList (tables) {
   compare.value = '1.85'
   compare.dispatchEvent(new Event('change'))
   layout('table')
-  const hasColumn = name => Array.from(get('thead tr').cells).some(cell =>
+  const hasColumn = name => Array.from(get('thead tr:last-child').cells).some(cell =>
     cell.textContent.includes(name) && cell.getClientRects().length > 0)
+  const checkGroups = expected => {
+    const groups = Array.from(get('thead .column-groups').cells)
+    check(groups.map(cell => cell.textContent).join(' ') === expected, '列グループ ' + expected)
+    const visible = Array.from(get('thead tr:last-child').cells).filter(cell => cell.getClientRects().length)
+    const starts = visible.filter(cell => globalThis.getComputedStyle(cell).borderLeftWidth === '1px')
+    check(starts.length === groups.length - 1 && starts.every((cell, i) =>
+      cell.getBoundingClientRect().left === groups[i + 1].getBoundingClientRect().left), '上下のグループ境界が一致')
+    check(groups.reduce((sum, cell) => sum + cell.colSpan, 0) === visible.length, 'グループの列数と表示列数が一致')
+  }
+  checkGroups('基本情報 正面スクリーン その他')
   check(hasColumn('備考') && !hasColumn('熱風'), 'すべての基本列')
-  check(get('thead th:first-child').textContent === '劇場', '先頭列は劇場')
+  check(get('thead tr:last-child th:first-child').textContent === '劇場', '先頭列は劇場')
   get('thead th:nth-child(2) .column-filter').click()
   check(get('#list').textContent.includes('USシネマ'), 'グループ名を選択肢に表示')
   check(!get('#list img'), 'グループの選択肢に画像を表示しない')
@@ -275,14 +285,23 @@ export function checkList (tables) {
   get('#panel-close').click()
   get('button[data-view="fx"]').click()
   checkFixedColumn()
+  checkGroups('基本情報 正面スクリーン 4Dの演出 その他')
+  get('thead th:nth-child(5) .column-filter').click()
+  get('#clear').click()
+  get('#list input[value="MX4D"]').click()
+  check(!hasColumn('雨'), 'MX4Dでは対象外の演出列を非表示')
+  checkGroups('基本情報 正面スクリーン 4Dの演出 その他')
+  get('#remove-filter').click()
+  check(hasColumn('雨'), '絞り込み解除で演出列を再表示')
+  checkGroups('基本情報 正面スクリーン 4Dの演出 その他')
   const effects = '雨 嵐 煙 雪 水 熱風 フラッシュ 香り バブル 耳・首元への風 足元への刺激 背中への刺激'
-  const columns = Array.from(get('thead tr').cells, cell => cell.textContent)
+  const columns = Array.from(get('thead tr:last-child').cells, cell => cell.textContent)
   check(columns.slice(columns.indexOf('雨'), columns.indexOf('音響')).join(' ') === effects, '4D演出の12列')
   check(Array.from(get('#fx-filters').children, item => item.textContent).join(' ') === effects, '4D演出のフィルター')
   const paths = new Set()
   for (const filter of get('#fx-filters').children) {
     const name = filter.textContent
-    const header = get('thead tr').cells[columns.indexOf(name)].querySelector('.column-filter')
+    const header = get('thead tr:last-child').cells[columns.indexOf(name)].querySelector('.column-filter')
     const icon = filter.querySelector('.effect-icon')
     const path = icon.querySelector('path').getAttribute('d')
     check(path.startsWith('M') && !paths.has(path), name + 'に固有の線画')
@@ -300,7 +319,7 @@ export function checkList (tables) {
   check(comparisonNames === effects, 'ヘルプの比較表と一覧の演出名が一致')
   check(commonNames === '風 顔への風 座面への刺激 振動', 'ヘルプに共通演出の4項目を表示')
   for (const [name, cj, mx] of comparison) {
-    get('thead tr').cells[columns.indexOf(name)].querySelector('.hint-key').click()
+    get('thead tr:last-child').cells[columns.indexOf(name)].querySelector('.hint-key').click()
     check(effectNames('#glossary').replace('該当なし', '-') === cj + '・' + mx, name + 'の方式別の呼び名がヘルプと一致')
     get('#glossary form button').click()
   }
@@ -312,8 +331,10 @@ export function checkList (tables) {
   check(seatTerms.join(' ') === '耳・首元への風 足元への刺激 背中への刺激', 'カードでも部位と刺激の種類を表示')
   layout('table')
   get('button[data-view="imax"]').click()
+  checkGroups('基本情報 正面スクリーン その他')
   check(hasColumn('映像方式'), 'IMAXの映像方式')
   get('button[data-view="sx"]').click()
+  checkGroups('基本情報 正面スクリーン 側面スクリーン その他')
   check(hasColumn('側面スクリーン方式') && hasColumn('側面スクリーン角度') && !columns.includes('側面スクリーン形状'), '側面の比較項目は方式と角度のみ')
   selectTheater('USシネマつくば')
   const rows = document.querySelectorAll('#grid tbody tr')
@@ -327,6 +348,7 @@ export function checkList (tables) {
   checkReport(rows[0])
   layout('cards')
   check(document.querySelectorAll('#cards article').length === 1 && get('#cards').textContent.includes('ADMIX'), 'カードへの切り替え')
+  check(get('#cards .card-sides h3').textContent === '側面スクリーン', 'カードの側面見出し')
   check(get('#cards').querySelectorAll('.card-side').length === 2, '側面のカード項目は2つ')
   check(!get('#field-filters').textContent.includes('側面スクリーン形状'), 'フィルターから形状を除外')
   check(get('#cards .compat-value').textContent.endsWith('%'), 'カードに作品との相性をパーセントで表示')

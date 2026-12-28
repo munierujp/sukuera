@@ -177,7 +177,7 @@ header h1 img{width:1.15em;height:1.15em}
 #grid tr>:nth-child(n+12):nth-last-child(n+4){text-align:center;padding-inline:7px}
 #grid th:first-child{left:0;z-index:3}
 
-#grid:is([data-mode="base"],[data-mode="sx"],[data-mode="fx"]) tr>:nth-last-child(2),
+#grid:is([data-mode="base"],[data-mode="sx"],[data-mode="fx"]) tr:where(:not(.column-groups))>:nth-last-child(2),
 #grid:is([data-mode="base"],[data-mode="sx"],[data-mode="fx"]) .card-dolby{display:none}
 #grid[data-mode="imax"] tr>:nth-child(n+3){padding-inline:6px}
 
@@ -200,7 +200,7 @@ header h1 img{width:1.15em;height:1.15em}
 .f6{--format-bg:#0095d5;--format-ink:#001018} /* MX4D */
 :is(#grid,#list) strong{background:var(--format-bg);color:var(--format-ink)}
 #list strong{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
-#grid[data-mode="dolby"] tr>:is(:nth-last-child(3),:nth-last-child(2)){display:none}
+#grid[data-mode="dolby"] tr:where(:not(.column-groups))>:is(:nth-last-child(3),:nth-last-child(2)){display:none}
 #grid[data-mode="dolby"] tr>:nth-child(n+3){padding-inline:5px}
 #cards .card-location{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;min-width:0}
 
@@ -252,7 +252,7 @@ span.pref-badge{
 i.status.symbol{background:transparent;font-size:16px;line-height:1.25;padding:2px 0}
 tbody td:nth-child(n+12):nth-last-child(n+4){text-align:center}
 #grid table{--venue-width:clamp(194px,15vw,280px);--group-width:clamp(126px,10.5vw,152px)}
-#grid tr>:nth-child(2){width:var(--group-width);min-width:var(--group-width);max-width:var(--group-width)}
+#grid tr:where(:not(.column-groups))>:nth-child(2){width:var(--group-width);min-width:var(--group-width);max-width:var(--group-width)}
 #grid td:nth-child(2){white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
 #grid td:first-child{position:sticky;left:0;background:white;z-index:1}
 
@@ -392,6 +392,16 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 .compat-item .ratio-name{font-weight:650;font-size:11px}
 
 @media print{.compat-item{break-inside:avoid}}
+
+@media screen{
+ #grid thead{position:sticky;top:0;z-index:4}
+ #grid thead th{top:auto}
+}
+#grid .column-groups th{position:static;min-width:0;max-width:none;padding:4px 9px;font-size:12px;text-align:center;border-bottom:1px solid #ffffff40}
+
+#grid .column-groups :where(th)+th,
+#grid th.group-start{border-left:1px solid #ffffff40}
+
 #grid th:has(.hint-key){padding-block:5px;padding-right:3px}
 #grid th:nth-child(n+12):nth-last-child(n+4){padding-inline:4px}
 .side-diagram svg{width:42px;height:25px;flex:none;color:#657481}
@@ -410,7 +420,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid .proof svg{display:block}
 #explain dt{font-size:15px;font-weight:700;display:contents}
 #explain dt span{align-self:end}
-#grid tr>:nth-last-child(2){text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#grid tr:where(:not(.column-groups))>:nth-last-child(2){text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 #grid td:nth-last-child(2){white-space:normal;min-width:134px;max-width:190px;text-wrap:balance;overflow-wrap:anywhere}
 #grid td .f4{white-space:normal;max-width:9.6em;text-align:center;line-height:1.4}
 #grid[data-mode="dolby"] td .f4{max-width:8.4em}
@@ -489,11 +499,11 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid #cards .venue-actions a{width:38px;height:38px}
 #cards .card-top .card-field{flex:none;width:auto;min-height:32px;padding:0}
 #cards .card-top strong{white-space:nowrap}
-#cards .card-effects{margin:6px 0 8px;background:var(--tint);border-radius:8px;padding:5px 10px}
+#cards .card-group{margin:6px 0 8px;background:var(--tint);border-radius:8px;padding:5px 10px}
 #cards .effects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
 #cards .effects-grid .card-field{font-size:13px;border-top:1px solid var(--rule);border-radius:0;gap:2px}
 
-#grid:is([data-mode="base"],[data-mode="fx"],[data-mode="dolby"],[data-mode="imax"]) .card-side,
+#grid:is([data-mode="base"],[data-mode="fx"],[data-mode="dolby"],[data-mode="imax"]) .card-sides,
 #grid:is([data-mode="base"],[data-mode="sx"],[data-mode="dolby"],[data-mode="imax"]) .card-effects{display:none}
 
 @container (max-width:305px){
@@ -522,7 +532,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 :root #grid .hint-key{padding:0;display:inline-grid;place-items:center;width:28px;height:28px;vertical-align:middle;flex:none;background:none;color:inherit;border:0;border-radius:50%;cursor:help}
 #grid .hint-key svg{display:block;width:17px;height:17px}
 #grid .hint-key:is(:hover,:focus-visible){background:#00000026;outline:1px solid currentcolor;outline-offset:-2px}
-#grid th .head-term{display:inline-block;vertical-align:middle;white-space:nowrap}
 #grid td:nth-child(11){text-align:left}
 #grid[data-mode="imax"] td:last-child{min-width:110px}
 #grid[data-mode="dolby"] td:last-child{min-width:138px;width:13%}
@@ -541,7 +550,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards a.card-field:hover,#cards a.card-field:focus-visible{background:var(--hover)}
 :root #grid th .hint-key{margin-left:1px;background:transparent;color:inherit}
 #grid th:nth-child(n+10):nth-child(-n+11){white-space:nowrap;min-width:8.5em;line-height:1.35}
-#grid th .head-term .prefix{display:block;font-size:.88em;font-weight:500;opacity:.84}
 #panel .side-diagram svg{width:36px;height:22px}
 #cards .card-side:has(.side-diagram){flex-wrap:wrap}
 #cards .card-side .card-value{margin-left:auto}
@@ -583,9 +591,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid .column-filter::after{content:none}
 #grid .column-filter .funnel{width:17px;height:17px;flex:none;opacity:.85}
 #grid th .col-actions .hint-key{margin-left:0}
-:root #grid th .head-term+.hint-key{margin-left:0}
 #grid:not([data-mode="dolby"]) th:nth-child(5) .hint-key{display:none}
-#grid th.filterable .head-term .prefix{line-height:1.25}
 #panel #list{overscroll-behavior:contain;scrollbar-gutter:stable}
 #panel #list label span{flex:none}
 #panel #list label{overflow-wrap:anywhere}
@@ -644,7 +650,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
  #grid th .col-actions{gap:4px}
  #grid th .column-filter{min-height:40px}
  #cards .card-field:has(.proof){padding-block:1px}
- #cards .card-effects{padding-inline:6px}
+ #cards .card-group{padding-inline:6px}
  #cards .effects-grid{column-gap:10px}
  #cards .effects-grid .card-value{min-width:max-content}
  #cards .effects-grid .card-field{flex-wrap:wrap}
@@ -660,7 +666,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid .column-filter.is-filtered .funnel{fill:currentcolor;opacity:1}
 
 @media screen and (width >=760px){
- #grid tr>:first-child{width:var(--venue-width);min-width:var(--venue-width);max-width:var(--venue-width)}
+ #grid tr:where(:not(.column-groups))>:first-child{width:var(--venue-width);min-width:var(--venue-width);max-width:var(--venue-width)}
 }
 
 @media(width <=760px){

@@ -752,5 +752,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 
 @media(any-pointer:coarse){#grid .compat-item .fit-open{min-height:40px}}
 
+#region-choices:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#panel #region-choices button{font-size:var(--size-label);padding:6px 2px}
 #projection-choices:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 #panel #projection-choices button{font-size:var(--size-label);padding:6px 9px}

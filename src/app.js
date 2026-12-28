@@ -1342,10 +1342,8 @@ export function mountComparison () {
    */
   function pickFilm (shape) {
     filmShape = shape
-    panelSelection = new Set(panelOptions.filter(v => isFilmMatch(v, shape)))
-    find.value = ''
     $('ratio-help').textContent = (shape < 2 ? 'ビスタ作品（1.85:1）' : 'シネスコ作品（2.39:1）') + 'の上映を想定。' + (panelOptions.some(v => v.includes(':')) ? '中間の比率は作品全体を映したときに余白が少ないほうに含めます。' : '') + '選択はすぐに反映されます。'
-    render(); reflectSelection(); $('list').scrollTop = 0; position()
+    replaceSelection(panelOptions.filter(v => isFilmMatch(v, shape)))
   }
   for (const b of $('film-choices').querySelectorAll('button'))b.addEventListener('click', () => pickFilm(Number(b.dataset.shape)))
   /** 選択数と候補の総数を表示する。 */
@@ -1446,7 +1444,7 @@ export function mountComparison () {
     }
     const up = panelAbove
     const free = up ? above : below
-    const minimum = current === 6 ? 355 : 268
+    const minimum = current === 6 || current === prefIndex ? 355 : 268
     const available = free >= Math.min(panel.offsetHeight, minimum) ? Math.min(free, maxHeight) : maxHeight
     panel.style.maxHeight = available + 'px'
     let x = r.left
@@ -1468,6 +1466,15 @@ export function mountComparison () {
     filmShape = undefined
     panel.classList.toggle('ratio-menu', i === 6)
     $('film-choices').hidden = i !== 6
+    const regions = $('region-choices')
+    regions.hidden = i !== prefIndex
+    if (i === prefIndex) {
+      regions.replaceChildren()
+      for (const [name, prefectures] of Object.entries(regionPrefectures)) {
+        const available = panelOptions.filter(value => prefectures.includes(value))
+        if (available.length > 0)regions.append(button(name, () => replaceSelection(available)))
+      }
+    }
     $('projection-choices').hidden = i !== videoIndex
     if (i === videoIndex) {
       for (const item of $('projection-choices').children)item.hidden = panelOptions.every(v => !v.includes(item.textContent))
@@ -1535,12 +1542,33 @@ export function mountComparison () {
     reflectSelection()
   }
   for (const action of ['only', 'all', 'clear'])$(action).addEventListener('click', () => selectVisible(action))
+  const regionPrefectures = {
+    北海道: ['北海道'],
+    東北: ['青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県'],
+    関東: ['茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県'],
+    甲信越: ['新潟県', '長野県', '山梨県'],
+    北陸: ['富山県', '石川県', '福井県'],
+    東海: ['愛知県', '岐阜県', '三重県', '静岡県'],
+    近畿: ['大阪府', '兵庫県', '京都府', '滋賀県', '奈良県', '和歌山県'],
+    中国: ['広島県', '岡山県', '鳥取県', '島根県', '山口県'],
+    四国: ['香川県', '徳島県', '愛媛県', '高知県'],
+    九州: ['福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県'],
+    沖縄: ['沖縄県']
+  }
+  /**
+   * 候補検索を解除し、指定した候補だけを選択する。
+   * @param {string[]} values - 選択する候補
+   */
+  function replaceSelection (values) {
+    find.value = ''
+    panelSelection = new Set(values)
+    render(); reflectSelection(); position()
+    const list = $('list')
+    const first = current === prefIndex && list.querySelector('input:checked')?.closest('label')
+    list.scrollTop = first ? first.offsetTop - list.firstElementChild.offsetTop : 0
+  }
   for (const item of $('projection-choices').children) {
-    item.addEventListener('click', () => {
-      find.value = ''
-      panelSelection = new Set(panelOptions.filter(v => v.includes(item.textContent)))
-      render(); reflectSelection(); position()
-    })
+    item.addEventListener('click', () => replaceSelection(panelOptions.filter(v => v.includes(item.textContent))))
   }
   $('panel-close').addEventListener('click', () => closePanel())
   /**
@@ -1573,7 +1601,7 @@ export function mountComparison () {
   // パネルは一覧の後ろにあるため、先頭から逆方向に移動すると最後の劇場へ飛んでしまう。
   panel.addEventListener('keydown', e => {
     if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return
-    const first = panel.querySelector(':scope #projection-choices:not([hidden]) button:not([hidden]), :scope #film-choices:not([hidden]) button') || find
+    const first = panel.querySelector(':scope > :is(#region-choices,#projection-choices,#film-choices):not([hidden]) button:not([hidden])') || find
     const last = $('panel-close')
     if (e.shiftKey ? (e.target !== first && e.target !== panel) : e.target !== last) return
     e.preventDefault()

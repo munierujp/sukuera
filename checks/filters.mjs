@@ -35,6 +35,42 @@ export async function checkCombinedFilters (page) {
   const ikebukuro = 'グランドシネマサンシャイン池袋'
   const yokohama = '横浜ブルク13'
   const initial = await count()
+  await page.click(field('都道府県', 3))
+  const regions = '#region-choices button'
+  assert.deepEqual(await page.$$eval(regions, buttons => buttons.map(b => b.textContent)),
+    ['北海道', '東北', '関東', '甲信越', '北陸', '東海', '近畿', '中国', '四国', '九州', '沖縄'])
+  assert.ok(await page.$eval('#panel', panel => panel.scrollWidth <= panel.clientWidth))
+  const pickRegion = name => page.click(regions + '::-p-text(' + name + ')')
+  const selected = () => page.$$eval('#list input:checked', boxes => boxes.map(box => box.value))
+  const available = await page.$$eval('#list input', boxes => boxes.map(box => box.value))
+  for (const [name, prefs] of [
+    ['甲信越', ['山梨県', '長野県', '新潟県']],
+    ['北陸', ['富山県', '石川県', '福井県']],
+    ['中国', ['鳥取県', '島根県', '岡山県', '広島県', '山口県']],
+    ['四国', ['徳島県', '香川県', '愛媛県', '高知県']],
+    ['九州', ['福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県']],
+    ['沖縄', ['沖縄県']],
+  ]) {
+    await pickRegion(name)
+    assert.deepEqual(await selected(), available.filter(pref => prefs.includes(pref)))
+  }
+  await page.type('#find', '東京')
+  await pickRegion('東海')
+  assert.equal(await page.$eval('#find', input => input.value), '')
+  assert.deepEqual(await selected(), ['岐阜県', '静岡県', '愛知県', '三重県'])
+  await pickRegion('関東')
+  assert.match(await page.$eval('#selected', el => el.textContent), /^7 \/ /)
+  assert.ok(await page.$eval('#list', list => {
+    const first = list.querySelector('input:checked').getBoundingClientRect()
+    const bounds = list.getBoundingClientRect()
+    return first.top >= bounds.top && first.bottom <= bounds.bottom
+  }))
+  await page.click('#list input[value="群馬県"]')
+  await page.click('#list input[value="新潟県"]')
+  assert.deepEqual(await selected(), ['茨城県', '栃木県', '埼玉県', '千葉県', '東京都', '神奈川県', '新潟県'])
+  await checkAccessibility(page, '#panel', '都道府県 → 関東 → 群馬県を外して新潟県を追加')
+  await page.click('#panel-close')
+  assert.notEqual(await count(), initial)
   for (const [trigger, first, second] of [
     [field('都道府県', 3), '東京都', '神奈川県'],
     [field('グループ', 2), 'T・ジョイ', 'シネマサンシャイン'],

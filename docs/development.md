@@ -4,9 +4,11 @@
 
 ## 手元で見る
 
-Nuxt 4、Vue 3、TypeScript、Nuxt UI、Tailwind CSS を使っています。Node.js 26 と npm 11.10.0 以上 13 未満を用意します。nvm を使う場合は、リポジトリのルートで `nvm install` と `nvm use` を実行してください。
+Nuxt 4、Vue 3、TypeScript、Nuxt UI、Tailwind CSS を使っています。Node.js 26 と npm 12.2.3 以上 13 未満を用意します。nvm を使う場合は、リポジトリのルートで `nvm install` と `nvm use` を実行してください。
 
 ```sh
+npm install --global corepack@0.37.0 --ignore-scripts
+corepack enable npm
 npm ci
 npm run dev
 ```
@@ -62,7 +64,7 @@ Settings → Pages では GitHub Actions を選び、独自ドメイン `sukuera
 
 ## 開発用の検査
 
-Node.js 26、npm 11.10.0 以上 13 未満と Chrome または Chromium を使います。リポジトリのルートで開発用パッケージをインストールし、CI と同じ検査を実行します。
+Node.js 26、npm 12.2.3 以上 13 未満と Chrome または Chromium を使います。リポジトリのルートで開発用パッケージをインストールし、CI と同じ検査を実行します。
 
 ```sh
 npm ci

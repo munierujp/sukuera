@@ -252,7 +252,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     assert.equal(await page.$eval('#fillResult small', el => el.textContent), '左 11.1%・右 11.5%')
   })
 
-  await t.test('タッチ端末の一覧とカードで隣り合うリンクと出典を押し分けられる', async context => {
+  await t.test('タッチ端末のテーブルとカードで隣り合うリンクと出典を押し分けられる', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())
     await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
@@ -391,7 +391,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.evaluate(checkList, tables)
     })
 
-    await t.test(width + 'pxで全件の追加表示・再検索・相性順をリストとカードで照合する', async context => {
+    await t.test(width + 'pxで全件の追加表示・再検索・相性順をテーブルとカードで照合する', async context => {
       const session = await browser.createBrowserContext()
       context.after(() => session.close())
       const page = await session.newPage()
@@ -403,7 +403,18 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         rows: document.querySelectorAll('#grid tbody tr').length,
       }))
       assert.deepEqual(initial, width === 390 ? { cards: 8, rows: 0 } : { cards: 0, rows: 24 })
+      const buttons = '#layout-switch button'
+      assert.deepEqual(await page.$$eval(buttons, items => items.map(item => item.textContent.trim())), ['テーブル', 'カード'])
+      assert.ok(await page.$$eval(buttons, items => items.every(item =>
+        item.scrollWidth <= item.clientWidth && item.getBoundingClientRect().right <= window.innerWidth)))
       await checkResults(page)
+
+      // 初期表示とは逆の形式を選び、再読み込み後の表示とボタンの状態を確認する。
+      const selected = width === 390 ? 'table' : 'cards'
+      await page.click('#layout-switch [data-layout="' + selected + '"]')
+      await page.reload({ waitUntil: 'networkidle2' })
+      assert.equal(await page.$eval('#grid', grid => grid.dataset.layout), selected)
+      assert.deepEqual(await page.$$eval('#layout-switch [aria-pressed="true"]', items => items.map(item => item.dataset.layout)), [selected])
     })
 
     await t.test(width + 'px', async context => {

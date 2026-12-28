@@ -22,7 +22,7 @@ Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映�
 
 ## ScreenXで絞り込んだ例
 
-<img src="docs/screenshots/list.png" width="660" alt="PCのリスト表示で複数の劇場の正面スクリーン比率や側面スクリーン方式を比較する画面">
+<img src="docs/screenshots/list.png" width="660" alt="PCのテーブル表示で複数の劇場の正面スクリーン比率や側面スクリーン方式を比較する画面">
 <img src="docs/screenshots/cards.png" width="200" alt="スマホのカード表示で劇場ごとに座席数や正面スクリーン比率を確認する画面">
 
 ## 情報提供・訂正・不具合報告

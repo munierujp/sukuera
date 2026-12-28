@@ -748,9 +748,10 @@ export function mountComparison () {
       const fact = document.createElement('span'); const value = document.createElement('span')
       fact.className = 'fact'; value.className = 'cell-value'
       value.append(...cell.childNodes)
+      if (i === 7 && v.includes('×'))value.append(' m')
       if (i === 7 && v.includes('／')) {
         value.classList.add('dual-size')
-        value.replaceChildren(...v.split('／').map((part, n) => {
+        value.replaceChildren(...value.textContent.split('／').map((part, n) => {
           const size = document.createElement('span'); size.textContent = (n ? '／' : '') + part; return size
         }))
       }
@@ -830,7 +831,6 @@ export function mountComparison () {
       if (fact) {
         const copy = fact.cloneNode(true)
         copy.querySelector('.proof').addEventListener('click', () => showProof(r, i))
-        if (i === 7 && r.cells[i].includes('×'))copy.querySelector('.cell-value').textContent = r.cells[i] + ' m'
         value.append(copy)
       } else {
         const { childNodes } = link || cell

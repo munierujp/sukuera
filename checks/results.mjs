@@ -105,6 +105,7 @@ export async function checkHiddenFilters (page) {
     const prefecture = isCards ? '#field-filters .filter:nth-child(3)' : 'thead .column-filter[aria-label^="都道府県で"]'
     const angle = isCards ? '#field-filters .filter:nth-child(9)' : 'thead .column-filter[aria-label^="側面スクリーン角度で"]'
     await page.click('#layout-switch [data-layout="' + layout + '"]')
+    if (isCards && page.viewport().width <= 700) await page.click('#field-toggle')
     await page.click(screenX)
     assert.ok(await page.$('#active-filters[hidden]'))
     await selectOnly(page, prefecture, '東京都')
@@ -140,6 +141,7 @@ export async function checkHiddenFilters (page) {
 async function checkSideTypes (page) {
   await page.click('button[data-view="sx"]')
   await page.click('#layout-switch [data-layout="cards"]')
+  if (page.viewport().width <= 700) await page.click('#field-toggle')
   const field = '#field-filters .filter:nth-child(8)'
   for (const value of ['新型', '旧型', '未確認']) {
     const expected = entries.filter(({ row }) => row.側面スクリーン方式 === value)

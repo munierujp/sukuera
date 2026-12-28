@@ -794,6 +794,9 @@ export function mountComparison () {
     fact.append(value, b); cell.append(fact)
   }
   const compactScreen = globalThis.matchMedia('(max-width: 700px)')
+  const quickFilters = $('quick-filters')
+  let hasToggledFilters = false
+  $('field-toggle').addEventListener('click', () => { hasToggledFilters = true })
   let savedLayout
   try { savedLayout = localStorage.getItem('screenx-layout') } catch {}
   if (!['table', 'cards'].includes(savedLayout))savedLayout = undefined
@@ -947,9 +950,13 @@ export function mountComparison () {
    */
   function applyLayout (isInitial = false) {
     const layout = savedLayout || (compactScreen.matches ? 'cards' : 'table')
+    if (!hasToggledFilters) {
+      if (compactScreen.matches && quickFilters.open && !quickFilters.hidden)closePanel(false)
+      quickFilters.open = !compactScreen.matches
+    }
     if (!isInitial && viewGrid.dataset.layout === layout) return
     closePanel(false); viewGrid.dataset.layout = layout
-    $('quick-filters').hidden = layout !== 'cards'
+    quickFilters.hidden = layout !== 'cards'
     viewGrid.tabIndex = layout === 'table' ? 0 : -1
     for (const b of document.querySelectorAll('#layout-switch button')) {
       const isOn = b.dataset.layout === layout
@@ -966,7 +973,7 @@ export function mountComparison () {
       applyLayout()
     })
   }
-  compactScreen.addEventListener('change', () => { if (!savedLayout && viewGrid.isConnected)applyLayout() }, { signal: lifetime.signal })
+  compactScreen.addEventListener('change', () => { if (viewGrid.isConnected)applyLayout() }, { signal: lifetime.signal })
   const state = new Map(); const buttons = new Map(); const options = new Map()
   let current; let panelSelection; let panelOptions
   /**
@@ -1016,7 +1023,10 @@ export function mountComparison () {
     if (values.size === options.get(6).length)state.delete(6)
     else state.set(6, values)
     update()
-    if (unknownRatio.hidden)($('quick-filters').hidden ? headerButtons : buttons).get(6).focus()
+    if (unknownRatio.hidden) {
+      if (quickFilters.hidden)headerButtons.get(6).focus()
+      else if (quickFilters.open) { buttons.get(6).focus() } else { $('field-toggle').focus() }
+    }
   })
   /** 表示中の4D方式に合わせて演出の列を切り替える。 */
   function updateEffectColumns () {
@@ -1183,7 +1193,7 @@ export function mountComparison () {
     if (mode === 'base' || mode === 'fx') {
       const effects = mode === 'base' ? effectColumns : effectColumns.filter(([i]) => family !== 'mx' || !isExcludedByFormat('MX4D', i))
       starts.add(effects[0][0])
-      groups.push(['4Dの演出', effects.length])
+      groups.push(['4D演出', effects.length])
     }
     groups.push(['補足情報', 1])
     for (const [i, cell] of headerCells.entries())cell.classList.toggle('group-start', starts.has(i))
@@ -1385,7 +1395,8 @@ export function mountComparison () {
     toolbar.className = 'filter'
     if (isEffect(i))toolbar.prepend(effectIcon(name))
     buttons.set(i, toolbar)
-    $(isEffect(i) ? 'fx-filters' : 'field-filters').append(toolbar)
+    if (isEffect(i))$('fx-filters').append(toolbar)
+    else $('fx-filters').before(toolbar)
     const th = headerCells[i]; const hint = th.querySelector('.hint-key')
     th.scope = 'col'; th.classList.add('filterable')
     const group = document.createElement('span'); group.className = 'col-actions'

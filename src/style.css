@@ -72,6 +72,7 @@ header h1 img{width:1.15em;height:1.15em}
  :root[data-theme="dark"] input{accent-color:#dedede}
  :root[data-theme="dark"] :focus-visible{outline:2px solid #ddd;outline-offset:2px}
  :root[data-theme="dark"] td:first-child{background:#1e1e1e}
+ :root[data-theme="dark"] #quick-filters{--hover-bg:#303030;--control-border:#484848}
  :root[data-theme="dark"] :is(button:hover,label:hover,.help-link:hover,tr:hover td){background:#303030}
  :root[data-theme="dark"] :is(button.active,#panel-close){background:#e4e4e4;color:#191919;border-color:#e4e4e4}
  :root[data-theme="dark"] .status.positive{color:#91f4bc;background:#10472f}
@@ -168,17 +169,19 @@ header h1 img{width:1.15em;height:1.15em}
 @media print{#ratios{break-inside:avoid;print-color-adjust:exact}}
 #views{display:flex;gap:4px;flex-wrap:wrap;margin:16px 0 8px}
 #views button{font-weight:600;font-size:var(--size-label);white-space:nowrap}
-#fx-filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-#fx-filters[hidden]{display:none}
+#quick-filters{max-width:none;color:inherit}
+#quick-filters summary{width:fit-content;min-height:44px;padding:8px 12px;border:1px solid var(--control-border);border-radius:7px;font-weight:600}
+#field-toggle .funnel{vertical-align:middle;margin-right:4px}
+#quick-filters summary:hover{background:var(--hover-bg)}
+#fx-filters:not([hidden]){display:contents}
 .effect-icon{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentcolor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .effect-heading{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
 .effect-heading .effect-icon{margin-inline:-3px}
-#fx-filters .filter:not([hidden]){display:flex;align-items:center;gap:5px;min-height:40px}
-#fx-filters .filter::after{margin-left:auto}
+#field-filters .filter{min-height:40px}
+#fx-filters .filter:not([hidden]){display:flex;align-items:center;gap:5px}
 
 @media(width <=480px){
- #fx-filters:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- #fx-filters .filter{padding-inline:6px;font-size:var(--size-label);text-align:left}
+ #field-filters .filter{padding-inline:6px;font-size:var(--size-label);text-align:left}
 }
 
 #grid:is([data-mode="fx"],[data-mode="dolby"],[data-mode="imax"]) tr>:nth-child(n+12):nth-child(-n+13),

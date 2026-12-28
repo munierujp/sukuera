@@ -24,6 +24,7 @@ async function checkAccessibility (page, selector, steps) {
 export async function checkCombinedFilters (page) {
   await page.addScriptTag({ content: axe.source })
   const isCards = page.viewport().width === 390
+  if (isCards) await page.click('#field-toggle')
   const item = isCards ? '#cards article' : 'tbody tr'
   const field = (name, index) => isCards
     ? '#field-filters .filter:nth-child(' + index + ')'

@@ -227,7 +227,6 @@ span.pref-badge{
 
 @media print{#grid .venue-actions{display:none}}
 .review-mark{display:block;flex:none;width:19px;height:19px;border-radius:4px;box-shadow:0 0 0 1px #8996a560}
-.review-legend{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin:3px 4px 3px 0}
 #grid .room-links{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;white-space:nowrap}
 #grid .review-link{display:inline-flex;align-items:center;gap:5px;justify-content:center;min-width:32px;min-height:32px;text-decoration:none;border-radius:6px;line-height:1.5}
 #grid .review-link:hover,#grid .review-link:focus-visible{background:var(--hover);outline:2px solid #638eba;outline-offset:1px}

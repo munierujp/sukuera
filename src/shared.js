@@ -531,6 +531,10 @@ function mountHelpToc () {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     if (event.target.closest('a[href^="#"]')) toggle.setAttribute('aria-expanded', 'false')
   })
+  // Tabで目次を離れたら、移動先のリンクを覆わないように閉じる。
+  toc.addEventListener('focusout', event => {
+    if (event.relatedTarget && !toc.contains(event.relatedTarget)) toggle.setAttribute('aria-expanded', 'false')
+  })
   toc.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !isOpen() || !toggle.offsetWidth) return
     event.preventDefault()

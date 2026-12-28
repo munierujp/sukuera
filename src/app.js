@@ -1520,11 +1520,17 @@ export function mountComparison () {
     panel.hidden = true; current = undefined; panelTrigger = undefined; panelAbove = undefined
     if (shouldRestore)trigger.focus({ preventScroll: true })
   }
+  // 固定ナビゲーションを除いた領域に絞り込みパネルを収める。
+  const navigationInset = () => Number(globalThis.getComputedStyle(document.documentElement).scrollPaddingTop.replace(/px$/, '')) || 0
   /** ボタン周辺の空き領域に合わせてフィルターの位置と高さを決める。 */
   function position () {
     if (current === undefined) return
-    const viewport = window.visualViewport; const top = viewport?.offsetTop || 0; const left = viewport?.offsetLeft || 0
-    const width = viewport?.width || document.documentElement.clientWidth; const height = viewport?.height || globalThis.innerHeight
+    const viewport = window.visualViewport
+    const offset = viewport?.offsetTop || 0
+    const top = Math.max(offset, navigationInset())
+    const height = (viewport?.height || globalThis.innerHeight) + offset - top
+    const left = viewport?.offsetLeft || 0
+    const width = viewport?.width || document.documentElement.clientWidth
     const r = panelTrigger.getBoundingClientRect()
     const pad = 8; const gap = 6
     panel.style.maxWidth = Math.max(0, width - 2 * pad) + 'px'
@@ -1593,7 +1599,7 @@ export function mountComparison () {
   window.addEventListener('scroll', () => {
     if (current === undefined) return
     const r = panelTrigger.getBoundingClientRect()
-    if (r.bottom < 0 || r.top > globalThis.innerHeight)closePanel(false); else position()
+    if (r.bottom < navigationInset() || r.top > globalThis.innerHeight)closePanel(false); else position()
   }, { passive: true, signal: lifetime.signal })
   window.visualViewport?.addEventListener('resize', position, { signal: lifetime.signal })
   window.visualViewport?.addEventListener('scroll', position, { signal: lifetime.signal })

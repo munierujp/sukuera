@@ -28,6 +28,24 @@ async function checkHeaderVersion (page) {
   }
 }
 
+/**
+ * スクロール後も移動先の先頭が固定部分に隠れていないか確認する。
+ * @param {import('puppeteer-core').Page} page - 操作中のページ
+ * @param {string} selector - 移動先
+ */
+async function checkDestination (page, selector) {
+  const { top, bottom, height } = await page.$eval(selector, target => {
+    const bar = document.querySelector('.site-navigation').getBoundingClientRect()
+    const toggle = document.querySelector('.help-toc-toggle')?.getBoundingClientRect()
+    return {
+      top: target.getBoundingClientRect().top,
+      bottom: target.id === 'help-top' ? bar.bottom : Math.max(bar.bottom, toggle?.bottom ?? 0),
+      height: globalThis.innerHeight,
+    }
+  })
+  assert.ok(top >= bottom && top < height, selector + 'の上端 ' + top + ' が固定部分の下端 ' + bottom + ' から画面内に収まる')
+}
+
 test('公開用ライセンスにクライアントの各バージョンと許諾文、アイコンの表記が揃う', () => {
   for (const page of ['index.html', 'simulator/index.html', 'help/index.html']) {
     const html = readFileSync('.output/public/' + page, 'utf8')
@@ -147,6 +165,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await page.goto(origin, { waitUntil: 'networkidle2' })
     await key('Tab', '.skip-link')
     await key('Enter', '#grid')
+    await checkDestination(page, '#grid')
     await page.click('#layout-switch [data-layout="table"]')
     const gridPosition = () => page.$eval('#grid', grid => [grid.scrollLeft, grid.scrollTop])
     await page.$eval('#grid', grid => grid.scrollTo(110, 300))
@@ -161,6 +180,8 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     const trigger = 'thead th:first-child .column-filter'
     await page.focus(trigger)
     await key('Enter', '#find')
+    await checkDestination(page, '#panel')
+    await checkDestination(page, '#find')
     await key('Tab', '#all')
     await key('Shift+Tab', '#find')
     await key('Shift+Tab', '#panel-close')
@@ -182,6 +203,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await page.goto(origin + '/simulator/', { waitUntil: 'networkidle2' })
     await key('Tab', '.skip-link')
     await key('Enter', '#ratios')
+    await checkDestination(page, '#ratios')
   })
 
   await t.test('白枠を固定して映像を上下・左右に移動できる', async context => {
@@ -270,13 +292,16 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     assert.equal(await page.$eval('#fillResult small', el => el.textContent), '左 11.1%・右 11.5%')
   })
 
-  await t.test('320px幅で文字を200%にしてもカードとダイアログが収まる', async context => {
+  await t.test('320px幅で文字を200%にしてもカードとダイアログが収まり、移動先の見出しが隠れない', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())
     await page.setViewport({ width: 320, height: 760, isMobile: true, hasTouch: true })
     await page.goto(origin, { waitUntil: 'networkidle2' })
     await checkHeaderVersion(page)
     await checkTypography(page)
+    await page.goto(origin + '/help/#screenx', { waitUntil: 'networkidle2' })
+    assert.equal(await page.$eval('html', el => globalThis.getComputedStyle(el).fontSize), '32px')
+    await checkDestination(page, '#screenx')
   })
 
   await t.test('タッチ端末のテーブルとカードで隣り合うリンクと出典を押し分けられる', async context => {
@@ -350,6 +375,37 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     })), '列名の上にアイコンを配置し、説明ボタンと重ならない')
   })
 
+  await t.test('3ページのヘッダーとタブを固定し、高さ480px未満で解除する', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    for (const path of ['/', '/simulator/', '/help/']) {
+      await page.setViewport({ width: 390, height: 760, hasTouch: true })
+      await page.goto(origin + path, { waitUntil: 'networkidle2' })
+      for (const width of [390, 1440]) {
+        await page.setViewport({ width, height: 760, hasTouch: width === 390 })
+        await page.evaluate(() => globalThis.scrollTo(0, 350))
+        assert.ok(await page.evaluate(() => {
+          const bar = document.querySelector('.site-navigation').getBoundingClientRect()
+          const tabs = document.querySelector('.page-tabs').getBoundingClientRect()
+          const toc = document.querySelector('#help-top')?.getBoundingClientRect()
+          return globalThis.scrollY > 0 && bar.top === 0 && tabs.bottom === bar.bottom &&
+            (!toc || (toc.top >= bar.bottom && toc.bottom <= globalThis.innerHeight))
+        }), path + ' ' + width)
+        await page.click('#theme-toggle')
+        await page.waitForSelector('#theme-menu', { visible: true })
+        assert.ok(await page.$eval('#theme-menu button', item => {
+          const box = item.getBoundingClientRect()
+          return item.contains(document.elementFromPoint(box.left + 8, box.top + 8))
+        }))
+        await page.keyboard.press('Escape')
+      }
+      await page.setViewport({ width: 760, height: 479 })
+      await page.evaluate(() => globalThis.scrollTo(0, 400))
+      assert.ok(await page.$$eval('.site-navigation, #help-top', items =>
+        items.every(item => item.getBoundingClientRect().bottom <= 0)))
+    }
+  })
+
   await t.test('ヘルプの目次は本文の上でも左側でも1列に並ぶ', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())
@@ -367,7 +423,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         await page.tap('.help-articles section:last-child .help-back')
         await page.waitForSelector('#help-top:focus')
         assert.ok(await page.$('.help-toc-toggle[aria-expanded="true"]'))
-        assert.ok(await page.$eval('#help-top', el => Math.abs(el.getBoundingClientRect().top) < 50))
+        await checkDestination(page, '#help-top')
         await page.keyboard.press('Escape')
         await page.keyboard.press('Enter')
       }
@@ -393,11 +449,19 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.goto(origin + '/help/#screenx', { waitUntil: 'networkidle2' })
       assert.deepEqual(await page.$$eval('.help-intro ~ p', paragraphs => paragraphs.map(p => p.textContent)), helpIntroduction)
       await page.waitForSelector('#screenx', { visible: true })
-      assert.ok(await page.$eval('#screenx', el => el.getBoundingClientRect().top < 100))
+      await checkDestination(page, '#screenx')
       for (const theme of ['light', 'dark']) {
         await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme }])
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth))
         assert.ok(await page.$$eval('.help-pair svg', icons => icons.length === 8 && icons.every(icon => icon.getBoundingClientRect().width > 0)))
+      }
+      if (width === 390) {
+        await page.tap('.help-toc-toggle')
+        const links = await page.$$('#help-chapters a')
+        await links.at(-1).focus()
+        await page.keyboard.press('Tab')
+        await page.waitForSelector('.help-toc-toggle[aria-expanded="false"]')
+        await checkDestination(page, '.help-articles a:focus')
       }
       const chapters = await page.$$eval('.help-articles section', sections => sections.map(section =>
         Array.from(section.querySelectorAll('h3, h4'), heading => [heading.id, heading.textContent.trim()])))
@@ -415,6 +479,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
           await page.keyboard.press('Enter')
         }
         await page.waitForSelector('#' + id + ':focus')
+        await checkDestination(page, '#' + id)
         assert.equal(await page.$eval('#help-chapters', el => el.offsetHeight === 0), width === 390)
         assert.equal(new URL(page.url()).hash, '#' + id)
       }
@@ -424,8 +489,9 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.click('#examples-link')
       await page.waitForFunction(() => {
         const heading = document.querySelector('#examples-title')
-        return heading && Math.abs(heading.getBoundingClientRect().top) < 100
+        return heading && heading.getBoundingClientRect().bottom <= globalThis.innerHeight
       })
+      await checkDestination(page, '#examples-title')
       assert.equal(page.url(), origin + '/help/#examples-title')
     })
 

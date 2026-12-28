@@ -19,10 +19,12 @@
 @media print{#panel{display:none!important}#grid{overflow:visible;max-height:none}table{font-size:8px}td,th{position:static!important;white-space:normal;min-width:0!important;padding:3px}tr{break-inside:avoid}th{color:#123}}
 td:nth-child(6){font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
 tr:hover td{background:var(--hover-bg)}
-i.status{display:inline-block;padding:3px 8px;border-radius:5px;font-style:normal;font-weight:650;line-height:1.5;print-color-adjust:exact}
-.positive{color:#08613e;background:#def5e8}
-.negative{color:#9c2636;background:#fde7e9}
-.neutral{color:var(--secondary-ink);background:var(--subtle-bg)}
+.status{display:inline-block;padding:3px 8px;border-radius:5px;font-style:normal;font-weight:650;line-height:1.5;white-space:nowrap;print-color-adjust:exact}
+.status.positive{color:#006039;background:#cef4df}
+.status.negative{color:#ac1531;background:#ffe0e3}
+.status.warning{color:#854800;background:#fff1cc}
+.status.info{color:#194e78;background:#e0efff}
+.status.neutral{color:#555d68;background:#eceef1}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
 header h1{display:flex;align-items:center;gap:.35em}
 header h1 img{width:1.15em;height:1.15em}
@@ -62,10 +64,11 @@ header h1 img{width:1.15em;height:1.15em}
  :root[data-theme="dark"] td:first-child{background:#1e1e1e}
  :root[data-theme="dark"] :is(button:hover,label:hover,.help-link:hover,tr:hover td){background:#303030}
  :root[data-theme="dark"] :is(button.active,#panel-close){background:#e4e4e4;color:#191919;border-color:#e4e4e4}
- :root[data-theme="dark"] .status{background:transparent;padding-inline:0}
- :root[data-theme="dark"] .positive{color:#9dccaa}
- :root[data-theme="dark"] .negative{color:#e6a3a3}
- :root[data-theme="dark"] .neutral{color:#bcbcbc}
+ :root[data-theme="dark"] .status.positive{color:#91f4bc;background:#10472f}
+ :root[data-theme="dark"] .status.negative{color:#ffb1b9;background:#59202d}
+ :root[data-theme="dark"] .status.warning{color:#ffd283;background:#493312}
+ :root[data-theme="dark"] .status.info{color:#a8cffc;background:#203750}
+ :root[data-theme="dark"] .status.neutral{color:#d1d5db;background:#373b41}
 }
 :is(#ratios,#fit-dialog){--bar-stripes:repeating-linear-gradient(135deg,#242934 0 4px,#4b5361 4px 6px);--outline:#254b69;--ink:#222;--tint:#94c4ef;--stroke:var(--divider);--paper:white}
 #ratios{max-width:none;margin:8px 0;padding:0;color:inherit}
@@ -249,7 +252,6 @@ span.pref-badge{
 }
 #seat-access{margin:6px 0 12px;padding:8px 12px;border-radius:8px;background:var(--subtle-bg)}
 :root[data-theme="dark"] #seat-access{background:#343434;color:#e6e6e6}
-i.status.symbol{background:transparent;font-size:16px;line-height:1.25;padding:2px 0}
 tbody td:nth-child(n+12):nth-last-child(n+4){text-align:center}
 #grid table{--venue-width:clamp(194px,15vw,280px);--group-width:clamp(126px,10.5vw,152px)}
 #grid tr:where(:not(.column-groups))>:nth-child(2){width:var(--group-width);min-width:var(--group-width);max-width:var(--group-width)}
@@ -579,8 +581,15 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards .effect-heading{flex-direction:row;text-align:left}
 #grid #cards .effects-grid .effect-icon{width:16px;height:16px;margin-inline:0}
 
-@container (324px <= width < 390px){
- #cards .card-field:not(:has(.needs-info)) .effect-heading{flex-direction:column;gap:1px;text-align:center}
+@container (324px <= width < 440px){
+ #cards .effects-grid .status{font-size:12px;padding-inline:4px}
+
+ #grid #cards .effects-grid .card-field:not(:has(.needs-info)) .card-label{
+  display:grid;grid-template-columns:1fr;gap:1px;font-size:12px
+ }
+ #cards .card-field:not(:has(.needs-info)) .effect-heading{display:contents}
+ #cards .effects-grid .card-field:not(:has(.needs-info)) .effect-icon{grid-area:1/1;transform:translateX(-10px)}
+ #cards .effects-grid .card-field:not(:has(.needs-info)) .card-label>svg{grid-area:1/1;transform:translateX(10px)}
 }
 #cards .with-key{padding-block:2px}
 #cards .with-key .card-value{font-weight:600}

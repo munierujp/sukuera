@@ -93,7 +93,7 @@ export function checkList (tables) {
     ]) {
       const button = proof(theater, name)
       const value = button.closest('.fact').querySelector('.cell-value')
-      check(value.textContent === '未確認' && button.classList.contains('needs-info'), name + 'を未確認として表示')
+      check(value.querySelector('.status.neutral')?.textContent === '未確認' && button.classList.contains('needs-info'), name + 'を未確認として表示')
       check(document.getElementById(value.dataset.brief).textContent.includes('未確認'), name + 'のヒント')
       button.click()
       check(get('#proofTitle').textContent === name + '\u{3000}未確認' && get('#proofContext').textContent.includes(reason), name + 'の未確認の理由')
@@ -104,7 +104,8 @@ export function checkList (tables) {
     }
     for (const [theater, status] of [['シネプレックス旭川', '対応'], ['USシネマつくば', '非対応'], ['ムービーオンやまがた', '非対応']]) {
       const value = proof(theater, '嵐').closest('.fact').querySelector('.cell-value')
-      check(value.querySelector('.symbol').getAttribute('aria-label') === status, theater + 'の嵐の読み上げ')
+      const badge = value.querySelector(status === '対応' ? '.status.positive' : '.status.negative')
+      check(badge?.textContent === status, theater + 'の嵐の文字バッジ')
       check(document.getElementById(value.dataset.brief).textContent.startsWith('嵐\u{3000}' + status + '。'), theater + 'の嵐のヒント')
     }
   }
@@ -114,7 +115,7 @@ export function checkList (tables) {
     for (const [effect, expected] of [['水', 'ミスト・ウォーターブラスト'], ['足元への刺激', 'レッグティックラー・レッグティクラー'], ['熱風', '熱風・該当なし']]) {
       const index = columns.indexOf(effect)
       get('thead tr:last-child').cells[index].querySelector('.hint-key').click()
-      check(Array.from(document.querySelectorAll('#explain dt'), el => el.textContent).join(' ') === '✅ 対応 ❌ 非対応 未確認', '用語説明の3区分')
+      check(Array.from(document.querySelectorAll('#explain dt .status'), el => el.textContent).join(' ') === '対応 非対応 未確認', '用語説明の3区分')
       check(effectNames('#glossary') === expected, effect + 'の説明に方式別の呼び名を表示')
       get('#glossary form button').click()
       row.cells[index].querySelector('.proof').click()

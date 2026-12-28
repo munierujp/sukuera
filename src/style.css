@@ -157,6 +157,16 @@ header h1 img{width:1.15em;height:1.15em}
 #views button{font-weight:600;font-size:13px;white-space:nowrap}
 #fx-filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 #fx-filters[hidden]{display:none}
+.effect-icon{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentcolor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.effect-heading{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.effect-heading .effect-icon{margin-inline:-3px}
+#fx-filters .filter:not([hidden]){display:flex;align-items:center;gap:5px;min-height:40px}
+#fx-filters .filter::after{margin-left:auto}
+
+@media(width <=480px){
+ #fx-filters:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fx-filters .filter{padding-inline:6px;font-size:13px;text-align:left}
+}
 
 #grid:is([data-mode="base"],[data-mode="fx"],[data-mode="dolby"],[data-mode="imax"]) tr>:nth-child(n+10):nth-child(-n+11),
 #grid:is([data-mode="base"],[data-mode="sx"],[data-mode="dolby"],[data-mode="imax"]) tr>:nth-child(n+12):nth-last-child(n+4),
@@ -540,7 +550,13 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
  #cards .side-diagram svg{width:36px;height:22px}
 }
 #grid #cards .card-label.hint-key{display:inline-flex;align-items:center;white-space:nowrap;gap:5px;width:auto;text-align:left;border-radius:5px;color:var(--muted)}
-#grid #cards .effects-grid .card-label.hint-key{color:inherit}
+#grid #cards .effects-grid .card-label.hint-key{color:inherit;gap:3px;height:auto;min-height:40px}
+#cards .effect-heading{flex-direction:row;text-align:left}
+#grid #cards .effects-grid .effect-icon{width:16px;height:16px;margin-inline:0}
+
+@container (324px <= width < 390px){
+ #cards .card-field:not(:has(.needs-info)) .effect-heading{flex-direction:column;gap:1px;text-align:center}
+}
 #cards .with-key{padding-block:2px}
 #cards .with-key .card-value{font-weight:600}
 #cards a.screen-link .card-value{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}

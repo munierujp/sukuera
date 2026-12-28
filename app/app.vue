@@ -3,6 +3,16 @@ import footer from '../src/footer.html?raw'
 import '../src/style.css'
 import '../src/help.css'
 
+// 一覧とシミュレーターの生成HTMLからヘルプを開くときも、選択状態を維持する。
+const router = useRouter()
+function openHelp(event: MouseEvent) {
+  if (event.defaultPrevented || !(event.target instanceof Element)) return
+  const link = event.target.closest('a[href^="/help/#"]')
+  if (!(link instanceof HTMLAnchorElement)) return
+  event.preventDefault()
+  return router.push(link.pathname + link.hash)
+}
+
 const route = useRoute()
 const skipTarget = computed(() => {
   if (route.path === '/help/') return '#help'
@@ -17,7 +27,10 @@ useHead(() => ({
 <template>
   <UApp>
     <NuxtRouteAnnouncer />
-    <div class="comparison-page">
+    <div
+      class="comparison-page"
+      @click.left.exact="openHelp"
+    >
       <a
         class="skip-link"
         :href="skipTarget"

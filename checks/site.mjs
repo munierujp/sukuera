@@ -302,8 +302,15 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       const isCompact = width < 850
       assert.equal(await page.$eval('.help-toc-toggle', el => el.offsetHeight >= 44), isCompact)
       assert.equal(await page.$eval('#help-chapters', el => el.offsetHeight === 0), isCompact)
+      const heights = await page.$$eval('.help-articles section', sections =>
+        sections.map(section => section.querySelector('.help-back').offsetHeight))
+      assert.ok(heights.every(height => isCompact ? height >= 44 : height === 0))
       if (isCompact) {
-        await page.focus('.help-toc-toggle')
+        await page.tap('.help-articles section:last-child .help-back')
+        await page.waitForSelector('#help-top:focus')
+        assert.ok(await page.$('.help-toc-toggle[aria-expanded="true"]'))
+        assert.ok(await page.$eval('#help-top', el => Math.abs(el.getBoundingClientRect().top) < 50))
+        await page.keyboard.press('Escape')
         await page.keyboard.press('Enter')
       }
       const columns = await page.$eval('.help-toc > ul', ul => globalThis.getComputedStyle(ul).gridTemplateColumns)
@@ -335,11 +342,11 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         assert.ok(await page.$$eval('.help-pair svg', icons => icons.length === 8 && icons.every(icon => icon.getBoundingClientRect().width > 0)))
       }
       const chapters = await page.$$eval('.help-articles section', sections => sections.map(section =>
-        Array.from(section.querySelectorAll('h3, h4'), heading => heading.id || heading.parentElement.id)))
+        Array.from(section.querySelectorAll('h3, h4'), heading => [heading.id, heading.textContent.trim()])))
       const targets = await page.$$eval('.help-toc > ul > li', groups => groups.map(group =>
-        Array.from(group.querySelectorAll('a'), link => link.hash.slice(1))))
+        Array.from(group.querySelectorAll('a'), link => [link.hash.slice(1), link.textContent])))
       assert.deepEqual(targets, chapters)
-      for (const id of targets.flat()) {
+      for (const [id] of targets.flat()) {
         const link = '.help-toc a[href="#' + id + '"]'
         if (width === 390) {
           await page.tap('.help-toc-toggle')
@@ -353,15 +360,15 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         assert.equal(await page.$eval('#help-chapters', el => el.offsetHeight === 0), width === 390)
         assert.equal(new URL(page.url()).hash, '#' + id)
       }
-      for (const hash of ['', '#examples-title']) {
-        const href = '/simulator/' + hash
-        await page.click('#help a[href="' + href + '"]')
-        await page.waitForSelector('#ratios', { visible: true })
-        assert.equal(page.url(), origin + href)
-        if (hash) await page.waitForFunction(() => document.querySelector('#examples-title').getBoundingClientRect().top < globalThis.innerHeight)
-        await page.goBack()
-        await page.waitForSelector('#help')
-      }
+      await page.click('#help a[href="/simulator/"]')
+      await page.waitForSelector('#ratios', { visible: true })
+      assert.equal(page.url(), origin + '/simulator/')
+      await page.click('#examples-link')
+      await page.waitForFunction(() => {
+        const heading = document.querySelector('#examples-title')
+        return heading && Math.abs(heading.getBoundingClientRect().top) < 100
+      })
+      assert.equal(page.url(), origin + '/help/#examples-title')
     })
 
     await t.test(width + 'pxで一覧の絞り込み・4D演出・出典とヘルプの掲載数を照合する', async context => {
@@ -374,7 +381,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         Array.from(table.rows, row => Array.from(row.cells, cell => cell.textContent))))
       const summary = await page.$eval('.coverage-summary', el => el.textContent)
       assert.match(summary, /最終確認日/)
-      const screens = await page.$$eval('#coverage dd', items => items.reduce((total, item) => total + Number(item.textContent), 0))
+      const screens = await page.$$eval('.coverage dd', items => items.reduce((total, item) => total + Number(item.textContent), 0))
       await page.goto(origin, { waitUntil: 'networkidle2' })
       await page.waitForSelector('#count', { visible: true })
       const count = await page.$eval('#count', el => el.textContent)
@@ -559,6 +566,13 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.waitForSelector('#cards .card-theater')
       assert.equal(await page.$eval('#cards .card-theater', el => el.textContent), 'USシネマつくば')
       await page.select('#compareFilm', '2.08')
+      await page.click('#compat-controls a')
+      await page.waitForSelector('#film-ratio')
+      assert.equal(page.url(), origin + '/help/#film-ratio')
+      await page.goBack()
+      await page.waitForSelector('#cards .card-theater')
+      assert.equal(await page.$eval('#compareFilm', el => el.value), '2.08')
+      assert.equal(await page.$eval('#cards .card-theater', el => el.textContent), 'USシネマつくば')
       await page.click('nav a[href="/simulator/"]')
       await page.waitForSelector('#filmRatio option')
       assert.equal(await page.$eval('#filmRatio', el => el.value), '1.85')
@@ -566,7 +580,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.match(await page.$eval('#fitResult', el => el.textContent), /22\.6%/)
       assert.match(await page.$eval('#fillResult', el => el.textContent), /22\.6%/)
       const linkColor = await page.$eval('.film-info-icon', icon => globalThis.getComputedStyle(icon).color)
-      for (const selector of ['#film-help a', '.example-sources a']) {
+      for (const selector of ['#film-help a', '#examples-link']) {
         assert.equal(await page.$eval(selector, link => globalThis.getComputedStyle(link).color), linkColor)
       }
       await page.focus('#filmRatio')
@@ -577,6 +591,13 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(await page.evaluate(() => document.activeElement.id), 'screenRatio')
       assert.match(await page.$eval('#fitResult', el => el.textContent), /上下に黒帯/)
       assert.match(await page.$eval('#sxFillText', el => el.textContent), /左右をカット/)
+      await page.click('#film-help a')
+      await page.waitForSelector('#film-ratio')
+      assert.equal(page.url(), origin + '/help/#film-ratio')
+      await page.goBack()
+      await page.waitForSelector('#filmRatio option')
+      assert.equal(await page.$eval('#filmRatio', el => el.value), '2.39')
+      assert.equal(await page.$eval('#screenRatio', el => el.value), '1.85')
       await page.click('nav a[href="/"]')
       await page.waitForSelector('#cards .card-theater')
       await checkUrl('')
@@ -607,7 +628,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.focus('#ratios .ratio-stage[role="slider"]')
       await page.keyboard.press('ArrowUp')
       assert.equal(await page.$eval('#sxFillText small', el => el.textContent), '上 29.7%・下 28.5%')
-      await page.click('#help-button')
+      await page.click('#examples-link')
       await page.waitForSelector('#help')
       await page.goBack()
       await page.waitForSelector('#user-film[href^="data:image/jpeg"]')

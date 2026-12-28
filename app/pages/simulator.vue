@@ -24,7 +24,14 @@ const filmRatio = useState('film-ratio', () => '1.85')
 const screenRatio = useState('screen-ratio', () => '2.39')
 const crop = useState<{ imageId: number | 'sample' | undefined, position: number }>('simulator-crop', () => ({ imageId: 'sample', position: 0 }))
 
+const router = useRouter()
 onMounted(() => {
+  const examples = document.querySelector<HTMLAnchorElement>('#examples-link')!
+  // 移動前の上映例へのブックマークも新しい掲載先に案内する。
+  if (location.hash === examples.hash) {
+    void router.replace(examples.pathname + examples.hash)
+    return
+  }
   mountRatios(filmRatio.value, screenRatio.value, (film, screen) => {
     filmRatio.value = film
     screenRatio.value = screen

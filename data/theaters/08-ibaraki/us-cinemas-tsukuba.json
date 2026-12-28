@@ -6,6 +6,7 @@
   "url": "https://uscinemas.jp/category/tsukuba/",
   "eiga": "https://eiga.com/theater/8/80401/3253/",
   "sources": {
+    "施設レビュー・つくば": "https://monorico.net/?p=23075",
     "上映スケジュールの「Theater」欄": "https://uscinemas.jp/category/tsukuba/",
     "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/tsukuba/",
     "公式": "https://uscinemas.jp/admixscreenx/",
@@ -58,10 +59,10 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["公式", "全国比較"],
-        "description": "ADMIXは音響の名称です。公式案内では左右の壁面に投影すると説明していますが、素材と側面用投影機の仕様は不明です。",
-        "researchedAt": "2026-12-28",
-        "method": "公式資料と既存の比較記録の照合"
+        "sources": ["公式", "全国比較", "施設レビュー・つくば"],
+        "description": "公式案内と施設レビューでは左右の壁に映すと説明しています。ADMIXは音響の名称で、側面の素材は分かりません。",
+        "researchedAt": "2026-12-29",
+        "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
         "value": "未確認",

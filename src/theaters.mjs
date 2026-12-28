@@ -46,6 +46,19 @@ function checkKeys (object, allowed) {
 }
 
 /**
+ * 側面の分類と推定の根拠を検証する。
+ * @param {string} key - 側面の項目名
+ * @param {object} fact - 掲載値と根拠
+ */
+function validateSide (key, fact) {
+  const allowed = { sideType: ['旧型', '新型', '新型（推定）', '旧型（推定）'], sideShape: ['長方形', '台形'], sideAngle: ['直角', '鈍角', '鋭角'] }
+  assert.ok(fact.value === '未確認' || allowed[key].includes(fact.value), labels[key] + ' の値が不正です')
+  if (key === 'sideType' && fact.value.endsWith('（推定）')) {
+    assert.ok(fact.researchedAt && fact.description && new Set(fact.sources).size >= 2, '側面方式の推定には調査日、理由、複数の出典が必要です')
+  }
+}
+
+/**
  * 掲載値の種類に応じて出典や日付の組み合わせを検証する。
  * @param {string} key - 項目のキー
  * @param {object} fact - 掲載値と根拠
@@ -63,10 +76,7 @@ function validateFact (key, fact) {
   }
   if (fact.description !== undefined) assert.ok(typeof fact.description === 'string' && fact.description.trim(), label)
   if (effects.includes(key)) assert.ok(['あり', 'なし', '未確認', '共通', '休止情報'].includes(fact.value), `${label} の演出が不正です`)
-  if (side.has(key)) {
-    const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形'], sideAngle: ['直角', '鈍角', '鋭角'] }
-    assert.ok(fact.value === '未確認' || allowed[key].includes(fact.value), label + ' の値が不正です')
-  }
+  if (side.has(key)) validateSide(key, fact)
   if (key === 'ratio') assert.ok(/^(シネスコ|ビスタ（FLAT）|未確認|[1-9]\d*(?:\.\d+)?:1)$/.test(fact.value), '正面スクリーン比率が不正です')
   else if (key === 'size') {
     const dimension = String.raw`\d+(?:\.\d+)?(?:〜\d+(?:\.\d+)?|以上)?`

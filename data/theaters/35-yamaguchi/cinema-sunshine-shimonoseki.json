@@ -6,6 +6,7 @@
   "url": "https://www.cinemasunshine.co.jp/theater/shimonoseki/",
   "eiga": "https://eiga.com/theater/35/350201/7087/",
   "sources": {
+    "AV Watch・下関とかほくの導入報道": "https://av.watch.impress.co.jp/docs/news/1148844.html",
     "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000007.000024925.html",
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/shimonoseki/floor-guide/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
@@ -52,10 +53,10 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["ScreenXの導入発表", "全国比較"],
-        "description": "かほくと同時に導入が発表されましたが、下関で壁に直接投影するかは確認できません。側面用投影機の仕様も不明です。",
-        "researchedAt": "2026-12-28",
-        "method": "公式資料と既存の比較記録の照合"
+        "sources": ["ScreenXの導入発表", "全国比較", "AV Watch・下関とかほくの導入報道"],
+        "description": "かほくとの同時発表は両館の壁面投影を紹介しています。かほくで確認された直接投影を下関にも当てはめる根拠はありません。",
+        "researchedAt": "2026-12-29",
+        "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
         "value": "未確認",

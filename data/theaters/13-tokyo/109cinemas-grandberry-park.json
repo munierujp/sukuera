@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/grandberrypark/",
   "eiga": "https://eiga.com/theater/13/130801/3294/",
   "sources": {
+    "号外NET町田市・上映案内": "https://machida.goguynet.jp/2026/02/01/109cinema_ultra-4dx/",
     "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th120/",
     "座席": "https://109cinemas.net/grandberrypark/establishment.html",
     "共通演出案内": "https://109cinemas.net/4dx/",
@@ -64,10 +65,10 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["施設案内・座席数", "グランベリーパークのULTRA 4DXへの名称変更", "全国比較"],
-        "description": "施設案内には壁面への投影とあります。4DXScreenからの名称変更のお知らせにも、側面の素材や投影機の変更について記載はありません。",
-        "researchedAt": "2026-12-28",
-        "method": "公式資料と既存の比較記録の照合"
+        "sources": ["施設案内・座席数", "グランベリーパークのULTRA 4DXへの名称変更", "全国比較", "号外NET町田市・上映案内"],
+        "description": "名称変更後の上映案内にも両側面への投影とありますが、スクリーン8の側面の素材は不明です。",
+        "researchedAt": "2026-12-29",
+        "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
         "value": "未確認",

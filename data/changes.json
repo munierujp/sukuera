@@ -2,6 +2,22 @@
   {
     "date": "2026-12-29",
     "type": "addition",
+    "theater": "T・ジョイ蘇我",
+    "screen": "6",
+    "format": "ScreenX",
+    "description": "未確認だった側面スクリーン方式を新型（推定）として掲載"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "T・ジョイ京都",
+    "screen": "9",
+    "format": "ScreenX",
+    "description": "未確認だった側面スクリーン方式を新型として掲載"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
     "theater": "USシネマちはら台",
     "screen": "4",
     "format": "4DX",

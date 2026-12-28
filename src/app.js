@@ -159,9 +159,10 @@ export function mountComparison () {
     7: ['正面のスクリーンを幅 × 高さの順にメートルで表示しています。左右の投影面は含みません。「約」は概算です。', [
       ['幅 × 高さ', '例えば 16.0×8.6 は幅16.0 m、高さ8.6 mです。作品によって実際に映像が出る範囲は変わります。']
     ]],
-    [sideTypeIndex]: ['韓国の「ScreenX PLF」と109シネマズ箕面の「最新スペック版」を参考に、側面の素材と投影機で分けたスクエラ独自の分類です。', [
-      ['新型', '左右の壁面にも正面と同様のスクリーン素材を使い、側面用の投影機も改良した方式です。'],
+    [sideTypeIndex]: ['左右の投影面の素材で分けたスクエラ独自の分類です。投影機の世代や明るさは表しません。', [
+      ['新型', '左右の投影面に専用のスクリーン素材を使う方式です。'],
       ['旧型', '左右の壁面に直接映像を投影する方式です。'],
+      ['新型（推定）・旧型（推定）', '複数の現地報告で方式が一致し、施工の詳細は確認できない場合です。'],
       ['未確認', '側面の設備を特定できないか、資料によって判定が分かれています。']
     ], '導入年や「PLF」という名称だけでは判定できません。投影面の形状については、各館の方式の情報アイコンから確認できます。'],
     [sideAngleIndex]: ['正面と側面のスクリーンが客席側につくる角度の目安です。劇場を上から見た図で、上が正面、円弧が角度を示します。', [
@@ -415,7 +416,7 @@ export function mountComparison () {
     if (i === prefIndex) return prefectureBadge(value)
     const key = value
     let style
-    if (i === sideTypeIndex) style = ({ 新型: 'positive', 旧型: 'negative', 未確認: 'neutral' })[key]
+    if (i === sideTypeIndex) style = ({ 新型: 'positive', 旧型: 'negative', '新型（推定）': 'neutral', '旧型（推定）': 'neutral', 未確認: 'neutral' })[key]
     else if (isEffect(i)) style = effectStyles[key]
     if (i === videoIndex && value.includes('／GT')) {
       const label = document.createElement('span')
@@ -721,7 +722,7 @@ export function mountComparison () {
     $('moreLinks').replaceChildren(...rest.map(value => sourceLink(value)))
     proof.showModal(); proof.scrollTop = 0
   }
-  const requestStatuses = new Set(['未確認', 'デジタル（詳細不明）'])
+  const requestStatuses = new Set(['未確認', 'デジタル（詳細不明）', '新型（推定）', '旧型（推定）'])
   /**
    * 追加情報を募る項目か判定する。
    * @param {number} index - 列番号

@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/meiwa/",
   "eiga": "https://eiga.com/theater/24/240801/4154/",
   "sources": {
+    "明和開業25周年の上映案内": "https://prtimes.com/main/html/rd/p/000000763.000001956.html",
     "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000394.000001956.html",
     "座席": "https://109cinemas.net/meiwa/establishment.html",
     "音響": "https://movie.jorudan.co.jp/theater/1001704/",
@@ -51,10 +52,10 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["ScreenXの導入発表", "全国比較"],
-        "description": "導入発表にある「壁面」だけでは、壁への直接投影か、スクリーン素材を施工した面への投影か区別できません。側面用投影機の仕様も不明です。",
-        "researchedAt": "2026-12-28",
-        "method": "公式資料と既存の比較記録の照合"
+        "sources": ["ScreenXの導入発表", "全国比較", "明和開業25周年の上映案内"],
+        "description": "導入発表と開業25周年の上映案内に壁面投影の説明がありますが、明和の側面にスクリーン素材を施工したかは不明です。",
+        "researchedAt": "2026-12-29",
+        "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
         "value": "未確認",

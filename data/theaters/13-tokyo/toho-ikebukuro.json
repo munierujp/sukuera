@@ -6,6 +6,7 @@
   "url": "https://www.tohotheater.jp/theater/084/institution.html",
   "eiga": "https://eiga.com/theater/13/130501/3307/",
   "sources": {
+    "劇場別の鑑賞記・Alex Chih": "https://note.com/alex_chih/n/nd481cfdc1f1d",
     "ScreenXの導入発表": "https://hlo.tohotheater.jp/pdf/ikebukuro-screenx.pdf#page=2",
     "公式・音響　TOHOシネマズ池袋「施設紹介」": "https://www.tohotheater.jp/theater/084/institution.html",
     "鑑賞記": "https://note.com/leach_mrs/n/ndfcd8bf03788",
@@ -52,10 +53,11 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["ScreenXの導入発表", "全国比較"],
-        "description": "導入発表では両側の壁面への投影を説明していますが、スクリーン素材の施工や側面用投影機の改良は確認できません。",
-        "researchedAt": "2026-12-28",
-        "method": "公式資料と既存の比較記録の照合"
+        "sources": ["ScreenXの導入発表", "全国比較", "劇場別の鑑賞記・Alex Chih"],
+        "description": "全国比較の既存記録は新型ですが、池袋と川崎を比較した鑑賞記には池袋は壁への直接投影とあります。導入発表では側面の素材を確認できません。",
+        "researchedAt": "2026-12-29",
+        "method": "劇場別の公開資料と既存記録の照合",
+        "conflicting": true
       },
       "sideShape": {
         "value": "未確認",

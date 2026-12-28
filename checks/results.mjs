@@ -143,9 +143,15 @@ async function checkSideTypes (page) {
   await page.click('#layout-switch [data-layout="cards"]')
   if (page.viewport().width <= 700) await page.click('#field-toggle')
   const field = '#field-filters .filter:nth-child(8)'
-  for (const value of ['新型', '旧型', '未確認']) {
+  const types = new Set(entries.map(({ row }) => row.側面スクリーン方式))
+  types.delete('-')
+  for (const value of types) {
     const expected = entries.filter(({ row }) => row.側面スクリーン方式 === value)
-    await selectOnly(page, field, value)
+    // 「新型」の検索は「新型（推定）」にも一致するため、候補を個別に選択する。
+    await page.click(field)
+    await page.click('#clear')
+    await page.click('#list input[value="' + value + '"]')
+    await page.click('#panel-close')
     for (const layout of ['table', 'cards']) {
       assert.deepEqual(await readResults(page, layout, expected.length), expected.map(entry => screen(entry)))
       const root = layout === 'cards' ? '#cards' : '#grid tbody'

@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/grandberrypark/",
   "eiga": "https://eiga.com/theater/13/130801/3294/",
   "sources": {
+    "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th120/",
     "座席": "https://109cinemas.net/grandberrypark/establishment.html",
     "共通演出案内": "https://109cinemas.net/4dx/",
     "鑑賞記": "https://trga.psumega.net/archives/2555",
@@ -188,10 +189,10 @@
         }
       },
       "audio": {
-        "value": "未確認",
-        "sources": [],
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
+        "value": "7.1ch",
+        "sources": ["MOVIE WALKER PRESS・スクリーン別音響"],
+        "checkedAt": "2026-12-29",
+        "method": "映画情報サイトの設備情報"
       },
       "notes": {
         "value": "前方から送風します。",

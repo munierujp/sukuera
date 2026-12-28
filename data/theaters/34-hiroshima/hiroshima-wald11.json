@@ -6,6 +6,7 @@
   "url": "https://tjoy.jp/hiroshima_wald11/",
   "eiga": "https://eiga.com/theater/34/340601/6040/",
   "sources": {
+    "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th359/",
     "施設案内・座席数": "https://tjoy.jp/hiroshima_wald11/facilities",
     "映像方式": "https://tjoy.jp/imax/",
     "国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
@@ -168,10 +169,10 @@
         }
       },
       "audio": {
-        "value": "未確認",
-        "sources": ["施設案内・座席数"],
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "value": "7.1ch",
+        "sources": ["MOVIE WALKER PRESS・スクリーン別音響"],
+        "checkedAt": "2026-12-29",
+        "method": "映画情報サイトの設備情報"
       }
     }
   ]

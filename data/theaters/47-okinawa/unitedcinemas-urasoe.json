@@ -6,6 +6,7 @@
   "url": "https://www.unitedcinemas.jp/urasoe/",
   "eiga": "https://eiga.com/theater/47/471001/7098/",
   "sources": {
+    "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th758/",
     "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000002.000043178.html",
     "公式": "https://www.unitedcinemas.jp/urasoe/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
@@ -223,10 +224,10 @@
         }
       },
       "audio": {
-        "value": "未確認",
-        "sources": [],
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
+        "value": "7.1ch",
+        "sources": ["MOVIE WALKER PRESS・スクリーン別音響"],
+        "checkedAt": "2026-12-29",
+        "method": "映画情報サイトの設備情報"
       },
       "notes": null
     },

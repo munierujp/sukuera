@@ -6,6 +6,7 @@
   "url": "https://uscinemas.jp/category/chiharadai/",
   "eiga": "https://eiga.com/theater/12/120401/3175/",
   "sources": {
+    "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th367/",
     "劇場トップから「劇場案内」を選択": "https://uscinemas.jp/category/chiharadai/",
     "公式効果表": "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-7/",
     "熱風の導入発表（2017年）": "https://prtimes.jp/main/html/rd/p/000000005.000023468.html",
@@ -154,10 +155,10 @@
         }
       },
       "audio": {
-        "value": "未確認",
-        "sources": [],
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
+        "value": "5.1ch",
+        "sources": ["MOVIE WALKER PRESS・スクリーン別音響"],
+        "checkedAt": "2026-12-29",
+        "method": "映画情報サイトの設備情報"
       },
       "notes": null
     },

@@ -266,3 +266,38 @@ export async function checkResults (page) {
     assert.deepEqual(await readResults(page, layout, imax.length), imax)
   }
 }
+
+/**
+ * ブラウザーの標準文字サイズを変更し、全件の長い劇場名や上映方式も確認する。
+ * @param {import('puppeteer-core').Page} page - 一覧のページ
+ */
+export async function checkTypography (page) {
+  const sizes = () => page.$$eval('body, #compareFilm, #cards article:first-child h2', items =>
+    items.map(item => Number(globalThis.getComputedStyle(item).fontSize.replace('px', ''))))
+  const initial = await sizes()
+  const session = await page.createCDPSession()
+  await session.send('Page.setFontSizes', { fontSizes: { standard: 32 } })
+  assert.deepEqual(await sizes(), initial.map(size => size * 2))
+  await page.select('#compareFilm', '1.85')
+  await readResults(page, 'cards', screens.length)
+
+  const checkCards = async () => {
+    assert.ok(await page.$eval('html', el => el.scrollWidth <= el.clientWidth))
+    assert.ok(await page.$$eval('#cards article, #cards .cell-value, #cards button', items =>
+      items.every(el => !el.clientWidth || el.scrollWidth <= el.clientWidth + 1)))
+  }
+  await checkCards()
+  // 日本語の文節分割や自動スペーシングが使えない環境でも折り返す。
+  await page.addStyleTag({ content: '.card-theater, #explain dd { word-break: normal; text-autospace: no-autospace }' })
+  await checkCards()
+  for (const [trigger, dialog] of [['.proof', '#proof-box'], ['.fit-open', '#fit-dialog'], ['.hint-key', '#glossary']]) {
+    await page.click('#cards ' + trigger)
+    await page.waitForSelector(dialog + '[open]')
+    if (dialog === '#proof-box') {
+      await page.$eval('#proofLinks .topic', el => { el.textContent = 'https://example.com/' + 'a'.repeat(120) })
+    }
+    assert.ok(await page.$eval(dialog, el => el.scrollWidth <= el.clientWidth), dialog)
+    await page.keyboard.press('Escape')
+    await page.waitForSelector(dialog, { hidden: true })
+  }
+}

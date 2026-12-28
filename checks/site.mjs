@@ -7,7 +7,7 @@ import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
 import { sharedNotices } from '../scripts/licenses.mjs'
 import { checkList } from './list.js'
-import { checkHiddenFilters, checkResults, selectOnly } from './results.mjs'
+import { checkHiddenFilters, checkResults, checkTypography, selectOnly } from './results.mjs'
 import { PUBLIC_BASE, shareImage, description as siteDescription, helpIntroduction } from '../src/metadata.mjs'
 
 test('公開用ライセンスにクライアントの各バージョンと許諾文、アイコンの表記が揃う', () => {
@@ -250,6 +250,14 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await page.focus('#sxFill')
     await page.keyboard.press('ArrowRight')
     assert.equal(await page.$eval('#fillResult small', el => el.textContent), '左 11.1%・右 11.5%')
+  })
+
+  await t.test('320px幅で文字を200%にしてもカードとダイアログが収まる', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    await page.setViewport({ width: 320, height: 760, isMobile: true, hasTouch: true })
+    await page.goto(origin, { waitUntil: 'networkidle2' })
+    await checkTypography(page)
   })
 
   await t.test('タッチ端末のテーブルとカードで隣り合うリンクと出典を押し分けられる', async context => {

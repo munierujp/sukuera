@@ -6,21 +6,27 @@
   "type": "module",
   "description": "IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLFを中心に、全国の映画館のスクリーンを比較。見え方シミュレーターで黒帯の位置や映像がカットされる範囲も確認できます。",
   "repository": "github:munierujp/sukuera",
-  "engines": {
-    "node": "26.x",
-    "npm": ">=11.10.0 <13"
-  },
+  "packageManager": "npm@12.2.3",
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.x",
+      "version": ">=26.15.1 <27",
       "onFail": "error"
     },
     "packageManager": {
       "name": "npm",
-      "version": ">=11.10.0 <13",
+      "version": ">=12.2.3 <13",
       "onFail": "error"
     }
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "fsevents": false,
+    "vue-demi": false
+  },
+  "engines": {
+    "node": "26.15.1",
+    "npm": ">=12.2.3 <13"
   },
   "scripts": {
     "dev": "node scripts/prepare.mjs && nuxt dev",

@@ -147,3 +147,21 @@ test('正面の比率が複数あるとき、各比率の相性と見え方ボ�
   assert.deepEqual(Array.from(html.matchAll(/class="compat-value">([^<]+)/g), match => match[1]), ['100%', '77.4%'])
   assert.deepEqual(Array.from(html.matchAll(/value="([\d.]+)"/g), match => match[1]), ['1.85', '2.39'])
 })
+
+test('正面の映写機を解像度・光源のどちらかだけでも登録し、両方不明なら日付を作らない', () => {
+  const theater = fixture()
+  const screen = theater.screens[0]
+  const read = value => screenRecord(theater, { ...screen, projection: { ...screen.seats, value } })
+  const index = headers.indexOf('映像方式')
+  const missing = screenRecord(theater, screen)
+  assert.equal(missing.row.映像方式, '未確認')
+  assert.equal(missing.stamps[index], undefined)
+  assert.equal(read({ resolution: '2K' }).row.映像方式, '2K（光源未確認）')
+  assert.equal(read({ lightSource: 'レーザー' }).row.映像方式, 'レーザー（解像度未確認）')
+  const complete = read({ resolution: '4K', lightSource: 'RGBレーザー' })
+  assert.equal(complete.row.映像方式, '4K RGBレーザー')
+  assert.deepEqual(complete.meta.citations[index], complete.meta.citations[headers.indexOf('座席数')])
+  assert.throws(() => read({ resolution: '8K' }), /解像度/)
+  assert.throws(() => read({ lightSource: '不明' }), /光源/)
+  assert.throws(() => read({}), /映像方式/)
+})

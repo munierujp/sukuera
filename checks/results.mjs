@@ -103,7 +103,7 @@ export async function checkHiddenFilters (page) {
   for (const layout of ['table', 'cards']) {
     const isCards = layout === 'cards'
     const prefecture = isCards ? '#field-filters .filter:nth-child(3)' : 'thead .column-filter[aria-label^="都道府県で"]'
-    const angle = isCards ? '#field-filters .filter:nth-child(7)' : 'thead .column-filter[aria-label^="側面スクリーン角度で"]'
+    const angle = isCards ? '#field-filters .filter:nth-child(9)' : 'thead .column-filter[aria-label^="側面スクリーン角度で"]'
     await page.click('#layout-switch [data-layout="' + layout + '"]')
     await page.click(screenX)
     assert.ok(await page.$('#active-filters[hidden]'))

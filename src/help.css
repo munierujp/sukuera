@@ -8,6 +8,7 @@
 .help-layout :is(h3,h4,h5){line-height:1.5;margin:0;font-weight:700}
 .help-toc{background:var(--tint);padding:14px 18px;border-radius:12px}
 .help-toc h3{font-size:17px;margin-bottom:8px}
+.help-toc-toggle{display:none}
 .help-toc ul{list-style:none;padding:0;margin:0}
 .help-toc>ul{display:grid;gap:10px}
 .help-toc a{display:flex;align-items:center;min-height:32px;font-size:14px;text-wrap:balance}
@@ -47,6 +48,15 @@
 .help-toc>ul>li>a{font-weight:700}
 .help-toc ul ul{border-inline-start:2px solid var(--divider);padding-inline-start:12px;margin-inline-start:4px}
 .help-layout a:hover{text-decoration-thickness:2px}
+
+@media(width < 850px) and (scripting:enabled){
+ .help-layout .help-toc{padding:0}
+ .help-toc h3,.help-toc-toggle[aria-expanded="false"]+#help-chapters{display:none}
+ .help-toc .help-toc-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:10px 16px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:16px;font-weight:700}
+ .help-toc-toggle::after{content:"";width:9px;height:9px;border:solid currentcolor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+ .help-toc-toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+ .help-toc>ul{padding:0 16px 12px}
+}
 
 @media(width >= 850px){
  #help .help-layout{display:grid;grid-template-columns:254px minmax(0,1fr);gap:clamp(28px,4vw,60px)}

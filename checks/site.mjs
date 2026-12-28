@@ -282,9 +282,23 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await page.goto(origin + '/help/', { waitUntil: 'networkidle2' })
     for (const width of [390, 768, 849, 850, 1440]) {
       await page.setViewport({ width, height: 820, hasTouch: true })
+      const isCompact = width < 850
+      assert.equal(await page.$eval('.help-toc-toggle', el => el.offsetHeight >= 44), isCompact)
+      assert.equal(await page.$eval('#help-chapters', el => el.offsetHeight === 0), isCompact)
+      if (isCompact) {
+        await page.focus('.help-toc-toggle')
+        await page.keyboard.press('Enter')
+      }
       const columns = await page.$eval('.help-toc > ul', ul => globalThis.getComputedStyle(ul).gridTemplateColumns)
       assert.equal(columns.split(' ').length, 1, width + 'px幅で目次を1列に表示')
       assert.ok(await page.$$eval('.help-toc a', links => links.every(link => link.offsetHeight >= 44)))
+      if (!isCompact) {
+        continue
+      }
+
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Escape')
+      assert.ok(await page.$('.help-toc-toggle[aria-expanded="false"]:focus'))
     }
   })
 
@@ -310,12 +324,16 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.deepEqual(targets, chapters)
       for (const id of targets.flat()) {
         const link = '.help-toc a[href="#' + id + '"]'
-        if (width === 390) await page.tap(link)
-        else {
+        if (width === 390) {
+          await page.tap('.help-toc-toggle')
+          await page.waitForSelector('.help-toc-toggle[aria-expanded="true"]')
+          await page.tap(link)
+        } else {
           await page.focus(link)
           await page.keyboard.press('Enter')
         }
         await page.waitForSelector('#' + id + ':focus')
+        assert.equal(await page.$eval('#help-chapters', el => el.offsetHeight === 0), width === 390)
         assert.equal(new URL(page.url()).hash, '#' + id)
       }
       for (const hash of ['', '#examples-title']) {

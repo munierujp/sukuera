@@ -501,8 +501,27 @@ function enableBackdropClose (dialog) {
   })
 }
 
+/** 目次を先に閉じ、移動先の位置が確定してからブラウザにリンクを処理させる。 */
+function mountHelpToc () {
+  const toc = el('help-top')
+  const toggle = toc.querySelector('.help-toc-toggle')
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true'
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())))
+  toc.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    if (event.target.closest('a[href^="#"]')) toggle.setAttribute('aria-expanded', 'false')
+  })
+  toc.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !isOpen() || !toggle.offsetWidth) return
+    event.preventDefault()
+    toggle.setAttribute('aria-expanded', 'false')
+    toggle.focus()
+  })
+}
+
 /** 単体版ではページを移動せずにヘルプを開く。 */
 function mountGuide () {
+  mountHelpToc()
   const guide = el('guide')
   enableBackdropClose(guide)
   guide.addEventListener('click', event => {

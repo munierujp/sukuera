@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { PUBLIC_BASE, siteName } from '../../src/metadata.mjs'
 import help from '../../generated/help.html?raw'
+import { mountHelpToc } from '../../generated/shared.mjs'
 
 definePageMeta({ path: '/help/' })
+onMounted(mountHelpToc)
 
 const title = 'ヘルプ｜' + siteName
 const description = '映画館の絞り込み、作品との相性、見え方シミュレーターの使い方、上映設備の違い、掲載情報の確認・訂正方法を紹介します。'

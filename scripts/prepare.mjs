@@ -60,7 +60,7 @@ write('comparison.css', (source('style.css') + source('help.css')).replace('data
 const app = source('app.js')
 const [helpers, list] = app.split('\nmountRatios()\nmountGuide()\n', 2)
 assert.ok(helpers && list)
-write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, drawRatios, ratioPercent, unusedArea }\n')
+write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountHelpToc, mountRatios, drawRatios, ratioPercent, unusedArea }\n')
 write('comparison.mjs', `import { addRatioOptions, enableBackdropClose, drawRatios, ratioPercent, unusedArea } from './shared.mjs'
 export function mountComparison () {
 ${list}

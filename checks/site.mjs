@@ -460,6 +460,44 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     }
   })
 
+  await t.test('「目次に戻る」は目次が追従しないときだけ表示し、折りたたんだ目次も開く', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    page.setDefaultTimeout(5000)
+    const resize = async (width, height, sticky) => {
+      await page.setViewport({ width, height, hasTouch: true })
+      const label = width + '×' + height
+      assert.equal(await page.$eval('#help-top', el => globalThis.getComputedStyle(el).position === 'sticky'), sticky, label)
+      const heights = await page.$$eval('.help-articles section', sections =>
+        sections.map(section => section.querySelector('.help-back').offsetHeight))
+      assert.ok(heights.length > 0 && heights.every(size => sticky ? size === 0 : size >= 44), label)
+    }
+    const back = '.help-articles section:last-child .help-back'
+    await page.setViewport({ width: 390, height: 844, hasTouch: true })
+    await page.goto(origin + '/help/', { waitUntil: 'networkidle2' })
+    await resize(390, 844, true)
+    await page.focus(back)
+    assert.ok(!await page.$('.help-back:focus'))
+    await resize(844, 390, false)
+    await page.tap(back)
+    await page.waitForSelector('#help-top:focus')
+    assert.ok(await page.$('.help-toc-toggle[aria-expanded="true"]'))
+    await page.keyboard.press('Escape')
+    await resize(390, 844, true)
+    for (const width of [849, 850, 1440]) {
+      await resize(width, 479, false)
+      await resize(width, 480, true)
+    }
+
+    await page.setJavaScriptEnabled(false)
+    await page.reload()
+    await resize(850, 480, true)
+    await resize(849, 480, false)
+    await page.tap(back)
+    await page.waitForSelector('#help-top:focus')
+    assert.ok(await page.$eval('#help-chapters', el => el.offsetHeight > 0))
+  })
+
   await t.test('ヘルプの目次は本文の上でも左側でも1列に並ぶ', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())
@@ -470,17 +508,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       const isCompact = width < 850
       assert.equal(await page.$eval('.help-toc-toggle', el => el.offsetHeight >= 44), isCompact)
       assert.equal(await page.$eval('#help-chapters', el => el.offsetHeight === 0), isCompact)
-      const heights = await page.$$eval('.help-articles section', sections =>
-        sections.map(section => section.querySelector('.help-back').offsetHeight))
-      assert.ok(heights.every(height => isCompact ? height >= 44 : height === 0))
-      if (isCompact) {
-        await page.tap('.help-articles section:last-child .help-back')
-        await page.waitForSelector('#help-top:focus')
-        assert.ok(await page.$('.help-toc-toggle[aria-expanded="true"]'))
-        await checkDestination(page, '#help-top')
-        await page.keyboard.press('Escape')
-        await page.keyboard.press('Enter')
-      }
+      if (isCompact) await page.tap('.help-toc-toggle')
       const columns = await page.$eval('.help-toc > ul', ul => globalThis.getComputedStyle(ul).gridTemplateColumns)
       assert.equal(columns.split(' ').length, 1, width + 'px幅で目次を1列に表示')
       assert.ok(await page.$$eval('.help-toc a', links => links.every(link => link.offsetHeight >= 44)))

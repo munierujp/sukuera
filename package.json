@@ -82,7 +82,7 @@
   },
   "overrides": {
     "eslint-plugin-tsdoc": {
-      "@typescript-eslint/utils": "8.76.0"
+      "@typescript-eslint/utils": "8.77.0"
     }
   }
 }

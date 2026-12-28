@@ -1,0 +1,7 @@
+<svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<image id="sxLandscape" href="/comparison/landscape.jpg" x="-300" y="0" width="600" height="200"/>
+<image id="user-film" y="0" height="200"/>
+<pattern id="cutStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="16" height="16" fill="#bd390c" opacity=".23"/><rect width="2" height="16" fill="#ffb56f" opacity=".75"/></pattern>
+</defs></svg>

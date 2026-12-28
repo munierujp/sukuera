@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PUBLIC_BASE, siteName } from '../../src/metadata.mjs'
-import { mountRatios } from '../../generated/shared.mjs'
+import { mountRatios } from '../../src/shared.js'
 import ratios from '../../generated/ratios.html?raw'
 
 definePageMeta({ path: '/simulator/' })
@@ -32,7 +32,7 @@ onMounted(() => {
 })
 </script>
 
-<!-- 単体版と共有する固定テンプレートのみ。入力値はHTMLに挿入しない。 -->
+<!-- 固定テンプレートのみ。入力値はHTMLに挿入しない。 -->
 <!-- eslint-disable vue/no-v-html -->
 <template>
   <main

@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { sharedNotices } from './licenses.mjs'
-import { comparisonData, comparisonTemplate, renderTemplate } from '../build.mjs'
+import { helpIntroduction } from '../src/metadata.mjs'
+import { loadTheaters, comparisonEffects, headers } from '../src/theaters.mjs'
+import { escapeHtml, formats, renderRow, seatIcon } from '../src/render.mjs'
 
 const generated = new URL('../generated/', import.meta.url)
 const assets = new URL('../public/comparison/', import.meta.url)
@@ -13,60 +16,62 @@ rmSync(assets, { recursive: true, force: true })
 mkdirSync(assets, { recursive: true })
 writeFileSync(new URL('LICENSE.txt', assets), sharedNotices + '\n')
 
-const template = comparisonTemplate()
-  .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg')
-  .replaceAll('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png')
-const pageSize = 24
-
 // 画像は静的ファイルで配信し、一覧のHTMLやクライアントJSに重複して埋め込まない。
 for (const name of ['landscape.jpg', 'cinefav.png', 'eiga.ico']) {
   copyFileSync(new URL('../assets/' + name, import.meta.url), new URL(name, assets))
 }
-const { values, rows } = comparisonData()
 
-/**
- * Vueで描画するヘッダーと、両版で共有する比較画面の境界を確認する。
- * @param {string} start - 先頭のマーカー
- * @param {string} end - 次の部分のマーカー
- * @returns {string} テンプレートの該当部分
- */
-function section (start, end) {
-  const from = template.indexOf(start)
-  const to = template.indexOf(end, from)
-  assert.ok(from !== -1 && to > from, start)
-  return template.slice(from, to)
-}
+const effectLabels = new Map([
+  ['ミスト', '水'], ['泡', 'バブル'],
+  ['耳・首元', '耳・首元への風'], ['足元', '足元への刺激'], ['背中', '背中への刺激'],
+])
 
-const footer = section('<footer class="site-footer"', '</html>')
-const ratios = section('<details id="ratios">', '<div id="views"')
-const definitions = section('<svg width="0" height="0" class="svg-definitions"', '<template id="list-icons"')
-write('ratios.html', definitions + ratios.slice(ratios.indexOf('</summary>') + '</summary>'.length, ratios.lastIndexOf('</details>')))
-const guide = section('<dialog id="guide"', '<dialog id="glossary"')
-write('help.html', renderTemplate(section('<div class="help-layout">', '</dialog>'), values))
-const license = '<!-- ライセンス /comparison/LICENSE.txt -->\n'
-write('site.html', license + renderTemplate(footer, values))
-
-const content = section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
-const html = renderTemplate(content
-  .replace('id="grid"', () => `id="grid" data-page-size="${pageSize}"`), {
-  ...values,
-  ROWSHERE: rows.slice(0, pageSize).join('\n'),
+const pageSize = 24
+const entries = loadTheaters(fileURLToPath(new URL('../data/theaters', import.meta.url)))
+const groups = JSON.parse(readFileSync(new URL('../data/groups.json', import.meta.url), 'utf8'))
+const dates = entries.flatMap(entry => entry.dates)
+let latest = ''
+for (const row of dates) if (row.最終確認日 > latest) latest = row.最終確認日
+assert.ok(latest, '最終確認日がありません')
+const [year, month, day] = latest.split('-').map(Number)
+const counts = new Map()
+const rows = entries.map(({ row, meta, stamps }) => {
+  assert.ok(Object.hasOwn(groups, row.グループ), 'グループが未登録です ' + row.劇場)
+  counts.set(row.上映方式, (counts.get(row.上映方式) ?? 0) + 1)
+  return renderRow(row, meta, stamps, headers)
 })
-// template内の行は全件検索に使い、選択された行だけ実際の表に移す。
-write('comparison.html', html +
-  `<template id="deferred-rows"><table><tbody>${rows.slice(pageSize).join('\n')}</tbody></table></template>`)
-write('comparison.css', (source('style.css') + source('help.css')).replace('data:image/x-icon;base64,EIGA_FAVICON', '/comparison/eiga.ico'))
-// 単体版の初期化処理を境に、比較図と一覧を別々のページから呼び出す。
-const app = source('app.js')
-const [helpers, list] = app.split('\nmountRatios()\nmountGuide()\n', 2)
-assert.ok(helpers && list)
-write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountHelpToc, mountRatios, drawRatios, ratioPercent, unusedArea }\n')
-write('comparison.mjs', `import { addRatioOptions, enableBackdropClose, drawRatios, ratioPercent, unusedArea } from './shared.mjs'
-export function mountComparison () {
-${list}
-return {
-  dispose: () => lifetime.abort(),
-  resume: () => applyLayout()
+
+const front = source('front.html')
+const sides = source('sides.html')
+const values = {
+  DEFINITIONS: source('definitions.svg').trim(),
+  HINT_ICON: '<svg class="hint-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>',
+  SWAP_ICON: '<svg class="swap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>',
+  FILTER_ICON: '<svg class="funnel" width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2.4 4h15.2L12 10.6v4.7l-4 1.9v-6.6Z"/></svg>',
+  SOURCE_ICON: '<svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 1a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 3.5a1.16 1.16 0 1 0 0 2.32 1.16 1.16 0 1 0 0-2.32ZM8 8.5v1.55h1.05v3.63H8v1.55h4v-1.55h-1.05V8.5Z"/></svg>',
+  REVIEW_ICON: '<img class="review-mark" src="/comparison/cinefav.png" width="19" height="19" alt="">',
+  FRONT_FIGURES: front,
+  SIDE_FIGURES: sides,
+  PREVIEW_FRONT: front.replaceAll('id="', 'id="preview-'),
+  PREVIEW_SIDES: sides.replaceAll('id="', 'id="preview-'),
+  REPORT_INFORMATION_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfp_zPQS3mape5NCdTwFqzhL86SXEn2PjX44R8wSpbNOzTpHg/viewform',
+  REPORT_CORRECTION_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform',
+  HELP_INTRODUCTION: helpIntroduction.map(text => `<p>${escapeHtml(text)}</p>`).join('\n'),
+  SEAT_OFFICIAL_ICON: seatIcon,
+  FXHEAD: comparisonEffects.map(name => `<th>${escapeHtml(effectLabels.get(name) ?? name)}</th>`).join(''),
+  PAGE_SIZE: pageSize,
+  DEFERRED_ROWS: rows.slice(pageSize).join('\n'),
+  ROWSHERE: rows.slice(0, pageSize).join('\n'),
+  FORMAT_TOTALS: formats.keys().filter(name => counts.has(name))
+    .map(name => `<div><dt>${name}</dt><dd>${counts.get(name)}</dd></div>`).toArray().join('\n'),
+  VENUECOUNT: new Set(entries.map(({ row }) => row.劇場)).size,
+  SCREENCOUNT: rows.length,
+  LASTCHECKISO: latest,
+  LASTCHECKDATE: `${year}年${month}月${day}日`,
 }
+
+// 劇場データ内の文字列は再解釈せず、各テンプレートを一度だけ展開する。
+const placeholder = new RegExp(Object.keys(values).join('|'), 'g')
+for (const [input, output] of [['template.html', 'comparison.html'], ['ratios.html', 'ratios.html'], ['help.html', 'help.html']]) {
+  write(output, source(input).replace(placeholder, key => values[key]))
 }
-`)

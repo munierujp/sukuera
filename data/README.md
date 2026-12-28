@@ -62,11 +62,13 @@
 [JSON Schema](theater.schema.json) に対応するエディタでは入力候補が表示されます。リポジトリのルートで [Node.js 26の準備](../docs/development.md#手元で見る) を済ませ、次を実行します。
 
 ```sh
-node build.mjs
-node --test
+npm ci
+npm test
+npm run generate
+npm run preview
 ```
 
-`build/screenx.html` で劇場を検索し、対象の値と情報アイコンから開ける出典・日付を確認します。CSVはビルド時に作られます。
+[プレビュー](http://127.0.0.1:3827/) で劇場を検索し、対象の値と情報アイコンから開ける出典・日付を確認します。CSVが必要な場合は `npm run export` で `build/screens.csv` と `build/dates.csv` を出力します。
 
 GitHubで直接編集する場合は対象ファイルの鉛筆アイコンから変更し、変更を提案するブランチを作成します。PRには劇場名、スクリーン、変更理由、確認日、根拠のURLを記載してください。動作確認をしていない場合はその旨を添えてください。訂正内容の報告には [掲載情報の訂正フォーム](https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform) をご利用ください。
 

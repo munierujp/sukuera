@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import site from '../generated/site.html?raw'
-import '../generated/comparison.css'
+import footer from '../src/footer.html?raw'
+import '../src/style.css'
+import '../src/help.css'
 
 const route = useRoute()
 const skipTarget = computed(() => {
@@ -61,11 +62,11 @@ useHead(() => ({
       </nav>
       <!-- 比較図を見て戻ったときに検索条件・表示形式・表示済みの行を維持する。 -->
       <NuxtPage :keepalive="{ include: 'ScreenList' }" />
-      <!-- 共通のフッターはビルド時に生成したHTMLだけを使用する。 -->
+      <!-- 共通フッターには固定のHTMLだけを使用する。 -->
       <!-- eslint-disable vue/no-v-html -->
       <div
         v-once
-        v-html="site"
+        v-html="footer"
       />
       <!-- eslint-enable vue/no-v-html -->
     </div>

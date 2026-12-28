@@ -26,9 +26,9 @@
     "dev": "node scripts/prepare.mjs && nuxt dev",
     "generate": "node scripts/prepare.mjs && nuxt generate",
     "preview": "serve .output/public -l tcp://127.0.0.1:3827",
-    "build": "npm run generate && npm run export",
+    "build": "npm run generate",
     "test": "node --test",
-    "test:e2e": "npm run build && node --test checks/browser.mjs checks/site.mjs",
+    "test:e2e": "npm run generate && node --test checks/site.mjs",
     "typecheck": "tsc -p tsconfig.tools.json && node scripts/prepare.mjs && nuxt typecheck",
     "lint": "npm run lint:lockfile && npm run lint:secrets && npm run lint:eslint && npm run lint:css && npm run lint:html",
     "lint:lockfile": "lockfile-lint --path package-lock.json --allowed-hosts npm --validate-https --validate-package-names --validate-integrity-strict",
@@ -40,7 +40,7 @@
     "lighthouse:mobile": "lhci autorun --failOnUploadFailure --upload.outputDir=build/lighthouse-mobile",
     "lighthouse:desktop": "lhci autorun --failOnUploadFailure --collect.settings.preset=desktop --upload.outputDir=build/lighthouse-desktop",
     "check": "npm run lint && npm run typecheck && npm test && npm run test:e2e",
-    "export": "node build.mjs"
+    "export": "node scripts/export.mjs"
   },
   "devDependencies": {
     "@iconify-json/lucide": "1.2.168",

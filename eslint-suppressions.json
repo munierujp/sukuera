@@ -3,9 +3,6 @@
     "sonarjs/cognitive-complexity": {
       "count": 5
     },
-    "unicorn/no-top-level-assignment-in-function": {
-      "count": 17
-    },
     "unicorn/prefer-observer-apis": {
       "count": 3
     }

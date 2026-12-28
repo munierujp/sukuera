@@ -132,7 +132,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         assert.ok(await page.$('.site-footer'))
         assert.equal(await page.$eval('main [data-slot="statusCode"]', el => el.textContent.trim()), '404エラー')
         assert.equal(await page.$eval('main h2', el => el.textContent.trim()), 'ページが見つかりません')
-        assert.equal(await page.$eval('main a', el => el.textContent.trim()), 'スクリーン一覧へ戻る')
+        assert.equal(await page.$eval('main a', el => el.textContent.trim()), 'ホームに戻る')
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth))
       }
       if (!mobile) {

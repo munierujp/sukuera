@@ -41,7 +41,7 @@ useSeoMeta({ title: statusText + '｜スクエラ', robots: 'noindex' })
             mode="svg"
             class="size-5"
           />
-          スクリーン一覧へ戻る
+          ホームに戻る
         </a>
       </template>
     </UError>

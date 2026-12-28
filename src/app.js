@@ -1159,11 +1159,54 @@ export function mountComparison () {
     unknownRatio.hidden = !unknownCount || (included && ratios.size === 1)
     if (!unknownRatio.hidden)unknownRatio.textContent = '正面比率が未確認の' + unknownCount + '件' + (included ? 'を除く' : 'も表示')
   }
+  const filterDetails = $('filter-details')
+  const filterSummary = $('filter-summary')
+  const conditions = document.createElement('ul')
+  conditions.id = 'filter-conditions'
+  filterDetails.append(conditions)
+
+  /**
+   * 一覧上部から項目を解除し、操作を続けられる位置にフォーカスを戻す。
+   * @param {number} [index] - 解除する列番号。省略時は全項目を解除する。
+   */
+  function removeConditions (index) {
+    closePanel(false)
+    if (index === undefined)state.clear()
+    else state.delete(index)
+    update()
+    const target = state.size > 0 ? filterSummary : document.querySelector('#views [aria-pressed="true"]')
+    target.focus({ preventScroll: true })
+  }
+  $('reset-filters').addEventListener('click', () => removeConditions())
+
+  /** 表示中の列にかかわらず、結果に適用している条件をすべて表示する。 */
+  function updateConditions () {
+    $('active-filters').hidden = state.size === 0
+    conditions.replaceChildren()
+    if (state.size === 0) {
+      filterDetails.open = false
+      return
+    }
+    filterSummary.textContent = '絞り込み条件（' + state.size + '項目）'
+    for (const [i, selected] of state) {
+      const item = part(conditions, 'li')
+      const label = part(item, 'div')
+      part(label, 'strong', '', headers[i])
+      part(label, 'span', '', selected.size > 0 ? [...selected].join('、') : '選択なし（0件）')
+      const remove = button('解除', () => removeConditions(i))
+      remove.type = 'button'
+      remove.setAttribute('aria-label', headers[i] + 'の絞り込みを解除')
+      remove.setAttribute('aria-controls', 'grid')
+      item.append(remove)
+    }
+  }
+
   /** フィルターや上映方式を変更したときに検索結果と操作部品を更新する。 */
   function update () {
     if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
     updateColumnGroups()
     updateResults()
+    updateConditions()
     for (const [i, name] of fields) {
       const b = buttons.get(i); const set = state.get(i)
       b.classList.toggle('active', !!set)
@@ -1597,6 +1640,7 @@ export function mountComparison () {
     buttons.get(audioIndex).hidden = mode === 'dolby'
     for (const i of sideColumns)buttons.get(i).hidden = mode !== 'sx'
     viewGrid.scrollLeft = 0; viewGrid.scrollTop = 0; update()
+    if (state.size > 0 && !$('empty').hidden)filterDetails.open = true
   }
   document.querySelectorAll('[data-view]').forEach(b => { b.addEventListener('click', () => setView(b.dataset.view)) })
   find.addEventListener('input', () => { render(); $('list').scrollTop = 0; position() })

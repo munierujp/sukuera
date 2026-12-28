@@ -578,25 +578,24 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards .effect-heading{flex-direction:row;text-align:left}
 #grid #cards .effects-grid .effect-icon{width:16px;height:16px;margin-inline:0}
 
-@container (324px <= width < 440px){
+@container (324px <= width < 520px){
  #cards .effects-grid .status{font-size:12px;padding-inline:4px}
 
- #grid #cards .effects-grid .card-field:not(:has(.needs-info)) .card-label{
+ #grid #cards .effects-grid .card-field .card-label{
   display:grid;grid-template-columns:1fr;gap:1px;font-size:12px
  }
- #cards .card-field:not(:has(.needs-info)) .effect-heading{display:contents}
- #cards .effects-grid .card-field:not(:has(.needs-info)) .effect-icon{grid-area:1/1;transform:translateX(-10px)}
- #cards .effects-grid .card-field:not(:has(.needs-info)) .card-label>svg{grid-area:1/1;transform:translateX(10px)}
+ #cards .card-field .effect-heading{display:contents}
+ #cards .effects-grid .card-field .effect-icon{grid-area:1/1;transform:translateX(-10px)}
+ #cards .effects-grid .card-field .card-label>svg{grid-area:1/1;transform:translateX(10px)}
 }
 #cards .with-key{padding-block:2px}
 #cards .with-key .card-value{font-weight:600}
 #cards a.screen-link .card-value{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 #grid a.screen-link:hover{text-decoration-thickness:3px}
-#cards .effects-grid .with-key:has(.needs-info){grid-column:1/-1}
 
 @container (max-width:323px){#cards .effects-grid{grid-template-columns:1fr}}
 
-@container (width < 324px) or (width >= 440px){#cards .seat-term br{display:none}}
+@container (width < 324px) or (width >= 520px){#cards .seat-term br{display:none}}
 #glossary{width:min(500px,94vw);max-height:92vh;max-height:92dvh;padding:0;border:1px solid var(--edge);border-radius:16px;color:inherit;background:var(--paper);box-shadow:0 20px 60px #0003;overscroll-behavior:contain;--paper:#fff;--edge:var(--divider);--muted:var(--secondary-ink);--illustration:#2267ab;--canvas:#eff5fc}
 :root[data-theme="dark"] #glossary{--paper:#222;--edge:#474747;--muted:#cbcbcb;--illustration:#9bcaff;--canvas:#2a313a;color:#eee}
 #glossary form button{flex:none;border-radius:50%;width:34px;height:34px;font-size:23px;line-height:1;padding:0;background:transparent;color:inherit;border:1px solid var(--edge)}

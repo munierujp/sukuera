@@ -1,16 +1,16 @@
 DEFINITIONS
 <div class="ratio-layout">
 <div class="ratio-controls">
-<label for="filmRatio">作品の比率<span id="film-source" hidden>画像に合わせて自動設定</span></label><select id="filmRatio" aria-describedby="film-help"></select>
+<div id="film-help">
+<label for="filmRatio">作品の比率<span id="film-source" hidden>画像に合わせて自動設定</span></label>
+<a class="film-ratio-link" href="/help/#film-ratio"><span class="visually-hidden">作品の比率の</span>調べ方</a>
+</div>
+<select id="filmRatio"></select>
 <button type="button" id="swap-ratios" aria-label="作品と正面スクリーンの比率を入れ替える" title="作品と正面スクリーンの比率を入れ替える">
 SWAP_ICON
 </button>
 <label for="screenRatio">正面スクリーンの比率</label><select id="screenRatio"></select>
 </div>
-<p id="film-help">
-<svg class="film-info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9h.01"/></svg>
-<span>作品の比率は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</span>
-</p>
 <div class="image-picker">
 <div id="film-images" role="group" aria-label="シミュレーターで使う画像">
 <button type="button" class="film-thumb" id="landscape-image" aria-pressed="true" aria-label="サンプル画像">
@@ -48,31 +48,9 @@ SIDE_FIGURES
 <span id="sx-crop-help"></span>
 <button type="button" id="sx-center-crop">リセット</button>
 </div>
-<p>実際の見え方は作品や劇場によって異なります。</p>
-</section>
-<section id="screening-examples" aria-labelledby="examples-title">
-<h2 id="examples-title" tabindex="-1">実際の上映例</h2>
-<div>
-<h3>ビスタ（1.85:1）の作品</h3>
-<p><a href="https://www.imdb.com/title/tt29355505/technical/" target="_blank" rel="noopener noreferrer">『トイ・ストーリー５』</a>の上映案内によると、正面スクリーンがシネスコ（2.39:1）の109シネマズ名古屋では、正面と側面の映像の間に通常より広い隙間ができます。一方、作品と同じビスタ（1.85:1）の109シネマズ川崎では、隙間はできません。</p>
-<p class="example-sources"><span>出典（映画館の公式案内）</span>
-<a href="https://109cinemas.net/news/9796.html" target="_blank" rel="noopener noreferrer">109シネマズ（ScreenX・ULTRA 4DX）</a>
-<a href="https://www.tohotheater.jp/distributor/006/toy5-screenx.html" target="_blank" rel="noopener noreferrer">TOHOシネマズ（ScreenX）</a></p>
-</div>
-<div>
-<h3>16:9（約1.78:1）の作品</h3>
-<p><a href="https://www.imdb.com/title/tt38872297/technical/" target="_blank" rel="noopener noreferrer">『超かぐや姫！』</a>を鑑賞した@munieru_jpによると、グランドシネマサンシャイン池袋（シネスコ、2.39:1）では、正面映像の上下が切れ、左右に黒帯はなかったそうです。一方、作品の比率に近いビスタ（1.85:1）のT・ジョイ蘇我では、上下の見切れをほとんど感じなかったといいます。</p>
-<p class="example-sources"><span>出典（@munieru_jpのX投稿）</span>
-<a href="https://x.com/munieru_jp/status/2101322927887307236" target="_blank" rel="noopener noreferrer">グランドシネマサンシャイン池袋（ULTRA 4DX）</a>
-<a href="https://x.com/munieru_jp/status/2106264055778521192" target="_blank" rel="noopener noreferrer">T・ジョイ蘇我（ScreenX）</a></p>
-</div>
-<div>
-<h3>シーンによって上下の切り取り方が異なる例</h3>
-<p>映像の上下をカットして上映する場合、上下を均等に切って中央を映すとは限りません。シーンによって切り取り位置が変わることがあります。</p>
-<p>例えば、@spe_cpkは、シネスコの正面スクリーンで『超かぐや姫！』（16:9）のScreenX上映を鑑賞し、シーンごとの見え方を比較しています。ヤチヨが涙を流すシーンでは下側が多く切れ、瞳は画面に残るものの、顎の涙は見えなかったそうです。一方、シネマシティの青い自販機が映るシーンでは、上下ほぼ均等で、上側がわずかに多く切れているように見えたといいます。</p>
-<p class="example-sources"><span>出典（@spe_cpkのX投稿）</span>
-<a href="https://x.com/spe_cpk/status/2103168656402522502" target="_blank" rel="noopener noreferrer">ヤチヨの瞳と顎の涙</a>
-<a href="https://x.com/spe_cpk/status/2103174641430954007" target="_blank" rel="noopener noreferrer">シネマシティの青い自販機</a></p>
-</div>
+<p class="ratio-note">
+<svg class="film-info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9h.01"/></svg>
+<span>実際の見え方は作品や劇場によって異なります。<a id="examples-link" href="/help/#examples-title">実際の上映例を見る</a></span>
+</p>
 </section>
 </div>

@@ -19,7 +19,10 @@
 .help-articles li+li{margin-top:6px}
 .help-articles :is(.funnel,.hint-icon,.source-icon,.swap-icon){display:inline-block;width:17px;height:17px;vertical-align:middle;margin-inline:2px}
 .help-articles ol li::marker{color:var(--ink);font-weight:700}
-.help-articles .help-example{border-left:3px solid var(--ink);padding:8px 12px;background:var(--tint)}
+.help-note{margin:14px 0;border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:8px 12px;background:var(--tint);font-size:14px}
+.help-note h5{display:flex;gap:6px;margin:4px 0 8px;color:var(--ink);font-size:15px}
+.help-note h5 .source-icon{flex:none;margin:calc((1lh - 17px)/2) 0 0}
+.help-note>:last-child{margin-bottom:4px}
 .help-rows{display:grid;grid-template-columns:fit-content(36%) 1fr;gap:0 12px;margin:14px 0;font-size:14px}
 .help-rows dt,.help-rows dd{margin:0;padding:9px 0;border-top:1px solid var(--divider)}
 .help-rows dt{font-weight:650}
@@ -43,9 +46,22 @@
 .help-layout .mapnote li>:first-child{display:grid;place-items:center;height:24px;margin:0;justify-self:center}
 .help-layout .mapnote :is(.source-icon,.seat-icon){width:18px;height:18px}
 
+.coverage{margin-top:20px;font-variant-numeric:tabular-nums}
+.coverage-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:12px 0}
+.coverage-summary time{font-size:12px;color:var(--muted)}
+.coverage dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 24px;margin:0;font-size:13px}
+.coverage dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0}
+.coverage dd{margin:0;font-weight:650}
+
 .help-toc>ul>li>a{font-weight:700}
 .help-toc ul ul{border-inline-start:2px solid var(--divider);padding-inline-start:12px;margin-inline-start:4px}
 .help-layout a:hover{text-decoration-thickness:2px}
+.help-back{display:none}
+
+@media screen and (width < 850px){
+ .help-back{display:flex;align-items:center;gap:8px;width:fit-content;min-height:44px;margin-inline-start:auto;padding-inline:8px;font-size:14px}
+ .help-back::before{content:"";width:8px;height:8px;border:solid currentcolor;border-width:2px 2px 0 0;transform:translateY(2px) rotate(-45deg)}
+}
 
 @media(width < 850px) and (scripting:enabled){
  .help-layout .help-toc{padding:0}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { helpChapters } from './help.mjs'
 import { sharedNotices } from './licenses.mjs'
 import { helpIntroduction } from '../src/metadata.mjs'
 import { loadTheaters, comparisonEffects, headers } from '../src/theaters.mjs'
@@ -43,7 +44,10 @@ const rows = entries.map(({ row, meta, stamps }) => {
 
 const front = source('front.html')
 const sides = source('sides.html')
+const help = source('help.html')
+const articles = help.slice(help.indexOf('</nav>'))
 const values = {
+  HELP_CHAPTERS: helpChapters(articles),
   DEFINITIONS: source('definitions.svg').trim(),
   HINT_ICON: '<svg class="hint-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>',
   SWAP_ICON: '<svg class="swap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>',
@@ -72,6 +76,6 @@ const values = {
 
 // 劇場データ内の文字列は再解釈せず、各テンプレートを一度だけ展開する。
 const placeholder = new RegExp(Object.keys(values).join('|'), 'g')
-for (const [input, output] of [['template.html', 'comparison.html'], ['ratios.html', 'ratios.html'], ['help.html', 'help.html']]) {
-  write(output, source(input).replace(placeholder, key => values[key]))
+for (const [input, output] of [[source('template.html'), 'comparison.html'], [source('ratios.html'), 'ratios.html'], [help, 'help.html']]) {
+  write(output, input.replace(placeholder, key => values[key]))
 }

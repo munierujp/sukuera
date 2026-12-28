@@ -4,14 +4,14 @@ export const shareImage = 'sukuera-ogp.png'
 const formats = 'IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF'
 const focus = formats + '（プレミアム・ラージ・フォーマット）を中心に、'
 const scope = '全国の映画館のスクリーン'
-const features = 'のサイズやアスペクト比、座席数、音響、特殊演出などを比較できます。'
+const features = '、座席数、音響、特殊演出などを比較できます。'
 const simulator = '見え方シミュレーターでは、作品とスクリーンの比率を選んで、黒帯の位置や映像がカットされる範囲を確認できます。'
 export const shortDescription = formats + 'を中心に、' + scope + 'を比較。見え方シミュレーターで黒帯の位置や映像がカットされる範囲も確認できます。'
-export const description = focus + scope + features + simulator
+export const description = focus + scope + 'のサイズやアスペクト比' + features + simulator
 export const helpIntroduction = [
   siteName + 'は、' + scope + 'を比較できるサイトです。',
-  focus + 'スクリーン' + features,
-  simulator,
+  focus + 'スクリーンのサイズや比率' + features,
+  '作品とスクリーンの比率を選んで、黒帯の位置や映像がカットされる範囲を確認できる「見え方シミュレーター」もあります。',
 ]
 export const tagline = '映画館のスクリーン選びに'
 const alt = `赤い客席の奥の白いスクリーンに「${tagline}」「${siteName}」と映っている。`

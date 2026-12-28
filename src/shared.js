@@ -523,6 +523,9 @@ function mountHelpToc () {
   const toc = el('help-top')
   const toggle = toc.querySelector('.help-toc-toggle')
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true'
+  for (const link of document.querySelectorAll('.help-back')) {
+    link.addEventListener('click', () => toggle.setAttribute('aria-expanded', 'true'))
+  }
   toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())))
   toc.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return

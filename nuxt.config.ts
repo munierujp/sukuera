@@ -27,6 +27,7 @@ export default defineNuxtConfig({
   css: ['~~/assets/style/main.css'],
   image: { provider: 'ipx', quality: 100 },
   nitro: { preset: 'github_pages' },
+  experimental: { prerenderErrorPages: true },
   vite: { $client: { build: { license: { fileName: '_nuxt/licenses.json' } } } },
   hooks: {
     'nitro:build:public-assets' (nitro) {

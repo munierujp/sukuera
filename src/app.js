@@ -1,5 +1,44 @@
+import { classifySource } from './sources.js'
 import { addRatioOptions, enableBackdropClose, drawRatios, ratioPercent, unusedArea } from './shared.js'
 
+/**
+ * 出典のラベルとURLから発信元と資料の種類を読み取る。
+ * @param {string[]} source - 資料名とURLの組
+ * @returns {object} 出典の表示情報
+ */
+function sourceInfo (source) {
+  const [label, href] = source
+  const info = classifySource(label, href)
+  const { host, path, kind } = info
+  let topic = label
+  if (label === '公式') {
+    const siteName = path.includes('screenx') ? '公式サイト・ScreenXの紹介' : '公式サイト・施設案内'
+    topic = kind === '公式発表' ? '公式発表・導入情報' : siteName
+  } else if (label === '資料')topic = host === 'cinema.ne.jp' ? '4DX全国一覧' : 'スクリーン情報'
+  else if (label === '一覧' && host === 'ja.wikipedia.org')topic = '一覧・' + decodeURIComponent(path.split('/').pop())
+  else if (label === '更新' || label === '更新情報')topic = label + '・熱風の対応状況'
+  else if (label === '全国比較' || label === '関東比較')topic = label + '・ScreenX'
+  else if (label === '館別設備・音響・公式寸法')topic = '館別設備・座席数・寸法・音響'
+  else if (label === '公式施設案内・寸法')topic = '施設案内・座席数・寸法'
+  else if (label === '座席・寸法')topic = label + '（4DX）'
+  else if (label === '公式・音響')topic = kind === '公式発表' ? '音響設備の導入発表' : '施設案内・音響設備'
+  else if (label === '座席' && kind === '劇場公式')topic = '施設案内・座席数'
+  else if (label === '音響' && kind === '劇場公式')topic = '施設案内・音響設備'
+  else if (label === '公式演出一覧')topic = '公式演出一覧・劇場ごとの違い'
+  else if (label === '公式効果表')topic = '公式効果表・4DXの対応演出'
+  if (label.startsWith('公式導入資料\u{3000}'))topic = label.replace('公式導入資料\u{3000}イオンエンターテイメント「4DX」導入発表', '公式導入資料・4DX')
+  if (label.startsWith('公式・音響\u{3000}'))topic = '施設紹介・音響設備'
+  if (label.startsWith('公式寸法・音響\u{3000}'))topic = '施設案内・スクリーン寸法と音響'
+  if (label.startsWith('公式寸法\u{3000}'))topic = '施設案内・スクリーン寸法'
+  if (label.startsWith('公式4DX機能\u{3000}'))topic = '公式4DX機能・対応演出'
+  if (label.startsWith('座席\u{3000}'))topic = '座席数・施設案内'
+  if (label.startsWith('共通演出案内\u{3000}'))topic = '共通演出案内・4DX'
+  if (label === '座席' && host === 'funtadelei4dx.exblog.jp')topic = '座席・4DX設備の比較'
+  if (path.endsWith('.pdf') && !topic.includes('PDF'))topic += '（PDF）'
+  return { label, href, ...info, topic }
+}
+
+const sourceLabels = { official: '公式', media: 'メディア', personal: '個人', other: 'その他' }
 const norm = x => x.normalize('NFKC').replaceAll('✅', '対応').replaceAll('❌', '非対応').toLowerCase().trim()
 const hasSides = format => format === 'ScreenX' || format === 'ULTRA 4DX'
 const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format)
@@ -493,159 +532,6 @@ export function mountComparison () {
     hint.textContent = kind === 'checked' ? '掲載内容を資料と照合' : pendingText
     box.append(hint)
   }
-  // Identify the specific publisher or contributor, including on posting platforms.
-  const sourceSites = {
-    'cj4dplex.com': 'CJ 4DPLEX',
-    'movieon.jp': 'ムービーオンやまがた',
-    'humax-cinema.co.jp': 'HUMAXシネマズ',
-    'furec.jp': 'フューレック',
-    'imax.furec.jp': '福山エーガル8シネマズ',
-    'smt-cinema.com': '松竹マルチプレックスシアターズ',
-    'midland-sq-cinema.jp': 'ミッドランドスクエア シネマ',
-    'tohocinemas.co.jp': 'TOHOシネマズ',
-    'dolby.com': 'Dolby',
-    '109cinemas.net': '109シネマズ',
-    'tjoy.jp': 'T・ジョイ',
-    'tjoy.co.jp': 'T・ジョイ',
-    'earthcinemas.co.jp': 'アースシネマズ',
-    'unitedcinemas.jp': 'ユナイテッド・シネマ',
-    'img.unitedcinemas.jp': 'ユナイテッド・シネマ',
-    'aeoncinema.com': 'イオンシネマ',
-    'aeonentertainment.jp': 'イオンエンターテイメント',
-    'cinema.korona.co.jp': 'コロナシネマワールド',
-    'cinemasunshine.co.jp': 'シネマサンシャイン',
-    'uscinemas.jp': 'USシネマ',
-    'forum-movie.net': 'フォーラム',
-    'image.forum-movie.net': 'フォーラム',
-    'tohotheater.jp': 'TOHOシネマズ'
-  }
-  const outsideSites = {
-    'eiga.com': ['個人投稿', '映画.com · 菊千代'],
-    'cinebad.net': ['比較記事', 'cinebad.net'],
-    'hirofun.com': ['比較資料', 'hirofun.com'],
-    'idomizu.dev': ['比較記事', 'idomizu.dev'],
-    's-style.machico.mu': ['取材記事', 'S-style Web'],
-    'snr.co.jp': ['取材記事', 'サンライズ社'],
-    'filmarks.com': ['鑑賞記', 'Filmarks'],
-    'av.watch.impress.co.jp': ['取材記事', 'AV Watch'],
-    'meieki.keizai.biz': ['報道写真', '名駅経済新聞'],
-    'cinra.net': ['取材記事', 'CINRA'],
-    'gigazine.net': ['取材記事', 'GIGAZINE'],
-    'higacythm.com': ['鑑賞記', 'ヒガシィズム'],
-    'phileweb.com': ['取材記事', 'PHILE WEB'],
-    'ride-on-movie.com': ['鑑賞記', '映画館紹介'],
-    'buminchan.net': ['鑑賞記'],
-    'fukuoka-times.jp': ['取材記事'],
-    'tanamon.hatenablog.jp': ['鑑賞記'],
-    'movie.jorudan.co.jp': ['施設情報', '映画の時間'],
-    'livewalker.com': ['施設情報', 'LiveWalker'],
-    'cinefav.com': ['座席評', 'シネファボ'],
-    'ja.wikipedia.org': ['百科事典', 'Wikipedia'],
-    'detail.chiebukuro.yahoo.co.jp': ['Q&A', 'Yahoo!知恵袋'],
-    'cinema.eiga.com': ['報道記事', '映画.com'],
-    'cinema.ne.jp': ['比較記事', 'cinema.ne.jp'],
-    'mart-magazine.com': ['体験記事', 'Mart'],
-    'cinemadeamo.com': ['施設情報', 'シネマ・デ・アモ'],
-    'iko-yo.net': ['施設情報', 'いこーよ'],
-    'asoview.com': ['施設情報', 'アソビュー！'],
-    'lmaga.jp': ['取材記事', 'Lmaga.jp'],
-    'narakko.jp': ['取材記事', 'Narakko'],
-    'chikushino.aeonmall.jp': ['施設公式', 'イオンモール筑紫野'],
-    'parcocity.jp': ['施設公式', 'PARCO CITY'],
-    'zest-system.com': ['鑑賞記', 'ゼストシステム'],
-    'freetherock.com': ['施設情報'],
-    'donohako.com': ['施設情報'],
-    'art-filmfest.com': ['施設情報'],
-    'asd-ykmr.online': ['比較資料'],
-    'kozutsumi.net': ['比較資料'],
-    'ne.jp': ['比較資料'],
-    'nire.com': ['現地記録'],
-    'trga.psumega.net': ['鑑賞記'],
-    'emifulunlun.blogspot.com': ['ブログ'],
-    'tabetainjya.com': ['取材記事'],
-    's-imanani.com': ['取材記事'],
-    'tohto.ne.jp': ['体験記事'],
-    'tokujin.jp': ['体験記事'],
-    'nobuneko.com': ['鑑賞記'],
-    'kanimiso.blog.jp': ['鑑賞記'],
-    'nandakke.hatenadiary.com': ['鑑賞記'],
-    'ryukyu.link': ['劇場紹介'],
-    'localtomiya.com': ['劇場紹介'],
-    'kagoshima-sunday.com': ['劇場紹介'],
-    'ehimedia.jp': ['劇場紹介'],
-    'cinematograph.jp': ['劇場紹介']
-  }
-  /**
-   * 出典のラベルとURLから発信元と資料の種類を読み取る。
-   * @param {string[]} source - 資料名とURLの組
-   * @returns {object} 出典の表示情報
-   */
-  function sourceInfo (source) {
-    const [label, href] = source
-    const url = new URL(href); const host = url.hostname.replace(/^www\./, ''); const path = url.pathname
-    const account = path.split('/', 2)[1]
-    const official = sourceSites[host]
-    let [kind, publisher = host] = outsideSites[host] || ['参考資料']
-    if (official) {
-      publisher = official
-      if (host === 'dolby.com' || host === 'cj4dplex.com')kind = 'メーカー公式'
-      else if (host === 'aeonentertainment.jp' || path.startsWith('/news/') || path.includes('/release/') || /公式導入資料/.test(label))kind = '公式発表'
-      else if (/共通演出案内|公式演出一覧/.test(label))kind = '系列公式'
-      else kind = '劇場公式'
-    } else {
-      switch (host) {
-        case 'prtimes.jp': {
-          kind = '公式発表'
-          const company = { '000023468': 'CJ 4DPLEX', '000001956': '109シネマズ', '000034304': 'ユナイテッド・シネマ', '000024925': 'シネマサンシャイン', '000006849': 'シネマサンシャイン' }[path.split('.').at(-2)]
-          publisher = company ? company + ' · PR TIMES' : 'PR TIMES'
-
-          break
-        }
-        case 'x.com':
-        case 'note.com':
-          publisher = (host === 'x.com' ? 'X' : 'note') + ' · @' + account
-          if (host === 'x.com') kind = /比較|ビスタ6館/.test(label) ? '比較資料' : '個人投稿'
-          else kind = /比較|OwlCat|体感評価|池袋と豊洲/.test(label) ? '比較記事' : '鑑賞記'
-
-          break
-        case 'funtadelei4dx.exblog.jp':
-          kind = label.includes('鑑賞記') ? '鑑賞記' : '比較資料'
-
-          break
-        case 'ameblo.jp':
-          kind = label.includes('取材') ? '体験記事' : '鑑賞記'; publisher = 'Amebaブログ · ' + account
-
-          break
-   // No default
-      }
-    }
-    let topic = label
-    if (label === '公式') {
-      const siteName = path.includes('screenx') ? '公式サイト・ScreenXの紹介' : '公式サイト・施設案内'
-      topic = kind === '公式発表' ? '公式発表・導入情報' : siteName
-    } else if (label === '資料')topic = host === 'cinema.ne.jp' ? '4DX全国一覧' : 'スクリーン情報'
-    else if (label === '一覧' && host === 'ja.wikipedia.org')topic = '一覧・' + decodeURIComponent(path.split('/').pop())
-    else if (label === '更新' || label === '更新情報')topic = label + '・熱風の対応状況'
-    else if (label === '全国比較' || label === '関東比較')topic = label + '・ScreenX'
-    else if (label === '館別設備・音響・公式寸法')topic = '館別設備・座席数・寸法・音響'
-    else if (label === '公式施設案内・寸法')topic = '施設案内・座席数・寸法'
-    else if (label === '座席・寸法')topic = label + '（4DX）'
-    else if (label === '公式・音響')topic = kind === '公式発表' ? '音響設備の導入発表' : '施設案内・音響設備'
-    else if (label === '座席' && kind === '劇場公式')topic = '施設案内・座席数'
-    else if (label === '音響' && kind === '劇場公式')topic = '施設案内・音響設備'
-    else if (label === '公式演出一覧')topic = '公式演出一覧・劇場ごとの違い'
-    else if (label === '公式効果表')topic = '公式効果表・4DXの対応演出'
-    if (label.startsWith('公式導入資料\u{3000}'))topic = label.replace('公式導入資料\u{3000}イオンエンターテイメント「4DX」導入発表', '公式導入資料・4DX')
-    if (label.startsWith('公式・音響\u{3000}'))topic = '施設紹介・音響設備'
-    if (label.startsWith('公式寸法・音響\u{3000}'))topic = '施設案内・スクリーン寸法と音響'
-    if (label.startsWith('公式寸法\u{3000}'))topic = '施設案内・スクリーン寸法'
-    if (label.startsWith('公式4DX機能\u{3000}'))topic = '公式4DX機能・対応演出'
-    if (label.startsWith('座席\u{3000}'))topic = '座席数・施設案内'
-    if (label.startsWith('共通演出案内\u{3000}'))topic = '共通演出案内・4DX'
-    if (label === '座席' && host === 'funtadelei4dx.exblog.jp')topic = '座席・4DX設備の比較'
-    if (path.endsWith('.pdf') && !topic.includes('PDF'))topic += '（PDF）'
-    return { label, href, host, path, kind, publisher, topic }
-  }
   /**
    * 資料の種類と発信元を示すリンクを作る。
    * @param {object} s - 資料の表示情報
@@ -655,9 +541,15 @@ export function mountComparison () {
     const a = document.createElement('a')
     a.dataset.label = s.label; a.href = s.href; a.target = '_blank'; a.rel = 'noopener noreferrer'
     a.title = s.publisher + '（' + s.host + '）'
-    for (const [cls, text] of [['topic', s.topic], ['kind', s.kind], ['publisher', s.publisher]]) {
+    for (const [cls, text] of [['topic', s.topic], ['kind', sourceLabels[s.category]], ['publisher', s.publisher]]) {
       const span = document.createElement('span')
-      span.className = cls; span.textContent = text; a.append(span)
+      span.className = cls
+      span.textContent = text
+      if (cls === 'kind') {
+        span.classList.add('source-kind')
+        span.dataset.category = s.category
+      }
+      a.append(span)
     }
     const arrow = document.createElement('span'); arrow.className = 'out'; arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '↗'
     a.append(arrow)
@@ -813,7 +705,7 @@ export function mountComparison () {
         if (['全国比較', '関東比較'].includes(source.label))source.topic = source.label + '（' + (source.label === '全国比較' ? '新型' : '旧型') + 'と記載）'
       }
     }
-    const official = refs.slice(0, Number(r.el.dataset.common)).filter(s => ['劇場公式', '系列公式', '公式発表', '施設公式'].includes(s.kind))
+    const official = refs.slice(0, Number(r.el.dataset.common)).filter(s => s.isOfficial)
     const rest = chosen.length > 0 ? official.filter(s => chosen.every(c => c.href !== s.href)) : []
     const isSurvey = i === sideAngleIndex || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
     let heading = col + 'の出典'

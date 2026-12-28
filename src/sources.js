@@ -1,0 +1,172 @@
+const sourceSites = {
+  'cj4dplex.com': 'CJ 4DPLEX',
+  'movieon.jp': 'ムービーオンやまがた',
+  'humax-cinema.co.jp': 'HUMAXシネマズ',
+  'furec.jp': 'フューレック',
+  'imax.furec.jp': '福山エーガル8シネマズ',
+  'smt-cinema.com': '松竹マルチプレックスシアターズ',
+  'midland-sq-cinema.jp': 'ミッドランドスクエア シネマ',
+  'tohocinemas.co.jp': 'TOHOシネマズ',
+  'dolby.com': 'Dolby',
+  '109cinemas.net': '109シネマズ',
+  'tjoy.jp': 'T・ジョイ',
+  'tjoy.co.jp': 'T・ジョイ',
+  'earthcinemas.co.jp': 'アースシネマズ',
+  'unitedcinemas.jp': 'ユナイテッド・シネマ',
+  'img.unitedcinemas.jp': 'ユナイテッド・シネマ',
+  'theater.aeoncinema.com': 'イオンシネマ',
+  'aeoncinema.com': 'イオンシネマ',
+  'aeonentertainment.jp': 'イオンエンターテイメント',
+  'cinema.korona.co.jp': 'コロナシネマワールド',
+  'cinemasunshine.co.jp': 'シネマサンシャイン',
+  'uscinemas.jp': 'USシネマ',
+  'forum-movie.net': 'フォーラム',
+  'image.forum-movie.net': 'フォーラム',
+  'tohotheater.jp': 'TOHOシネマズ'
+}
+const outsideSites = {
+  'eiga.com': ['personal', '個人投稿', '映画.com · 菊千代'],
+  'cinebad.net': ['personal', '比較記事', 'cinebad.net'],
+  'hirofun.com': ['personal', '比較資料', 'hirofun.com'],
+  'idomizu.dev': ['personal', '比較記事', 'idomizu.dev'],
+  's-style.machico.mu': ['media', '取材記事', 'S-style Web'],
+  'snr.co.jp': ['media', '取材記事', 'サンライズ社'],
+  'filmarks.com': ['personal', '鑑賞記', 'Filmarks'],
+  'av.watch.impress.co.jp': ['media', '取材記事', 'AV Watch'],
+  'meieki.keizai.biz': ['media', '報道写真', '名駅経済新聞'],
+  'cinra.net': ['media', '取材記事', 'CINRA'],
+  'gigazine.net': ['media', '取材記事', 'GIGAZINE'],
+  'higacythm.com': ['personal', '鑑賞記', 'ヒガシィズム'],
+  'phileweb.com': ['media', '取材記事', 'PHILE WEB'],
+  'ride-on-movie.com': ['personal', '鑑賞記', '映画館紹介'],
+  'buminchan.net': ['personal', '鑑賞記'],
+  'fukuoka-times.jp': ['media', '取材記事'],
+  'tanamon.hatenablog.jp': ['personal', '鑑賞記'],
+  'movie.jorudan.co.jp': ['media', '施設情報', '映画の時間'],
+  'livewalker.com': ['media', '施設情報', 'LiveWalker'],
+  'cinefav.com': ['personal', '座席評', 'シネファボ'],
+  'ja.wikipedia.org': ['other', '百科事典', 'Wikipedia'],
+  'detail.chiebukuro.yahoo.co.jp': ['other', 'Q&A', 'Yahoo!知恵袋'],
+  'cinema.eiga.com': ['media', '報道記事', '映画.com'],
+  'cinema.ne.jp': ['media', '比較記事', 'cinema.ne.jp'],
+  'mart-magazine.com': ['media', '体験記事', 'Mart'],
+  'cinemadeamo.com': ['media', '施設情報', 'シネマ・デ・アモ'],
+  'iko-yo.net': ['media', '施設情報', 'いこーよ'],
+  'asoview.com': ['media', '施設情報', 'アソビュー！'],
+  'lmaga.jp': ['media', '取材記事', 'Lmaga.jp'],
+  'narakko.jp': ['media', '取材記事', 'Narakko'],
+  'chikushino.aeonmall.jp': ['official', '施設公式', 'イオンモール筑紫野'],
+  'parcocity.jp': ['official', '施設公式', 'PARCO CITY'],
+  'zest-system.com': ['personal', '鑑賞記', 'ゼストシステム'],
+  'freetherock.com': ['media', '施設情報'],
+  'donohako.com': ['media', '施設情報'],
+  'art-filmfest.com': ['media', '施設情報'],
+  'asd-ykmr.online': ['personal', '比較資料'],
+  'kozutsumi.net': ['personal', '比較資料'],
+  'ne.jp': ['other', '比較資料'],
+  'nire.com': ['personal', '現地記録'],
+  'trga.psumega.net': ['personal', '鑑賞記'],
+  'emifulunlun.blogspot.com': ['personal', 'ブログ'],
+  'tabetainjya.com': ['media', '取材記事'],
+  's-imanani.com': ['media', '取材記事'],
+  'tohto.ne.jp': ['media', '体験記事'],
+  'tokujin.jp': ['media', '体験記事'],
+  'nobuneko.com': ['personal', '鑑賞記'],
+  'kanimiso.blog.jp': ['personal', '鑑賞記'],
+  'nandakke.hatenadiary.com': ['personal', '鑑賞記'],
+  'ryukyu.link': ['media', '劇場紹介'],
+  'localtomiya.com': ['media', '劇場紹介'],
+  'kagoshima-sunday.com': ['media', '劇場紹介'],
+  'ehimedia.jp': ['media', '劇場紹介'],
+  'cinematograph.jp': ['media', '劇場紹介']
+}
+
+// PR TIMES の発表ページに記載された配信企業。記事番号とは別の9桁の企業IDで照合する。
+const pressCompanies = {
+  '000023468': 'CJ 4DPLEX',
+  '000001956': '東急レクリエーション',
+  '000034304': 'ローソンエンタテインメント',
+  '000024925': '佐々木興業',
+  '000006849': '佐々木興業',
+  '000038695': '佐々木興業'
+}
+
+// 掲載先とアカウントを組にする。劇場やサービスの公式案内で確認したものだけを登録する。
+const officialAccounts = new Map([
+  // https://www.aeoncinema.com/cinema/tokoname/
+  ['x.com/ac_tokoname', 'イオンシネマ常滑'],
+  // https://note.com/note_entertain/n/nee55fcf91ccc
+  ['note.com/shimotakacinema', '下高井戸シネマ']
+])
+
+// 未分類のアカウントを一律に個人投稿としない。
+const personalAccounts = {
+  'x.com': new Set(['aikfbsiktowyfn1', 'pen_oomi', 'spe_cpk']),
+  'note.com': new Set(['aksara', 'brooksilk', 'hutyakusita', 'kachi2_namako', 'kaito_tabirou', 'leach_mrs',
+    'lucid_iris4308', 'lul2pipi', 'owlcat291', 'royal_hyssop2951', 'sakurakee'])
+}
+
+/**
+ * @param {string} host - 公式サイトのホスト名
+ * @param {string} path - 資料のパス
+ * @param {string} label - 資料名
+ * @returns {string} 公式資料の種別
+ */
+function officialKind (host, path, label) {
+  if (host === 'dolby.com' || host === 'cj4dplex.com') return 'メーカー公式'
+  if (host === 'aeonentertainment.jp' || path.startsWith('/news/') || path.includes('/release/') || label.includes('公式導入資料')) return '公式発表'
+  if (/共通演出案内|公式演出一覧/.test(label)) return '系列公式'
+  return '劇場公式'
+}
+
+/**
+ * @param {string} host - X または note のホスト名
+ * @param {string} path - 投稿のパス
+ * @param {string} label - 資料名
+ * @returns {string[]} 発信元の分類、資料の種別、表示名
+ */
+function socialSource (host, path, label) {
+  const isX = host === 'x.com'
+  const account = path.split('/', 2)[1]
+  const name = (isX ? 'X' : 'note') + ' · @' + account
+  const key = isX ? account.toLowerCase() : account
+  const publisher = officialAccounts.get(host + '/' + key)
+  if (publisher) return ['official', '劇場公式', publisher + ' · ' + name]
+  if (!personalAccounts[host].has(key)) return ['other', '投稿', name]
+  if (isX) return ['personal', /比較|ビスタ6館/.test(label) ? '比較資料' : '個人投稿', name]
+  return ['personal', /比較|OwlCat|体感評価|池袋と豊洲/.test(label) ? '比較記事' : '鑑賞記', name]
+}
+
+/**
+ * @param {string} host - 掲載先のホスト名
+ * @param {string} path - 資料のパス
+ * @param {string} label - 資料名
+ * @returns {string[]} 発信元の分類、資料の種別、表示名
+ */
+function publisherInfo (host, path, label) {
+  if (Object.hasOwn(sourceSites, host)) return ['official', officialKind(host, path, label), sourceSites[host]]
+  if (Object.hasOwn(outsideSites, host)) return outsideSites[host]
+  if (host === 'prtimes.jp') {
+    const id = /^\/main\/html\/rd\/p\/\d{9}\.(\d{9})\.html$/.exec(path)?.[1]
+    const company = pressCompanies[id]
+    return company ? ['official', '公式発表', company + ' · PR TIMES'] : ['other', 'プレスリリース', 'PR TIMES']
+  }
+  if (host === 'x.com' || host === 'note.com') return socialSource(host, path, label)
+  if (host === 'funtadelei4dx.exblog.jp') return ['personal', label.includes('鑑賞記') ? '鑑賞記' : '比較資料']
+  if (host === 'ameblo.jp') return ['personal', label.includes('取材') ? '体験記事' : '鑑賞記', 'Amebaブログ · ' + path.split('/', 2)[1]]
+  return ['other', '参考資料']
+}
+
+/**
+ * 項目の確認状態とは独立して、資料ごとの発信元を分類する。
+ * @param {string} label - 資料名
+ * @param {string} href - 資料のURL
+ * @returns {object} 出典ラベルと発信元の表示情報
+ */
+export function classifySource (label, href) {
+  const url = new URL(href)
+  const host = url.hostname.replace(/^www\./, '')
+  const path = url.pathname
+  const [category, kind, publisher = host] = publisherInfo(host, path, label)
+  return { host, path, category, kind, publisher, isOfficial: category === 'official' }
+}

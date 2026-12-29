@@ -35,7 +35,8 @@
       "seats": {
         "value": 292,
         "sources": ["施設案内・座席数"],
-        "checkedAt": "2026-12-25",
+        "officialCheck": { "source": "施設案内・座席数", "value": 292 },
+        "checkedAt": "2026-12-29",
         "method": "劇場公式"
       },
       "ratio": {

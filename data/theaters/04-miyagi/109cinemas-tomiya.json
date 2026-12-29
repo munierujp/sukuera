@@ -63,6 +63,7 @@
       "sideType": {
         "value": "新型",
         "sources": ["側面スクリーンの導入発表"],
+        "officialCheck": { "source": "側面スクリーンの導入発表", "value": "新型" },
         "description": "箕面に次いで国内2番目に最新スペック版を導入。公式発表によると、左右にも正面と同様のスクリーンを施工し、側面用の投影機を改良しています。",
         "checkedAt": "2026-12-28",
         "method": "公式導入発表"
@@ -115,8 +116,9 @@
       "seats": {
         "value": 112,
         "sources": ["公式 2"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式 2", "value": 112 },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "シネスコ",
@@ -135,6 +137,7 @@
         "雨": {
           "value": "あり",
           "sources": ["4DX導入発表・演出一覧"],
+          "officialCheck": { "source": "4DX導入発表・演出一覧", "value": "あり" },
           "description": "2015年の導入発表に基づきます。現在の稼働状況は未確認です。",
           "checkedAt": "2026-12-27",
           "method": "公式導入資料"

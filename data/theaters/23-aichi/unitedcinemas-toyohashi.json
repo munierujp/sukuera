@@ -39,8 +39,9 @@
       "seats": {
         "value": 72,
         "sources": ["公式・音響", "公式座席表"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式・音響", "value": 72 },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "ビスタ（FLAT）",
@@ -51,8 +52,9 @@
       "size": {
         "value": "9.5×5.1",
         "sources": ["公式・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式・音響", "value": "9.5×5.1" },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "effects": {
         "雨": {
@@ -186,7 +188,8 @@
       "seats": {
         "value": 269,
         "sources": ["施設案内・座席数"],
-        "checkedAt": "2026-12-25",
+        "officialCheck": { "source": "施設案内・座席数", "value": 269 },
+        "checkedAt": "2026-12-29",
         "method": "劇場公式"
       },
       "ratio": {

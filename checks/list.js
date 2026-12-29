@@ -87,8 +87,14 @@ export function checkList (tables) {
 
   const checkEffectStatus = root => {
     const proof = (theater, name) => get(root + ' .proof[aria-label^="' + theater + '"][aria-label*="）' + name + 'の"]')
+    const rain = proof('109シネマズ富谷', '雨')
+    check(rain.closest('.fact').querySelector('.verified-mark')?.getAttribute('aria-label') === '公式資料で確認済み', '雨の公式確認マーク')
+    rain.click()
+    check(get('#proofLinks .topic').textContent.includes('掲載値を確認した資料') && get('#proof-date time'), '雨の根拠と確認日')
+    get('#proof-close').click()
     for (const [effect, category, label] of [['雪', 'personal', '個人'], ['熱風', 'media', 'メディア']]) {
       const button = proof('109シネマズ富谷', effect)
+      check(!button.closest('.fact').querySelector('.verified-mark'), '資料相違のある演出にはマークを付けない')
       button.click()
       check(get('#proofTitle').textContent.includes('未確認'), '公式資料があっても未確認のまま')
       const official = get('#proofLinks [data-category="official"]')

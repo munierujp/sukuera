@@ -110,6 +110,7 @@ export function renderRow (row, meta, stamps, headers) {
       const label = value === '-' ? '対象外' : '特記事項なし'
       return `<td class="na" data-value="${value}">${label}</td>`
     }
+    if (meta.verified?.[i] !== undefined) return `<td data-verified="${meta.verified[i]}">${value}</td>`
     const start = ['-', '—', '未確認'].includes(value) ? '<td class="na">' : '<td>'
     return start + value + '</td>'
   })

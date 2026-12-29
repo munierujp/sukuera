@@ -35,8 +35,9 @@
       "seats": {
         "value": 96,
         "sources": ["座席　イオンシネマ 筑紫野「施設案内」"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "座席　イオンシネマ 筑紫野「施設案内」", "value": 96 },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "未確認",

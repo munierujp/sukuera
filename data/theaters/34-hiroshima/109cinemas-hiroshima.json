@@ -59,6 +59,7 @@
       "sideType": {
         "value": "新型",
         "sources": ["側面スクリーンの導入発表"],
+        "officialCheck": { "source": "側面スクリーンの導入発表", "value": "新型" },
         "description": "公式発表によると、左右にも正面と同様のスクリーンを施工し、側面用の投影機を改良しています。",
         "checkedAt": "2026-12-28",
         "method": "公式導入発表"
@@ -104,8 +105,9 @@
       "seats": {
         "value": 84,
         "sources": ["公式"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式", "value": 84 },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "未確認",

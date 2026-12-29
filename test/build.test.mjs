@@ -46,6 +46,44 @@ function fixture () {
   return JSON.parse(readFileSync(new URL('../data/theaters/08-ibaraki/us-cinemas-tsukuba.json', import.meta.url), 'utf8'))
 }
 
+test('公式確認は個別の出典と値が一致する場合だけ記録し、第三者の補足と区別する', () => {
+  const theater = fixture()
+  const screen = theater.screens[0]
+  const source = screen.seats.sources[0]
+  const personal = '施設レビュー・つくば'
+  const officialCheck = { source, value: 341 }
+  const record = (sources, check) => screenRecord(theater, {
+    ...screen,
+    seats: { value: 341, sources, checkedAt: '2026-12-27', method: '劇場公式', officialCheck: check },
+  })
+  const index = headers.indexOf('座席数')
+  for (const sources of [[source], [personal], [personal, source]]) {
+    assert.equal(record(sources).meta.verified?.[index], undefined)
+  }
+  for (const sources of [[source], [personal, source]]) {
+    const { meta, row, stamps } = record(sources, officialCheck)
+    const ref = meta.verified[index]
+    assert.equal(meta.refs[ref][0], source)
+    assert.match(renderRow(row, meta, stamps, headers), new RegExp('<td data-verified="' + ref + '">341</td>'))
+  }
+  assert.throws(() => record([personal], officialCheck), /項目の出典/)
+  assert.throws(() => record([source], { source, value: 340 }), /掲載値/)
+  assert.throws(() => record([source, personal], { source: personal, value: 341 }), /公式資料/)
+  theater.sources['共通演出案内'] = 'https://www.aeoncinema.com/4dx/'
+  assert.throws(() => record(['共通演出案内'], { source: '共通演出案内', value: 341 }), /個別の公式資料/)
+})
+
+test('未確認や資料相違、調査日だけの項目には公式確認を付けられない', () => {
+  const theater = fixture()
+  const screen = theater.screens[0]
+  const source = screen.seats.sources[0]
+  for (const value of ['未確認', 'シネスコ']) {
+    const ratio = { value, sources: [source, '全国比較'], method: '照合', researchedAt: '2026-12-27', officialCheck: { source, value } }
+    assert.throws(() => screenRecord(theater, { ...screen, ratio }), /確定した値と確認日/)
+    if (value === '未確認')assert.throws(() => screenRecord(theater, { ...screen, ratio: { ...ratio, conflicting: true } }), /確定した値と確認日/)
+  }
+})
+
 test('1項目を編集すると値・確認日・出典がそろって反映される', () => {
   const theater = fixture()
   const screen = theater.screens[0]

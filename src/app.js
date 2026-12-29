@@ -521,24 +521,40 @@ export function mountComparison () {
   }
   const dateLabels = { checked: '最終確認日', research: '最終調査日', record: '掲載記録日' }
   /**
+   * 一覧と同じバッジに確認方法を添える。読み上げには説明文を使う。
+   * @param {globalThis.HTMLElement} box - 確認方法の表示先
+   * @param {string} selector - 一覧アイコンのセレクター
+   * @param {string} label - 確認方法
+   */
+  function showConfirmation (box, selector, label) {
+    const icon = icons.querySelector(selector).cloneNode(true)
+    icon.setAttribute('aria-hidden', 'true')
+    icon.querySelector('title')?.remove()
+    part(box, 'span', 'proof-confirmation').append(icon, label)
+  }
+  /**
    * 出典ダイアログに確認日、調査日、記録日のいずれかを表示する。
    * @param {globalThis.HTMLElement} box - 日付の表示先
    * @param {string[]} stamp - 日付の種類、年月日、任意の運営者確認フラグ
+   * @param {globalThis.DOMStringMap} [data] - 一覧セルの確認情報
    */
-  function showFieldDate (box, stamp) {
+  function showFieldDate (box, stamp, data) {
     box.replaceChildren()
     if (!stamp) { box.textContent = '確認日未記録'; return }
     const [kind, iso, confirmation] = stamp; const [y, m, d] = iso.split('-').map(Number)
     const time = document.createElement('time')
     time.dateTime = iso; time.textContent = y + '年' + m + '月' + d + '日'
-    if (confirmation === 'owner') {
-      part(box, 'strong', 'owner-confirmation', 'スクエラ運営者が確認済み')
+    const isOfficial = data?.verified !== undefined
+    if (isOfficial) {
+      const label = data.fromSize === undefined ? '公式資料で確認済み' : '公式確認済みの寸法から比率を算出'
+      showConfirmation(box, '.verified-mark', label)
     }
+    if (confirmation === 'owner')showConfirmation(box, '.owner-mark', 'スクエラ運営者が確認済み')
     box.append(confirmation === 'owner' && kind === 'checked' ? '資料の確認日' : dateLabels[kind], time)
     const hint = document.createElement('small')
     const pendingText = kind === 'research' ? '個別に調べた日の記録です。' : 'この項目の確認日は未記録です。'
     hint.textContent = kind === 'checked' ? '掲載内容を資料と照合' : pendingText
-    if (confirmation !== 'owner' || kind !== 'checked')box.append(hint)
+    if (!isOfficial && (confirmation !== 'owner' || kind !== 'checked'))box.append(hint)
   }
   /**
    * 資料の種類と発信元を示すリンクを作る。
@@ -672,7 +688,7 @@ export function mountComparison () {
     $('proofPlace').textContent = place
     $('proofTitle').textContent = col + '\u{3000}' + v + (i === 7 && v.includes('×') ? ' m' : '')
     if (Object.hasOwn(cell.dataset, 'excluded')) $('proof-date').textContent = '上映方式による判定'
-    else showFieldDate($('proof-date'), JSON.parse(r.el.dataset.dates || '{}')[i])
+    else showFieldDate($('proof-date'), JSON.parse(r.el.dataset.dates || '{}')[i], cell.dataset)
     showEffectNames(proof, i)
     showSeatAccess(r, i)
     const description = r.descriptions[i]

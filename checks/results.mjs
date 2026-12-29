@@ -147,7 +147,6 @@ async function checkSideTypes (page) {
   types.delete('-')
   for (const value of types) {
     const expected = entries.filter(({ row }) => row.側面スクリーン方式 === value)
-    // 「新型」の検索は「新型（推定）」にも一致するため、候補を個別に選択する。
     await page.click(field)
     await page.click('#clear')
     await page.click('#list input[value="' + value + '"]')

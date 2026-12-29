@@ -290,7 +290,8 @@ tbody td:nth-child(n+14):nth-last-child(n+2){text-align:center}
 #proof-box::backdrop{background:#08121d80}
 #proof-box h3{font-size:var(--size-body);margin:14px 0 5px}
 #proof-box .field-date{font-size:var(--size-label);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
-.owner-confirmation{flex-basis:100%}
+.proof-confirmation{font-weight:700;display:flex;align-items:center;gap:6px;flex-basis:100%;margin-bottom:3px}
+.proof-confirmation svg{margin-inline-start:0}
 .field-date time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .field-date small{font-size:var(--size-caption);flex-basis:100%;color:inherit;opacity:.8}
 #proof-reports{display:flex;flex-wrap:wrap;gap:6px}

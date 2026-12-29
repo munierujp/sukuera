@@ -35,8 +35,9 @@
       "seats": {
         "value": 96,
         "sources": ["公式寸法・音響　イオンシネマ みなとみらい「施設案内」"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式寸法・音響　イオンシネマ みなとみらい「施設案内」", "value": 96 },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "シネスコ",
@@ -48,8 +49,9 @@
       "size": {
         "value": "11.3×4.8",
         "sources": ["公式寸法・音響　イオンシネマ みなとみらい「施設案内」"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式寸法・音響　イオンシネマ みなとみらい「施設案内」", "value": "11.3×4.8" },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "effects": {
         "雨": {

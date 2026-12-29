@@ -248,6 +248,7 @@
       "size": {
         "value": "25.8×18.9",
         "sources": ["施設案内・座席数・音響・寸法"],
+        "officialCheck": { "source": "施設案内・座席数・音響・寸法", "value": "25.8×18.9" },
         "checkedAt": "2026-12-25",
         "method": "劇場公式"
       },

@@ -30,7 +30,8 @@
       "seats": {
         "value": 163,
         "sources": ["施設案内・座席数"],
-        "checkedAt": "2026-12-25",
+        "officialCheck": { "source": "施設案内・座席数", "value": 163 },
+        "checkedAt": "2026-12-29",
         "method": "劇場公式"
       },
       "ratio": {
@@ -42,8 +43,9 @@
       "size": {
         "value": "11.95×5.0",
         "sources": ["施設案内・座席数"],
+        "officialCheck": { "source": "施設案内・座席数", "value": "11.95×5.0" },
         "description": "シネスコ上映時の寸法です。ビスタ上映時は9.25×5.0 mです。",
-        "checkedAt": "2026-12-25",
+        "checkedAt": "2026-12-29",
         "method": "劇場公式"
       },
       "audio": {

@@ -38,8 +38,9 @@
       "seats": {
         "value": 108,
         "sources": ["公式寸法　イオンシネマ 京都桂川「施設案内」"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式寸法　イオンシネマ 京都桂川「施設案内」", "value": 108 },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "ビスタ（FLAT）",
@@ -51,8 +52,9 @@
       "size": {
         "value": "13.35×7.22",
         "sources": ["公式寸法　イオンシネマ 京都桂川「施設案内」"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式寸法　イオンシネマ 京都桂川「施設案内」", "value": "13.35×7.22" },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "effects": {
         "雨": {

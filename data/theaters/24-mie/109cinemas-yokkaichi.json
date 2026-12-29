@@ -33,8 +33,9 @@
       "seats": {
         "value": 72,
         "sources": ["公式"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式", "value": 72 },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "未確認",

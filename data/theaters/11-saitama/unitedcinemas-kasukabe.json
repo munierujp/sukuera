@@ -32,8 +32,9 @@
       "seats": {
         "value": 128,
         "sources": ["公式・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式・音響", "value": 128 },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "シネスコ",
@@ -44,8 +45,9 @@
       "size": {
         "value": "11.7×4.9",
         "sources": ["公式・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "公式・音響", "value": "11.7×4.9" },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "effects": {
         "雨": {

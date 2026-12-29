@@ -207,8 +207,10 @@
         "method": "方式別の最大上映比率"
       },
       "size": {
-        "value": "約19.5×9.5",
+        "value": "未確認",
         "sources": ["寸法の比較", "寸法の比較（別資料）"],
+        "conflicting": true,
+        "description": "資料によって幅や高さが異なるため、正確な寸法は未確認です。",
         "researchedAt": "2026-12-25",
         "method": "比較資料"
       },

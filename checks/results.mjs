@@ -215,6 +215,8 @@ export async function checkResults (page) {
       ['TOHOシネマズ仙台（6）', '17.0×9.2 m'],
       ['グランドシネマサンシャイン池袋（12）', '25.8×18.9 m'],
       ['TOHOシネマズ日本橋（7）', '未確認'],
+      ['TOHOシネマズ宇都宮（10）', '未確認'],
+      ['成田HUMAXシネマズ（9）', '未確認'],
     ]) {
       const proof = root + ' .proof[aria-label^="' + screenName + '正面スクリーンサイズの"]'
       assert.equal(await page.$eval(proof, button => button.closest('.fact').querySelector('.cell-value').textContent), expected)

@@ -52,7 +52,7 @@ function checkKeys (object, allowed) {
  * @param {object} fact - 掲載値と根拠
  */
 function validateSide (key, fact) {
-  const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形'], sideAngle: ['直角', '鈍角', '鋭角'] }
+  const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形', '三角形'], sideAngle: ['直角', '鈍角', '鋭角'] }
   assert.ok(fact.value === '未確認' || allowed[key].includes(fact.value), labels[key] + ' の値が不正です')
   if (key === 'sideType' && fact.value !== '未確認' && !fact.checkedAt) {
     assert.ok(fact.researchedAt && fact.description && new Set(fact.sources).size >= 2, '現地報告に基づく側面方式の判定には調査日、理由、複数の出典が必要です')

@@ -7,6 +7,22 @@
   },
   {
     "date": "2026-12-29",
+    "type": "correction",
+    "theater": "T・ジョイ エミテラス所沢",
+    "screen": "3",
+    "format": "ScreenX",
+    "description": "側面の投影面の形状を台形から三角形に訂正"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "T・ジョイ エミテラス所沢",
+    "screen": "3",
+    "format": "ScreenX",
+    "description": "側面角度が鈍角であることと、スクリーンが5面構成であることを掲載"
+  },
+  {
+    "date": "2026-12-29",
     "type": "addition",
     "theater": "T・ジョイ蘇我",
     "screen": "6",

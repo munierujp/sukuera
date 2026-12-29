@@ -40,11 +40,12 @@
         "value": "ビスタ（FLAT）",
         "sources": ["公式・音響"],
         "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "method": "公式寸法から算出"
       },
       "size": {
         "value": "6.9×3.7",
         "sources": ["公式・音響"],
+        "officialCheck": { "source": "公式・音響", "value": "6.9×3.7" },
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },

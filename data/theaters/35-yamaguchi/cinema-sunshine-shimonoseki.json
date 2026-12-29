@@ -43,11 +43,12 @@
         "sources": ["館別設備・音響・公式寸法"],
         "description": "公表寸法の比率は16:9に近い値です。",
         "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "method": "公式寸法から算出"
       },
       "size": {
         "value": "8.70×4.90",
         "sources": ["館別設備・音響・公式寸法"],
+        "officialCheck": { "source": "館別設備・音響・公式寸法", "value": "8.70×4.90" },
         "checkedAt": "2026-12-25",
         "method": "公式資料の照合"
       },

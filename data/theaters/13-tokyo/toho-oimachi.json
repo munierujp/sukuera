@@ -44,6 +44,7 @@
       "size": {
         "value": "14.0×5.9",
         "sources": ["公式寸法・開業資料"],
+        "officialCheck": { "source": "公式寸法・開業資料", "value": "14.0×5.9" },
         "checkedAt": "2026-12-25",
         "method": "劇場公式"
       },

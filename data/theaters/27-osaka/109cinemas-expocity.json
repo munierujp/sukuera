@@ -211,6 +211,7 @@
       "size": {
         "value": "26.0×18.0",
         "sources": ["寸法"],
+        "officialCheck": { "source": "寸法", "value": "26.0×18.0" },
         "checkedAt": "2026-12-25",
         "method": "公式発表"
       },

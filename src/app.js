@@ -162,9 +162,8 @@ export function mountComparison () {
     [sideTypeIndex]: ['左右の投影面の素材で分けたスクエラ独自の分類です。投影機の世代や明るさは表しません。', [
       ['新型', '左右の投影面に専用のスクリーン素材を使う方式です。'],
       ['旧型', '左右の壁面に直接映像を投影する方式です。'],
-      ['新型（推定）・旧型（推定）', '複数の現地報告で方式が一致し、施工の詳細は確認できない場合です。'],
       ['未確認', '側面の設備を特定できないか、資料によって判定が分かれています。']
-    ], '導入年や「PLF」という名称だけでは判定できません。投影面の形状については、各館の方式の情報アイコンから確認できます。'],
+    ], '導入年や「PLF」という名称だけでは判定できません。各館の出典アイコンから判定の根拠と投影面の形状を確認できます。'],
     [sideAngleIndex]: ['正面と側面のスクリーンが客席側につくる角度の目安です。劇場を上から見た図で、上が正面、円弧が角度を示します。', [
       ['直角', '約90°。左右のスクリーンの間隔は客席後方までほぼ一定です。', 'M24 55V11H88V55 M40 11A16 16 0 0 1 24 27 M72 11A16 16 0 0 0 88 27'],
       ['鈍角', '90°より大きく、客席後方ほど左右のスクリーンの間隔が広がります。', 'M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57'],
@@ -416,7 +415,7 @@ export function mountComparison () {
     if (i === prefIndex) return prefectureBadge(value)
     const key = value
     let style
-    if (i === sideTypeIndex) style = ({ 新型: 'positive', 旧型: 'negative', '新型（推定）': 'neutral', '旧型（推定）': 'neutral', 未確認: 'neutral' })[key]
+    if (i === sideTypeIndex) style = ({ 新型: 'positive', 旧型: 'negative', 未確認: 'neutral' })[key]
     else if (isEffect(i)) style = effectStyles[key]
     if (i === videoIndex && value.includes('／GT')) {
       const label = document.createElement('span')
@@ -685,7 +684,7 @@ export function mountComparison () {
       if (i === 6)context = r.cells[videoIndex] + 'で上映できる最大の画角です。スクリーンの実寸比とは異なる場合があります。実際の映像の比率は作品やシーンによって変わります。'
       else if (i === 7) {
         if (r.el.dataset.refs.includes('別資料')) context = '資料によって寸法が異なるため、目安を掲載しています。各資料の数値は下のリンクで確認できます。'
-        else if (v.startsWith('約')) context = '座席の配置や場内写真などから比較記事の筆者が推定した概算です。幅 × 高さをメートルで示しています。'
+        else if (v.startsWith('約')) context = '比較記事の筆者が座席の配置や場内写真などをもとに算出した概算です。幅 × 高さをメートルで示しています。'
         else context = r.cells[6] === '1.43:1' ? '劇場の公表値です。幅 × 高さをメートルで示しています。' : '比較資料に基づく参考値です。改装などにより現状と異なる場合があります。'
       }
     }
@@ -731,7 +730,7 @@ export function mountComparison () {
     $('moreLinks').replaceChildren(...rest.map(value => sourceLink(value)))
     proof.showModal(); proof.scrollTop = 0
   }
-  const requestStatuses = new Set(['未確認', 'デジタル（詳細不明）', '新型（推定）', '旧型（推定）'])
+  const requestStatuses = new Set(['未確認', 'デジタル（詳細不明）'])
   /**
    * 追加情報を募る項目か判定する。
    * @param {number} index - 列番号

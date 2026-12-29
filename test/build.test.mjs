@@ -98,7 +98,7 @@ test('1項目を編集すると値・確認日・出典がそろって反映さ�
   assert.equal(dates.find(item => item.項目 === '座席数').掲載内容, '123')
 })
 
-test('側面方式の推定は根拠と調査日を必須とし、一覧とCSVでも推定と明示する', () => {
+test('現地報告による側面方式は一覧とCSVに分類名を表示し、出典と調査日を保持する', () => {
   const theater = fixture()
   theater.sources['現地報告A'] = 'https://example.org/a'
   theater.sources['現地報告B'] = 'https://example.org/b'
@@ -106,8 +106,11 @@ test('側面方式の推定は根拠と調査日を必須とし、一覧とCSV�
   const sources = ['現地報告A', '現地報告B']
   const fact = { sources, description: '2件の報告が一致', researchedAt: '2026-12-29', method: '鑑賞記' }
   const make = sideType => screenRecord(theater, { ...screen, sideType })
-  for (const value of ['新型（推定）', '旧型（推定）']) {
-    const { row, dates } = make({ ...fact, value })
+  for (const value of ['新型', '旧型']) {
+    const { row, dates, meta } = make({ ...fact, value })
+    assert.deepEqual(meta.citations[8].map(i => meta.refs[i][0]), sources)
+    assert.equal(meta.descriptions[8], fact.description)
+    assert.throws(() => make({ ...fact, value: value + '（推定）' }), /値が不正/)
     assert.equal(row.側面スクリーン方式, value)
     const date = dates.find(item => item.項目 === '側面スクリーン方式')
     assert.equal(date.掲載内容, value)
@@ -115,7 +118,7 @@ test('側面方式の推定は根拠と調査日を必須とし、一覧とCSV�
     assert.equal(date.最終確認日, '')
     assert.throws(() => make({ ...fact, value, sources: [sources[0], sources[0]] }), /複数の出典/)
     assert.throws(() => make({ value, sources, method: fact.method, researchedAt: fact.researchedAt }), /理由/)
-    assert.throws(() => make({ value, sources, method: fact.method, description: fact.description, checkedAt: fact.researchedAt }), /調査日/)
+    assert.throws(() => make({ value, sources, method: fact.method, description: fact.description, recordedAt: fact.researchedAt }), /調査日/)
   }
 })
 

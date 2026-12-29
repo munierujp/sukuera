@@ -47,15 +47,15 @@ function checkKeys (object, allowed) {
 }
 
 /**
- * 側面の分類と推定の根拠を検証する。
+ * 側面の分類と判定の根拠を検証する。
  * @param {string} key - 側面の項目名
  * @param {object} fact - 掲載値と根拠
  */
 function validateSide (key, fact) {
-  const allowed = { sideType: ['旧型', '新型', '新型（推定）', '旧型（推定）'], sideShape: ['長方形', '台形'], sideAngle: ['直角', '鈍角', '鋭角'] }
+  const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形'], sideAngle: ['直角', '鈍角', '鋭角'] }
   assert.ok(fact.value === '未確認' || allowed[key].includes(fact.value), labels[key] + ' の値が不正です')
-  if (key === 'sideType' && fact.value.endsWith('（推定）')) {
-    assert.ok(fact.researchedAt && fact.description && new Set(fact.sources).size >= 2, '側面方式の推定には調査日、理由、複数の出典が必要です')
+  if (key === 'sideType' && fact.value !== '未確認' && !fact.checkedAt) {
+    assert.ok(fact.researchedAt && fact.description && new Set(fact.sources).size >= 2, '現地報告に基づく側面方式の判定には調査日、理由、複数の出典が必要です')
   }
 }
 

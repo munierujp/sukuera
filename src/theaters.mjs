@@ -67,11 +67,11 @@ function validateSide (key, fact) {
  */
 function validateFact (key, fact) {
   const label = labels[key]
-  checkKeys(fact, ['value', 'sources', 'method', 'description', 'conflicting', 'officialCheck', ...Object.keys(dateFields)])
+  checkKeys(fact, ['value', 'sources', 'method', 'description', 'conflicting', 'officialCheck', 'ownerCheck', ...Object.keys(dateFields)])
   if (key === 'seats') assert.ok(Number.isSafeInteger(fact.value) && fact.value > 0, '座席数は正の整数で指定してください')
   else assert.ok(typeof fact.value === 'string' && fact.value.trim() && fact.value !== '-', `${label} の値が不正です`)
   assert.ok(typeof fact.method === 'string' && fact.method.trim(), `${label} の記録の種類がありません`)
-  assert.ok(Array.isArray(fact.sources) && (fact.sources.length || fact.value === '未確認'), `${label} の出典がありません`)
+  assert.ok(Array.isArray(fact.sources) && (fact.sources.length || fact.ownerCheck || fact.value === '未確認'), `${label} の出典がありません`)
   if (fact.conflicting !== undefined) {
     assert.ok(fact.conflicting === true && fact.value === '未確認' && fact.sources.length >= 2, `${label} の資料相違の指定が不正です`)
   }
@@ -129,6 +129,10 @@ export function screenRecord (theater, screen) {
   }
   const { meta, register } = screenSources(theater, screen)
   const { stamps, dates } = collectFacts(screen, row, meta, register)
+  if (isRatioVerifiedBySize(screen)) {
+    meta.derivedRatio = headers.indexOf(labels.ratio)
+    meta.verified[meta.derivedRatio] = meta.verified[headers.indexOf(labels.size)]
+  }
   return { row, meta, stamps, dates }
 }
 
@@ -169,6 +173,13 @@ function screenSources (theater, screen) {
  */
 function addEvidence (entry) {
   const { meta, key, index, fact, register, stamps, stamp } = entry
+  if (fact.ownerCheck !== undefined) {
+    checkKeys(fact.ownerCheck, ['value'])
+    assert.ok(index >= headers.indexOf('座席数') || key === 'sideShape' || commonEffects.has(key), '運営者確認は出典画面のある項目に指定してください')
+    assert.ok(!fact.conflicting && !unresolved.has(fact.value) && !String(fact.value).includes('未確認'), '運営者確認には確定した値が必要です')
+    assert.equal(fact.ownerCheck.value, fact.value, '運営者確認の値が掲載値と一致しません')
+    stamp.push('owner')
+  }
   if (fact.officialCheck !== undefined) {
     const check = fact.officialCheck
     checkKeys(check, ['source', 'value'])
@@ -242,6 +253,31 @@ function projectionFact (screen) {
 }
 
 /**
+ * 公式寸法から算出した掲載比率を、画型の判定基準または数値で照合する。
+ * @param {object} screen - スクリーンデータ
+ * @returns {boolean} 寸法の公式確認を比率にも使えるか
+ */
+function isRatioVerifiedBySize (screen) {
+  const { format, size, ratio } = screen
+  if (format.value === 'IMAX' || !size?.officialCheck || ratio?.officialCheck ||
+    ratio?.method !== '公式寸法から算出' || !ratio.checkedAt || !ratio.sources.includes(size.officialCheck.source)) return false
+  const [width, height] = size.value.split('×').map(Number)
+  if (!(width > 0 && height > 0)) return false
+  const aspect = width / height
+  if (ratio.value === 'ビスタ（FLAT）') return aspect >= 1.75 && aspect <= 1.95
+  if (ratio.value === 'シネスコ') return aspect >= 2.24 && aspect <= 2.54
+  return ratio.value === aspect.toFixed(2) + ':1'
+}
+
+/**
+ * @param {object} fact - 掲載項目
+ * @returns {string} CSV用の確認方法
+ */
+function evidenceMethod (fact) {
+  return fact.ownerCheck ? '運営者確認・' + fact.method : fact.method
+}
+
+/**
  * 各項目を検証し、一覧の行と日付の記録に振り分ける。
  * @param {object} screen - スクリーンデータ
  * @param {object} row - 掲載行
@@ -283,7 +319,7 @@ function collectFacts (screen, row, meta, register) {
       最終調査日: '',
       掲載記録日: '',
       [dateLabel]: iso,
-      記録の種類: fact.method,
+      記録の種類: evidenceMethod(fact),
       公式サイト: row.公式サイト,
     })
   }

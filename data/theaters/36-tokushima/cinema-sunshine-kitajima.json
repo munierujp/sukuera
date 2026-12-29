@@ -40,11 +40,12 @@
         "value": "ビスタ（FLAT）",
         "sources": ["館別設備・音響・公式寸法"],
         "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "method": "公式寸法から算出"
       },
       "size": {
         "value": "9.2×5.0",
         "sources": ["館別設備・音響・公式寸法"],
+        "officialCheck": { "source": "館別設備・音響・公式寸法", "value": "9.2×5.0" },
         "checkedAt": "2026-12-25",
         "method": "公式資料の照合"
       },

@@ -46,11 +46,12 @@
         "value": "シネスコ",
         "sources": ["館別設備・音響・公式寸法"],
         "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "method": "公式寸法から算出"
       },
       "size": {
         "value": "13.0×5.4",
         "sources": ["館別設備・音響・公式寸法"],
+        "officialCheck": { "source": "館別設備・音響・公式寸法", "value": "13.0×5.4" },
         "checkedAt": "2026-12-25",
         "method": "公式資料の照合"
       },
@@ -110,11 +111,12 @@
         "value": "シネスコ",
         "sources": ["館別設備・音響・公式寸法"],
         "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "method": "公式寸法から算出"
       },
       "size": {
         "value": "11.1×4.6",
         "sources": ["館別設備・音響・公式寸法"],
+        "officialCheck": { "source": "館別設備・音響・公式寸法", "value": "11.1×4.6" },
         "checkedAt": "2026-12-25",
         "method": "公式資料の照合"
       },

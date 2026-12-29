@@ -39,8 +39,8 @@
       "ratio": {
         "value": "シネスコ",
         "sources": ["公式・音響"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "checkedAt": "2026-12-29",
+        "method": "公式寸法から算出"
       },
       "size": {
         "value": "11.7×4.9",

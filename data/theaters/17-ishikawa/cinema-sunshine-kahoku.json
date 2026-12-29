@@ -47,6 +47,7 @@
       "size": {
         "value": "12.70×5.68",
         "sources": ["館別設備・音響・公式寸法"],
+        "officialCheck": { "source": "館別設備・音響・公式寸法", "value": "12.70×5.68" },
         "checkedAt": "2026-12-25",
         "method": "公式資料の照合"
       },

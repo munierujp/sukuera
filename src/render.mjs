@@ -110,7 +110,11 @@ export function renderRow (row, meta, stamps, headers) {
       const label = value === '-' ? '対象外' : '特記事項なし'
       return `<td class="na" data-value="${value}">${label}</td>`
     }
-    if (meta.verified?.[i] !== undefined) return `<td data-verified="${meta.verified[i]}">${value}</td>`
+    if (meta.verified?.[i] !== undefined) {
+      const derived = i === meta.derivedRatio ? ' data-from-size' : ''
+      return `<td data-verified="${meta.verified[i]}"${derived}>${value}</td>`
+    }
+    if (stamps[i]?.[2] === 'owner') return `<td data-owner-checked>${value}</td>`
     const start = ['-', '—', '未確認'].includes(value) ? '<td class="na">' : '<td>'
     return start + value + '</td>'
   })

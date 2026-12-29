@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "TOHOシネマズ（掲載25館）",
+    "description": "劇場名のリンク先を施設紹介ページから各劇場のトップページに修正"
+  },
+  {
     "date": "2026-12-29",
     "type": "addition",
     "theater": "T・ジョイ蘇我",

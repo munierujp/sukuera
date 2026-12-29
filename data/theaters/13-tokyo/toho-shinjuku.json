@@ -34,7 +34,8 @@
       "seats": {
         "value": 302,
         "sources": ["施設案内・座席数"],
-        "checkedAt": "2026-12-25",
+        "officialCheck": { "source": "施設案内・座席数", "value": 302 },
+        "checkedAt": "2026-12-29",
         "method": "劇場公式"
       },
       "ratio": {
@@ -83,7 +84,8 @@
       "seats": {
         "value": 108,
         "sources": ["施設案内・座席数・寸法・音響"],
-        "checkedAt": "2026-12-25",
+        "officialCheck": { "source": "施設案内・座席数・寸法・音響", "value": 108 },
+        "checkedAt": "2026-12-29",
         "method": "劇場公式"
       },
       "ratio": {
@@ -95,7 +97,8 @@
       "size": {
         "value": "12.6×5.3",
         "sources": ["施設案内・座席数・寸法・音響"],
-        "checkedAt": "2026-12-25",
+        "officialCheck": { "source": "施設案内・座席数・寸法・音響", "value": "12.6×5.3" },
+        "checkedAt": "2026-12-29",
         "method": "劇場公式"
       },
       "effects": {

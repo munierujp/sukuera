@@ -768,3 +768,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #details-close{display:grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:50%}
 #cards #details-title{font-size:var(--size-body)}
 #cards #screen-details article{border:0;border-radius:0}
+
+.verified-mark{flex:none;vertical-align:-3px;color:#0872cf;margin-inline-start:3px}
+:root[data-theme="dark"] .verified-mark{color:#2186e2}

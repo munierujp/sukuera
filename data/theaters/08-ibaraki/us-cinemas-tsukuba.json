@@ -153,6 +153,7 @@
         "雪": {
           "value": "なし",
           "sources": ["公式効果表"],
+          "officialCheck": { "source": "公式効果表", "value": "なし" },
           "description": "劇場の公式効果表で対象外とされています。",
           "checkedAt": "2026-12-27",
           "method": "公式効果表"

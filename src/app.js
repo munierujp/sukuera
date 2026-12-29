@@ -705,6 +705,10 @@ export function mountComparison () {
     else if (description) context = description
     $('proofContext').textContent = context
     const refs = JSON.parse(r.el.dataset.refs).map(value => sourceInfo(value))
+    if (Object.hasOwn(cell.dataset, 'verified')) {
+      const source = refs[cell.dataset.verified]
+      source.topic = '掲載値を確認した資料｜' + source.topic
+    }
     const chosen = (JSON.parse(r.el.dataset.citations)[i] || []).map(index => refs[index])
     if (conflict && i === sideTypeIndex) {
       for (const source of chosen) {
@@ -824,7 +828,9 @@ export function mountComparison () {
     if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
     b.append(sourceIcon.cloneNode(true))
     b.addEventListener('click', () => showProof(r, i))
-    fact.append(value, b); cell.append(fact)
+    fact.append(value)
+    if (Object.hasOwn(cell.dataset, 'verified'))fact.append(icons.querySelector('.verified-mark').cloneNode(true))
+    fact.append(b); cell.append(fact)
   }
   const compactScreen = globalThis.matchMedia('(max-width: 700px)')
   const quickFilters = $('quick-filters')

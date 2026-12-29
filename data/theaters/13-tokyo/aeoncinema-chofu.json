@@ -43,8 +43,9 @@
       "seats": {
         "value": 128,
         "sources": ["座席　イオンシネマ シアタス調布「施設案内」"],
-        "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "officialCheck": { "source": "座席　イオンシネマ シアタス調布「施設案内」", "value": 128 },
+        "checkedAt": "2026-12-29",
+        "method": "劇場公式"
       },
       "ratio": {
         "value": "ビスタ（FLAT）",

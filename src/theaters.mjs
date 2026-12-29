@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import nodePath from 'node:path'
 import { host } from './data.mjs'
 import { formats } from './render.mjs'
+import { classifySource } from './sources.js'
 
 export const effects = '雨 嵐 風 煙 雪 ミスト 熱風 フラッシュ 香り 泡 顔への噴射 座面 振動 耳・首元 足元 背中'.split(' ')
 // 比較列を設けない演出は、各演出の出典ダイアログにまとめて表示する。
@@ -66,7 +67,7 @@ function validateSide (key, fact) {
  */
 function validateFact (key, fact) {
   const label = labels[key]
-  checkKeys(fact, ['value', 'sources', 'method', 'description', 'conflicting', ...Object.keys(dateFields)])
+  checkKeys(fact, ['value', 'sources', 'method', 'description', 'conflicting', 'officialCheck', ...Object.keys(dateFields)])
   if (key === 'seats') assert.ok(Number.isSafeInteger(fact.value) && fact.value > 0, '座席数は正の整数で指定してください')
   else assert.ok(typeof fact.value === 'string' && fact.value.trim() && fact.value !== '-', `${label} の値が不正です`)
   assert.ok(typeof fact.method === 'string' && fact.method.trim(), `${label} の記録の種類がありません`)
@@ -168,6 +169,20 @@ function screenSources (theater, screen) {
  */
 function addEvidence (entry) {
   const { meta, key, index, fact, register, stamps, stamp } = entry
+  if (fact.officialCheck !== undefined) {
+    const check = fact.officialCheck
+    checkKeys(check, ['source', 'value'])
+    assert.ok(index >= headers.indexOf('座席数'), '公式確認は出典ボタンがある項目に指定してください')
+    assert.ok(fact.checkedAt && !fact.conflicting && !String(fact.value).includes('未確認'), '公式確認には確定した値と確認日が必要です')
+    assert.equal(check.value, fact.value, '公式確認の値が掲載値と一致しません')
+    assert.ok(fact.sources.includes(check.source), '公式確認の資料を項目の出典に含めてください')
+    const ref = register(check.source)
+    const [label, url] = meta.refs[ref]
+    const source = classifySource(label, url)
+    assert.ok(source.isOfficial && source.kind !== '系列公式', '公式確認には個別の公式資料が必要です')
+    meta.verified ??= {}
+    meta.verified[index] = ref
+  }
   if (key === 'sideShape') {
     meta.shape = { value: fact.value, description: fact.description, citations: fact.sources.map(id => register(id)), stamp }
     return

@@ -73,6 +73,49 @@ test('公式確認は個別の出典と値が一致する場合だけ記録し�
   assert.throws(() => record(['共通演出案内'], { source: '共通演出案内', value: 341 }), /個別の公式資料/)
 })
 
+test('運営者確認は掲載値ごとに記録し、第三者の出典と公式確認を区別する', () => {
+  const theater = fixture()
+  const screen = theater.screens[0]
+  const sideAngle = { value: '鈍角', sources: ['施設レビュー・つくば'], method: '鑑賞記', checkedAt: '2026-12-25' }
+  const record = value => screenRecord(theater, { ...screen, sideAngle: { ...sideAngle, ownerCheck: { value } } })
+  const index = headers.indexOf('側面スクリーン角度')
+  const { row, meta, stamps, dates } = record('鈍角')
+  assert.ok(renderRow(row, meta, stamps, headers).includes('<td data-owner-checked>鈍角</td>'))
+  assert.deepEqual(stamps[index], ['checked', '2026-12-25', 'owner'])
+  assert.equal(meta.verified?.[index], undefined)
+  assert.equal(meta.refs[meta.citations[index][0]][0], '施設レビュー・つくば')
+  assert.equal(dates.find(item => item.項目 === headers[index]).記録の種類, '運営者確認・鑑賞記')
+  assert.throws(() => record('直角'), /運営者確認の値/)
+  assert.throws(() => screenRecord(theater, {
+    ...screen, sideType: { ...screen.sideType, ownerCheck: { value: '未確認' } },
+  }), /確定した値/)
+})
+
+test('公式確認済みの寸法から算出した比率だけに寸法の出典を引き継ぐ', () => {
+  const theater = fixture()
+  const screen = theater.screens[0]
+  const source = screen.seats.sources[0]
+  const base = { sources: [source], checkedAt: '2026-12-29' }
+  const record = (value, dimensions, changes = {}) => screenRecord(theater, {
+    ...screen,
+    ratio: { ...base, value, method: '公式寸法から算出', ...changes },
+    size: { ...base, value: dimensions, method: '劇場公式', officialCheck: { source, value: dimensions } },
+  })
+  const index = headers.indexOf('正面スクリーン比率')
+  for (const [value, dimensions] of [['シネスコ', '12×5'], ['ビスタ（FLAT）', '11.2×6.054'], ['2.10:1', '15.0×7.13']]) {
+    const { row, meta, stamps } = record(value, dimensions)
+    const ref = meta.verified[index]
+    assert.equal(meta.refs[ref][0], source)
+    assert.ok(renderRow(row, meta, stamps, headers).includes(`data-verified="${ref}" data-from-size>${value}</td>`))
+  }
+  assert.equal(record('シネスコ', '9×5').meta.verified[index], undefined)
+  assert.equal(record('シネスコ', '12×5', { method: '鑑賞記' }).meta.verified[index], undefined)
+  assert.equal(record('シネスコ', '12×5', { sources: ['施設レビュー・つくば'] }).meta.verified[index], undefined)
+  const size = { ...base, method: '劇場公式', value: '12×5' }
+  const ratio = { ...base, method: '公式寸法から算出', value: 'シネスコ' }
+  assert.equal(screenRecord(theater, { ...screen, size, ratio }).meta.verified?.[index], undefined)
+})
+
 test('未確認や資料相違、調査日だけの項目には公式確認を付けられない', () => {
   const theater = fixture()
   const screen = theater.screens[0]

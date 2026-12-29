@@ -41,11 +41,12 @@
         "value": "ビスタ（FLAT）",
         "sources": ["劇場トップから「劇場案内」を選択"],
         "checkedAt": "2026-12-27",
-        "method": "劇場公式"
+        "method": "公式寸法から算出"
       },
       "size": {
         "value": "10.25×5.55",
         "sources": ["劇場トップから「劇場案内」を選択"],
+        "officialCheck": { "source": "劇場トップから「劇場案内」を選択", "value": "10.25×5.55" },
         "checkedAt": "2026-12-27",
         "method": "劇場公式"
       },

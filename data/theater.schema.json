@@ -110,6 +110,15 @@
           "type": "string",
           "minLength": 1
         },
+        "ownerCheck": {
+          "title": "スクエラ運営者が自ら確認した掲載値",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value"],
+          "properties": {
+            "value": { "type": ["integer", "string"] }
+          }
+        },
         "officialCheck": {
           "title": "対象スクリーンの掲載値を直接確認した公式資料",
           "type": "object",

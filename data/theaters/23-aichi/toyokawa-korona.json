@@ -39,11 +39,12 @@
         "value": "シネスコ",
         "sources": ["公式施設案内・寸法"],
         "checkedAt": "2026-12-25",
-        "method": "保存資料の照合"
+        "method": "公式寸法から算出"
       },
       "size": {
         "value": "13.17×5.80",
         "sources": ["公式施設案内・寸法"],
+        "officialCheck": { "source": "公式施設案内・寸法", "value": "13.17×5.80" },
         "checkedAt": "2026-12-25",
         "method": "公式資料の照合"
       },

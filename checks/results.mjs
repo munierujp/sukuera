@@ -246,7 +246,7 @@ export async function checkResults (page) {
   // 同じ候補の再選択では、残るカードを外して挿し直さない。
   await page.click(prefecture)
   await page.type('#find', '東京都')
-  const mutations = await page.$eval('#cards', cards => {
+  const mutations = await page.$eval('#card-list', cards => {
     const observer = new globalThis.MutationObserver(() => {})
     observer.observe(cards, { childList: true })
     document.querySelector('#only').click()

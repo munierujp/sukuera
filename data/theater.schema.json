@@ -294,7 +294,7 @@
               "properties": {
                 "value": {
                   "type": "string",
-                  "minLength": 1
+                  "pattern": "^(未確認|\\d+(?:\\.\\d+)?×\\d+(?:\\.\\d+)?)$"
                 }
               }
             }

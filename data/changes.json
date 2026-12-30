@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-30",
+    "type": "addition",
+    "theater": "成田HUMAXシネマズ",
+    "screen": "9",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅24.4m、高さ13.8mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
     "type": "correction",
     "theater": "TOHOシネマズ宇都宮",
     "screen": "10",

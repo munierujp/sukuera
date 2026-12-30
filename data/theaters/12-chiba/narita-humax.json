@@ -9,6 +9,9 @@
     "施設案内・座席数・映像方式": "https://humax-cinema.co.jp/narita/info/",
     "国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "LF Examinerの劇場一覧（Narita、縦×横）": "https://lfexaminer.com/theaters/",
+    "LF Examinerの寸法データの出所（2019年、15ページ）": "https://lfexaminer.com/wp-content/uploads/2025/01/LFX-V22N04.pdf#page=15",
+    "映画.comの現地調査・寸法の推定方法": "https://eiga.com/extra/shimizu/2/",
     "IMAXシアターの取材": "https://av.watch.impress.co.jp/docs/series/entamego/1183724.html",
     "寸法の比較": "https://hirofun.com/movie/13840/",
     "寸法の比較（別資料）": "https://cinebad.net/entry/location-of-imax/"
@@ -45,12 +48,19 @@
         "method": "方式別の最大上映比率"
       },
       "size": {
-        "value": "未確認",
-        "sources": ["IMAXシアターの取材", "寸法の比較", "寸法の比較（別資料）"],
-        "conflicting": true,
-        "description": "AV Watchの取材記事と比較資料1件では幅24.5m、高さ14.0mです。別の比較資料では幅24.4m、高さ13.8mです。資料間で寸法が一致していません。",
-        "researchedAt": "2026-12-27",
-        "method": "取材記事と比較資料の照合"
+        "value": "24.4×13.8",
+        "sources": [
+          "LF Examinerの劇場一覧（Narita、縦×横）",
+          "LF Examinerの寸法データの出所（2019年、15ページ）",
+          "映画.comの現地調査・寸法の推定方法",
+          "IMAXシアターの取材",
+          "寸法の比較",
+          "寸法の比較（別資料）",
+          "施設案内・座席数・映像方式"
+        ],
+        "description": "専門誌LF Examinerの劇場一覧で成田の467席のIMAXに記載された寸法を、幅×高さの順に直して掲載しています。劇場公式の寸法欄は「―」です。AV Watchは幅24.5m、高さ14mとしていますが、映画.comでは同じ数値を歩幅と定規から推定しています。",
+        "checkedAt": "2026-12-30",
+        "method": "LF Examinerの劇場一覧（検索収録内容）と劇場案内を照合"
       },
       "audio": {
         "value": "IMAX 5.1ch",

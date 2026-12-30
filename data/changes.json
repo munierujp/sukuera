@@ -1,6 +1,62 @@
 [
   {
     "date": "2026-12-30",
+    "type": "addition",
+    "theater": "T・ジョイ エミテラス所沢",
+    "screen": "3",
+    "format": "ScreenX",
+    "description": "全国比較の判定を採用し、側面スクリーン方式を「未確認」から「新型」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "横浜ブルク13",
+    "screen": "12",
+    "format": "ScreenX",
+    "description": "全国比較の判定を採用し、側面スクリーン方式を「未確認」から「新型」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "109シネマズ菖蒲",
+    "screen": "11",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅18.4m、高さ9.8mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "ユナイテッドシネマとしまえん",
+    "screen": "8",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅19.0m、高さ9.5mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "109シネマズ川崎",
+    "screen": "7",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅17.4m、高さ9.0mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "109シネマズ名古屋",
+    "screen": "7",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅17.1m、高さ8.8mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "成田HUMAXシネマズ",
+    "screen": "9",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅24.4m、高さ13.8mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
     "type": "correction",
     "theater": "TOHOシネマズ宇都宮",
     "screen": "10",
@@ -172,6 +228,14 @@
     "type": "correction",
     "theater": "TOHOシネマズ（掲載25館）",
     "description": "劇場名のリンク先を施設紹介ページから各劇場のトップページに修正"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "addition",
+    "theater": "T・ジョイ エミテラス所沢",
+    "screen": "3",
+    "format": "ScreenX",
+    "description": "側面角度が鈍角であることと、スクリーンが5面構成であることを掲載"
   },
   {
     "date": "2026-12-29",

@@ -12,6 +12,7 @@
     "座席": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "関東比較": "https://x.com/spe_cpk/status/2120906237772730661",
+    "側面の形状・現地の記録": "https://www.snr.co.jp/archives/12067/",
     "施設案内からシアター3のバーチャルツアー": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
     "施設案内・座席数": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
     "映像方式・音響": "https://tjoy.jp/imax/",
@@ -64,11 +65,11 @@
         "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
-        "value": "三角形",
-        "sources": ["施設案内からシアター3のバーチャルツアー"],
-        "description": "バーチャルツアーで側面を見ると、投影面は客席後方に向かって細くなる三角形に近い形です。",
-        "checkedAt": "2026-12-29",
-        "method": "劇場公式バーチャルツアー"
+        "value": "台形",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "内覧会の写真で、客席の傾斜に沿って下辺が上がり、最後方にも白い面が残っています。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
       },
       "sideAngle": {
         "value": "鈍角",

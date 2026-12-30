@@ -6,8 +6,7 @@
       "numberOfRuns": 3
     },
     "upload": {
-      "target": "filesystem",
-      "reportFilenamePattern": "report-%%DATETIME%%.%%EXTENSION%%"
+      "target": "filesystem"
     }
   }
 }

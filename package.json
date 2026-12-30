@@ -43,8 +43,8 @@
     "lint:css": "stylelint \"src/**/*.css\" \"assets/**/*.css\"",
     "lint:html": "npm run generate && markuplint .output/public/index.html",
     "lighthouse": "npm run generate && npm run lighthouse:mobile && npm run lighthouse:desktop",
-    "lighthouse:mobile": "lhci autorun --failOnUploadFailure --upload.outputDir=build/lighthouse-mobile && node scripts/lighthouse-summary.mjs mobile",
-    "lighthouse:desktop": "lhci autorun --failOnUploadFailure --collect.settings.preset=desktop --upload.outputDir=build/lighthouse-desktop && node scripts/lighthouse-summary.mjs desktop",
+    "lighthouse:mobile": "lhci autorun --failOnUploadFailure --upload.outputDir=build/lighthouse-mobile",
+    "lighthouse:desktop": "lhci autorun --failOnUploadFailure --collect.settings.preset=desktop --upload.outputDir=build/lighthouse-desktop",
     "check": "npm run lint && npm run typecheck && npm test && npm run test:e2e",
     "export": "node scripts/export.mjs"
   },

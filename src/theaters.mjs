@@ -80,8 +80,7 @@ function validateFact (key, fact) {
   if (side.has(key)) validateSide(key, fact)
   if (key === 'ratio') assert.ok(/^(シネスコ|ビスタ（FLAT）|未確認|[1-9]\d*(?:\.\d+)?:1)$/.test(fact.value), '正面スクリーン比率が不正です')
   else if (key === 'size') {
-    const dimension = String.raw`\d+(?:\.\d+)?(?:〜\d+(?:\.\d+)?|以上)?`
-    assert.ok(fact.value === '未確認' || new RegExp(`^約?${dimension}×${dimension}$`).test(fact.value), 'サイズは幅×高さで指定してください')
+    assert.ok(fact.value === '未確認' || /^\d+(?:\.\d+)?×\d+(?:\.\d+)?$/.test(fact.value), 'サイズは幅×高さで指定し、概算や範囲は未確認にしてください')
   }
   const keys = Object.keys(dateFields).filter(k => Object.hasOwn(fact, k))
   assert.equal(keys.length, 1, `${label} の日付は1つだけ指定してください`)

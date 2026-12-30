@@ -2,6 +2,174 @@
   {
     "date": "2026-12-30",
     "type": "correction",
+    "theater": "TOHOシネマズ宇都宮",
+    "screen": "10",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ前橋",
+    "screen": "2",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "109シネマズ菖蒲",
+    "screen": "11",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "イオンシネマ 越谷レイクタウン",
+    "screen": "IMAX",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "T・ジョイ エミテラス所沢",
+    "screen": "2",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "イオンシネマ 幕張新都心",
+    "screen": "IMAX",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "成田HUMAXシネマズ",
+    "screen": "9",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "ユナイテッドシネマとしまえん",
+    "screen": "8",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "109シネマズ川崎",
+    "screen": "7",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "109シネマズゆめが丘",
+    "screen": "1",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "TOHOシネマズファボーレ富山",
+    "screen": "5",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "イオンシネマ 須坂",
+    "screen": "IMAX",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "イオンシネマ 各務原",
+    "screen": "IMAX",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "109シネマズ名古屋",
+    "screen": "7",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "ららぽーと安城コロナシネマワールド",
+    "screen": "1",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "TOHOシネマズ赤池",
+    "screen": "6",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ岡崎",
+    "screen": "9",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "イオンシネマ 岡山",
+    "screen": "IMAX",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "イオンシネマ 福岡",
+    "screen": "IMAX",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "シネマサンシャイン飯塚",
+    "screen": "1",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
+    "theater": "ローソン・ユナイテッドシネマ長崎",
+    "screen": "2",
+    "format": "IMAX",
+    "description": "正面スクリーンサイズを概算値から「未確認」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "correction",
     "theater": "TOHOシネマズ（掲載25館）",
     "description": "劇場名のリンク先を施設紹介ページから各劇場のトップページに修正"
   },

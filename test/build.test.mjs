@@ -270,3 +270,12 @@ test('正面の映写機を解像度・光源のどちらかだけでも登録�
   assert.throws(() => read({ lightSource: '不明' }), /光源/)
   assert.throws(() => read({}), /映像方式/)
 })
+
+test('サイズの概算と範囲は未確認として登録する', () => {
+  const theater = fixture()
+  const screen = theater.screens[0]
+  for (const value of ['約12×5', '12〜13×5', '12×5〜6', '12以上×5']) {
+    const size = { ...screen.size, value }
+    assert.throws(() => screenRecord(theater, { ...screen, size }), /概算や範囲は未確認/)
+  }
+})

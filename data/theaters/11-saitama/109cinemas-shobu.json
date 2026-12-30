@@ -15,6 +15,9 @@
     "映像方式": "https://109cinemas.net/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
     "音響・映像方式": "https://109cinemas.net/imax/imax-laser.html",
+    "LF Examinerの劇場一覧（Shobu、縦×横）": "https://lfexaminer.com/theaters/",
+    "LF Examinerの寸法データの出所（2019年、15ページ）": "https://lfexaminer.com/wp-content/uploads/2025/01/LFX-V22N04.pdf#page=15",
+    "IMAXレーザーの導入発表": "https://prtimes.jp/main/html/rd/p/000000377.000001956.html",
     "寸法の比較": "https://cinebad.net/entry/location-of-imax/",
     "寸法の比較（別資料）": "https://hirofun.com/movie/13840/"
   },
@@ -209,12 +212,18 @@
         "method": "方式別の最大上映比率"
       },
       "size": {
-        "value": "未確認",
-        "sources": ["寸法の比較", "寸法の比較（別資料）"],
-        "conflicting": true,
-        "description": "資料によって幅や高さが異なるため、正確な寸法は未確認です。",
-        "researchedAt": "2026-12-25",
-        "method": "比較資料"
+        "value": "18.4×9.8",
+        "sources": [
+          "LF Examinerの劇場一覧（Shobu、縦×横）",
+          "LF Examinerの寸法データの出所（2019年、15ページ）",
+          "IMAXレーザーの導入発表",
+          "寸法の比較",
+          "寸法の比較（別資料）",
+          "施設案内・座席数"
+        ],
+        "description": "専門誌LF Examinerの劇場一覧（2021年10月更新）の寸法を幅×高さの順で掲載しています。同誌の座席数は349席で、現在の掲載値（300席）と異なります。同誌では映写方式も旧式のデジタルと記載されています。現在も同じ寸法かは未確認です。",
+        "checkedAt": "2026-12-30",
+        "method": "LF Examinerの劇場一覧（検索収録内容）と劇場案内を照合"
       },
       "audio": {
         "value": "IMAX 12ch",

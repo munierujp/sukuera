@@ -2,6 +2,38 @@
   {
     "date": "2026-12-30",
     "type": "addition",
+    "theater": "109シネマズ菖蒲",
+    "screen": "11",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅18.4m、高さ9.8mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "ユナイテッドシネマとしまえん",
+    "screen": "8",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅19.0m、高さ9.5mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "109シネマズ川崎",
+    "screen": "7",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅17.4m、高さ9.0mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "109シネマズ名古屋",
+    "screen": "7",
+    "format": "IMAX",
+    "description": "専門誌LF Examinerの劇場一覧に基づき、未確認だった正面スクリーンサイズを幅17.1m、高さ8.8mとして掲載"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
     "theater": "成田HUMAXシネマズ",
     "screen": "9",
     "format": "IMAX",

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
 import { effectIcon } from './effect-icons.mjs'
 import { renderChanges } from './changes.mjs'
 import { helpChapters } from './help.mjs'
@@ -20,7 +21,11 @@ mkdirSync(assets, { recursive: true })
 writeFileSync(new URL('LICENSE.txt', assets), sharedNotices + '\n')
 
 // 画像は静的ファイルで配信し、一覧のHTMLやクライアントJSに重複して埋め込まない。
-for (const name of ['landscape.jpg', 'cinefav.png', 'eiga.ico']) {
+await sharp(fileURLToPath(new URL('../assets/landscape.jpg', import.meta.url)))
+  .resize(1800)
+  .avif({ quality: 60 })
+  .toFile(fileURLToPath(new URL('landscape.avif', assets)))
+for (const name of ['cinefav.png', 'eiga.ico']) {
   copyFileSync(new URL('../assets/' + name, import.meta.url), new URL(name, assets))
 }
 

@@ -1287,7 +1287,11 @@ export function mountComparison () {
     $('fit-preview').hidden = !film
     const label = '正面 ' + screen.toFixed(2) + ':1'
     $('fit-description').textContent = film ? label + ' ／ 相性 ' + ratioPercent(unusedArea(screen, film), true) : label
-    if (film)drawRatios(film, screen, 'preview-', !$('fit-sides').hidden)
+    if (!film) return
+    // 初めて比較図を描くときにだけ、風景画像を含む SVG 定義を展開する。
+    const definitions = $('fit-definitions')
+    definitions?.replaceWith(definitions.content)
+    drawRatios(film, screen, 'preview-', !$('fit-sides').hidden)
   }
   fitFilm.addEventListener('change', renderPreview)
   viewGrid.addEventListener('click', event => {

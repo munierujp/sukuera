@@ -3,11 +3,11 @@
     "collect": {
       "staticDistDir": "./.output/public",
       "url": ["http://localhost/"],
-      "numberOfRuns": 1
+      "numberOfRuns": 3
     },
     "upload": {
       "target": "filesystem",
-      "reportFilenamePattern": "report.%%EXTENSION%%"
+      "reportFilenamePattern": "report-%%DATETIME%%.%%EXTENSION%%"
     }
   }
 }

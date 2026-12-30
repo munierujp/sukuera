@@ -98,9 +98,11 @@ npm run test:e2e
 npm run lighthouse
 ```
 
-[Lighthouse CI の設定](../.lighthouserc.json) で `.output/public/` を一時配信し、モバイルと PC を順に計測します。結果は `build/lighthouse-mobile/report.html` と `build/lighthouse-desktop/report.html` をブラウザーで開いて確認できます。
+[Lighthouse CI の設定](../.lighthouserc.json) に従って `.output/public/` を一時配信し、トップページをモバイルと PC の順に各3回計測します。端末ごとにパフォーマンス、アクセシビリティ、ベストプラクティス、SEO の各スコアを100点満点に換算し、項目ごとに3回の中央値を求めます。Lighthouse CI が選ぶ代表レポートとは異なる場合があります。
 
-[GitHub Actions の lighthouse](../.github/workflows/lighthouse.yml) では端末別に計測します。レポートは実行結果の Artifacts から取得できます。スコアは環境により変動するためマージ条件には含めていません。
+各回のスコアと中央値は端末の出力と、`build/lighthouse-mobile/`、`build/lighthouse-desktop/` の `summary.md` で確認できます。表に記載された日時付きの HTML ファイルをブラウザーで開くと、その回の詳細を確認できます。同名の JSON ファイルには計測データが入っています。再実行すると集計表は最新の3回分に更新されます。
+
+[GitHub Actions の lighthouse](../.github/workflows/lighthouse.yml) では端末別の集計表を実行結果の Summary に表示します。レポートと集計表は Artifacts から取得できます。スコアは環境により変動するためマージ条件には含めていません。
 
 Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 159、Lighthouse CI 0.16.1（Lighthouse 13.6.0）のローカル計測です。
 

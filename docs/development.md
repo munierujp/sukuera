@@ -98,9 +98,15 @@ npm run test:e2e
 npm run lighthouse
 ```
 
-[Lighthouse CI の設定](../.lighthouserc.json) で `.output/public/` を一時配信し、モバイルと PC を順に計測します。結果は `build/lighthouse-mobile/report.html` と `build/lighthouse-desktop/report.html` をブラウザーで開いて確認できます。
+`npm run lighthouse` は静的サイトを生成し、[Lighthouse CI の設定](../.lighthouserc.json) に従って `.output/public/` を一時配信し、トップページをモバイルと PC の順に各3回計測します。
 
-[GitHub Actions の lighthouse](../.github/workflows/lighthouse.yml) では端末別に計測します。レポートは実行結果の Artifacts から取得できます。スコアは環境により変動するためマージ条件には含めていません。
+ローカルでの計測時間は、サイト生成を除いてモバイル約30秒、PC 約27秒でした（macOS、Node.js 26.6.0、ヘッドレス Chrome 159、Lighthouse CI 0.18.0、Lighthouse 13.9.0）。
+
+Lighthouse CI が端末ごとに代表レポートを1件選びます。FCP と TTI のそれぞれの中央値からの差を二乗し、その合計が最も小さい回を選ぶため、項目別のスコアが中央値と一致するとは限りません。
+
+ローカルでは `build/lighthouse-mobile/` と `build/lighthouse-desktop/` に、各回の HTML と JSON が日時付きのファイル名で保存されます。`manifest.json` で `isRepresentativeRun` が `true` の項目を探し、`htmlPath` のファイル名に対応する HTML をブラウザーで開いてください。`summary` で各回のスコアを比較できます。
+
+[GitHub Actions の lighthouse](../.github/workflows/lighthouse.yml) ではモバイルと PC を並列で計測します。実行結果の Artifacts から `lighthouse-mobile` と `lighthouse-desktop` をダウンロードできます。スコアは環境により変動するためマージ条件には含めていません。
 
 Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 159、Lighthouse CI 0.16.1（Lighthouse 13.6.0）のローカル計測です。
 

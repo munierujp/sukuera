@@ -2,6 +2,22 @@
   {
     "date": "2026-12-30",
     "type": "addition",
+    "theater": "T・ジョイ エミテラス所沢",
+    "screen": "3",
+    "format": "ScreenX",
+    "description": "全国比較の判定を採用し、側面スクリーン方式を「未確認」から「新型」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
+    "theater": "横浜ブルク13",
+    "screen": "12",
+    "format": "ScreenX",
+    "description": "全国比較の判定を採用し、側面スクリーン方式を「未確認」から「新型」に変更"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "addition",
     "theater": "109シネマズ菖蒲",
     "screen": "11",
     "format": "IMAX",

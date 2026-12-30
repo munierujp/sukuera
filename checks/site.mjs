@@ -241,6 +241,27 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     await checkDestination(page, '#ratios')
   })
 
+  await t.test('一覧では作品比率を選んで比較図を表示するまで風景画像を読み込まない', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    const requests = []
+    page.on('request', request => {
+      if (request.url().includes('/comparison/landscape.')) requests.push(request.url())
+    })
+    await page.goto(origin, { waitUntil: 'networkidle2' })
+    await page.click('#layout-switch [data-layout="table"]')
+    await page.click('tbody .fit-open')
+    await page.waitForSelector('#fit-film:focus')
+    assert.deepEqual(requests, [])
+    const url = origin + '/comparison/landscape.avif'
+    const response = page.waitForResponse(res => res.url() === url, { timeout: 5000 })
+    await page.select('#fit-film', '1.85')
+    const image = await response
+    assert.ok(image.ok())
+    await page.select('#fit-film', '2.39')
+    assert.deepEqual(requests, [url])
+  })
+
   await t.test('行の詳細から出典と見え方を開き、元の行とスクロール位置に戻る', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())
@@ -938,7 +959,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.equal(await page.$eval('#filmRatio', el => el.value), '2.39')
       assert.equal(await page.$eval('#screenRatio', el => el.value), '1.85')
       await page.goto(origin + '/simulator/', { waitUntil: 'networkidle2' })
-      await page.waitForSelector('#sxLandscape[href$="/landscape.jpg"]')
+      await page.waitForSelector('#sxLandscape[href$="/landscape.avif"]')
       assert.equal(await page.$$eval('.film-thumb', items => items.length), 1)
       assert.equal(await page.$eval('#landscape-image', button => button.ariaPressed), 'true')
       assert.equal(await page.$eval('.sx-original svg', svg => svg.getAttribute('viewBox')), '-300 0 600 200')

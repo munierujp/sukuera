@@ -41,12 +41,6 @@ Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映�
 - [劇場データの編集方法](data/README.md) · [都道府県別の劇場ファイル](data/theaters)
 - [プルリクエストの手順](CONTRIBUTING.md)
 
-### Lighthouse による計測
-
-`npm run lighthouse` で静的サイトを生成し、トップページをモバイルと PC で各3回計測します。端末ごとに Lighthouse CI が選んだ代表レポートでスコアを比較します。[計測結果の見方](docs/development.md#lighthouse-で計測する)を参照してください。
-
-ローカルでの実測時間は、サイト生成を除いてモバイル約30秒、PC 約27秒でした（macOS、Node.js 26.6.0、ヘッドレス Chrome 159、Lighthouse CI 0.18.0、Lighthouse 13.9.0）。GitHub Actions では端末別に並列実行します。計測は任意のチェックで、マージの必須条件には含めません。
-
 ## ライセンス
 
 [MIT License](LICENSE)

@@ -1,0 +1,370 @@
+.ratio-figures {
+  --ratio-width: 38px;
+
+  display: inline-grid;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.ratio-line {
+  display: grid;
+  grid-template-columns: var(--ratio-width) auto;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.ratio-figure {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: var(--ratio-width);
+  height: calc(var(--ratio-width) / var(--aspect));
+  border-radius: 1px;
+  background: #dce1e6;
+  box-shadow: inset 0 0 0 1px #75808b;
+}
+
+:root[data-theme="dark"] .ratio-figure {
+  background: #494e54;
+  box-shadow: inset 0 0 0 1px #b5bdc6;
+}
+
+#grid.show-film .ratio-figure {
+  background: #0d1924;
+  outline: 1px solid #8593a080;
+  box-shadow: none;
+}
+
+.ratio-divider {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+#panel .ratio-figures {
+  --ratio-width: 32px;
+}
+
+#fit-dialog {
+  width: min(900px, 96vw);
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 clamp(12px, 2vw, 20px) clamp(12px, 2vw, 20px);
+  background: var(--paper);
+  color: inherit;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  margin: auto;
+}
+
+#fit-dialog::backdrop {
+  background: #1118;
+}
+
+#fit-dialog header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  padding-block: clamp(12px, 2vw, 20px) 6px;
+}
+
+#fit-title {
+  font-size: 1.0625rem;
+  margin: 0;
+}
+
+@media (width < 15em) {
+  #fit-dialog header {
+    position: static;
+    grid-template-columns: 1fr;
+  }
+
+  #fit-dialog form {
+    justify-self: end;
+  }
+}
+
+#fit-dialog label {
+  flex-wrap: wrap;
+  font-weight: 600;
+  padding-inline: 0;
+}
+
+#fit-film {
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--size-base);
+}
+
+#fit-description {
+  text-wrap: balance;
+  font-weight: 600;
+  margin: 4px 0 16px;
+}
+
+#fit-sides {
+  border-top: 1px solid var(--stroke);
+  margin-top: 16px;
+  font-size: var(--size-label);
+}
+
+#fit-sides h3 {
+  font-size: var(--size-reading);
+}
+
+#fit-dialog .fit-note {
+  border-top: 1px solid var(--stroke);
+  padding-top: 12px;
+  font-size: var(--size-label);
+}
+
+#compat-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: var(--size-label);
+}
+
+#compat-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+#compat-controls select {
+  max-width: 220px;
+  padding: 6px 8px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] #grid {
+  --fit-bg: #292e35;
+  --fit-text: #cee5ff;
+  --fit-bar: #8fc7f9;
+  --fit-ok: #b1ead2;
+  --fit-ok-bg: #203b32;
+}
+
+.compat-item .ratio-name {
+  font-weight: 650;
+  font-size: 0.6875rem;
+}
+
+@media print {
+  .compat-item {
+    break-inside: avoid;
+  }
+}
+
+.side-diagram svg {
+  width: 42px;
+  height: 25px;
+  flex: none;
+  color: #657481;
+}
+
+:root[data-theme="dark"] .side-diagram svg {
+  color: #c0c8d0;
+}
+
+#panel .ratio-figures,
+#panel .ratio-figures span {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+@media (width <= 359px) {
+  #panel .ratio-figures {
+    --ratio-width: 28px;
+
+    font-size: var(--size-caption);
+  }
+
+  #panel .ratio-line {
+    gap: 3px;
+  }
+}
+
+.compat {
+  display: grid;
+  gap: 4px;
+  font-size: var(--size-caption);
+  font-weight: 500;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+#grid .compat-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: var(--fit-text);
+}
+
+#grid .compat-item.exact {
+  color: var(--fit-ok);
+}
+
+.compat-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.compat-item.unknown {
+  color: inherit;
+  opacity: 0.8;
+}
+
+@media (width <= 740px) {
+  #compat-controls,
+  .result-summary {
+    width: 100%;
+  }
+
+  .result-summary {
+    justify-content: space-between;
+    gap: 4px;
+  }
+}
+
+@media (width <= 520px) {
+  #compat-controls label {
+    flex: 1 1 16em;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  #compat-controls select {
+    min-width: 0;
+    flex: 1 1 10em;
+    max-width: 100%;
+  }
+
+  #compat-controls {
+    row-gap: 2px;
+  }
+
+  .result-summary #count {
+    flex-basis: 100%;
+  }
+}
+
+#panel .side-diagram svg {
+  width: 36px;
+  height: 22px;
+}
+
+.side-diagram,
+#panel label .side-diagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+#panel label .side-diagram,
+#cards .card-side .side-diagram {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#grid .fit-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#grid table .fit-label {
+  display: none;
+}
+
+.fit-heading {
+  display: inline-block;
+  text-align: center;
+  width: 4.875rem;
+}
+
+#grid .compat-item .fit-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: none;
+  width: 4.875rem;
+  min-height: 34px;
+  padding: 5px 7px;
+  border: 1px solid currentcolor;
+  color: var(--fit-text);
+  background: var(--fit-bg);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#grid .fit-open:hover {
+  box-shadow: 0 0 0 1px currentcolor;
+}
+
+#grid .compat-value {
+  min-width: 2.9375rem;
+  text-align: right;
+  font-size: var(--size-body);
+}
+
+#grid .compat-item.unknown {
+  justify-content: center;
+}
+
+#grid #cards .compat-item {
+  flex-wrap: wrap;
+}
+
+#grid #cards .compat-score {
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+#grid #cards .fit-label {
+  margin-right: auto;
+  font-size: var(--size-caption);
+  font-weight: 600;
+}
+
+#grid #cards .compat-item > .fit-label {
+  color: var(--muted);
+}
+
+#grid #cards .unknown {
+  display: none;
+}
+
+#grid:not(.show-film) .fit-score-heading {
+  display: none;
+}
+
+@media (any-pointer: coarse) {
+  #grid .compat-item .fit-open {
+    min-height: 40px;
+  }
+}

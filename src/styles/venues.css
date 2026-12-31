@@ -1,0 +1,291 @@
+#cards .card-location {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  min-width: 0;
+}
+
+span.pref-badge {
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: var(--size-caption);
+  line-height: 1.55;
+  font-weight: 600;
+  background: hsl(var(--hue) 80% calc(93% - var(--tone)));
+  color: hsl(var(--hue) 78% 26%);
+  print-color-adjust: exact;
+}
+
+:root[data-theme="dark"] span.pref-badge {
+  background: hsl(var(--hue) 46% calc(18% + var(--tone)));
+  color: hsl(var(--hue) 94% 83%);
+}
+
+.seat-icon {
+  vertical-align: middle;
+  flex: none;
+}
+
+.mapnote .seat-icon {
+  vertical-align: -4px;
+}
+
+.mapnote .seat-key {
+  white-space: nowrap;
+}
+
+.mapnote .seat-official .seat-icon {
+  color: var(--control-ink);
+}
+
+:root[data-theme="dark"] .mapnote .seat-official .seat-icon {
+  color: #8cdbce;
+}
+
+#cards .room-links :is(.seatmap, .review-link) {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+#cards .room-links .seat-icon {
+  width: 22px;
+  height: 22px;
+}
+
+#seat-access a::after {
+  content: "↗";
+  font-size: var(--size-caption);
+}
+
+.map-pin {
+  display: inline-block;
+  vertical-align: -4px;
+  flex: none;
+}
+
+#grid .venue-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: space-between;
+}
+
+#grid .venue-links .theater,
+#cards .venue-links .card-theater {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#grid .venue-actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.eiga-mark {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  background: url("/comparison/eiga.ico") center/contain no-repeat;
+  vertical-align: middle;
+}
+
+.mapnote .map-pin {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+}
+
+#cards .map-pin {
+  width: 21px;
+  height: 21px;
+}
+
+.mapnote .eiga-mark {
+  width: 16px;
+  height: 16px;
+  margin: 0 4px;
+  vertical-align: -3px;
+}
+
+#cards .eiga-mark {
+  width: 21px;
+  height: 21px;
+}
+
+@media print {
+  #grid .venue-actions {
+    display: none;
+  }
+}
+
+.review-mark {
+  display: block;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #8996a560;
+}
+
+#grid .room-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+#grid .review-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  text-decoration: none;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+#grid .review-link:hover,
+#grid .review-link:focus-visible {
+  background: var(--hover);
+  outline: 2px solid #638eba;
+  outline-offset: 1px;
+}
+
+#cards .room-links {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+#grid td:nth-child(4) .room-links:has(.long-room) {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 104px;
+  row-gap: 0;
+}
+
+#grid td .room-links .screen-link.long-room {
+  flex-basis: 100%;
+  justify-content: flex-start;
+}
+
+@media (width <= 410px) {
+  #cards .room-links a.screen-link.long-room {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+}
+
+#seat-access {
+  margin: 6px 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--subtle-bg);
+}
+
+:root[data-theme="dark"] #seat-access {
+  background: #343434;
+  color: #e6e6e6;
+}
+
+#seat-access a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  font-weight: 650;
+}
+
+:root[data-theme="dark"] #grid .venue-links :is(.theater, .card-theater) {
+  color: #dedede;
+}
+
+#grid .venue-links :is(.theater, .card-theater):is(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+
+#grid a.screen-link {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+#cards a.screen-link {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+#grid td a.screen-link {
+  display: inline-block;
+  min-width: 3em;
+  padding: 4px 0;
+}
+
+#grid a.seatmap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  min-width: 32px;
+  min-height: 34px;
+  text-decoration: none;
+}
+
+#grid a.seatmap:is(:hover, :focus-visible) {
+  background: var(--hover);
+  outline: 2px solid currentcolor;
+  outline-offset: 0;
+}
+
+#grid .venue-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 34px;
+  flex: none;
+  border-radius: 8px;
+  color: var(--control-ink);
+}
+
+#seat-access a.secondary-map {
+  font-weight: 400;
+  font-size: var(--size-label);
+  border-top: 1px solid #869caf55;
+}
+
+#grid .venue-links :is(.theater, .card-theater) {
+  color: var(--control-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#grid .venue-actions a:is(:hover, :focus-visible) {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+  background: var(--hover);
+}
+
+:root[data-theme="dark"] #grid .venue-actions a {
+  color: #8cdbce;
+}
+
+#cards a.screen-link .card-value {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+#grid a.screen-link:hover {
+  text-decoration-thickness: 3px;
+}

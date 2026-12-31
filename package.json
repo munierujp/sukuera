@@ -30,6 +30,7 @@
   },
   "scripts": {
     "dev": "node scripts/prepare.mjs && nuxt dev",
+    "generate:ogp": "node scripts/generate-ogp.mjs",
     "generate": "node scripts/prepare.mjs && nuxt generate",
     "preview": "serve .output/public -l tcp://127.0.0.1:3827",
     "build": "npm run generate",
@@ -58,6 +59,7 @@
     "@nuxt/ui": "4.13.3",
     "@nuxtjs/robots": "7.3.1",
     "@nuxtjs/sitemap": "9.4.1",
+    "@takumi-rs/core": "2.23.2",
     "@tsconfig/bases": "1.0.31",
     "@types/node": "26.6.12",
     "axe-core": "4.14.1",

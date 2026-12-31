@@ -132,6 +132,14 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 - [public/](../public) にファビコンと共有用画像があります。[画像の再生成手順](ogp.md)を参照してください。正規 URL と共有画像の URL は [src/metadata.mjs](../src/metadata.mjs) の `PUBLIC_BASE` を参照します。
 - `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧・見え方シミュレーター・ヘルプの正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
 
+### キャッシュと劇場データの更新
+
+GitHub Pages が返すキャッシュ設定を使います。本番で確認した HTML と `/_nuxt/` の CSS・JavaScript はいずれも `Cache-Control: max-age=600` です。公開直後はブラウザーに最大10分ほど以前の HTML が残ることがあります。HTML の再検証には配信元の `ETag` を使い、CSS・JavaScript は内容に応じてファイル名のハッシュが変わるため、新しい HTML から更新版を参照できます。
+
+[Nuxt の設定](../nuxt.config.ts) で共通 CSS の HTML への埋め込みを止め、ページ間で同じファイルを再利用します。[一覧](../app/pages/index.vue) を直接開くときは、生成済み HTML に劇場データが含まれます。別ページから初めて一覧に移動するときは、[生成スクリプト](../scripts/prepare.mjs) が同じ一覧を格納した `/comparison/list.json` を `cache: no-cache` で再検証します。一覧だけの更新では JavaScript のファイル名が変わらず、更新前のページからも同じ URL で一覧を取得できます。ヘルプの掲載数や更新履歴も変わる場合は、ヘルプを含む JavaScript も更新されます。
+
+確認には Chrome の開発者ツールの Network を使います。キャッシュ無効化をオフにして、初回表示、同じ URL への再訪、劇場データ更新後の再読み込みで転送量を比較します。更新後は一覧と出典に変更が反映されること、変更のない CSS が再利用されることを確認します。
+
 ## 比較図の画像
 
 比較図の[サンプル画像](../assets/landscape.jpg)は、スクエラ用に ChatGPT で生成した風景をもとに、上下の見切れが分かるようワシと犬を加えて再生成しました。[アニメ風の画像](../assets/anime.jpg)と[CGアニメ風の画像](../assets/cg.jpg)もスクエラ用に ChatGPT で生成しました。正面と左右のスクリーンには、同じ画像の異なる範囲を表示しています。[元画像の生成元と利用条件の確認記録](https://github.com/munierujp/sukuera/issues/88)

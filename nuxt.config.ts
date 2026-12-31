@@ -24,6 +24,8 @@ export default defineNuxtConfig({
     serverBundle: { collections: ['lucide'] },
     clientBundle: { scan: { globInclude: ['app/**/*.{vue,ts}'] } },
   },
+  // 劇場データの更新時も共通 CSS をキャッシュから再利用する。
+  features: { inlineStyles: false },
   css: ['~~/assets/style/main.css'],
   image: { provider: 'ipx', quality: 100 },
   nitro: { preset: 'github_pages' },

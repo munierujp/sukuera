@@ -291,7 +291,6 @@ tbody td:nth-child(n+14):nth-last-child(n+2){text-align:center}
 #proof-box h3{font-size:var(--size-body);margin:14px 0 5px}
 #proof-box .field-date{font-size:var(--size-label);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 .proof-confirmation{font-weight:700;display:flex;align-items:center;gap:6px;flex-basis:100%;margin-bottom:3px}
-.proof-confirmation svg{margin-inline-start:0}
 .field-date time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .field-date small{font-size:var(--size-caption);flex-basis:100%;color:inherit;opacity:.8}
 #proof-reports{display:flex;flex-wrap:wrap;gap:6px}
@@ -771,7 +770,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards #details-title{font-size:var(--size-body)}
 #cards #screen-details article{border:0;border-radius:0}
 
-.verified-mark,.owner-mark{flex:none;vertical-align:-3px;margin-inline-start:3px}
+.verified-mark,.owner-mark{flex:none}
 .owner-mark{color:#0872cf}
 :root[data-theme="dark"] .owner-mark{color:#2186e2}
 .verified-mark{color:#b58400}

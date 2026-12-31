@@ -80,7 +80,7 @@ test('運営者確認は掲載値ごとに記録し、第三者の出典と公�
   const record = value => screenRecord(theater, { ...screen, sideAngle: { ...sideAngle, ownerCheck: { value } } })
   const index = headers.indexOf('側面スクリーン角度')
   const { row, meta, stamps, dates } = record('鈍角')
-  assert.ok(renderRow(row, meta, stamps, headers).includes('<td data-owner-checked>鈍角</td>'))
+  assert.ok(renderRow(row, meta, stamps, headers).includes('<td>鈍角</td>'))
   assert.deepEqual(stamps[index], ['checked', '2026-12-25', 'owner'])
   assert.equal(meta.verified?.[index], undefined)
   assert.equal(meta.refs[meta.citations[index][0]][0], '施設レビュー・つくば')

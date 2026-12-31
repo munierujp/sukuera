@@ -18,7 +18,7 @@
 .help-articles p,.help-articles ul,.help-articles ol{margin:10px 0}
 .help-articles ul,.help-articles ol{padding-left:1.55em}
 .help-articles li+li{margin-top:6px}
-.help-articles :is(.funnel,.hint-icon,.source-icon,.swap-icon){display:inline-block;width:17px;height:17px;vertical-align:middle;margin-inline:2px}
+.help-articles :is(.funnel,.hint-icon,.source-icon,.swap-icon,.verified-mark,.owner-mark){display:inline-block;width:17px;height:17px;vertical-align:middle;margin-inline:2px}
 .help-articles ol li::marker{color:var(--ink);font-weight:700}
 .help-note{margin:14px 0;border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:8px 12px;background:var(--tint);font-size:var(--size-body)}
 .help-note h5{display:flex;gap:6px;margin:4px 0 8px;color:var(--ink);font-size:var(--size-reading)}

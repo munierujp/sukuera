@@ -682,6 +682,10 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       const targets = await page.$$eval('.help-toc > ul > li', groups => groups.map(group =>
         Array.from(group.querySelectorAll('a'), link => [link.hash.slice(1), link.textContent])))
       assert.deepEqual(targets, chapters)
+      const marks = await page.$$eval('#sources ~ p :is(.verified-mark,.owner-mark)', icons => icons.map(icon => [
+        icon.getAttribute('class'), icon.parentElement.textContent.slice(0, 2), icon.getBoundingClientRect().width > 0,
+      ]))
+      assert.deepEqual(marks, [['verified-mark', '金色', true], ['owner-mark', '青色', true]])
       const labels = await page.$$eval('.source-examples .source-kind', items => items.map(item => item.textContent))
       assert.deepEqual(labels, ['公式', 'メディア', '個人', 'その他'])
       assert.ok(await page.$('.help-toc a[href="#changelog"]'))

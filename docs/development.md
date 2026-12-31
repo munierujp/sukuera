@@ -127,7 +127,8 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 - [app/](../app) にページと Vue コンポーネント、[nuxt.config.ts](../nuxt.config.ts) に静的生成と画面の共通設定があります。
 - ヘルプの[本文と図](../src/help.html)と[スタイル](../src/help.css)は `/help/` で確認できます。
-- [一覧のテンプレート](../src/template.html)と[操作処理](../src/app.js)、[シミュレーターのテンプレート](../src/ratios.html)、[比較図などの共通処理](../src/shared.js)、[スタイル](../src/style.css)は `src/` にあります。公開サイトの初期表示はテーブルが24件、カードが8件です。末尾に近づくと24件ずつ追加します。絞り込みは初めから全件が対象です。
+- [一覧のテンプレート](../src/template.html)と[操作処理](../src/app.js)、[シミュレーターのテンプレート](../src/ratios.html)、[比較図などの共通処理](../src/shared.js)は `src/` にあります。公開サイトの初期表示はテーブルが24件、カードが8件です。末尾に近づくと24件ずつ追加します。絞り込みは初めから全件が対象です。
+- 一覧とシミュレーターの CSS は [src/styles/](../src/styles/) に機能別に分けています。[src/style.css](../src/style.css) の `@import` 順に読み込み、最後にタッチ操作向けの寸法を適用します。
 - [public/](../public) にファビコンと共有用画像があります。[画像の再生成手順](ogp.md)を参照してください。正規 URL と共有画像の URL は [src/metadata.mjs](../src/metadata.mjs) の `PUBLIC_BASE` を参照します。
 - `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧・見え方シミュレーター・ヘルプの正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
 

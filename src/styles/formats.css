@@ -1,0 +1,60 @@
+/* 上映方式ラベルの配色。劇場サイトでの識別色も参考にしている。
+ ScreenX・4DX・ULTRA 4DX：シネマサンシャイン各特設ページの見出し（.type-scx / .type-4dx / .type-4dxwscx）
+ https://www.cinemasunshine.co.jp/pages/css/common.css?v=20191028
+ IMAX Blue：https://brand.imax.com/ と上記 .type-imax
+ ScreenXのオレンジはT・ジョイの上映表（.lb-rate-screenx）でも使用。
+ https://tjoy.jp/css/front/styles/main.css
+ ユナイテッド・シネマもScreenXのナビにオレンジ、4DXの作品リンクに赤を使用。
+ https://www.unitedcinemas.jp/screenx/ ・ https://www.unitedcinemas.jp/4dx/
+ MX4D：https://www.tohotheater.jp/service/mx4d/img/index/title_mx4d.png
+ Dolby：https://www.dolby.com/ja/experience/cinema/ の白黒表現。 */
+
+/* ScreenX */
+.f0 {
+  --format-bg: #ff4d00;
+  --format-ink: #15100b;
+}
+
+/* 4DX */
+.f1 {
+  --format-bg: #ce0000;
+  --format-ink: #fff;
+}
+
+/* ULTRA 4DX */
+.f2 {
+  --format-bg: #fec20d;
+  --format-ink: #17130a;
+}
+
+/* Dolby Cinema・Dolby Vision+Atmos */
+.f3,
+.f4 {
+  --format-bg: #090909;
+  --format-ink: #fff;
+
+  box-shadow: inset 0 0 0 1px #696969;
+}
+
+/* IMAX */
+.f5 {
+  --format-bg: #0072ce;
+  --format-ink: #fff;
+}
+
+/* MX4D */
+.f6 {
+  --format-bg: #0095d5;
+  --format-ink: #001018;
+}
+
+:is(#grid, #list) strong {
+  background: var(--format-bg);
+  color: var(--format-ink);
+}
+
+#list strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}

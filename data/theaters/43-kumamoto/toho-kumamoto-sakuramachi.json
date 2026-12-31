@@ -11,7 +11,7 @@
     "公式・音響　TOHOシネマズ熊本サクラマチ「施設紹介」": "https://www.tohotheater.jp/theater/083/institution.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・劇場案内": "https://www.tohotheater.jp/theater/083/institution.html",
-    "側面の角度・劇場案内": "https://www.tohotheater.jp/theater/083/institution.html"
+    "面数と角度・劇場案内": "https://www.tohotheater.jp/theater/083/institution.html"
   },
   "screens": [
     {
@@ -67,11 +67,18 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "未確認",
+        "sources": ["面数と角度・劇場案内"],
+        "description": "施設紹介のScreenX画像は他館でも使われているイメージです。スクリーン9の正面と側面のつなぎ方は確認できません。",
+        "researchedAt": "2026-12-31",
+        "method": "公開資料を調査"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・劇場案内"],
-        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・劇場案内"],
+        "description": "施設紹介の共通画像からは、スクリーン9の左右の開き方を特定できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

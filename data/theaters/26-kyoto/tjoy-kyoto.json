@@ -6,13 +6,14 @@
   "url": "https://tjoy.jp/t-joy_kyoto/",
   "eiga": "https://eiga.com/theater/26/260101/5222/",
   "sources": {
+    "公式座席図": "https://tjoy.jp/img/front/images/theater/360/map_09.png",
     "劇場担当者への取材・側面の素材": "https://lp.p.pia.jp/article/news/373750/index.html",
     "座席・音響": "https://tjoy.jp/t-joy_kyoto/facilities",
     "公式": "https://tjoy.jp/cp/screenx/",
     "鑑賞記": "https://note.com/aksara/n/n7ac19faa53c0",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://www.cinra.net/article/202406-tjoykyoto_hrtkzm/gallery",
-    "側面の角度・現地の記録": "https://www.cinra.net/article/202406-tjoykyoto_hrtkzm/gallery"
+    "面数と角度・現地の記録": "https://www.cinra.net/article/202406-tjoykyoto_hrtkzm/gallery"
   },
   "screens": [
     {
@@ -66,11 +67,18 @@
         "checkedAt": "2026-12-25",
         "method": "場内写真・現地記録"
       },
+      "screenFaces": {
+        "value": "3面",
+        "sources": ["面数と角度・現地の記録", "公式座席図"],
+        "description": "シアター9の内覧記事と写真では、正面の両端から左右各1面が後方に続いています。",
+        "checkedAt": "2026-12-31",
+        "method": "場内写真・現地記録"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・現地の記録", "公式座席図"],
+        "description": "座席図には左右の投影面が描かれていません。斜めからの内覧写真だけでは角度を特定できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

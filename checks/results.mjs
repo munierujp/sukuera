@@ -91,6 +91,31 @@ export async function selectOnly (page, field, value) {
 }
 
 /**
+ * 面数だけで絞り込んでから角度を追加し、配置図が出る条件も確認する。
+ * @param {import('puppeteer-core').Page} page - 一覧のページ
+ * @param {string} layout - 表示形式
+ * @param {string} facesFilter - 面数フィルター
+ * @param {string} angleFilter - 角度フィルター
+ */
+async function checkScreenLayout (page, layout, facesFilter, angleFilter) {
+  await selectOnly(page, facesFilter, '5面')
+  const five = entries.filter(({ row }) => row.スクリーン面数 === '5面')
+  assert.equal(await page.$eval('#count', el => el.textContent), expectedCount(five))
+  for (const angle of ['直角', '鈍角', '未確認']) {
+    const expected = five.filter(({ row }) => row.側面スクリーン角度 === angle)
+    await selectOnly(page, angleFilter, angle)
+    assert.deepEqual(await readResults(page, layout, expected.length), expected.map(entry => screen(entry)))
+    const root = layout === 'cards' ? '#cards' : '#grid tbody'
+    const diagrams = await page.$$(root + ' .side-diagram svg')
+    assert.equal(diagrams.length, angle === '未確認' ? 0 : expected.length)
+    await page.click(angleFilter)
+    await page.click('#remove-filter')
+  }
+  await page.click(facesFilter)
+  await page.click('#remove-filter')
+}
+
+/**
  * 上映方式を切り替えて非表示になった条件を、結果が0件でも解除できることを確認する。
  * @param {import('puppeteer-core').Page} page - 一覧のページ
  */
@@ -103,13 +128,15 @@ export async function checkHiddenFilters (page) {
   for (const layout of ['table', 'cards']) {
     const isCards = layout === 'cards'
     const prefecture = isCards ? '#field-filters .filter:nth-child(3)' : 'thead .column-filter[aria-label^="都道府県で"]'
-    const angle = isCards ? '#field-filters .filter:nth-child(9)' : 'thead .column-filter[aria-label^="側面スクリーン角度で"]'
+    const facesFilter = isCards ? '#field-filters .filter:nth-child(9)' : 'thead .column-filter[aria-label^="スクリーン面数で"]'
+    const angleFilter = isCards ? '#field-filters .filter:nth-child(10)' : 'thead .column-filter[aria-label^="側面スクリーン角度で"]'
     await page.click('#layout-switch [data-layout="' + layout + '"]')
     if (isCards && page.viewport().width <= 700) await page.click('#field-toggle')
     await page.click(screenX)
     assert.ok(await page.$('#active-filters[hidden]'))
+    await checkScreenLayout(page, layout, facesFilter, angleFilter)
     await selectOnly(page, prefecture, '東京都')
-    await selectOnly(page, angle, '直角')
+    await selectOnly(page, angleFilter, '直角')
     assert.ok(await page.$('#filter-details:not([open])'))
     await page.click(imaxButton)
     assert.equal(await count(), '0館・0スクリーン')
@@ -123,7 +150,8 @@ export async function checkHiddenFilters (page) {
     assert.equal(await count(), expectedCount(tokyo))
     assert.deepEqual(await readResults(page, layout, tokyo.length), tokyo.map(entry => screen(entry)))
     await page.click(screenX)
-    await selectOnly(page, angle, '直角')
+    await selectOnly(page, facesFilter, '5面')
+    assert.equal(await count(), expectedCount(entries.filter(({ row }) => row.都道府県 === '東京都' && row.スクリーン面数 === '5面')))
     await page.click(imaxButton)
     await page.click('#filter-summary')
     await page.click('#reset-filters')

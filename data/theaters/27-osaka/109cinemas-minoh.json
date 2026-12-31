@@ -6,6 +6,8 @@
   "url": "https://109cinemas.net/minoh/",
   "eiga": "https://eiga.com/theater/27/271101/5067/",
   "sources": {
+    "公式座席図": "https://109cinemas.net/minoh/seat/theater-6.gif",
+    "箕面の両角のスクリーン・鑑賞記": "https://note.com/lul2pipi/n/naf342ca65476",
     "側面スクリーンの導入発表": "https://109cinemas.net/news/7436.html",
     "座席": "https://109cinemas.net/minoh/establishment.html",
     "音響": "https://movie.jorudan.co.jp/theater/1001714/",
@@ -15,7 +17,7 @@
       "url": "https://note.com/lul2pipi/n/naf342ca65476"
     },
     "側面の形状・現地の記録": "https://gigazine.net/news/20230718-109-cinemas-minoh-screenx/",
-    "側面の角度・現地の記録": "https://gigazine.net/news/20230718-109-cinemas-minoh-screenx/"
+    "面数と角度・現地の記録": "https://gigazine.net/news/20230718-109-cinemas-minoh-screenx/"
   },
   "screens": [
     {
@@ -70,11 +72,18 @@
         "checkedAt": "2026-12-25",
         "method": "場内写真・現地記録"
       },
+      "screenFaces": {
+        "value": "5面",
+        "sources": ["面数と角度・現地の記録", "箕面の両角のスクリーン・鑑賞記", "公式座席図"],
+        "description": "内覧写真では正面の両端と客席側の間に短い斜めの面が左右にあります。鑑賞記でも両角を補う面を含めて5面と紹介されています。",
+        "checkedAt": "2026-12-31",
+        "method": "場内写真・現地記録"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・現地の記録", "箕面の両角のスクリーン・鑑賞記", "公式座席図"],
+        "description": "非常口の上にある斜めの面は確認できますが、その先の左右の面が平行かどうかは分かりません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

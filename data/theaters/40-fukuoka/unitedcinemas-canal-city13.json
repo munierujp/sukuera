@@ -73,6 +73,13 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "3面",
+        "sources": ["側面の角度・公式座席図"],
+        "description": "正面と左右各1面の計3面です。",
+        "checkedAt": "2026-12-25",
+        "method": "公式座席図"
+      },
       "sideAngle": {
         "value": "鈍角",
         "sources": ["側面の角度・公式座席図"],

@@ -6,11 +6,11 @@
   "url": "https://109cinemas.net/yumegaoka/",
   "eiga": "https://eiga.com/theater/14/140110/3326/",
   "sources": {
+    "4館の投影範囲・場内配置図（@onlooks_sa）": "https://x.com/onlooks_sa/status/2138258492100358619",
     "公式": "https://109cinemas.net/yumegaoka/establishment.html",
     "側面スクリーンの導入発表": "https://prtimes.jp/main/html/rd/p/000000564.000001956.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・公式施設案内": "https://109cinemas.net/yumegaoka/establishment.html",
-    "側面の角度・公式施設案内": "https://109cinemas.net/yumegaoka/establishment.html",
     "施設案内・座席数": "https://109cinemas.net/yumegaoka/establishment.html",
     "映像方式": "https://109cinemas.net/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -64,17 +64,24 @@
       },
       "sideShape": {
         "value": "未確認",
-        "sources": ["側面の形状・公式施設案内"],
-        "description": "劇場の施設写真は前方が中心です。右前方の扉は見えますが、側面の後端や左右の配置は分かりません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "sources": ["側面の形状・公式施設案内", "4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "比較図では左右のスクリーンが天井まで届きます。側面を真横から見た輪郭は特定できません。",
+        "researchedAt": "2026-12-31",
+        "method": "既存資料と4館の比較図を照合"
+      },
+      "screenFaces": {
+        "value": "3面",
+        "sources": ["4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "正面と左右各1面の計3面です。",
+        "checkedAt": "2026-12-31",
+        "method": "4館の比較図を照合"
       },
       "sideAngle": {
-        "value": "未確認",
-        "sources": ["側面の角度・公式施設案内"],
-        "description": "劇場の施設写真は前方が中心です。右前方の扉は見えますが、側面の後端や左右の配置は分かりません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "value": "直角",
+        "sources": ["4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "平面図では左右のスクリーンが正面とほぼ直角に並び、客席後方まで間隔が一定です。",
+        "checkedAt": "2026-12-31",
+        "method": "4館の比較図を照合"
       },
       "audio": {
         "value": "未確認",
@@ -82,7 +89,12 @@
         "recordedAt": "2026-12-24",
         "method": "掲載記録のみ"
       },
-      "notes": null
+      "notes": {
+        "value": "比較図では側面用の映写機は左右各1台で、ビスタの投影範囲はシネスコより上下に広くなっています。車いすスペースの後ろにある通常席は最前列から高さがあります。",
+        "sources": ["4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "checkedAt": "2026-12-31",
+        "method": "4館の比較図を照合"
+      }
     },
     {
       "name": {

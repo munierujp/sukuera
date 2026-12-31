@@ -6,6 +6,7 @@
   "url": "https://www.unitedcinemas.jp/odaiba/",
   "eiga": "https://eiga.com/theater/13/130702/3273/",
   "sources": {
+    "4館の投影範囲・場内配置図（@onlooks_sa）": "https://x.com/onlooks_sa/status/2138258492100358619",
     "導入時の取材・左右の壁と投影機": "https://av.watch.impress.co.jp/docs/news/1068225.html",
     "公式・音響": "https://www.unitedcinemas.jp/odaiba/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
@@ -64,17 +65,24 @@
       },
       "sideShape": {
         "value": "未確認",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "導入時の写真と解説から、側面スクリーンの下辺が傾斜していることは確認できます。客席後方の端で上下の辺が合わさるかどうかまでは分からず、台形か三角形かは判別できません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "sources": ["側面の形状・現地の記録", "4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "導入時の写真では下辺が傾斜しています。比較図では天井まで投影します。側面を真横から見た輪郭は特定できません。",
+        "researchedAt": "2026-12-31",
+        "method": "既存資料と4館の比較図を照合"
+      },
+      "screenFaces": {
+        "value": "3面",
+        "sources": ["側面の角度・現地の記録", "4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "正面と左右各1面の計3面です。",
+        "checkedAt": "2026-12-31",
+        "method": "4館の比較図を照合"
       },
       "sideAngle": {
         "value": "直角",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "現地での鑑賞記が3面の配置をコの字と表現しています。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
+        "sources": ["側面の角度・現地の記録", "4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "平面図では左右のスクリーンが正面とほぼ直角に並び、客席後方まで間隔が一定です。現地での鑑賞記が3面の配置をコの字と表現しています。",
+        "checkedAt": "2026-12-31",
+        "method": "4館の比較図を照合"
       },
       "audio": {
         "value": "5.1ch",
@@ -82,7 +90,12 @@
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
-      "notes": null
+      "notes": {
+        "value": "比較図によると、ビスタ作品では上下がわずかに切れる可能性があります。側面用の映写機は左右各4台で、投影が重なる部分は明るく見えるとの報告があります。最前列に段差はありません。",
+        "sources": ["4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "checkedAt": "2026-12-31",
+        "method": "4館の比較図を照合"
+      }
     },
     {
       "name": {

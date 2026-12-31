@@ -6,12 +6,14 @@
   "url": "https://109cinemas.net/nagoya/",
   "eiga": "https://eiga.com/theater/23/230102/4104/",
   "sources": {
+    "公式座席図": "https://109cinemas.net/nagoya/seat/theater-5.gif",
+    "シアター5の正面・鑑賞写真": "https://note.com/akame0048/n/ne17559073d00",
     "側面スクリーンの導入発表": "https://109cinemas.net/news/8654.html",
     "座席": "https://109cinemas.net/nagoya/establishment.html",
     "音響": "https://movie.jorudan.co.jp/theater/1001770/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://meieki.keizai.biz/photoflash/5765/",
-    "側面の角度・現地の記録": "https://meieki.keizai.biz/photoflash/5765/",
+    "面数と角度・現地の記録": "https://meieki.keizai.biz/photoflash/5765/",
     "施設案内・座席数": "https://109cinemas.net/nagoya/establishment.html",
     "映像方式": "https://109cinemas.net/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -74,11 +76,18 @@
         "checkedAt": "2026-12-25",
         "method": "場内写真・現地記録"
       },
+      "screenFaces": {
+        "value": "3面",
+        "sources": ["面数と角度・現地の記録", "シアター5の正面・鑑賞写真", "公式座席図"],
+        "description": "シアター5の鑑賞写真と内覧写真を照合すると、正面の両端から客席に沿って左右各1面が続いています。",
+        "checkedAt": "2026-12-31",
+        "method": "場内写真・現地記録"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・現地の記録", "シアター5の正面・鑑賞写真", "公式座席図"],
+        "description": "場内写真では投影面の境界は見えますが、左右の間隔が後方ほど広がるかは判別できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

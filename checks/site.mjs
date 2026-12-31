@@ -842,7 +842,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         }
         assert.ok(await page.$('link[rel="manifest"][href="/site.webmanifest"]'))
         assert.ok(await page.$eval('header h1 img', image => image.naturalWidth > 0 && image.alt === ''))
-        const alt = '赤い客席の奥の白いスクリーンに「映画館のスクリーン選びに」「スクエラ」と映っている。'
+        const alt = '赤い客席の奥の黒いスクリーンに「映画館のスクリーン選びに」「スクエラ」「https://sukuera.munieru.app/」が白文字で映っている。'
         await checkMeta('meta[property="og:image:alt"]', alt)
         await checkMeta('meta[name="twitter:image:alt"]', alt)
         await checkMeta('meta[property="og:url"]', expected)

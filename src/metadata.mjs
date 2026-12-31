@@ -14,7 +14,7 @@ export const helpIntroduction = [
   '作品とスクリーンの比率を選んで、黒帯の位置や映像がカットされる範囲を確認できる「見え方シミュレーター」もあります。',
 ]
 export const tagline = '映画館のスクリーン選びに'
-const alt = `赤い客席の奥の白いスクリーンに「${tagline}」「${siteName}」と映っている。`
+const alt = `赤い客席の奥の黒いスクリーンに「${tagline}」「${siteName}」「${PUBLIC_BASE}」が白文字で映っている。`
 export const icons = /** @type {const} */ ([
   ['icon', 'image/x-icon', '16x16 32x32 48x48', 'favicon.ico'],
   ['icon', 'image/png', '32x32', 'icon-32.png'],

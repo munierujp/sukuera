@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@floating-ui/dom": "1.8.1",
-    "@iconify-json/lucide": "1.2.169",
+    "@iconify-json/lucide": "1.2.170",
     "@lhci/cli": "0.18.0",
     "@munierujp/eslint-config": "33.1.0",
     "@nuxt/eslint": "1.17.0",

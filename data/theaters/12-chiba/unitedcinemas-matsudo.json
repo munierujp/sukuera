@@ -11,7 +11,7 @@
     "公式": "https://www.unitedcinemas.jp/matsudo/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・参考の座席図": "https://www.unitedcinemas.jp/matsudo/seat/05.html",
-    "側面の角度・参考の座席図": "https://www.unitedcinemas.jp/matsudo/seat/05.html",
+    "面数と角度・参考の座席図": "https://www.unitedcinemas.jp/matsudo/seat/05.html",
     "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
     "公式導入資料": "https://www.unitedcinemas.jp/img/release/2019/20190826129.pdf",
     "松戸の鑑賞記（2026年11月）": "https://note.com/brooksilk/n/ne5d5b232242f",
@@ -73,11 +73,18 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "未確認",
+        "sources": ["面数と角度・参考の座席図", "公式"],
+        "description": "スクリーン5の座席図には正面の線だけがあり、左右の投影面の境界は描かれていません。",
+        "researchedAt": "2026-12-31",
+        "method": "公開資料を調査"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・参考の座席図"],
-        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・参考の座席図", "公式"],
+        "description": "座席図の客席外周からは、左右の投影面が平行かどうかは分かりません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

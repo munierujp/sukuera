@@ -89,8 +89,9 @@ export function mountComparison () {
   const notesIndex = headers.indexOf('備考')
   const audioIndex = headers.indexOf('音響'); const videoIndex = headers.indexOf('映像方式')
   const sideTypeIndex = headers.indexOf('側面スクリーン方式')
+  const screenFacesIndex = headers.indexOf('スクリーン面数')
   const sideAngleIndex = headers.indexOf('側面スクリーン角度')
-  const sideColumns = [sideTypeIndex, sideAngleIndex]
+  const sideColumns = [sideTypeIndex, screenFacesIndex, sideAngleIndex]
   const firstEffect = headers.indexOf('雨')
   const isEffect = i => i >= firstEffect && i < audioIndex
   const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
@@ -164,11 +165,16 @@ export function mountComparison () {
       ['旧型', '左右の壁面に直接映像を投影する方式です。'],
       ['未確認', '側面の設備を特定できないか、資料によって判定が分かれています。']
     ], '導入年や「PLF」という名称だけでは判定できません。各館の出典アイコンから判定の根拠と投影面の形状を確認できます。'],
-    [sideAngleIndex]: ['正面と側面のスクリーンが客席側につくる角度の目安です。劇場を上から見た図で、上が正面、円弧が角度を示します。', [
-      ['直角', '約90°。左右のスクリーンの間隔は客席後方までほぼ一定です。', 'M24 55V11H88V55 M40 11A16 16 0 0 1 24 27 M72 11A16 16 0 0 0 88 27'],
-      ['鈍角', '90°より大きく、客席後方ほど左右のスクリーンの間隔が広がります。', 'M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57'],
-      ['未確認', '公開資料から正面と側面の角度を判別できません。']
-    ], '公式座席図や鑑賞記をもとに分類しています。「270度」は視界の広がりを示す表現で、設置角度の実測値ではありません。'],
+    [screenFacesIndex]: ['正面を含め、向きの異なる投影面を数えます。', [
+      ['3面', '正面と左右各1面です。'],
+      ['5面', '正面と左右各2面です。左右それぞれに斜めの面と客席に沿う面があります。'],
+      ['未確認', '投影面の数を確認できません。']
+    ], '左右が各1枚の素材でも、途中で向きが変わる場合は各2面と数えます。'],
+    [sideAngleIndex]: ['正面と客席側の左右の面がつくる角度です。5面の場合は正面を延長した線を基準にします。', [
+      ['直角', '約90°。左右の間隔は客席後方までほぼ一定です。', 'M24 55V11H88V55 M40 11A16 16 0 0 1 24 27 M72 11A16 16 0 0 0 88 27'],
+      ['鈍角', '90°より大きく、客席後方ほど左右の間隔が広がります。', 'M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57'],
+      ['未確認', '客席側の左右の面の向きを確認できません。']
+    ], '図は上が正面です。面数にかかわらず、客席側の左右の面がつくる角度を示します。'],
     [videoIndex]: ['正面用の映写機の仕様です。実際の上映素材の解像度は作品や上映回によって異なります。', [
       ['2K・4K', '映写機の解像度です。4K対応の設備でも2Kの素材を上映することがあります。'],
       ['キセノン・レーザー・RGBレーザー', '映写機の光源です。RGBレーザーは赤・緑・青のレーザーを使います。'],
@@ -226,7 +232,7 @@ export function mountComparison () {
     b.addEventListener('click', () => openDefinition(i)); return b
   }
   /**
-   * 正面の比率や側面の角度を表す図を作る。
+   * 正面の比率やスクリーン配置を表す図を作る。
    * @param {number} i - 列番号
    * @param {string} d - SVGのパス
    * @param {boolean} [isCompact] - 小さな図を使うか
@@ -285,7 +291,7 @@ export function mountComparison () {
     if (i === audioIndex && v === 'SAION -SR EDITION-') return '109シネマズプレミアム新宿の音響システムです。'
     const term = i === videoIndex ? v.split('（', 1)[0] : v
     const def = definitions[i][1].find(([label]) => label === term || label.split('・').includes(term))
-    if (def && i === sideAngleIndex) return definitions[i][0] + ' ' + def[1]
+    if (def && (i === screenFacesIndex || i === sideAngleIndex)) return definitions[i][0] + ' ' + def[1]
     if (def) return def[1]
     if (i === 6) return definitions[6][1][2][1]
     if (i === 7) return definitions[7][0]
@@ -353,11 +359,18 @@ export function mountComparison () {
       th.append(hintKey(i))
     }
   }
+  /**
+   * @param {number} i - 列番号
+   * @returns {string} グループ名と重なる部分を省いた見出し
+   */
+  function shortHeading (i) {
+    return headers[i].replace(/^(?:正面|側面)?スクリーン/u, '')
+  }
   for (const i of [6, 7, ...sideColumns]) {
     const prefix = document.createElement('span')
     prefix.className = 'visually-hidden'
-    prefix.textContent = headers[i].slice(0, 7)
-    headerCells[i].replaceChildren(prefix, headers[i].slice(7))
+    prefix.textContent = headers[i].slice(0, -shortHeading(i).length)
+    headerCells[i].replaceChildren(prefix, shortHeading(i))
   }
   addHeaderHints()
 
@@ -733,7 +746,7 @@ export function mountComparison () {
     }
     const official = refs.slice(0, Number(r.el.dataset.common)).filter(s => s.isOfficial)
     const rest = chosen.length > 0 ? official.filter(s => chosen.every(c => c.href !== s.href)) : []
-    const isSurvey = i === sideAngleIndex || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
+    const isSurvey = i === screenFacesIndex || i === sideAngleIndex || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
     let heading = col + 'の出典'
     if (conflict) heading = '調査した資料（判定の相違あり）'
     else if (isMissing && (isSurvey || chosen.length > 0)) heading = '調査した資料'
@@ -918,7 +931,7 @@ export function mountComparison () {
     if (r.cells[sideTypeIndex] !== '-') {
       const side = part(card, 'section', 'card-group card-sides')
       part(side, 'h3', '', '側面スクリーン')
-      for (const i of sideColumns)field(side, i, headers[i].slice(7), 'card-side')
+      for (const i of sideColumns)field(side, i, shortHeading(i), 'card-side')
     }
     if (is4D(r.cells[4])) {
       const effects = part(card, 'section', 'card-group card-effects')

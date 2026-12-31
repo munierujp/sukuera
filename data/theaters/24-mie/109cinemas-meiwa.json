@@ -6,13 +6,14 @@
   "url": "https://109cinemas.net/meiwa/",
   "eiga": "https://eiga.com/theater/24/240801/4154/",
   "sources": {
+    "公式座席図": "https://109cinemas.net/meiwa/seat/theater-7.gif",
     "明和開業25周年の上映案内": "https://prtimes.com/main/html/rd/p/000000763.000001956.html",
     "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000394.000001956.html",
     "座席": "https://109cinemas.net/meiwa/establishment.html",
     "音響": "https://movie.jorudan.co.jp/theater/1001704/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・公式施設案内": "https://109cinemas.net/meiwa/establishment.html",
-    "側面の角度・公式施設案内": "https://109cinemas.net/meiwa/establishment.html"
+    "面数と角度・公式施設案内": "https://109cinemas.net/meiwa/establishment.html"
   },
   "screens": [
     {
@@ -64,11 +65,18 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "未確認",
+        "sources": ["面数と角度・公式施設案内", "公式座席図"],
+        "description": "シアター7の座席図には正面の曲線のみが描かれています。施設案内のイメージ画像からは、左右の面数を特定できません。",
+        "researchedAt": "2026-12-31",
+        "method": "公開資料を調査"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・公式施設案内"],
-        "description": "施設案内のイメージ写真からは、客席に沿った投影面の形状・角度は分かりません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・公式施設案内", "公式座席図"],
+        "description": "座席図に側面の投影線がなく、正面の曲線からは左右の開き方を判断できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

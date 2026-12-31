@@ -1,25 +1,9 @@
+import { ratioPercent, unusedArea } from './ratios.js'
+
 const el = id => document.getElementById(id)
 // Each wing pivots around its shared edge with the front screen.
 const screenPanel = (cls, start, width, content) =>
     `<svg class="${cls}" viewBox="${start} 0 ${width} 200" preserveAspectRatio="none">${content}</svg>`
-/**
- * 正面の比率差から余白率またはカット率を計算する。
- * @param {number} screen - 正面スクリーンの比率
- * @param {number} film - 作品の比率
- * @returns {number} 面積に占める割合
- */
-function unusedArea (screen, film) { return 1 - Math.min(film / screen, screen / film) }
-/**
- * 割合を小数第1位までのパーセントで表示する。
- * @param {number} x - 0から1までの割合
- * @param {boolean} [isComplement] - 丸めた値を100%から引いて相性を表示する
- * @returns {string} 末尾のゼロを省いた表示
- */
-function ratioPercent (x, isComplement = false) {
-  const tenths = Math.round(x * 1000)
-  return (isComplement ? 1000 - tenths : tenths) / 10 + '%'
-}
-
 /**
  * 図と一覧で同じ比率を選べるようにする。
  * @param {globalThis.HTMLSelectElement} select - 比率の選択欄
@@ -543,4 +527,4 @@ function mountHelpToc () {
   })
 }
 
-export { addRatioOptions, enableBackdropClose, mountHelpToc, mountRatios, drawRatios, ratioPercent, unusedArea }
+export { addRatioOptions, enableBackdropClose, mountHelpToc, mountRatios, drawRatios }

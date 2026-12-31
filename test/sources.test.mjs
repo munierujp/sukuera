@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { classifySource } from '../src/sources.js'
+import { classifySource, sourceInfo } from '../src/sources.js'
 
 test('劇場・系列・メーカー・施設の公式資料をホスト名で識別する', () => {
   for (const [url, label, kind] of [
@@ -56,4 +56,11 @@ test('同じ比較記事でも発信元を区別し、第三者の資料を公�
     assert.equal(source.category, category)
     assert.ok(!source.isOfficial)
   }
+})
+
+test('出典の資料名に掲載元とPDFの種別を反映する', () => {
+  assert.equal(sourceInfo(['座席', 'https://www.109cinemas.net/tomiya/']).topic, '施設案内・座席数')
+  assert.equal(sourceInfo(['座席', 'https://funtadelei4dx.exblog.jp/']).topic, '座席・4DX設備の比較')
+  assert.equal(sourceInfo(['公式', 'https://www.109cinemas.net/news/example.pdf']).topic, '公式発表・導入情報（PDF）')
+  assert.equal(sourceInfo(['資料（PDF）', 'https://example.com/test.pdf']).topic, '資料（PDF）')
 })

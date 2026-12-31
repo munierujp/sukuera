@@ -644,7 +644,9 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         const link = row.nextElementSibling.querySelector('a')
         return [row.firstChild.textContent, link.href, link.target]
       }))
+      assert.equal(releases.at(-1)[0], 'v1.0.0')
       for (const [version, href, target] of releases) {
+        assert.doesNotMatch(version, /^v0\./)
         assert.equal(href, 'https://github.com/munierujp/sukuera/releases/tag/' + version)
         assert.equal(target, '_blank')
       }

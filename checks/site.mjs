@@ -518,10 +518,10 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     const page = await browser.newPage()
     context.after(() => page.close())
     for (const path of ['/', '/simulator/', '/help/']) {
-      await page.setViewport({ width: 390, height: 760, hasTouch: true })
-      await page.goto(origin + path, { waitUntil: 'networkidle2' })
       for (const width of [390, 1440]) {
+        // hasTouch の変更で再読み込みが起きるため、画面設定後に対象ページの初期化を待つ。
         await page.setViewport({ width, height: 760, hasTouch: width === 390 })
+        await page.goto(origin + path, { waitUntil: 'networkidle2' })
         await page.evaluate(() => globalThis.scrollTo(0, 350))
         assert.ok(await page.evaluate(() => {
           const bar = document.querySelector('.site-navigation').getBoundingClientRect()

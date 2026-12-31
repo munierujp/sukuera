@@ -274,7 +274,7 @@
   background: var(--hover);
 }
 
-#cards .card-side:has(.side-diagram) {
+#cards .card-side {
   flex-wrap: wrap;
 }
 

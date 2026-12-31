@@ -347,6 +347,25 @@
             }
           ]
         },
+        "screenFaces": {
+          "title": "スクリーン面数",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "enum": [
+                    "3面",
+                    "5面",
+                    "未確認"
+                  ]
+                }
+              }
+            }
+          ]
+        },
         "sideAngle": {
           "title": "側面スクリーン角度",
           "allOf": [
@@ -359,7 +378,6 @@
                   "enum": [
                     "直角",
                     "鈍角",
-                    "鋭角",
                     "未確認"
                   ]
                 }

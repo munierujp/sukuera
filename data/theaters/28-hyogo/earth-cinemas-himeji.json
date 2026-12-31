@@ -16,7 +16,7 @@
     "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://trga.psumega.net/archives/2749",
-    "側面の角度・現地の記録": "https://trga.psumega.net/archives/2749",
+    "面数と角度・現地の記録": "https://trga.psumega.net/archives/2749",
     "施設案内・座席数・音響": "https://earthcinemas.co.jp/theaters/",
     "映像方式": "https://earthcinemas.co.jp/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -75,11 +75,18 @@
         "checkedAt": "2026-12-25",
         "method": "場内写真・現地記録"
       },
+      "screenFaces": {
+        "value": "3面",
+        "sources": ["面数と角度・現地の記録"],
+        "description": "旧称4DX SCREEN時の場内写真で、正面の両端から左右各1面が客席に沿って続いています。",
+        "checkedAt": "2026-12-31",
+        "method": "場内写真・現地記録"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・現地の記録"],
+        "description": "正面と左右の境界は写っていますが、客席側の角度は写真だけでは判別できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "effects": {

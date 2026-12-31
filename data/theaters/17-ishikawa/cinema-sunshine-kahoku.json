@@ -10,7 +10,7 @@
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/kahoku/floor-guide/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・劇場案内": "https://www.cinemasunshine.co.jp/theater/kahoku/",
-    "側面の角度・劇場案内": "https://www.cinemasunshine.co.jp/theater/kahoku/"
+    "面数と角度・劇場案内": "https://www.cinemasunshine.co.jp/theater/kahoku/"
   },
   "screens": [
     {
@@ -65,11 +65,18 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "未確認",
+        "sources": ["体験会の取材・壁への直接投影", "面数と角度・劇場案内", "館別設備・音響・公式寸法"],
+        "description": "体験会の記事で左右の壁への投影は確認できますが、正面との間に斜めの投影面があるかは分かりません。",
+        "researchedAt": "2026-12-31",
+        "method": "公開資料を調査"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・劇場案内"],
-        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["体験会の取材・壁への直接投影", "面数と角度・劇場案内", "館別設備・音響・公式寸法"],
+        "description": "体験会の記事と施設案内には、客席側の壁の角度を示す平面図や記述がありません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

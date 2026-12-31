@@ -588,7 +588,7 @@ button.filter::after {
   scroll-margin-inline-start: var(--venue-width);
 }
 
-#grid th:nth-child(n + 14):nth-last-child(n + 2) .column-filter {
+#grid th:nth-child(n + 15):nth-last-child(n + 2) .column-filter {
   justify-content: center;
   gap: 4px;
 }

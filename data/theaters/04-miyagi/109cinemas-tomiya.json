@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/tomiya/",
   "eiga": "https://eiga.com/theater/4/40501/2030/",
   "sources": {
+    "公式座席図": "https://109cinemas.net/tomiya/seat/theater-1.gif",
     "映写機の施設情報": "https://www.livewalker.com/web/detail/26787",
     "公式": "https://109cinemas.net/news/7732.html",
     "座席": "https://109cinemas.net/tomiya/establishment.html",
@@ -13,7 +14,7 @@
     "音響": "https://movie.jorudan.co.jp/theater/1001684/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://s-style.machico.mu/pickup/37834",
-    "側面の角度・現地の記録": "https://s-style.machico.mu/pickup/37834",
+    "面数と角度・現地の記録": "https://s-style.machico.mu/pickup/37834",
     "公式 2": {
       "label": "公式",
       "url": "https://109cinemas.net/tomiya/establishment.html"
@@ -75,11 +76,18 @@
         "checkedAt": "2026-12-25",
         "method": "場内写真・現地記録"
       },
+      "screenFaces": {
+        "value": "5面",
+        "sources": ["面数と角度・現地の記録", "公式座席図"],
+        "description": "点灯時と上映時の写真で、正面の両端と左右の黒い縦枠の間に短い斜めの面があり、枠の先で天井と投影面の境界が折れています。",
+        "checkedAt": "2026-12-31",
+        "method": "場内写真・現地記録"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・現地の記録", "公式座席図"],
+        "description": "斜めの面から先の左右の開き方は、場内写真と座席図からは判別できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "projection": {

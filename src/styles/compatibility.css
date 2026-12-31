@@ -277,11 +277,17 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  white-space: nowrap;
   vertical-align: middle;
   margin: 0;
   color: inherit;
   font-size: inherit;
+}
+
+#panel label .side-diagram,
+#cards .card-side .side-diagram {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 #grid .fit-col {

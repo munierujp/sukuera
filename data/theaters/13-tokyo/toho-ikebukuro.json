@@ -12,7 +12,8 @@
     "鑑賞記": "https://note.com/leach_mrs/n/ndfcd8bf03788",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・劇場案内": "https://www.tohotheater.jp/theater/084/institution.html",
-    "側面の角度・劇場案内": "https://www.tohotheater.jp/theater/084/institution.html"
+    "ギズモード・ジャパンの取材記事": "https://www.gizmodo.jp/article/screenx-with-dolby-atmos/",
+    "むぎ太郎さんの鑑賞記": "https://note.com/mugitarotaro_/n/nd3b0e5c82139"
   },
   "screens": [
     {
@@ -68,12 +69,19 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "5面",
+        "sources": ["ギズモード・ジャパンの取材記事", "むぎ太郎さんの鑑賞記"],
+        "description": "スクリーン10の取材記事と鑑賞記の両方で、5面構成と紹介されています。",
+        "checkedAt": "2026-12-31",
+        "method": "取材記事と鑑賞記を照合"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・劇場案内"],
-        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "sources": ["ギズモード・ジャパンの取材記事", "むぎ太郎さんの鑑賞記"],
+        "description": "取材記事と鑑賞記では、斜めの面から先の左右の面が平行か、後方ほど広がるかは分かりません。",
+        "method": "取材記事と鑑賞記を照合",
+        "researchedAt": "2026-12-31"
       },
       "projection": {
         "value": {"lightSource": "レーザー"},

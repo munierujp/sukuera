@@ -1,5 +1,125 @@
 [
   {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "109シネマズ富谷",
+    "screen": "1",
+    "format": "ScreenX",
+    "description": "場内写真と現地の記録に基づき、スクリーン面数を「5面」として掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "109シネマズプレミアム新宿",
+    "screen": "6",
+    "format": "ScreenX",
+    "description": "鑑賞記に基づき、スクリーン面数を「3面」、側面スクリーン角度を「直角」として掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "109シネマズ名古屋",
+    "screen": "5",
+    "format": "ScreenX",
+    "description": "場内写真と現地の記録に基づき、スクリーン面数を「3面」として掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "T・ジョイ京都",
+    "screen": "9",
+    "format": "ScreenX",
+    "description": "場内写真と現地の記録に基づき、スクリーン面数を「3面」として掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "109シネマズ箕面",
+    "screen": "6",
+    "format": "ScreenX",
+    "description": "場内写真と現地の記録に基づき、スクリーン面数を「5面」として掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "アースシネマズ姫路",
+    "screen": "4",
+    "format": "ULTRA 4DX",
+    "description": "場内写真と現地の記録に基づき、スクリーン面数を「3面」として掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "109シネマズ広島",
+    "screen": "5",
+    "format": "ScreenX",
+    "description": "場内写真と現地の記録に基づき、スクリーン面数を「3面」として掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "シネマサンシャイン エミフルMASAKI",
+    "screen": "7",
+    "format": "ScreenX",
+    "description": "場内写真と現地の記録に基づき、スクリーン面数を「5面」として掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "ユナイテッド・シネマ福岡ももち",
+    "screen": "7",
+    "format": "ScreenX",
+    "description": "場内写真と現地の記録に基づき、スクリーン面数を「3面」として掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "TOHOシネマズ池袋",
+    "screen": "10",
+    "format": "ScreenX",
+    "description": "取材記事と鑑賞記に基づき、面数を「5面」として掲載。側面の角度は未確認"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "T・ジョイ エミテラス所沢",
+    "screen": "3",
+    "format": "ScreenX",
+    "description": "公式バーチャルツアーで確認した面数「5面」と側面の角度「鈍角」を別々に掲載"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "109シネマズ川崎",
+    "screen": "1",
+    "format": "ScreenX",
+    "description": "面数を「5面」、側面の角度を「直角」とし、左右のスクリーンが途中で曲がる構造と画型別の投影範囲を追記"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "109シネマズゆめが丘",
+    "screen": "8",
+    "format": "ScreenX",
+    "description": "面数を「3面」、側面の角度を「直角」とし、画型別の投影範囲を追記"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "ユナイテッド・シネマ アクアシティお台場",
+    "screen": "13",
+    "format": "ScreenX",
+    "description": "ビスタ作品での上下の見切れの可能性と側面投影の明るさの差を追記"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "addition",
+    "theater": "109シネマズグランベリーパーク",
+    "screen": "8",
+    "format": "ULTRA 4DX",
+    "description": "面数を「3面」、側面の角度を「直角」とし、ビスタ作品での上下の見切れの可能性と側面投影の明るさの差を追記"
+  },
+  {
     "date": "2026-12-30",
     "type": "addition",
     "theater": "T・ジョイ エミテラス所沢",

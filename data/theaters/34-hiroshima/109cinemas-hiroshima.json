@@ -6,12 +6,13 @@
   "url": "https://109cinemas.net/hiroshima/",
   "eiga": "https://eiga.com/theater/34/340101/6016/",
   "sources": {
+    "公式座席図": "https://109cinemas.net/hiroshima/seat/theater-5.gif",
     "側面スクリーンの導入発表": "https://109cinemas.net/news/8139.html",
     "座席": "https://109cinemas.net/hiroshima/establishment.html",
     "音響": "https://movie.jorudan.co.jp/theater/1001918/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://tabetainjya.com/archives/nisiku2/screen-x/",
-    "側面の角度・現地の記録": "https://tabetainjya.com/archives/nisiku2/screen-x/",
+    "面数と角度・現地の記録": "https://tabetainjya.com/archives/nisiku2/screen-x/",
     "公式": "https://109cinemas.net/hiroshima/establishment.html",
     "共通演出案内": "https://109cinemas.net/4dx/",
     "座席 2": {
@@ -71,11 +72,18 @@
         "checkedAt": "2026-12-25",
         "method": "場内写真・現地記録"
       },
+      "screenFaces": {
+        "value": "3面",
+        "sources": ["面数と角度・現地の記録", "公式座席図"],
+        "description": "内覧時の正面・側面・後方の写真で、正面の両端から左右各1面が後方まで続いています。",
+        "checkedAt": "2026-12-31",
+        "method": "場内写真・現地記録"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・現地の記録", "公式座席図"],
+        "description": "側面の下辺は客席の傾斜に沿って上がっていますが、上から見た左右の開き方は判別できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

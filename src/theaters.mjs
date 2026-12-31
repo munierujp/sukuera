@@ -10,7 +10,7 @@ export const effects = '雨 嵐 風 煙 雪 ミスト 熱風 フラッシュ 香
 const commonEffects = new Map([['風', '風'], ['顔への噴射', '顔への風'], ['座面', '座面への刺激'], ['振動', '振動']])
 export const comparisonEffects = effects.filter(name => !commonEffects.has(name))
 const mxExcluded = new Set(['雨', '嵐', '雪', '熱風', '泡'])
-const side = new Set(['sideType', 'sideShape', 'sideAngle'])
+const side = new Set(['sideType', 'sideShape', 'screenFaces', 'sideAngle'])
 const labels = {
   name: 'スクリーン',
   format: '上映方式',
@@ -19,6 +19,7 @@ const labels = {
   size: '正面スクリーンサイズ',
   sideType: '側面スクリーン方式',
   sideShape: '側面スクリーン形状',
+  screenFaces: 'スクリーン面数',
   sideAngle: '側面スクリーン角度',
   ...Object.fromEntries(effects.map(k => [k, k])),
   audio: '音響',
@@ -52,7 +53,7 @@ function checkKeys (object, allowed) {
  * @param {object} fact - 掲載値と根拠
  */
 function validateSide (key, fact) {
-  const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形'], sideAngle: ['直角', '鈍角', '鋭角'] }
+  const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形'], screenFaces: ['3面', '5面'], sideAngle: ['直角', '鈍角'] }
   assert.ok(fact.value === '未確認' || allowed[key].includes(fact.value), labels[key] + ' の値が不正です')
   if (key === 'sideType' && fact.value !== '未確認' && !fact.checkedAt) {
     assert.ok(fact.researchedAt && fact.description && new Set(fact.sources).size >= 2, '現地報告に基づく側面方式の判定には調査日、理由、複数の出典が必要です')

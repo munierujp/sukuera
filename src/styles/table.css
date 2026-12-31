@@ -127,10 +127,10 @@ tr:hover td {
 
 #grid:is([data-mode="fx"], [data-mode="dolby"], [data-mode="imax"])
   tr
-  > :nth-child(n + 12):nth-child(-n + 13),
+  > :nth-child(n + 12):nth-child(-n + 14),
 #grid:is([data-mode="sx"], [data-mode="dolby"], [data-mode="imax"])
   tr
-  > :nth-child(n + 14):nth-last-child(n + 2) {
+  > :nth-child(n + 15):nth-last-child(n + 2) {
   display: none;
 }
 
@@ -146,7 +146,7 @@ tr:hover td {
   border-left: 2px solid var(--rule);
 }
 
-#grid tr > :nth-child(n + 14):nth-last-child(n + 2) {
+#grid tr > :nth-child(n + 15):nth-last-child(n + 2) {
   text-align: center;
   padding-inline: 7px;
 }
@@ -164,7 +164,7 @@ tr:hover td {
   padding-inline: 5px;
 }
 
-tbody td:nth-child(n + 14):nth-last-child(n + 2) {
+tbody td:nth-child(n + 15):nth-last-child(n + 2) {
   text-align: center;
 }
 
@@ -271,7 +271,7 @@ tbody td:nth-child(n + 14):nth-last-child(n + 2) {
   padding-right: 3px;
 }
 
-#grid th:nth-child(n + 14):nth-last-child(n + 2) {
+#grid th:nth-child(n + 15):nth-last-child(n + 2) {
   padding-inline: 4px;
 }
 
@@ -327,7 +327,7 @@ tbody td:nth-child(n + 14):nth-last-child(n + 2) {
   overflow-wrap: anywhere;
 }
 
-#grid td:nth-child(13) {
+#grid td:nth-child(14) {
   text-align: left;
 }
 
@@ -392,7 +392,7 @@ tbody td:nth-child(n + 14):nth-last-child(n + 2) {
   max-width: 11em;
 }
 
-#grid th:nth-child(n + 12):nth-child(-n + 13) {
+#grid th:nth-child(n + 12):nth-child(-n + 14) {
   white-space: nowrap;
   min-width: 8.5em;
   line-height: 1.35;

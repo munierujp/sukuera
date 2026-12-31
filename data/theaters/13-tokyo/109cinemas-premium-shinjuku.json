@@ -13,7 +13,7 @@
     "鑑賞記": "https://note.com/leach_mrs/n/ndfcd8bf03788",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・現地の記録": "https://www.phileweb.com/news/d-av/202304/12/57907.html",
-    "側面の角度・現地の記録": "https://note.com/leach_mrs/n/ndfcd8bf03788"
+    "面数と角度・現地の記録": "https://note.com/leach_mrs/n/ndfcd8bf03788"
   },
   "screens": [
     {
@@ -66,12 +66,19 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "3面",
+        "sources": ["プレミアム新宿の鑑賞記"],
+        "description": "所沢の5面と見比べた鑑賞記に、プレミアム新宿は3面と明記されています。",
+        "checkedAt": "2026-12-31",
+        "method": "鑑賞記"
+      },
       "sideAngle": {
-        "value": "未確認",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "他館と比べて角度が急との鑑賞記があります。配置までは特定できません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "value": "直角",
+        "sources": ["面数と角度・現地の記録"],
+        "description": "シアター6の鑑賞者が、左右のスクリーンは正面に対して直角に見えたと報告しています。実測値ではありません。",
+        "checkedAt": "2026-12-31",
+        "method": "鑑賞記"
       },
       "projection": {
         "value": {"resolution": "4K"},

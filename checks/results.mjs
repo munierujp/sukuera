@@ -98,6 +98,17 @@ export async function selectOnly (page, field, value) {
  * @param {string} angleFilter - 角度フィルター
  */
 async function checkScreenLayout (page, layout, facesFilter, angleFilter) {
+  const root = layout === 'cards' ? '#cards' : '#grid tbody'
+  for (const angle of ['直角', '鈍角']) {
+    await selectOnly(page, angleFilter, angle)
+    const expected = entries.filter(({ row }) => row.側面スクリーン角度 === angle)
+    await readResults(page, layout, expected.length)
+    const paths = await page.$$eval(root + ' .side-diagram svg', icons => icons.map(icon => icon.outerHTML))
+    assert.equal(paths.length, expected.length)
+    assert.equal(new Set(paths).size, 1, angle + 'の図は面数にかかわらず共通')
+    await page.click(angleFilter)
+    await page.click('#remove-filter')
+  }
   await selectOnly(page, facesFilter, '5面')
   const five = entries.filter(({ row }) => row.スクリーン面数 === '5面')
   assert.equal(await page.$eval('#count', el => el.textContent), expectedCount(five))
@@ -105,7 +116,6 @@ async function checkScreenLayout (page, layout, facesFilter, angleFilter) {
     const expected = five.filter(({ row }) => row.側面スクリーン角度 === angle)
     await selectOnly(page, angleFilter, angle)
     assert.deepEqual(await readResults(page, layout, expected.length), expected.map(entry => screen(entry)))
-    const root = layout === 'cards' ? '#cards' : '#grid tbody'
     const diagrams = await page.$$(root + ' .side-diagram svg')
     assert.equal(diagrams.length, angle === '未確認' ? 0 : expected.length)
     await page.click(angleFilter)

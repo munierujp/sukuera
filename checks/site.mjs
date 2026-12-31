@@ -620,7 +620,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       for (const theme of ['light', 'dark']) {
         await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme }])
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth))
-        assert.ok(await page.$$eval('.help-pair svg', icons => icons.length === 10 && icons.every(icon => icon.getBoundingClientRect().width > 0)))
+        assert.ok(await page.$$eval('.help-pair svg', icons => icons.length === 8 && icons.every(icon => icon.getBoundingClientRect().width > 0)))
       }
       if (width === 390) {
         await page.tap('.help-toc-toggle')

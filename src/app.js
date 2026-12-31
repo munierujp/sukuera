@@ -92,10 +92,6 @@ export function mountComparison () {
   const screenFacesIndex = headers.indexOf('スクリーン面数')
   const sideAngleIndex = headers.indexOf('側面スクリーン角度')
   const sideColumns = [sideTypeIndex, screenFacesIndex, sideAngleIndex]
-  const layoutPaths = {
-    '3面': { 直角: 'M24 55V11H88V55 M40 11A16 16 0 0 1 24 27 M72 11A16 16 0 0 0 88 27', 鈍角: 'M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57' },
-    '5面': { 直角: 'M12 55V30L32 11H80L100 30V55', 鈍角: 'M6 55L19 27L39 11H73L93 27L106 55' }
-  }
   const firstEffect = headers.indexOf('雨')
   const isEffect = i => i >= firstEffect && i < audioIndex
   const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
@@ -175,10 +171,10 @@ export function mountComparison () {
       ['未確認', '投影面の数を確認できません。']
     ], '左右が各1枚の素材でも、途中で向きが変わる場合は各2面と数えます。'],
     [sideAngleIndex]: ['正面と客席側の左右の面がつくる角度です。5面の場合は正面を延長した線を基準にします。', [
-      ['直角', '約90°。左右の間隔は客席後方までほぼ一定です。'],
-      ['鈍角', '90°より大きく、客席後方ほど左右の間隔が広がります。'],
+      ['直角', '約90°。左右の間隔は客席後方までほぼ一定です。', 'M24 55V11H88V55 M40 11A16 16 0 0 1 24 27 M72 11A16 16 0 0 0 88 27'],
+      ['鈍角', '90°より大きく、客席後方ほど左右の間隔が広がります。', 'M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57'],
       ['未確認', '客席側の左右の面の向きを確認できません。']
-    ], '面数と角度の両方が分かるときは、角度の横に上から見た配置図を表示します。図の上が正面です。'],
+    ], '図は上が正面です。面数にかかわらず、客席側の左右の面がつくる角度を示します。'],
     [videoIndex]: ['正面用の映写機の仕様です。実際の上映素材の解像度は作品や上映回によって異なります。', [
       ['2K・4K', '映写機の解像度です。4K対応の設備でも2Kの素材を上映することがあります。'],
       ['キセノン・レーザー・RGBレーザー', '映写機の光源です。RGBレーザーは赤・緑・青のレーザーを使います。'],
@@ -415,13 +411,12 @@ export function mountComparison () {
    * 項目に応じて比率図、バッジ、テキストを選ぶ。
    * @param {number} i - 列番号
    * @param {string} value - 項目の値
-   * @param {string} [faces] - 配置図に使うスクリーン面数
    * @returns {globalThis.Node} 一覧とフィルターの表示要素
    */
-  function statusLabel (i, value, faces) {
+  function statusLabel (i, value) {
     if (i === 6) return ratioFigures(value)
     if (i === sideAngleIndex) {
-      const path = layoutPaths[faces]?.[value]
+      const path = definitions[i][1].find(([label]) => label === value)?.[2]
       if (!path) return document.createTextNode(value)
       const label = document.createElement('span')
       label.className = 'side-diagram'
@@ -814,7 +809,7 @@ export function mountComparison () {
     const { el, cells } = r
     addDetailsTrigger(r)
     el.cells[prefIndex].replaceChildren(prefectureBadge(cells[prefIndex]))
-    for (let i = sideTypeIndex; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i], cells[screenFacesIndex]))
+    for (let i = sideTypeIndex; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i]))
     for (let i = 3; i < headers.length; i++) {
       const cell = r.el.cells[i]; const v = r.cells[i]
       if (i === formatIndex || v === '-' || (i === notesIndex && v === '—') || cell.querySelector('a')) continue

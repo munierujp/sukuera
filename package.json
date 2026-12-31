@@ -64,7 +64,7 @@
     "eslint-plugin-better-tailwindcss": "4.12.0",
     "eslint-plugin-vue": "10.14.0",
     "jiti": "2.7.0",
-    "lockfile-lint": "5.1.1",
+    "lockfile-lint": "5.1.2",
     "markuplint": "5.11.0",
     "nuxt": "4.7.1",
     "nuxt-schema-org": "7.2.0",

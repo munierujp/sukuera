@@ -6,6 +6,7 @@
   "url": "https://tjoy.jp/yokohama_burg13/",
   "eiga": "https://eiga.com/theater/14/140102/3242/",
   "sources": {
+    "公式座席図": "https://tjoy.jp/img/front/images/theater/170/map_12.png",
     "PHILE WEB・シアター12への導入": "https://www.phileweb.com/amp/news/d-av/202409/17/61123.html",
     "ScreenXの導入発表": "https://tjoy.co.jp/files/_up/corp_news/1730816114_%E3%80%8CScreenX%20with%20Dolby%20Atmos%E3%80%8D12%E6%9C%8811%E6%97%A5%EF%BC%88%E6%B0%B4%EF%BC%89%E6%A8%AA%E6%B5%9C%E3%83%96%E3%83%AB%E3%82%AF%EF%BC%91%EF%BC%93%E3%81%AB%E8%AA%95%E7%94%9F%EF%BC%81%E4%B8%8A%E6%98%A0%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%A2%E3%83%83%E3%83%97%E3%82%82%E7%B6%9A%E3%80%85%E6%B1%BA%E5%AE%9A%EF%BC%81.pdf#page=2",
     "座席・音響": "https://tjoy.jp/yokohama_burg13/facilities",
@@ -13,7 +14,7 @@
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "関東比較": "https://x.com/spe_cpk/status/2120906237772730661",
     "側面の形状・現地の記録": "https://buminchan.net/attack-on-titan-screenx-review-2026/",
-    "側面の角度・現地の記録": "https://buminchan.net/attack-on-titan-screenx-review-2026/",
+    "面数と角度・現地の記録": "https://buminchan.net/attack-on-titan-screenx-review-2026/",
     "施設案内・座席数": "https://tjoy.jp/yokohama_burg13/facilities",
     "映像方式・音響": "https://tjoy.jp/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -70,11 +71,18 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "未確認",
+        "sources": ["面数と角度・現地の記録", "公式座席図"],
+        "description": "スクリーン12の鑑賞写真には正面と左右の一部が写っていますが、側面の途中で向きが変わるかは分かりません。",
+        "researchedAt": "2026-12-31",
+        "method": "公開資料を調査"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "正面を向いた写真からは、後方の下辺や左右の配置を判別できません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・現地の記録", "公式座席図"],
+        "description": "公式座席図には正面しか描かれておらず、前方の写真からも客席側の角度は判別できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

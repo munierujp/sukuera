@@ -6,13 +6,14 @@
   "url": "https://www.unitedcinemas.jp/urasoe/",
   "eiga": "https://eiga.com/theater/47/471001/7098/",
   "sources": {
+    "浦添の体験記": "https://tanamon.hatenablog.jp/entry/2019/06/28/154443",
     "シネマトゥデイ・浦添の開業報道": "https://www.cinematoday.jp/news/N0107440",
     "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th758/",
     "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000002.000043178.html",
     "公式": "https://www.unitedcinemas.jp/urasoe/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・参考の座席図": "https://www.unitedcinemas.jp/urasoe/seat/07.html",
-    "側面の角度・参考の座席図": "https://www.unitedcinemas.jp/urasoe/seat/07.html",
+    "面数と角度・参考の座席図": "https://www.unitedcinemas.jp/urasoe/seat/07.html",
     "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
     "公式導入資料": "https://www.unitedcinemas.jp/img/release/2019/20190313127.pdf",
     "浦添の施設案内（ミスト）": "https://www.parcocity.jp/special/detail/?spcd=000029&spdcd=000178",
@@ -73,11 +74,18 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "未確認",
+        "sources": ["面数と角度・参考の座席図", "浦添の体験記"],
+        "description": "スクリーン7の座席図は正面だけを青線で示しています。左右の投影面の数は分かりません。",
+        "researchedAt": "2026-12-31",
+        "method": "公開資料を調査"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・参考の座席図"],
-        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・参考の座席図", "浦添の体験記"],
+        "description": "座席図の外枠と座席の並びだけでは、客席側の左右の面の角度は判別できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

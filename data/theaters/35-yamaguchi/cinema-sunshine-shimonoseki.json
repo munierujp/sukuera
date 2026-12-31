@@ -11,7 +11,7 @@
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/shimonoseki/floor-guide/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・劇場案内": "https://www.cinemasunshine.co.jp/theater/shimonoseki/",
-    "側面の角度・劇場案内": "https://www.cinemasunshine.co.jp/theater/shimonoseki/"
+    "面数と角度・劇場案内": "https://www.cinemasunshine.co.jp/theater/shimonoseki/"
   },
   "screens": [
     {
@@ -66,11 +66,18 @@
         "researchedAt": "2026-12-25",
         "method": "公開資料を調査"
       },
+      "screenFaces": {
+        "value": "未確認",
+        "sources": ["ScreenXの導入発表", "面数と角度・劇場案内", "館別設備・音響・公式寸法"],
+        "description": "かほくと合同の導入発表は上映方式を紹介しています。下関のスクリーン7で左右が途中で折れるかは分かりません。",
+        "researchedAt": "2026-12-31",
+        "method": "公開資料を調査"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・劇場案内"],
-        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["ScreenXの導入発表", "面数と角度・劇場案内", "館別設備・音響・公式寸法"],
+        "description": "施設案内と導入発表からは、下関のスクリーン7の客席側の角度を特定できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

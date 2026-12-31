@@ -9,7 +9,7 @@
     "導入時の報道・側面の設備": "https://weekend-cinema.com/66656/",
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
     "側面の形状・現地の記録": "https://s-imanani.com/blog/?p=64864",
-    "側面の角度・現地の記録": "https://s-imanani.com/blog/?p=64864",
+    "面数と角度・現地の記録": "https://s-imanani.com/blog/?p=64864",
     "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
     "全国一覧": "https://cinema.ne.jp/article/detail/45576",
@@ -69,11 +69,18 @@
         "checkedAt": "2026-12-25",
         "method": "場内写真・現地記録"
       },
+      "screenFaces": {
+        "value": "5面",
+        "sources": ["面数と角度・現地の記録", "館別設備・音響・公式寸法"],
+        "description": "正面からの写真で両端に斜めの面があり、横からの写真でも非常口の上で投影面の向きが変わっています。正面と左右各2面を数えました。",
+        "checkedAt": "2026-12-31",
+        "method": "場内写真・現地記録"
+      },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["側面の角度・現地の記録"],
-        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
-        "researchedAt": "2026-12-25",
+        "sources": ["面数と角度・現地の記録", "館別設備・音響・公式寸法"],
+        "description": "斜めの面と客席側の境界は見えますが、その先の左右の間隔が一定かどうかは判別できません。",
+        "researchedAt": "2026-12-31",
         "method": "公開資料を調査"
       },
       "audio": {

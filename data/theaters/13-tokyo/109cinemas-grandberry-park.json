@@ -6,6 +6,7 @@
   "url": "https://109cinemas.net/grandberrypark/",
   "eiga": "https://eiga.com/theater/13/130801/3294/",
   "sources": {
+    "4館の投影範囲・場内配置図（@onlooks_sa）": "https://x.com/onlooks_sa/status/2138258492100358619",
     "号外NET町田市・上映案内": "https://machida.goguynet.jp/2026/02/01/109cinema_ultra-4dx/",
     "MOVIE WALKER PRESS・スクリーン別音響": "https://press.moviewalker.jp/th120/",
     "座席": "https://109cinemas.net/grandberrypark/establishment.html",
@@ -19,7 +20,6 @@
     "シアター8鑑賞記": "https://trga.psumega.net/archives/2565",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "側面の形状・公式施設案内": "https://109cinemas.net/grandberrypark/establishment.html",
-    "側面の角度・公式施設案内": "https://109cinemas.net/grandberrypark/establishment.html",
     "施設案内・座席数": "https://109cinemas.net/grandberrypark/establishment.html",
     "映像方式": "https://109cinemas.net/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -66,24 +66,31 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["施設案内・座席数", "グランベリーパークのULTRA 4DXへの名称変更", "全国比較", "号外NET町田市・上映案内"],
-        "description": "名称変更後の上映案内にも両側面への投影とありますが、スクリーン8の側面の素材は不明です。",
-        "researchedAt": "2026-12-29",
+        "sources": ["施設案内・座席数", "グランベリーパークのULTRA 4DXへの名称変更", "全国比較", "号外NET町田市・上映案内", "4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "比較図では側面の上部にも天井までスクリーンと同じ素材を使っているとされています。投影面の施工仕様を裏付ける資料や、同じ内容を報告した別の鑑賞者の記録は未確認です。",
+        "researchedAt": "2026-12-31",
         "method": "劇場別の公開資料と既存記録の照合"
       },
       "sideShape": {
         "value": "未確認",
-        "sources": ["側面の形状・公式施設案内"],
-        "description": "劇場の施設写真では、客席沿いの仕切りが側面映像の一部に重なっています。下辺の全体や開き方は特定できません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "sources": ["側面の形状・公式施設案内", "4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "比較図では正面スクリーンの上端が天井より少し低く、側面には横方向の継ぎ目が2本あります。側面を真横から見た輪郭は特定できません。",
+        "researchedAt": "2026-12-31",
+        "method": "既存資料と4館の比較図を照合"
+      },
+      "screenFaces": {
+        "value": "3面",
+        "sources": ["4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "正面と左右各1面の計3面です。",
+        "checkedAt": "2026-12-31",
+        "method": "4館の比較図を照合"
       },
       "sideAngle": {
-        "value": "未確認",
-        "sources": ["側面の角度・公式施設案内"],
-        "description": "劇場の施設写真では、客席沿いの仕切りが側面映像の一部に重なっています。下辺の全体や開き方は特定できません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
+        "value": "直角",
+        "sources": ["4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "description": "平面図では左右のスクリーンが正面とほぼ直角に並び、客席後方まで間隔が一定です。",
+        "checkedAt": "2026-12-31",
+        "method": "4館の比較図を照合"
       },
       "effects": {
         "雨": {
@@ -197,10 +204,10 @@
         "method": "映画情報サイトの設備情報"
       },
       "notes": {
-        "value": "前方から送風します。",
-        "sources": ["鑑賞記 2", "演出", "シアター8鑑賞記"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
+        "value": "前方から送風します。比較図によると、ビスタ作品では上下がわずかに切れる可能性があります。側面用の映写機は左右各2台で、投影が重なる部分は明るく見えるとの報告があります。",
+        "sources": ["鑑賞記 2", "演出", "シアター8鑑賞記", "4館の投影範囲・場内配置図（@onlooks_sa）"],
+        "method": "既存の送風記録に4館の比較図の情報を追記",
+        "researchedAt": "2026-12-31"
       }
     },
     {

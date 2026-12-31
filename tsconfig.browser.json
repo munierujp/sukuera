@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": [],
+    "strict": true,
+    "checkJs": true,
+    "noEmit": true
+  },
+  "include": ["src/proof.js", "src/ratios.js", "src/sources.js", "src/filter-panel.js"]
+}

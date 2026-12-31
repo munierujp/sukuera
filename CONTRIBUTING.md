@@ -42,14 +42,8 @@ npm run check
 ## 検査範囲と例外
 
 - Secretlint はソース、設定、ドキュメント、劇場データを調べます。生成物、依存パッケージ、画像は除きます。
-- ESLint は Node.js の処理とブラウザー用の処理を分けて検査します。`src/app.js` の既存の複雑な関数、スクロール・リサイズ時の位置調整は [eslint-suppressions.json](eslint-suppressions.json) にルール別の件数を記録しています。増やさずに修正し、減った場合は次のコマンドで記録を更新してください。
-
-```sh
-npm exec -- eslint --prune-suppressions
-```
-
 - ESLint は共有設定を使い、内部関数を含めて JSDoc を検査します。共有設定に含まれないブラウザー固有の API や型は `globalThis` を使って明示します。
-- 型検査は Nuxt アプリと `eslint.config.ts` が対象です。ブラウザー用の CSS と JavaScript はビルド前のソースを検査します。
+- 型検査は Nuxt アプリ、`eslint.config.ts`、[ブラウザー用の型検査設定](tsconfig.browser.json) に含めた JavaScript が対象です。機能を切り出すときは JSDoc で引数と戻り値を明示し、`checkJs` の対象に加えてください。ブラウザー用の CSS と JavaScript はビルド前のソースを検査します。
 - Stylelint は `stylelint-config-standard` を使います。詳細度が異なるセレクターを同じ要素に適用する場合は、詳細度の低いものから順に記述します。
 - Markuplint は `markuplint:recommended` を使い、生成後の HTML を検査します。Nuxt のスクリプト先読みリンクでは `as`、アイコンの SVG では `xmlns:xlink` を許可しています。
 - `eslint-plugin-tsdoc` の間接依存を `overrides` で他の ESLint プラグインと同じ系列にそろえています。更新時はこの指定を外せるか、`npm ci`、`npm audit`、`npm run check` で確認してください。

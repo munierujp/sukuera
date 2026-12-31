@@ -35,7 +35,7 @@
     "build": "npm run generate",
     "test": "node --test",
     "test:e2e": "npm run generate && node --test checks/site.mjs",
-    "typecheck": "tsc -p tsconfig.tools.json && node scripts/prepare.mjs && nuxt typecheck",
+    "typecheck": "tsc -p tsconfig.tools.json && tsc -p tsconfig.browser.json && node scripts/prepare.mjs && nuxt typecheck",
     "lint": "npm run lint:lockfile && npm run lint:secrets && npm run lint:eslint && npm run lint:css && npm run lint:html",
     "lint:lockfile": "lockfile-lint --path package-lock.json --allowed-hosts npm --validate-https --validate-package-names --validate-integrity-strict",
     "lint:secrets": "secretlint --no-gitignore \"**/*\"",
@@ -49,6 +49,7 @@
     "export": "node scripts/export.mjs"
   },
   "devDependencies": {
+    "@floating-ui/dom": "1.8.1",
     "@iconify-json/lucide": "1.2.169",
     "@lhci/cli": "0.18.0",
     "@munierujp/eslint-config": "33.1.0",

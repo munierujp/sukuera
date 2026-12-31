@@ -218,6 +218,22 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     assert.equal(requests, 1)
   })
 
+  await t.test('列の絞り込みボタンが横スクロールで固定列の裏に隠れたらパネルを閉じる', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    page.setDefaultTimeout(4000)
+    await page.goto(origin, { waitUntil: 'networkidle2' })
+    await page.click('#layout-switch [data-layout="table"]')
+    await page.click('thead th:nth-child(2) .column-filter')
+    await page.waitForSelector('#panel', { visible: true })
+    await page.$eval('#grid', grid => { grid.scrollLeft = grid.scrollWidth })
+    await page.waitForSelector('#panel[hidden]')
+    await page.click('thead th:first-child .column-filter')
+    await page.waitForSelector('#panel', { visible: true })
+    await page.setViewport({ width: 640, height: 640 })
+    await checkDestination(page, '#panel')
+  })
+
   await t.test('スキップリンク、絞り込み、出典をキーボードで操作して元の位置に戻る', async context => {
     const page = await browser.newPage()
     context.after(() => page.close())

@@ -1,3 +1,4 @@
+/** @type {Record<string, string>} */
 const sourceSites = {
   'cj4dplex.com': 'CJ 4DPLEX',
   'movieon.jp': 'ムービーオンやまがた',
@@ -26,6 +27,7 @@ const sourceSites = {
   'image.forum-movie.net': 'フォーラム',
   'tohotheater.jp': 'TOHOシネマズ'
 }
+/** @type {Record<string, string[]>} */
 const outsideSites = {
   'eiga.com': ['personal', '個人投稿', '映画.com · 菊千代'],
   'cinebad.net': ['personal', '比較記事', 'cinebad.net'],
@@ -87,6 +89,7 @@ const outsideSites = {
 }
 
 // PR TIMES の発表ページに記載された配信企業。記事番号とは別の9桁の企業IDで照合する。
+/** @type {Record<string, string>} */
 const pressCompanies = {
   '000023468': 'CJ 4DPLEX',
   '000001956': '東急レクリエーション',
@@ -126,7 +129,7 @@ function officialKind (host, path, label) {
 }
 
 /**
- * @param {string} host - X または note のホスト名
+ * @param {'x.com'|'note.com'} host - X または note のホスト名
  * @param {string} path - 投稿のパス
  * @param {string} label - 資料名
  * @returns {string[]} 発信元の分類、資料の種別、表示名
@@ -154,7 +157,7 @@ function publisherInfo (host, path, label) {
   if (Object.hasOwn(outsideSites, host)) return outsideSites[host]
   if (host === 'prtimes.jp') {
     const id = /^\/main\/html\/rd\/p\/\d{9}\.(\d{9})\.html$/.exec(path)?.[1]
-    const company = pressCompanies[id]
+    const company = id && pressCompanies[id]
     return company ? ['official', '公式発表', company + ' · PR TIMES'] : ['other', 'プレスリリース', 'PR TIMES']
   }
   if (host === 'x.com' || host === 'note.com') return socialSource(host, path, label)
@@ -167,7 +170,7 @@ function publisherInfo (host, path, label) {
  * 項目の確認状態とは独立して、資料ごとの発信元を分類する。
  * @param {string} label - 資料名
  * @param {string} href - 資料のURL
- * @returns {object} 出典ラベルと発信元の表示情報
+ * @returns {{host: string, path: string, category: string, kind: string, publisher: string, isOfficial: boolean}} 出典ラベルと発信元の表示情報
  */
 export function classifySource (label, href) {
   const url = new URL(href)
@@ -175,4 +178,71 @@ export function classifySource (label, href) {
   const path = url.pathname
   const [category, kind, publisher = host] = publisherInfo(host, path, label)
   return { host, path, category, kind, publisher, isOfficial: category === 'official' }
+}
+
+/** @type {Map<string, string>} */
+const topics = new Map([
+  ['更新', '更新・熱風の対応状況'],
+  ['更新情報', '更新情報・熱風の対応状況'],
+  ['全国比較', '全国比較・ScreenX'],
+  ['関東比較', '関東比較・ScreenX'],
+  ['館別設備・音響・公式寸法', '館別設備・座席数・寸法・音響'],
+  ['公式施設案内・寸法', '施設案内・座席数・寸法'],
+  ['座席・寸法', '座席・寸法（4DX）'],
+  ['公式演出一覧', '公式演出一覧・劇場ごとの違い'],
+  ['公式効果表', '公式効果表・4DXの対応演出']
+])
+
+const topicPrefixes = new Map([
+  ['公式・音響', '施設紹介・音響設備'],
+  ['公式寸法・音響', '施設案内・スクリーン寸法と音響'],
+  ['公式寸法', '施設案内・スクリーン寸法'],
+  ['公式4DX機能', '公式4DX機能・対応演出'],
+  ['座席', '座席数・施設案内'],
+  ['共通演出案内', '共通演出案内・4DX']
+])
+
+const theaterTopics = new Map([
+  ['座席', '施設案内・座席数'],
+  ['音響', '施設案内・音響設備']
+])
+
+/**
+ * 資料名を掲載元に合わせて補足する。
+ * @param {string} label - 資料名
+ * @param {ReturnType<typeof classifySource>} info - 発信元の分類
+ * @returns {string} 出典に表示する資料名
+ */
+function sourceTopic (label, { host, path, kind }) {
+  if (label === '公式' && kind === '公式発表') return '公式発表・導入情報'
+  if (label === '座席' && host === 'funtadelei4dx.exblog.jp') return '座席・4DX設備の比較'
+  switch (label) {
+    case '公式':
+      return path.includes('screenx') ? '公式サイト・ScreenXの紹介' : '公式サイト・施設案内'
+    case '資料':
+      return host === 'cinema.ne.jp' ? '4DX全国一覧' : 'スクリーン情報'
+    case '一覧':
+      return host === 'ja.wikipedia.org' ? '一覧・' + decodeURIComponent(path.slice(path.lastIndexOf('/') + 1)) : label
+    case '公式・音響':
+      return kind === '公式発表' ? '音響設備の導入発表' : '施設案内・音響設備'
+    default:
+      return topics.get(label) ?? (kind === '劇場公式' ? theaterTopics.get(label) : undefined) ?? label
+  }
+}
+
+/**
+ * 出典のラベルとURLから発信元と資料の種類を読み取る。
+ * @param {[string, string]} source - 資料名とURLの組
+ * @returns {ReturnType<typeof classifySource> & {label: string, href: string, topic: string}} 出典の表示情報
+ */
+export function sourceInfo (source) {
+  const [label, href] = source
+  const info = classifySource(label, href)
+  let topic = sourceTopic(label, info)
+  for (const [prefix, text] of topicPrefixes) {
+    if (label.startsWith(prefix + '\u{3000}'))topic = text
+  }
+  if (label.startsWith('公式導入資料\u{3000}'))topic = label.replace('公式導入資料\u{3000}イオンエンターテイメント「4DX」導入発表', '公式導入資料・4DX')
+  if (info.path.endsWith('.pdf') && !topic.includes('PDF'))topic += '（PDF）'
+  return { label, href, ...info, topic }
 }

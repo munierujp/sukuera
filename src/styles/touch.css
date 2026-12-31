@@ -1,0 +1,58 @@
+@media (any-pointer: coarse) {
+  #grid .source-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  #grid :is(.proof, .room-links a, .venue-actions a, .hint-key),
+  #grid td .room-links .screen-link,
+  #cards .room-links :is(.seatmap, .review-link),
+  #proof-box :is(.proof-report, #proof-close),
+  #panel :is(button, #list label) {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  #grid :is(.venue-actions, .room-links),
+  #grid td:nth-child(4) .room-links:has(.long-room) {
+    gap: 4px;
+  }
+
+  #grid .venue-links :is(.theater, .card-theater) {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  #grid th .col-actions {
+    gap: 4px;
+  }
+
+  #grid th .column-filter {
+    min-height: 40px;
+  }
+
+  #cards .card-field:has(.proof) {
+    padding-block: 1px;
+  }
+
+  #cards .card-group {
+    padding-inline: 6px;
+  }
+
+  #cards .effects-grid {
+    column-gap: 10px;
+  }
+
+  #cards .effects-grid .card-value {
+    min-width: max-content;
+  }
+
+  #cards .effects-grid .card-field {
+    flex-wrap: wrap;
+  }
+
+  #cards .effects-grid .card-field .card-value {
+    margin-left: auto;
+  }
+}

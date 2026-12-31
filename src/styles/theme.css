@@ -1,0 +1,111 @@
+@media screen {
+  html[data-theme="dark"] {
+    --link-color: #8dcaff;
+
+    color-scheme: dark;
+    background: #151515;
+  }
+
+  html[data-theme="dark"] body {
+    background: #151515;
+    color: #e6e6e6;
+  }
+
+  :root[data-theme="dark"] :is(button, input, select, .help-link, #panel, #grid) {
+    background: #1e1e1e;
+    border-color: #484848;
+  }
+
+  :root[data-theme="dark"] #panel {
+    background: #242424;
+    box-shadow: none;
+    border-color: #606060;
+  }
+
+  :root[data-theme="dark"] :is(td, th, footer, .panel-actions) {
+    border-color: #363636;
+  }
+
+  :root[data-theme="dark"] th {
+    background: #2c2c2c;
+    color: #fafafa;
+  }
+
+  :root[data-theme="dark"] :is(a, b, summary, .bar button) {
+    color: #dedede;
+  }
+
+  :root[data-theme="dark"] .site-version {
+    color: #bdbdbd;
+  }
+
+  :root[data-theme="dark"] a {
+    text-decoration-color: #818181;
+  }
+
+  :root[data-theme="dark"] a:hover {
+    color: white;
+    text-decoration-color: currentcolor;
+  }
+
+  :root[data-theme="dark"] :is(small, details, label span, td.na) {
+    color: #bcbcbc;
+  }
+
+  :root[data-theme="dark"] input::placeholder {
+    color: #ababab;
+  }
+
+  :root[data-theme="dark"] input {
+    accent-color: #dedede;
+  }
+
+  :root[data-theme="dark"] :focus-visible {
+    outline: 2px solid #ddd;
+    outline-offset: 2px;
+  }
+
+  :root[data-theme="dark"] td:first-child {
+    background: #1e1e1e;
+  }
+
+  :root[data-theme="dark"] #quick-filters {
+    --hover-bg: #303030;
+    --control-border: #484848;
+  }
+
+  :root[data-theme="dark"] :is(button:hover, label:hover, .help-link:hover, tr:hover td) {
+    background: #303030;
+  }
+
+  :root[data-theme="dark"] :is(button.active, #panel-close) {
+    background: #e4e4e4;
+    color: #191919;
+    border-color: #e4e4e4;
+  }
+
+  :root[data-theme="dark"] .status.positive {
+    color: #91f4bc;
+    background: #10472f;
+  }
+
+  :root[data-theme="dark"] .status.negative {
+    color: #ffb1b9;
+    background: #59202d;
+  }
+
+  :root[data-theme="dark"] .status.warning {
+    color: #ffd283;
+    background: #493312;
+  }
+
+  :root[data-theme="dark"] .status.info {
+    color: #a8cffc;
+    background: #203750;
+  }
+
+  :root[data-theme="dark"] .status.neutral {
+    color: #d1d5db;
+    background: #373b41;
+  }
+}

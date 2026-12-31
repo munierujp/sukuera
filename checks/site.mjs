@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import test from 'node:test'
 import { once } from 'node:events'
@@ -89,6 +89,21 @@ test('共有画像の寸法と公開用マニフェストの起動先・アイ�
   for (const icon of manifest.icons) {
     const png = readFileSync('.output/public' + icon.src)
     assert.equal(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20), icon.sizes)
+  }
+})
+
+test('一覧の初回 HTML で劇場データを含む JS を先読みせず、共通 CSS を外部から読み込む', () => {
+  const html = readFileSync('.output/public/index.html', 'utf8')
+  assert.match(html, /<link[^>]+rel="stylesheet"[^>]+href="\/_nuxt\/[^"]+\.css"/)
+  for (const [, css] of html.matchAll(/<style[^>]*>(.*?)<\/style>/gs)) {
+    assert.doesNotMatch(css, /#grid\b/)
+  }
+  // ファイル名のハッシュはビルドごとに変わるため、一覧の行に含まれる出典で識別する。
+  assert.ok(html.includes('data-refs='))
+  for (const file of readdirSync('.output/public/_nuxt')) {
+    if (!file.endsWith('.js') || !html.includes('/_nuxt/' + file)) continue
+    const script = readFileSync('.output/public/_nuxt/' + file, 'utf8')
+    assert.ok(!script.includes('data-refs='), file)
   }
 })
 
@@ -185,6 +200,22 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     assert.ok(await page.$('#grid'))
     await page.goto(origin + '/simulator/index.html')
     assert.ok(await page.$('#ratios'))
+  })
+
+  await t.test('一覧を直接開くときは HTML を使い、ヘルプから初めて移動するときだけ一覧を取得する', async context => {
+    const page = await browser.newPage()
+    context.after(() => page.close())
+    let requests = 0
+    page.on('request', request => {
+      if (request.url() === origin + '/comparison/list.json') requests++
+    })
+    await page.goto(origin, { waitUntil: 'networkidle2' })
+    assert.equal(requests, 0)
+    await page.goto(origin + '/help/', { waitUntil: 'networkidle2' })
+    assert.equal(requests, 0)
+    await page.click('.page-tabs a[href="/"]')
+    await page.waitForSelector('tbody .proof')
+    assert.equal(requests, 1)
   })
 
   await t.test('スキップリンク、絞り込み、出典をキーボードで操作して元の位置に戻る', async context => {

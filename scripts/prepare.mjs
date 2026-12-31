@@ -95,5 +95,7 @@ const values = {
 // 劇場データ内の文字列は再解釈せず、各テンプレートを一度だけ展開する。
 const placeholder = new RegExp(Object.keys(values).join('|'), 'g')
 for (const [input, output] of [[source('template.html'), 'comparison.html'], [source('ratios.html'), 'ratios.html'], [help, 'help.html']]) {
-  write(output, input.replace(placeholder, key => values[key]))
+  const html = input.replace(placeholder, key => values[key])
+  write(output, html)
+  if (output === 'comparison.html') writeFileSync(new URL('list.json', assets), JSON.stringify({ html }))
 }

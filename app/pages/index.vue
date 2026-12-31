@@ -10,7 +10,9 @@ definePageMeta({
 const initial = import.meta.client && useNuxtApp().isHydrating
   ? document.getElementById('comparison')?.innerHTML
   : undefined
-const comparison = initial ?? (await import('../../generated/comparison.html?raw')).default
+const comparison = import.meta.server
+  ? (await import('../../generated/comparison.html?raw')).default
+  : initial ?? (await $fetch<{ html: string }>('/comparison/list.json', { cache: 'no-cache' })).html
 
 let list: ReturnType<typeof mountComparison> | undefined
 onMounted(() => {

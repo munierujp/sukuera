@@ -534,15 +534,13 @@ export function mountComparison () {
   }
   const dateLabels = { checked: '最終確認日', research: '最終調査日', record: '掲載記録日' }
   /**
-   * 一覧と同じバッジに確認方法を添える。読み上げには説明文を使う。
+   * 出典ダイアログのバッジに確認方法を添える。読み上げには説明文を使う。
    * @param {globalThis.HTMLElement} box - 確認方法の表示先
-   * @param {string} selector - 一覧アイコンのセレクター
+   * @param {string} selector - 確認マークのセレクター
    * @param {string} label - 確認方法
    */
   function showConfirmation (box, selector, label) {
     const icon = icons.querySelector(selector).cloneNode(true)
-    icon.setAttribute('aria-hidden', 'true')
-    icon.querySelector('title')?.remove()
     part(box, 'span', 'proof-confirmation').append(icon, label)
   }
   /**
@@ -859,10 +857,7 @@ export function mountComparison () {
     if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
     b.append(sourceIcon.cloneNode(true))
     b.addEventListener('click', () => showProof(r, i))
-    fact.append(value)
-    if (Object.hasOwn(cell.dataset, 'verified'))fact.append(icons.querySelector('.verified-mark').cloneNode(true))
-    else if (Object.hasOwn(cell.dataset, 'ownerChecked'))fact.append(icons.querySelector('.owner-mark').cloneNode(true))
-    fact.append(b); cell.append(fact)
+    fact.append(value, b); cell.append(fact)
   }
   const compactScreen = globalThis.matchMedia('(max-width: 700px)')
   const quickFilters = $('quick-filters')

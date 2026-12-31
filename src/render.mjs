@@ -114,7 +114,6 @@ export function renderRow (row, meta, stamps, headers) {
       const derived = i === meta.derivedRatio ? ' data-from-size' : ''
       return `<td data-verified="${meta.verified[i]}"${derived}>${value}</td>`
     }
-    if (stamps[i]?.[2] === 'owner') return `<td data-owner-checked>${value}</td>`
     const start = ['-', '—', '未確認'].includes(value) ? '<td class="na">' : '<td>'
     return start + value + '</td>'
   })

@@ -53,13 +53,12 @@ const help = source('help.html').replaceAll(/EFFECT_ICON\(([^)]+)\)/g, (_, name)
   `<span class="help-effect">${effectIcon(name)}${escapeHtml(name)}</span>`)
 const articles = help.slice(help.indexOf('</nav>'))
 /**
- * Lucide BadgeCheck の輪郭を共用し、確認者に応じて色と読み上げを変える。
+ * Lucide BadgeCheck の輪郭を共用し、確認者に応じて色を変える。
  * @param {string} className - マークのクラス名
- * @param {string} label - 確認者の説明
  * @returns {string} チェックマークのSVG
  */
-function checkIcon (className, label) {
-  return `<svg class="${className}" role="img" aria-label="${label}" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><title>${label}</title><path stroke="currentColor" stroke-width="1.5" d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+function checkIcon (className) {
+  return `<svg class="${className}" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path stroke="currentColor" stroke-width="1.5" d="M3.85 8.62a4 4 0 0 1 4.78-4.77a4 4 0 0 1 6.74 0a4 4 0 0 1 4.78 4.78a4 4 0 0 1 0 6.74a4 4 0 0 1-4.77 4.78a4 4 0 0 1-6.75 0a4 4 0 0 1-4.78-4.77a4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 }
 
 const values = {
@@ -68,8 +67,8 @@ const values = {
   HINT_ICON: '<svg class="hint-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>',
   SWAP_ICON: '<svg class="swap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>',
   FILTER_ICON: '<svg class="funnel" width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2.4 4h15.2L12 10.6v4.7l-4 1.9v-6.6Z"/></svg>',
-  VERIFIED_ICON: checkIcon('verified-mark', '公式資料で確認済み'),
-  OWNER_ICON: checkIcon('owner-mark', 'スクエラ運営者が確認済み'),
+  VERIFIED_ICON: checkIcon('verified-mark'),
+  OWNER_ICON: checkIcon('owner-mark'),
   SOURCE_ICON: '<svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 1a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 3.5a1.16 1.16 0 1 0 0 2.32 1.16 1.16 0 1 0 0-2.32ZM8 8.5v1.55h1.05v3.63H8v1.55h4v-1.55h-1.05V8.5Z"/></svg>',
   REVIEW_ICON: '<img class="review-mark" src="/comparison/cinefav.png" width="19" height="19" alt="">',
   FRONT_FIGURES: front,

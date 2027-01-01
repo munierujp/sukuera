@@ -10,7 +10,6 @@
     "ScreenXの導入発表": "https://www.unitedcinemas.jp/img/release/2023/20231016150.pdf#page=1",
     "公式・音響": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・参考の座席図": "https://www.unitedcinemas.jp/sapporo/seat/06.html",
     "側面の角度・公式座席図": "https://www.unitedcinemas.jp/sapporo/seat/06.html",
     "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
     "公式導入資料": "https://www.unitedcinemas.jp/4dx/info/sapporo201505.pdf",
@@ -64,13 +63,6 @@
         "description": "札幌経済新聞の導入記事は左右の映像の広がりを紹介していますが、図はイメージで、側面の施工は判別できません。",
         "researchedAt": "2026-12-29",
         "method": "劇場別の公開資料と既存記録の照合"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・参考の座席図"],
-        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
       },
       "screenFaces": {
         "value": "3面",

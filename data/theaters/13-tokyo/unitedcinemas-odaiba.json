@@ -10,7 +10,6 @@
     "導入時の取材・左右の壁と投影機": "https://av.watch.impress.co.jp/docs/news/1068225.html",
     "公式・音響": "https://www.unitedcinemas.jp/odaiba/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://av.watch.impress.co.jp/docs/news/1068225.html",
     "側面の角度・現地の記録": "https://filmarks.com/movies/103093/reviews/213674292",
     "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
     "鑑賞記": "https://funtadelei4dx.exblog.jp/30333605/",
@@ -62,13 +61,6 @@
         "description": "導入時の取材によると、発色を考慮した壁に、反対側に設置した各4台の投影機から直接映像を投影します。",
         "checkedAt": "2026-12-28",
         "method": "導入時の報道"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・現地の記録", "4館の投影範囲・場内配置図（@onlooks_sa）"],
-        "description": "導入時の写真では下辺が傾斜しています。比較図では天井まで投影します。側面を真横から見た輪郭は特定できません。",
-        "researchedAt": "2026-12-31",
-        "method": "既存資料と4館の比較図を照合"
       },
       "screenFaces": {
         "value": "3面",

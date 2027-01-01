@@ -8,7 +8,6 @@
   "sources": {
     "導入時の報道・側面の設備": "https://weekend-cinema.com/66656/",
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
-    "側面の形状・現地の記録": "https://s-imanani.com/blog/?p=64864",
     "面数と角度・現地の記録": "https://s-imanani.com/blog/?p=64864",
     "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
     "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
@@ -61,13 +60,6 @@
         "description": "導入時の報道によると、左右に正面と同様のスクリーンを設置し、高性能の投影機で側面の映像を明るくしています。",
         "checkedAt": "2026-12-28",
         "method": "導入時の報道"
-      },
-      "sideShape": {
-        "value": "台形",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "取材写真で、下辺は前方でほぼ水平、客席に沿う部分では後ろほど高く、後端にも高さが残っています。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
       },
       "screenFaces": {
         "value": "5面",

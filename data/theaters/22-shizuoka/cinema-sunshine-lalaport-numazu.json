@@ -12,7 +12,6 @@
     "鑑賞記": "https://trga.psumega.net/archives/2555",
     "演出": "https://funtadelei4dx.exblog.jp/30077187/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://trga.psumega.net/archives/2555",
     "側面の角度・現地の記録": "https://higacythm.com/impression/cinema/4dx-screen-experience-at-numazu/",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
     "座席タイプの比較・実地記録": "https://funtadelei4dx.exblog.jp/30631956/",
@@ -65,13 +64,6 @@
         "description": "シネマ4の鑑賞記で左右の映像やスピーカーの配置に関する記述を確認しましたが、側面の素材は判別できません。",
         "researchedAt": "2026-12-29",
         "method": "劇場別の公開資料と既存記録の照合"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "右前方の出入口で映像が一部欠けます。座席と重なる下辺の全体は判別できません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
       },
       "screenFaces": {
         "value": "3面",

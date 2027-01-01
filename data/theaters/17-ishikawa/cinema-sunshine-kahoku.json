@@ -9,7 +9,6 @@
     "体験会の取材・壁への直接投影": "https://www.weekend-kanazawa.com/entry/2018/11/10/090000",
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/kahoku/floor-guide/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・劇場案内": "https://www.cinemasunshine.co.jp/theater/kahoku/",
     "面数と角度・劇場案内": "https://www.cinemasunshine.co.jp/theater/kahoku/"
   },
   "screens": [
@@ -57,13 +56,6 @@
         "description": "現地の体験会を取材した記事で、天井の投影機から左右の壁に直接映すと説明されています。",
         "checkedAt": "2026-12-28",
         "method": "導入時の報道"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・劇場案内"],
-        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
       },
       "screenFaces": {
         "value": "未確認",

@@ -12,7 +12,6 @@
     "座席": "https://109cinemas.net/meiwa/establishment.html",
     "音響": "https://movie.jorudan.co.jp/theater/1001704/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・公式施設案内": "https://109cinemas.net/meiwa/establishment.html",
     "面数と角度・公式施設案内": "https://109cinemas.net/meiwa/establishment.html"
   },
   "screens": [
@@ -57,13 +56,6 @@
         "description": "導入発表と開業25周年の上映案内に壁面投影の説明がありますが、明和の側面にスクリーン素材を施工したかは不明です。",
         "researchedAt": "2026-12-29",
         "method": "劇場別の公開資料と既存記録の照合"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・公式施設案内"],
-        "description": "施設案内のイメージ写真からは、客席に沿った投影面の形状・角度は分かりません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
       },
       "screenFaces": {
         "value": "未確認",

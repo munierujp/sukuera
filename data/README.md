@@ -74,7 +74,7 @@
 | `name`、`format` | スクリーン名・番号と上映方式。番号も文字列 |
 | `seats` | 座席数。車いすスペースが別掲されている場合は除外 |
 | `ratio`、`size` | 正面スクリーン比率と幅×高さ（m）。例は `ビスタ（FLAT）`、`シネスコ`、`2.59:1`、`12.80×4.95`。末尾のゼロを保持するため寸法は文字列。「約」、範囲、「以上」などの概算しかない場合は `未確認` とし、出典と調査日を残す |
-| `sideType`、`sideShape`、`screenFaces`、`sideAngle` | ScreenXとULTRA 4DXの側面の方式、形状、正面を含む面数、側面の角度。判定理由は各項目の `description` |
+| `sideType`、`screenFaces`、`sideAngle` | ScreenXとULTRA 4DXの側面の方式、正面を含む面数、側面の角度。判定理由は各項目の `description` |
 | `effects` | 4D演出名ごとの値。`あり`、`なし`、`未確認`、`共通`、`休止情報` のいずれか |
 | `audio` | 音響 |
 | `projection` | 正面の映像方式。IMAX・Dolbyは従来の方式名が必須。他の方式では `value` に `{"resolution":"4K","lightSource":"RGBレーザー"}` のように指定。解像度（2K・4K）と光源（キセノン・レーザー・RGBレーザー）のうち、確認した項目だけ記録する |

@@ -13,7 +13,6 @@
     "側面スクリーンの導入発表": "https://prtimes.jp/main/html/rd/p/000000515.000001956.html",
     "音響": "https://movie.jorudan.co.jp/theater/1001684/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://s-style.machico.mu/pickup/37834",
     "面数と角度・現地の記録": "https://s-style.machico.mu/pickup/37834",
     "公式 2": {
       "label": "公式",
@@ -68,13 +67,6 @@
         "description": "箕面に次いで国内2番目に最新スペック版を導入。公式発表によると、左右にも正面と同様のスクリーンを施工し、側面用の投影機を改良しています。",
         "checkedAt": "2026-12-28",
         "method": "公式導入発表"
-      },
-      "sideShape": {
-        "value": "台形",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "内覧写真で後方に向かって側面の下辺が上がり、後端にも高さが残っています。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
       },
       "screenFaces": {
         "value": "5面",

@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-01-02",
+    "type": "addition",
+    "theater": "グランドシネマサンシャイン池袋",
+    "screen": "4",
+    "format": "ULTRA 4DX",
+    "description": "右側スクリーン前方の非常口に合わせた切り欠きと、側面スクリーン上部のプロジェクターについて追記"
+  },
+  {
     "date": "2026-12-31",
     "type": "addition",
     "theater": "109シネマズ富谷",

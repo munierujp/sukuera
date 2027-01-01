@@ -10,7 +10,7 @@ export const effects = '雨 嵐 風 煙 雪 ミスト 熱風 フラッシュ 香
 const commonEffects = new Map([['風', '風'], ['顔への噴射', '顔への風'], ['座面', '座面への刺激'], ['振動', '振動']])
 export const comparisonEffects = effects.filter(name => !commonEffects.has(name))
 const mxExcluded = new Set(['雨', '嵐', '雪', '熱風', '泡'])
-const side = new Set(['sideType', 'sideShape', 'screenFaces', 'sideAngle'])
+const side = new Set(['sideType', 'screenFaces', 'sideAngle'])
 const labels = {
   name: 'スクリーン',
   format: '上映方式',
@@ -18,7 +18,6 @@ const labels = {
   ratio: '正面スクリーン比率',
   size: '正面スクリーンサイズ',
   sideType: '側面スクリーン方式',
-  sideShape: '側面スクリーン形状',
   screenFaces: 'スクリーン面数',
   sideAngle: '側面スクリーン角度',
   ...Object.fromEntries(effects.map(k => [k, k])),
@@ -27,7 +26,7 @@ const labels = {
   notes: '備考',
 }
 const allHeaders = ['劇場', 'グループ', '都道府県', ...Object.values(labels)]
-export const headers = allHeaders.filter(name => name !== labels.sideShape && !commonEffects.has(name))
+export const headers = allHeaders.filter(name => !commonEffects.has(name))
 export const csvColumns = ['都道府県', '劇場', '公式サイト', 'グループ', 'スクリーン', '上映方式', '座席数',
   '座席表URL', '座席表出典', ...allHeaders.slice(6)]
 const dateFields = {
@@ -53,7 +52,7 @@ function checkKeys (object, allowed) {
  * @param {object} fact - 掲載値と根拠
  */
 function validateSide (key, fact) {
-  const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形'], screenFaces: ['3面', '5面'], sideAngle: ['直角', '鈍角'] }
+  const allowed = { sideType: ['旧型', '新型'], screenFaces: ['3面', '5面'], sideAngle: ['直角', '鈍角'] }
   assert.ok(fact.value === '未確認' || allowed[key].includes(fact.value), labels[key] + ' の値が不正です')
   if (key === 'sideType' && fact.value !== '未確認' && !fact.checkedAt) {
     assert.ok(fact.researchedAt && fact.description && new Set(fact.sources).size >= 2, '現地報告に基づく側面方式の判定には調査日、理由、複数の出典が必要です')
@@ -175,7 +174,7 @@ function addEvidence (entry) {
   const { meta, key, index, fact, register, stamps, stamp } = entry
   if (fact.ownerCheck !== undefined) {
     checkKeys(fact.ownerCheck, ['value'])
-    assert.ok(index >= headers.indexOf('座席数') || key === 'sideShape' || commonEffects.has(key), '運営者確認は出典画面のある項目に指定してください')
+    assert.ok(index >= headers.indexOf('座席数') || commonEffects.has(key), '運営者確認は出典画面のある項目に指定してください')
     assert.ok(!fact.conflicting && !unresolved.has(fact.value) && !String(fact.value).includes('未確認'), '運営者確認には確定した値が必要です')
     assert.equal(fact.ownerCheck.value, fact.value, '運営者確認の値が掲載値と一致しません')
     stamp.push('owner')
@@ -193,10 +192,6 @@ function addEvidence (entry) {
     assert.ok(source.isOfficial && source.kind !== '系列公式', '公式確認には個別の公式資料が必要です')
     meta.verified ??= {}
     meta.verified[index] = ref
-  }
-  if (key === 'sideShape') {
-    meta.shape = { value: fact.value, description: fact.description, citations: fact.sources.map(id => register(id)), stamp }
-    return
   }
   if (commonEffects.has(key)) {
     meta.extra ??= []

@@ -22,7 +22,6 @@
     },
     "池袋と豊洲": "https://note.com/royal_hyssop2951/n/n733d7e66e783",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://ride-on-movie.com/2019/08/18/theater13/",
     "側面の角度・現地の記録": "https://note.com/kachi2_namako/n/n4ee5d6bc40db",
     "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
     "施設案内・座席数・音響・寸法": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
@@ -75,27 +74,21 @@
         "researchedAt": "2026-12-29",
         "method": "劇場別の公開資料と既存記録の照合"
       },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "前方の写真では、後方の輪郭まで確認できません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
-      },
       "screenFaces": {
         "value": "3面",
+        "ownerCheck": { "value": "3面" },
         "sources": ["側面の角度・現地の記録"],
-        "description": "正面と左右各1面の計3面です。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
+        "description": "正面と左右各1面の計3面です。右側スクリーンの前方には非常口に合わせた切り欠きがあります。側面スクリーンの上部にプロジェクターがあります。",
+        "checkedAt": "2027-01-02",
+        "method": "現地で目視"
       },
       "sideAngle": {
         "value": "直角",
         "ownerCheck": { "value": "直角" },
         "sources": ["側面の角度・現地の記録"],
-        "description": "ULTRA 4DXの鑑賞記に、左右の面が正面に対して直角との記述があります。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
+        "description": "左右のスクリーンは正面に対して直角です。",
+        "checkedAt": "2027-01-02",
+        "method": "現地で目視"
       },
       "effects": {
         "雨": {

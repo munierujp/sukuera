@@ -11,7 +11,6 @@
     "公式・音響　TOHOシネマズ池袋「施設紹介」": "https://www.tohotheater.jp/theater/084/institution.html",
     "鑑賞記": "https://note.com/leach_mrs/n/ndfcd8bf03788",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・劇場案内": "https://www.tohotheater.jp/theater/084/institution.html",
     "ギズモード・ジャパンの取材記事": "https://www.gizmodo.jp/article/screenx-with-dolby-atmos/",
     "むぎ太郎さんの鑑賞記": "https://note.com/mugitarotaro_/n/nd3b0e5c82139"
   },
@@ -61,13 +60,6 @@
         "researchedAt": "2026-12-29",
         "method": "劇場別の公開資料と既存記録の照合",
         "conflicting": true
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・劇場案内"],
-        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
       },
       "screenFaces": {
         "value": "5面",

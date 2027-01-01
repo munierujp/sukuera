@@ -10,7 +10,6 @@
     "ScreenXの導入発表": "https://prtimes.jp/main/html/rd/p/000000007.000024925.html",
     "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/shimonoseki/floor-guide/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・劇場案内": "https://www.cinemasunshine.co.jp/theater/shimonoseki/",
     "面数と角度・劇場案内": "https://www.cinemasunshine.co.jp/theater/shimonoseki/"
   },
   "screens": [
@@ -58,13 +57,6 @@
         "description": "かほくとの同時発表は両館の壁面投影を紹介しています。かほくで確認された直接投影を下関にも当てはめる根拠はありません。",
         "researchedAt": "2026-12-29",
         "method": "劇場別の公開資料と既存記録の照合"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・劇場案内"],
-        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
       },
       "screenFaces": {
         "value": "未確認",

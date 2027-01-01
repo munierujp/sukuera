@@ -10,7 +10,6 @@
     "ScreenXの導入発表": "https://www.tohotheater.jp/news/kumamoto-release.html",
     "公式・音響　TOHOシネマズ熊本サクラマチ「施設紹介」": "https://www.tohotheater.jp/theater/083/institution.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・劇場案内": "https://www.tohotheater.jp/theater/083/institution.html",
     "面数と角度・劇場案内": "https://www.tohotheater.jp/theater/083/institution.html"
   },
   "screens": [
@@ -59,13 +58,6 @@
         "description": "開業報道には左右の壁面への投影とありますが、スクリーン9の側面の素材や施工方法は不明です。",
         "researchedAt": "2026-12-29",
         "method": "劇場別の公開資料と既存記録の照合"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・劇場案内"],
-        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
       },
       "screenFaces": {
         "value": "未確認",

@@ -12,7 +12,6 @@
     "座席": "https://109cinemas.net/nagoya/establishment.html",
     "音響": "https://movie.jorudan.co.jp/theater/1001770/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://meieki.keizai.biz/photoflash/5765/",
     "面数と角度・現地の記録": "https://meieki.keizai.biz/photoflash/5765/",
     "施設案内・座席数": "https://109cinemas.net/nagoya/establishment.html",
     "映像方式": "https://109cinemas.net/imax/",
@@ -68,13 +67,6 @@
         "description": "公式発表によると、左右にも正面と同様のスクリーンを施工し、側面用の投影機を改良しています。",
         "checkedAt": "2026-12-28",
         "method": "公式導入発表"
-      },
-      "sideShape": {
-        "value": "台形",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "側面を写した取材写真で、下辺が途中から上がり、後方のロゴ横にも高さが残っています。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
       },
       "screenFaces": {
         "value": "3面",

@@ -12,7 +12,6 @@
     "公式": "https://tjoy.jp/cp/screenx/",
     "鑑賞記": "https://note.com/aksara/n/n7ac19faa53c0",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://www.cinra.net/article/202406-tjoykyoto_hrtkzm/gallery",
     "面数と角度・現地の記録": "https://www.cinra.net/article/202406-tjoykyoto_hrtkzm/gallery"
   },
   "screens": [
@@ -59,13 +58,6 @@
         "description": "劇場担当者によると、側面スクリーンの裏にスピーカーを置くために専用の新素材を開発しています。側面用投影機の仕様は不明です。",
         "method": "劇場担当者の説明で側面の専用素材を確認",
         "checkedAt": "2026-12-29"
-      },
-      "sideShape": {
-        "value": "長方形",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "客席を前から撮った写真と側面の写真から、客席が高くなる後方でも下辺がほぼ水平に続くと読み取りました。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
       },
       "screenFaces": {
         "value": "3面",

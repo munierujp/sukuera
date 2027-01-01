@@ -10,7 +10,6 @@
     "公式": "https://109cinemas.net/yumegaoka/establishment.html",
     "側面スクリーンの導入発表": "https://prtimes.jp/main/html/rd/p/000000564.000001956.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・公式施設案内": "https://109cinemas.net/yumegaoka/establishment.html",
     "施設案内・座席数": "https://109cinemas.net/yumegaoka/establishment.html",
     "映像方式": "https://109cinemas.net/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -61,13 +60,6 @@
         "description": "公式発表によると、左右にも正面と同様のスクリーンを施工し、側面用の投影機を改良しています。",
         "checkedAt": "2026-12-28",
         "method": "公式導入発表"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・公式施設案内", "4館の投影範囲・場内配置図（@onlooks_sa）"],
-        "description": "比較図では左右のスクリーンが天井まで届きます。側面を真横から見た輪郭は特定できません。",
-        "researchedAt": "2026-12-31",
-        "method": "既存資料と4館の比較図を照合"
       },
       "screenFaces": {
         "value": "3面",

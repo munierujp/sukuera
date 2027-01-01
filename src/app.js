@@ -102,7 +102,7 @@ export function mountComparison () {
       ['新型', '左右の投影面に専用のスクリーン素材を使う方式です。'],
       ['旧型', '左右の壁面に直接映像を投影する方式です。'],
       ['未確認', '側面の設備を特定できないか、資料によって判定が分かれています。']
-    ], '導入年や「PLF」という名称だけでは判定できません。各館の出典アイコンから判定の根拠と投影面の形状を確認できます。'],
+    ], '導入年や「PLF」という名称だけでは判定できません。各館の出典アイコンから判定の根拠を確認できます。'],
     [screenFacesIndex]: ['正面を含め、向きの異なる投影面を数えます。', [
       ['3面', '正面と左右各1面です。'],
       ['5面', '正面と左右各2面です。左右それぞれに斜めの面と客席に沿う面があります。'],
@@ -572,20 +572,6 @@ export function mountComparison () {
     box.hidden = !box.childElementCount
   }
   /**
-   * 側面の方式を開いたときだけ、投影面の形状とその調査資料を補足する。
-   * @param {string | undefined} data - 形状の調査記録
-   * @param {object[]} refs - スクリーンの出典一覧
-   */
-  function showShape (data, refs) {
-    $('proof-shape').hidden = !data
-    if (!data) return
-    const shape = JSON.parse(data)
-    $('shape-title').textContent = '投影面の形状\u{3000}' + shape.value
-    $('shape-description').textContent = shape.description || ''
-    showFieldDate($('shape-date'), shape.stamp)
-    $('shape-links').replaceChildren(...shape.citations.map(index => sourceLink(refs[index])))
-  }
-  /**
    * 指定した親要素に子要素を追加する。
    * @param {globalThis.HTMLElement} parent - 追加先
    * @param {string} tag - タグ名
@@ -717,7 +703,6 @@ export function mountComparison () {
     const isSurvey = i === screenFacesIndex || i === sideAngleIndex || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
     $('proofHeading').textContent = proofHeading({ column, evidence, conflict, isSurvey, hasCitations: chosen.length > 0 })
     $('proofLinks').replaceChildren(...(chosen.length > 0 ? chosen : official).map(value => sourceLink(value)))
-    showShape(i === sideTypeIndex ? r.el.dataset.shape : undefined, refs)
     showExtraEffects(isEffect(i) ? r.el.dataset.extra : undefined, refs)
     $('proofMore').open = false; $('proofMore').hidden = rest.length === 0
     $('moreLinks').replaceChildren(...rest.map(value => sourceLink(value)))

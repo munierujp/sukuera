@@ -11,7 +11,6 @@
     "座席": "https://109cinemas.net/hiroshima/establishment.html",
     "音響": "https://movie.jorudan.co.jp/theater/1001918/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://tabetainjya.com/archives/nisiku2/screen-x/",
     "面数と角度・現地の記録": "https://tabetainjya.com/archives/nisiku2/screen-x/",
     "公式": "https://109cinemas.net/hiroshima/establishment.html",
     "共通演出案内": "https://109cinemas.net/4dx/",
@@ -64,13 +63,6 @@
         "description": "公式発表によると、左右にも正面と同様のスクリーンを施工し、側面用の投影機を改良しています。",
         "checkedAt": "2026-12-28",
         "method": "公式導入発表"
-      },
-      "sideShape": {
-        "value": "台形",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "側面を横から撮った写真で、下辺が途中から客席の傾斜に沿って上がり、後端にも高さが残っています。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
       },
       "screenFaces": {
         "value": "3面",

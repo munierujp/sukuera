@@ -328,25 +328,6 @@
             }
           ]
         },
-        "sideShape": {
-          "title": "側面スクリーン形状",
-          "allOf": [
-            {
-              "$ref": "#/definitions/fact"
-            },
-            {
-              "properties": {
-                "value": {
-                  "enum": [
-                    "長方形",
-                    "台形",
-                    "未確認"
-                  ]
-                }
-              }
-            }
-          ]
-        },
         "screenFaces": {
           "title": "スクリーン面数",
           "allOf": [

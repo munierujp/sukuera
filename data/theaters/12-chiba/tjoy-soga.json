@@ -13,7 +13,6 @@
     "鑑賞記": "https://note.com/kaito_tabirou/n/n67b9a82ff0fc",
     "座席評": "https://www.cinefav.com/user_page/86",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://nandakke.hatenadiary.com/entry/2026/10/03/201616",
     "側面の角度・現地の記録": "https://www.cinefav.com/user_page/86"
   },
   "screens": [
@@ -59,13 +58,6 @@
         "description": "一条さんとAlex Chihさんがそれぞれ蘇我の側面を新型と記載し、後者は川崎とも比較しています。側面の施工仕様は確認できていません。",
         "researchedAt": "2026-12-29",
         "method": "複数の鑑賞記の照合"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "前方と右側の非常口付近は確認できますが、側面の後端まで写っていません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
       },
       "screenFaces": {
         "value": "3面",

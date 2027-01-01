@@ -16,7 +16,6 @@
       "label": "鑑賞記",
       "url": "https://note.com/lul2pipi/n/naf342ca65476"
     },
-    "側面の形状・現地の記録": "https://gigazine.net/news/20230718-109-cinemas-minoh-screenx/",
     "面数と角度・現地の記録": "https://gigazine.net/news/20230718-109-cinemas-minoh-screenx/"
   },
   "screens": [
@@ -64,13 +63,6 @@
         "description": "国内で初めて最新スペック版を導入。公式発表によると、左右にも正面と同様のスクリーンを施工し、側面用の投影機を改良しています。",
         "checkedAt": "2026-12-28",
         "method": "公式導入発表"
-      },
-      "sideShape": {
-        "value": "台形",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "左右の壁面の写真で、下辺が後方へ上がり、最後に短い水平部分があるため台形に分類しました。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
       },
       "screenFaces": {
         "value": "5面",

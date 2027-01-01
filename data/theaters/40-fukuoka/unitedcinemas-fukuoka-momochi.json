@@ -11,8 +11,7 @@
     "ScreenXの導入発表": "https://www.unitedcinemas.jp/img/release/2018/20181017124.pdf#page=1",
     "公式・音響": "https://www.unitedcinemas.jp/fukuokamomochi/about_facilities.html",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://fukuoka-times.jp/markis-screenx/",
-    "面数と角度・現地の記録": "https://fukuoka-times.jp/markis-screenx/",
+    "側面スクリーン・現地の記録": "https://fukuoka-times.jp/markis-screenx/",
     "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
     "公式導入資料": "https://www.unitedcinemas.jp/img/release/2018/20180821121.pdf",
     "4DXの座席演出・系列案内（2018年）": "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
@@ -57,28 +56,21 @@
       },
       "sideType": {
         "value": "未確認",
-        "sources": ["ScreenXの導入発表", "全国比較", "側面の形状・現地の記録"],
+        "sources": ["ScreenXの導入発表", "全国比較", "側面スクリーン・現地の記録"],
         "description": "福岡ももちの紹介記事は左右の壁への投影と座席からの見え方を説明していますが、投影面の施工は分かりません。",
         "researchedAt": "2026-12-29",
         "method": "劇場別の公開資料と既存記録の照合"
       },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "正面を向いた写真では、後端の高さと側面の開き方を判別できません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
-      },
       "screenFaces": {
         "value": "3面",
-        "sources": ["面数と角度・現地の記録", "コトブキシーティング・シアター7の施工写真", "公式座席図"],
+        "sources": ["側面スクリーン・現地の記録", "コトブキシーティング・シアター7の施工写真", "公式座席図"],
         "description": "シアター7の施工事例で左右の壁が後方まで各1面で続くことを確認し、導入記事の正面写真と照合しました。",
         "checkedAt": "2026-12-31",
         "method": "場内写真・現地記録"
       },
       "sideAngle": {
         "value": "未確認",
-        "sources": ["面数と角度・現地の記録", "コトブキシーティング・シアター7の施工写真", "公式座席図"],
+        "sources": ["側面スクリーン・現地の記録", "コトブキシーティング・シアター7の施工写真", "公式座席図"],
         "description": "座席図に側面の投影線がなく、施工写真の遠近感だけでは客席側の角度は判別できません。",
         "researchedAt": "2026-12-31",
         "method": "公開資料を調査"

@@ -13,7 +13,6 @@
     "公式": "https://tjoy.jp/cp/screenx/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
     "関東比較": "https://x.com/spe_cpk/status/2120906237772730661",
-    "側面の形状・現地の記録": "https://buminchan.net/attack-on-titan-screenx-review-2026/",
     "面数と角度・現地の記録": "https://buminchan.net/attack-on-titan-screenx-review-2026/",
     "施設案内・座席数": "https://tjoy.jp/yokohama_burg13/facilities",
     "映像方式・音響": "https://tjoy.jp/imax/",
@@ -63,13 +62,6 @@
         "description": "スクエラでは全国比較の判定を採用し、新型に分類しています。関東比較では旧型とされており、側面の専用スクリーン素材の施工は未確認です。",
         "researchedAt": "2026-12-30",
         "method": "運営者の判断で全国比較の分類を採用"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "正面を向いた写真からは、後方の下辺や左右の配置を判別できません。",
-        "researchedAt": "2026-12-25",
-        "method": "公開資料を調査"
       },
       "screenFaces": {
         "value": "未確認",

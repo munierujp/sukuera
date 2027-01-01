@@ -15,7 +15,6 @@
     "演出": "https://funtadelei4dx.exblog.jp/30077187/",
     "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・現地の記録": "https://trga.psumega.net/archives/2749",
     "面数と角度・現地の記録": "https://trga.psumega.net/archives/2749",
     "施設案内・座席数・音響": "https://earthcinemas.co.jp/theaters/",
     "映像方式": "https://earthcinemas.co.jp/imax/",
@@ -67,13 +66,6 @@
         "description": "導入報道とULTRA 4DXの鑑賞記で左右の壁への投影は確認できますが、投影面の形だけでは素材を特定できません。",
         "researchedAt": "2026-12-29",
         "method": "劇場別の公開資料と既存記録の照合"
-      },
-      "sideShape": {
-        "value": "台形",
-        "sources": ["側面の形状・現地の記録"],
-        "description": "客席後方を向いた写真で下辺が客席に沿って上がり、後端に高さが残ると読み取りました。前方の扉周りは除きます。",
-        "checkedAt": "2026-12-25",
-        "method": "場内写真・現地記録"
       },
       "screenFaces": {
         "value": "3面",

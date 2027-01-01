@@ -19,7 +19,6 @@
     "演出": "https://funtadelei4dx.exblog.jp/30077187/",
     "シアター8鑑賞記": "https://trga.psumega.net/archives/2565",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
-    "側面の形状・公式施設案内": "https://109cinemas.net/grandberrypark/establishment.html",
     "施設案内・座席数": "https://109cinemas.net/grandberrypark/establishment.html",
     "映像方式": "https://109cinemas.net/imax/",
     "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
@@ -70,13 +69,6 @@
         "description": "比較図では側面の上部にも天井までスクリーンと同じ素材を使っているとされています。投影面の施工仕様を裏付ける資料や、同じ内容を報告した別の鑑賞者の記録は未確認です。",
         "researchedAt": "2026-12-31",
         "method": "劇場別の公開資料と既存記録の照合"
-      },
-      "sideShape": {
-        "value": "未確認",
-        "sources": ["側面の形状・公式施設案内", "4館の投影範囲・場内配置図（@onlooks_sa）"],
-        "description": "比較図では正面スクリーンの上端が天井より少し低く、側面には横方向の継ぎ目が2本あります。側面を真横から見た輪郭は特定できません。",
-        "researchedAt": "2026-12-31",
-        "method": "既存資料と4館の比較図を照合"
       },
       "screenFaces": {
         "value": "3面",

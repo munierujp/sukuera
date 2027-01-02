@@ -137,7 +137,6 @@ T・ジョイ エミテラス所沢のシアター3と横浜ブルク13のシア
 [JSON Schema](theater.schema.json) に対応するエディタでは入力候補が表示されます。リポジトリのルートで [Node.js 26の準備](../docs/development.md#手元で見る) を済ませ、次を実行します。
 
 ```sh
-npm ci
 npm test
 npm run generate
 npm run preview
@@ -145,10 +144,10 @@ npm run preview
 
 [プレビュー](http://127.0.0.1:3827/) で劇場を検索し、対象の値と情報アイコンから開ける出典・日付を確認します。ヘルプの「掲載情報について」でデータ更新日を、「劇場データの更新履歴」で日付・対象・内容を確認してください。CSVが必要な場合は `npm run export` で `build/screens.csv` と `build/dates.csv` を出力します。
 
-GitHubで直接編集する場合は対象ファイルの鉛筆アイコンから変更し、変更を提案するブランチを作成します。PRには劇場名、スクリーン、変更理由、確認日、根拠のURLを記載してください。動作確認をしていない場合はその旨を添えてください。訂正内容の報告には [掲載情報の訂正フォーム](https://docs.google.com/forms/d/e/1FAIpQLSepqrGvpcRC1SGj3mfztzWD1DzBVmu3uHnLX_gSIjknoRxuiw/viewform) をご利用ください。
+[参加方法](../CONTRIBUTING.md)に沿って変更を提出します。
 
 ## 劇場を追加する
 
-同じ方式の既存ファイルを参考に、`theaters/都道府県番号-ローマ字名/劇場ID.json` に追加します。劇場IDは他館と重複しない英小文字・数字・ハイフンを使います。劇場名やURLが変わってもファイル名は維持します。`group` は [groups.json](groups.json) のグループ名から選んでください。
+同じ方式の既存ファイルを参考に、`theaters/都道府県番号-ローマ字名/劇場ID.json` に追加します。劇場IDは他館と重複しない英小文字・数字・ハイフンを使います。劇場名やURLが変わってもファイル名は維持します。`group` は [groups.json](groups.json) のグループ名から選んでください。新しいグループは同じファイルにグループ名と ID を登録します。
 
 劇場名のリンク先となる `url` には各劇場の公式トップページを指定します。施設案内のURLは各スクリーンの `facility` に指定します。

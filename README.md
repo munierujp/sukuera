@@ -37,9 +37,14 @@ Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映�
 
 ## 開発・参加方法
 
-- [開発ガイド](docs/development.md) — ローカルでの起動、ビルド、CSV 出力、テスト、公開
-- [劇場データの編集方法](data/README.md) · [都道府県別の劇場ファイル](data/theaters)
-- [プルリクエストの手順](CONTRIBUTING.md)
+| 作業 | ガイド |
+| --- | --- |
+| 手元で動かす | [環境構築・起動・ビルド・CSV 出力](docs/development.md) |
+| 掲載情報を追加・訂正する | [劇場データの編集方法](data/README.md) · [都道府県別の劇場ファイル](data/theaters) |
+| 表示や操作を変える | [画面設計と編集箇所](docs/design.md) · [共有画像とアイコン](docs/ogp.md) |
+| 動作や性能を確認する | [テストと検査・Lighthouse 計測](docs/testing.md) |
+| 変更を提出する | [プルリクエストの手順](CONTRIBUTING.md) · [AI エージェント向けの作業手順](AGENTS.md) |
+| 本番に反映する | [GitHub Pages への公開・復旧・リリース](docs/deployment.md) |
 
 ## ライセンス
 

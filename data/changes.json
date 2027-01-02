@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-01-03",
+    "type": "addition",
+    "theater": "横浜ブルク13",
+    "screen": "12",
+    "format": "ScreenX",
+    "description": "13館の比較表に基づき、スクリーン面数を「3面」として掲載"
+  },
+  {
     "date": "2027-01-02",
     "type": "addition",
     "theater": "グランドシネマサンシャイン池袋",

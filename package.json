@@ -25,7 +25,7 @@
     "vue-demi": false
   },
   "engines": {
-    "node": "26.6.0",
+    "node": "26.15.1",
     "npm": ">=12.2.3 <13"
   },
   "scripts": {

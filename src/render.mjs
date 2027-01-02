@@ -23,13 +23,35 @@ export function escapeHtml (text) {
 }
 
 /**
- * 文字列の中身を保ち、JSONの区切りにだけ空白を入れる。
- * @param {unknown} value - JSONに変換できる値
- * @returns {string} HTML用のエスケープ前のJSON
+ * 同じ出典や日付を一度だけ収録し、行内の参照順と列番号を保つ。
+ * @param {object[]} entries - 一覧と同じ順序のスクリーン
+ * @returns {string} template のテキストに埋め込む JSON
  */
-export function inlineJson (value) {
-  return JSON.stringify(value).replaceAll(/"(?:[^"\\]|\\.)*"|[:,]/g, token =>
-    token.length === 1 ? token + ' ' : token)
+export function renderProofData (entries) {
+  const refs = new Map()
+  const dates = new Map()
+  /**
+   * @param {Map<string, number>} table - 値と登録順の対応
+   * @param {string[]} value - 出典の名前と URL、または日付と確認方法
+   * @returns {number} 共通データ内の位置
+   */
+  function register (table, value) {
+    const key = JSON.stringify(value)
+    if (!table.has(key))table.set(key, table.size)
+    return table.get(key)
+  }
+  const rows = entries.map(({ meta, stamps }) => ({
+    refs: meta.refs.map(ref => register(refs, ref)),
+    dates: Object.fromEntries(Object.entries(stamps).map(([i, stamp]) => [i, register(dates, stamp)])),
+    common: meta.common,
+    citations: meta.citations,
+    descriptions: meta.descriptions,
+    conflicts: meta.conflicts,
+    extra: meta.extra
+  }))
+  const data = { refs: Array.from(refs.keys(), key => JSON.parse(key)), dates: Array.from(dates.keys(), key => JSON.parse(key)), rows }
+  // template を閉じるタグと文字参照を防ぐ。JSON の引用符は本文ではそのまま使える。
+  return JSON.stringify(data).replaceAll('<', String.raw`\u003c`).replaceAll('&', String.raw`\u0026`)
 }
 
 /**
@@ -81,26 +103,22 @@ function screenLink (row, facility) {
  * 施設や出典へのリンクを検証し、スクリーン1件の行を作る。
  * @param {Record<string, string>} row - 表示する値
  * @param {object} meta - 参照先と出典
- * @param {object} stamps - 各セルの日付情報
+ * @param {number} index - 出典データの行番号
  * @param {string[]} headers - 列の順序
  * @returns {string} 一覧の行のHTML
  */
-export function renderRow (row, meta, stamps, headers) {
+export function renderRow (row, meta, index, headers) {
   const key = row.劇場 + ' ' + row.スクリーン
   assert.ok(/^[1-9]\d*$/.test(row.座席数), `座席数が不正です ${key}`)
   assert.equal(host(meta.eiga), 'eiga.com', key)
   assert.ok(formats.has(row.上映方式), `未登録の上映方式です ${key}`)
   for (const [, url] of meta.refs) host(url)
-  const attrs = { refs: meta.refs, dates: JSON.stringify(stamps) }
-  for (const name of ['common', 'citations', 'conflicts', 'descriptions', 'extra', 'schedule', 'cinefav']) {
+  let data = `data-proof-row="${index}"`
+  for (const name of ['schedule', 'cinefav']) {
     if (!Object.hasOwn(meta, name)) continue
-    if (name === 'schedule' || name === 'cinefav') host(meta[name])
-    attrs[name] = meta[name]
+    host(meta[name])
+    data += ` data-${name}="${escapeHtml(meta[name])}"`
   }
-  const data = Object.entries(attrs).map(([name, value]) => {
-    const text = typeof value === 'string' ? value : inlineJson(value)
-    return `data-${name}="${escapeHtml(text)}"`
-  }).join(' ')
   const values = headers.map(column => escapeHtml(row[column]))
   values[headers.indexOf('劇場')] = theaterLinks(row, meta.eiga)
   values[3] = screenLink(row, meta.facility)

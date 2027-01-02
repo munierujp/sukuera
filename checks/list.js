@@ -152,6 +152,28 @@ export function checkList (tables) {
     get('#glossary form button').click()
   }
 
+  // フォームの事前入力値も含め、同じ項目の出典が表示形式で変わらないことを確認する。
+  const readProof = button => {
+    button.click()
+    const box = get('#proof-box')
+    check(box.open, button.ariaLabel)
+    const links = Array.from(box.querySelectorAll('a'), a => a.href)
+    const fields = Array.from(box.children).filter(el => !el.hidden).map(el => el.textContent)
+    const result = JSON.stringify([fields, links])
+    get('#proof-close').click()
+    return result
+  }
+
+  const checkCardProofs = row => {
+    const proofs = new Map(Array.from(row.querySelectorAll('.proof'), button => [button.ariaLabel, readProof(button)]))
+    layout('cards')
+    const cardProofs = document.querySelectorAll('#cards article .proof')
+    check(cardProofs.length > 0, 'カードの出典ボタン')
+    for (const button of cardProofs) {
+      check(proofs.get(button.ariaLabel) === readProof(button), 'テーブルとカードの出典・日付・情報提供先が一致 ' + button.ariaLabel)
+    }
+  }
+
   const checkProof = (row, columns) => {
     check(row.cells[columns.indexOf('備考')].textContent === '特記事項なし', '個別項目の補足を備考に表示しない')
     row.cells[columns.indexOf('正面スクリーンサイズ')].querySelector('.proof').click()
@@ -430,7 +452,7 @@ export function checkList (tables) {
   rows[0].cells[4].querySelector('.proof').click()
   check(get('#proofContext').textContent.includes('車いす'), '車いすスペースは座席数の補足に表示')
   checkReport(rows[0])
-  layout('cards')
+  checkCardProofs(rows[0])
   check(document.querySelectorAll('#cards article').length === 1 && get('#cards').textContent.includes('ADMIX'), 'カードへの切り替え')
   check(get('#cards .card-sides h3').textContent === '側面スクリーン', 'カードの側面見出し')
   check(get('#cards').querySelectorAll('.card-side').length === 3, '側面のカード項目は3つ')

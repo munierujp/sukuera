@@ -401,8 +401,7 @@ export function mountComparison () {
     if (!formatBadges.has(format))formatBadges.set(format, el.cells[formatIndex].querySelector('strong'))
     if (isDolby(format))el.dataset.dolby = ''
     const screenId = el.cells[venueIndex].querySelector('.theater').href + '|' + cells[3]
-    const descriptions = JSON.parse(el.dataset.descriptions || '{}')
-    return { el, cells, dataCells, screenId, descriptions, seats: Number(cells[5]) }
+    return { el, cells, dataCells, screenId, seats: Number(cells[5]) }
   })
   // Googleフォームの事前入力用ID。質問を作り直した場合は対応するIDを更新する。
   const reportEntries = {
@@ -426,6 +425,7 @@ export function mountComparison () {
     return url.href
   }
 
+  let proofData
   const proof = $('proof-box')
   /**
    * 出典からは報告先を選び直さず、該当するフォームを直接開く。
@@ -588,7 +588,7 @@ export function mountComparison () {
   }
   /**
    * 比較列のない4D演出にも、劇場ごとの判定と出典を表示する。
-   * @param {string | undefined} data - 共通演出の調査記録
+   * @param {object[] | undefined} data - 共通演出の調査記録
    * @param {object[]} refs - スクリーンの出典一覧
    */
   function showExtraEffects (data, refs) {
@@ -598,7 +598,7 @@ export function mountComparison () {
     const list = box.querySelector('div')
     list.replaceChildren()
     if (!data) return
-    for (const effect of JSON.parse(data)) {
+    for (const effect of data) {
       const section = part(list, 'section')
       part(section, 'h3', '', effect.label + '\u{3000}' + effectStatuses[effect.value])
       const detail = effect.description || effectReasons[effect.value]
@@ -638,7 +638,7 @@ export function mountComparison () {
         isFromSize: Object.hasOwn(r.dataCells[i].dataset, 'fromSize'),
         isDolby: isDolby(cells[4]),
         isMissing: evidence === '未確認',
-        description: r.descriptions[i]
+        description: r.proof.descriptions?.[i]
       })
     }
     return ''
@@ -654,7 +654,7 @@ export function mountComparison () {
    * @returns {string} 出典の説明
    */
   function proofContext (r, i, { evidence, conflict }) {
-    const description = r.descriptions[i]
+    const description = r.proof.descriptions?.[i]
     let context = conflict ? '資料によって判定が分かれています。' : fieldContext(r, i, evidence)
     if (i === 4 && r.cells[4] === visionFormat)context = 'Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。'
     if (!description) return context
@@ -672,12 +672,12 @@ export function mountComparison () {
   function selectReferences (r, i, hasConflict) {
     const cell = r.dataCells[i]
     const isFromSize = Object.hasOwn(cell.dataset, 'fromSize')
-    const refs = JSON.parse(r.el.dataset.refs).map(value => sourceInfo(value))
+    const refs = r.proof.refs.map(index => sourceInfo(proofData.refs[index]))
     if (Object.hasOwn(cell.dataset, 'verified')) {
       const source = refs[cell.dataset.verified]
       source.topic = (isFromSize ? '比率の算出に使った公式寸法｜' : '掲載値を確認した資料｜') + source.topic
     }
-    const chosen = (JSON.parse(r.el.dataset.citations)[i] || []).map(index => refs[index])
+    const chosen = (r.proof.citations[i] || []).map(index => refs[index])
     if (hasConflict && i === sideTypeIndex) {
       for (const source of chosen) {
         if (source.label === '全国比較')source.topic = '全国比較（新型と記載）'
@@ -698,12 +698,12 @@ export function mountComparison () {
    */
   function showReferences (r, i, { column, evidence, conflict }) {
     const { refs, chosen } = selectReferences(r, i, conflict)
-    const official = refs.slice(0, Number(r.el.dataset.common)).filter(s => s.isOfficial)
+    const official = refs.slice(0, r.proof.common).filter(s => s.isOfficial)
     const rest = chosen.length > 0 ? official.filter(s => chosen.every(c => c.href !== s.href)) : []
     const isSurvey = i === screenFacesIndex || i === sideAngleIndex || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
     $('proofHeading').textContent = proofHeading({ column, evidence, conflict, isSurvey, hasCitations: chosen.length > 0 })
     $('proofLinks').replaceChildren(...(chosen.length > 0 ? chosen : official).map(value => sourceLink(value)))
-    showExtraEffects(isEffect(i) ? r.el.dataset.extra : undefined, refs)
+    showExtraEffects(isEffect(i) ? r.proof.extra : undefined, refs)
     $('proofMore').open = false; $('proofMore').hidden = rest.length === 0
     $('moreLinks').replaceChildren(...rest.map(value => sourceLink(value)))
   }
@@ -714,6 +714,9 @@ export function mountComparison () {
    */
   function showProof (r, i) {
     hideTip(); closePanel(false)
+    // 初めて出典を開いたときだけ解析する。並べ替え後も生成時の行番号を使う。
+    proofData ??= JSON.parse($('proof-data').content.textContent)
+    r.proof = proofData.rows[r.el.dataset.proofRow]
     const v = r.cells[i]; const col = i === 5 ? '座席数' : headers[i]
     const room = r.cells[3]; const place = r.cells[venueIndex] + ' ／ ' + (/^\d+$/.test(room) ? 'スクリーン' + room : room)
     const cell = r.dataCells[i]
@@ -722,10 +725,10 @@ export function mountComparison () {
     $('proofPlace').textContent = place
     $('proofTitle').textContent = col + '\u{3000}' + v + (i === 7 && v.includes('×') ? ' m' : '')
     if (Object.hasOwn(cell.dataset, 'excluded')) $('proof-date').textContent = '上映方式による判定'
-    else showFieldDate($('proof-date'), JSON.parse(r.el.dataset.dates || '{}')[i], cell.dataset)
+    else showFieldDate($('proof-date'), proofData.dates[r.proof.dates[i]], cell.dataset)
     showEffectNames(proof, i)
     showSeatAccess(r, i)
-    const conflict = JSON.parse(r.el.dataset.conflicts || '[]').includes(i)
+    const conflict = r.proof.conflicts?.includes(i) ?? false
     $('proofContext').textContent = proofContext(r, i, { evidence, conflict })
     showReferences(r, i, { column: col, evidence, conflict })
     proof.showModal(); proof.scrollTop = 0

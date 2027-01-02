@@ -99,11 +99,11 @@ test('一覧の初回 HTML で劇場データを含む JS を先読みせず、�
     assert.doesNotMatch(css, /#grid\b/)
   }
   // ファイル名のハッシュはビルドごとに変わるため、一覧の行に含まれる出典で識別する。
-  assert.ok(html.includes('data-refs='))
+  assert.ok(html.includes('data-proof-row='))
   for (const file of readdirSync('.output/public/_nuxt')) {
     if (!file.endsWith('.js') || !html.includes('/_nuxt/' + file)) continue
     const script = readFileSync('.output/public/_nuxt/' + file, 'utf8')
-    assert.ok(!script.includes('data-refs='), file)
+    assert.ok(!script.includes('data-proof-row='), file)
   }
 })
 
@@ -215,6 +215,8 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
     assert.equal(requests, 0)
     await page.click('.page-tabs a[href="/"]')
     await page.waitForSelector('tbody .proof')
+    await page.$eval('tbody .proof', button => button.click())
+    await page.waitForSelector('#proof-box[open] #proofLinks a')
     assert.equal(requests, 1)
   })
 

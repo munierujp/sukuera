@@ -8,7 +8,7 @@ import { helpChapters } from './help.mjs'
 import { sharedNotices } from './licenses.mjs'
 import { helpIntroduction } from '../src/metadata.mjs'
 import { loadTheaters, comparisonEffects, headers } from '../src/theaters.mjs'
-import { escapeHtml, formats, renderRow, seatIcon } from '../src/render.mjs'
+import { escapeHtml, formats, renderProofData, renderRow, seatIcon } from '../src/render.mjs'
 
 const generated = new URL('../generated/', import.meta.url)
 const assets = new URL('../public/comparison/', import.meta.url)
@@ -40,10 +40,10 @@ const groups = JSON.parse(readFileSync(new URL('../data/groups.json', import.met
 const changeLog = JSON.parse(readFileSync(new URL('../data/changes.json', import.meta.url), 'utf8'))
 const changes = renderChanges(changeLog)
 const counts = new Map()
-const rows = entries.map(({ row, meta, stamps }) => {
+const rows = entries.map(({ row, meta }, index) => {
   assert.ok(Object.hasOwn(groups, row.グループ), 'グループが未登録です ' + row.劇場)
   counts.set(row.上映方式, (counts.get(row.上映方式) ?? 0) + 1)
-  return renderRow(row, meta, stamps, headers)
+  return renderRow(row, meta, index, headers)
 })
 
 const front = source('front.html')
@@ -82,6 +82,7 @@ const values = {
   EFFECT_ICONS: effectNames.map(name => effectIcon(name)).join(''),
   FXHEAD: effectNames.map(name => `<th>${escapeHtml(name)}</th>`).join(''),
   PAGE_SIZE: pageSize,
+  PROOF_DATA: renderProofData(entries),
   DEFERRED_ROWS: rows.slice(pageSize).join('\n'),
   ROWSHERE: rows.slice(0, pageSize).join('\n'),
   FORMAT_TOTALS: formats.keys().filter(name => counts.has(name))

@@ -10,7 +10,7 @@ import { helpChapters } from '../scripts/help.mjs'
 import { exportCsv } from '../scripts/export.mjs'
 import { description, shortDescription } from '../src/metadata.mjs'
 import { encodeCsv, host, parseCsv } from '../src/data.mjs'
-import { escapeHtml, inlineJson, renderRow } from '../src/render.mjs'
+import { escapeHtml, renderProofData, renderRow } from '../src/render.mjs'
 
 test('ヘルプの目次は章ごとに小見出しをまとめ、h5 は含めない', () => {
   const chapter = '<h3 id="first">最初の章</h3>'
@@ -61,10 +61,10 @@ test('公式確認は個別の出典と値が一致する場合だけ記録し�
     assert.equal(record(sources).meta.verified?.[index], undefined)
   }
   for (const sources of [[source], [personal, source]]) {
-    const { meta, row, stamps } = record(sources, officialCheck)
+    const { meta, row } = record(sources, officialCheck)
     const ref = meta.verified[index]
     assert.equal(meta.refs[ref][0], source)
-    assert.match(renderRow(row, meta, stamps, headers), new RegExp('<td data-verified="' + ref + '">341</td>'))
+    assert.match(renderRow(row, meta, 0, headers), new RegExp('<td data-verified="' + ref + '">341</td>'))
   }
   assert.throws(() => record([personal], officialCheck), /項目の出典/)
   assert.throws(() => record([source], { source, value: 340 }), /掲載値/)
@@ -80,7 +80,7 @@ test('運営者確認は掲載値ごとに記録し、第三者の出典と公�
   const record = value => screenRecord(theater, { ...screen, sideAngle: { ...sideAngle, ownerCheck: { value } } })
   const index = headers.indexOf('側面スクリーン角度')
   const { row, meta, stamps, dates } = record('鈍角')
-  assert.ok(renderRow(row, meta, stamps, headers).includes('<td>鈍角</td>'))
+  assert.ok(renderRow(row, meta, 0, headers).includes('<td>鈍角</td>'))
   assert.deepEqual(stamps[index], ['checked', '2026-12-25', 'owner'])
   assert.equal(meta.verified?.[index], undefined)
   assert.equal(meta.refs[meta.citations[index][0]][0], '施設レビュー・つくば')
@@ -103,10 +103,10 @@ test('公式確認済みの寸法から算出した比率だけに寸法の出�
   })
   const index = headers.indexOf('正面スクリーン比率')
   for (const [value, dimensions] of [['シネスコ', '12×5'], ['ビスタ（FLAT）', '11.2×6.054'], ['2.10:1', '15.0×7.13']]) {
-    const { row, meta, stamps } = record(value, dimensions)
+    const { row, meta } = record(value, dimensions)
     const ref = meta.verified[index]
     assert.equal(meta.refs[ref][0], source)
-    assert.ok(renderRow(row, meta, stamps, headers).includes(`data-verified="${ref}" data-from-size>${value}</td>`))
+    assert.ok(renderRow(row, meta, 0, headers).includes(`data-verified="${ref}" data-from-size>${value}</td>`))
   }
   assert.equal(record('シネスコ', '9×5').meta.verified[index], undefined)
   assert.equal(record('シネスコ', '12×5', { method: '鑑賞記' }).meta.verified[index], undefined)
@@ -184,16 +184,37 @@ test('CSV出力で引用符、改行、空欄を保持する', () => {
   assert.deepEqual(parseCsv(encodeCsv(records)), records)
 })
 
+test('出典の共通化後も全スクリーンの資料の順序・項目別の参照・日付を復元できる', () => {
+  const entries = loadTheaters(nodePath.join(import.meta.dirname, '../data/theaters'))
+  const { rows, refs, dates } = JSON.parse(renderProofData(entries))
+  assert.equal(rows.length, entries.length)
+  for (const [index, { meta, stamps }] of entries.entries()) {
+    const row = rows[index]
+    assert.deepEqual(row.refs.map(id => refs[id]), meta.refs)
+    assert.deepEqual(Object.fromEntries(Object.entries(row.dates).map(([i, id]) => [i, dates[id]])), stamps)
+    for (const key of ['common', 'citations', 'conflicts', 'descriptions', 'extra']) {
+      assert.equal(JSON.stringify(row[key]), JSON.stringify(meta[key]))
+    }
+  }
+})
+
 test('出典の JSON と HTML の特殊文字を正しく扱う', () => {
   const value = { title: '例: "A,B"', url: 'https://example.org/a?b=c&d=e' }
-  assert.deepEqual(JSON.parse(inlineJson(value)), value)
+  const ref = [value.title + '</template>', value.url]
+  const entry = { meta: { refs: [ref] }, stamps: { 5: ['checked', '2026-12-25'] } }
+  const json = renderProofData([entry, entry])
+  assert.doesNotMatch(json, /[<&]/)
+  const { refs, dates, rows } = JSON.parse(json)
+  assert.deepEqual(refs, [ref])
+  assert.deepEqual(dates, [entry.stamps[5]])
+  assert.deepEqual(rows, [0, 1].map(() => ({ refs: [0], dates: { 5: 0 } })))
   assert.equal(escapeHtml('"<&>\''), '&quot;&lt;&amp;&gt;&#x27;')
   // eslint-disable-next-line unicorn/prefer-https -- HTTPを拒否するテスト
   assert.throws(() => host('http://example.org/'))
   assert.throws(() => host('https://user@example.org/'))
 })
 
-const render = (r, m) => renderRow(r, m, {}, headers.slice(0, 5))
+const render = (r, m) => renderRow(r, m, 0, headers.slice(0, 5))
 
 test('USシネマは劇場を選び直せる出典を開き、専用の施設案内は直接開く', () => {
   const theater = fixture()

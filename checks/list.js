@@ -158,7 +158,8 @@ export function checkList (tables) {
     const box = get('#proof-box')
     check(box.open, button.ariaLabel)
     const links = Array.from(box.querySelectorAll('a'), a => a.href)
-    const result = JSON.stringify([box.textContent, links])
+    const fields = Array.from(box.children).filter(el => !el.hidden).map(el => el.textContent)
+    const result = JSON.stringify([fields, links])
     get('#proof-close').click()
     return result
   }

@@ -12,6 +12,7 @@
     "座席・音響": "https://tjoy.jp/yokohama_burg13/facilities",
     "公式": "https://tjoy.jp/cp/screenx/",
     "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "13館の比較（@spe_cpk）": "https://x.com/spe_cpk/status/2130667097684574553",
     "関東比較": "https://x.com/spe_cpk/status/2120906237772730661",
     "面数と角度・現地の記録": "https://buminchan.net/attack-on-titan-screenx-review-2026/",
     "施設案内・座席数": "https://tjoy.jp/yokohama_burg13/facilities",
@@ -36,7 +37,7 @@
       "facility": "https://tjoy.jp/yokohama_burg13/facilities",
       "seatMap": "https://tjoy.jp/img/front/images/theater/170/map_12.png",
       "cinefav": "https://cinefav.com/review/315/2304",
-      "references": ["座席・音響", "公式", "全国比較", "関東比較"],
+      "references": ["座席・音響", "公式", "全国比較", "13館の比較（@spe_cpk）", "関東比較"],
       "seats": {
         "value": 231,
         "sources": ["座席・音響"],
@@ -58,17 +59,17 @@
       },
       "sideType": {
         "value": "新型",
-        "sources": ["ScreenXの導入発表", "全国比較", "関東比較", "PHILE WEB・シアター12への導入"],
-        "description": "スクエラでは全国比較の判定を採用し、新型に分類しています。関東比較では旧型とされており、側面の専用スクリーン素材の施工は未確認です。",
-        "researchedAt": "2026-12-30",
-        "method": "運営者の判断で全国比較の分類を採用"
+        "sources": ["ScreenXの導入発表", "全国比較", "13館の比較（@spe_cpk）", "関東比較", "PHILE WEB・シアター12への導入"],
+        "description": "全国比較と13館の比較では新型です。13館の比較と同じ投稿者による以前の関東比較では旧型でした。側面の専用スクリーン素材の施工は未確認です。",
+        "researchedAt": "2027-01-03",
+        "method": "全国比較と同一投稿者による新旧の比較表を照合"
       },
       "screenFaces": {
-        "value": "未確認",
-        "sources": ["面数と角度・現地の記録", "公式座席図"],
-        "description": "スクリーン12の鑑賞写真には正面と左右の一部が写っていますが、側面の途中で向きが変わるかは分かりません。",
-        "researchedAt": "2026-12-31",
-        "method": "公開資料を調査"
+        "value": "3面",
+        "sources": ["13館の比較（@spe_cpk）"],
+        "description": "ScreenXの13館を比較した表で、横浜ブルク13は正面と左右を合わせて3面と記載されています。",
+        "checkedAt": "2027-01-03",
+        "method": "鑑賞者の比較表を確認"
       },
       "sideAngle": {
         "value": "未確認",
